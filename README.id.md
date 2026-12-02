@@ -1,6 +1,25 @@
 <!--
-  VD INFOS: device method debugger: read every device info by every method, then compare.
-  Copyright (C) 2026  VD171. SPDX-License-Identifier: AGPL-3.0-or-later
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
 -->
 
 # VD Infos
@@ -33,7 +52,7 @@
   <a href="https://xdaforums.com/t/VD-Infos.4097379/">XDA thread</a>
 </p>
 
-> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · Bahasa Indonesia · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 <p align="center">
   <img src="images/vdinfos-01.png" height="420"/>
@@ -43,9 +62,9 @@
 
 ---
 
-Android adalah sistem operasi yang sangat kuat dan serbaguna; yang tidak diberitahukan siapa pun adalah bahwa semua detail pribadi dan informasi rahasia Anda tersedia bagi setiap aplikasi yang Anda pasang, dan melindungi diri dari invasi privasi semacam itu adalah kewajiban. VD Infos menunjukkan contoh apa yang bisa diambil dari perangkat Anda, dan melakukannya sebagai *debugger metode*: untuk setiap informasi ia membaca nilainya lewat **setiap metode yang mampu membacanya**: API framework, antarmuka native, perintah shell, manager sistem, content provider, berkas, syscall, dan attestation kunci perangkat keras (TEE), lalu menjajarkannya agar Anda bisa membandingkan. Ketika satu bacaan berbeda dari yang lain, ada sesuatu di antaranya yang menulis ulang permukaan itu: framework hook, spoofer, shim resolver. **TIDAK ADA INFORMASI YANG DISIMPAN, DIKIRIM, ATAU DITRANSMISIKAN KE BERKAS¹ ATAU SERVER MANA PUN**: semuanya berjalan di perangkat, nilai yang membawa identitas disamarkan sampai Anda mengungkapnya, dan laporan hanya meninggalkan perangkat saat Anda membagikan atau menyimpannya secara eksplisit; jika mau, blokir akses internet dengan firewall atau cukup matikan internet.
+Android adalah sistem operasi yang sangat kuat dan serbaguna, yang tidak diberitahukan siapa pun adalah bahwa semua detail pribadi dan informasi rahasia Anda tersedia bagi setiap aplikasi yang Anda pasang, dan melindungi diri dari invasi privasi semacam itu adalah kewajiban. VD Infos menunjukkan contoh apa yang bisa diambil dari perangkat Anda, dan melakukannya sebagai *debugger metode*: untuk setiap informasi ia membaca nilainya lewat **setiap metode yang mampu membacanya**: API framework, antarmuka native, perintah shell, manager sistem, content provider, berkas, syscall, dan attestation kunci perangkat keras (TEE), lalu menjajarkannya agar Anda bisa membandingkan. Ketika satu bacaan berbeda dari yang lain, ada sesuatu di antaranya yang menulis ulang permukaan itu: framework hook, spoofer, shim resolver. **TIDAK ADA INFORMASI YANG DISIMPAN, DIKIRIM, ATAU DITRANSMISIKAN KE BERKAS¹ ATAU SERVER MANA PUN**: semuanya berjalan di perangkat, nilai yang membawa identitas disamarkan sampai Anda mengungkapnya, dan laporan hanya meninggalkan perangkat saat Anda membagikan atau menyimpannya secara eksplisit, jika mau, blokir akses internet dengan firewall atau cukup matikan internet.
 
-> **¹ Pengecualian:** setiap pemindaian menyimpan laporan lengkapnya di penyimpanan privat aplikasi (`files/last_snapshot.json`). Hanya aplikasi itu sendiri atau root yang bisa membacanya, pemindaian berikutnya menimpanya, dan berkas ini tidak pernah keluar dari perangkat. Berkas ini ada agar agen AI bisa membaca hasil lengkap; lihat **Untuk agen AI: laporan lengkap dalam JSON**.
+> **¹ Pengecualian:** setiap pemindaian menyimpan laporan lengkapnya di penyimpanan privat aplikasi (`files/last_snapshot.json`). Hanya aplikasi itu sendiri atau root yang bisa membacanya, pemindaian berikutnya menimpanya, dan berkas ini tidak pernah keluar dari perangkat. Berkas ini ada agar agen AI bisa membaca hasil lengkap, lihat **Untuk agen AI: laporan lengkap dalam JSON**.
 
 ## Yang diperiksa
 
@@ -59,13 +78,13 @@ Setiap item dibaca lewat setiap metode yang mampu membacanya (Java SDK / native 
 * **Kernel / proses / sistem**: `uname`, boot id, uptime, UID/PID, SELinux, zona waktu, locale, environment, layanan/proses berjalan.
 * **Perangkat keras / media**: CPU, memori, sensor, layar, kamera, system features, GPU, ID DRM Widevine.
 * **Paket / akun / WebView**: daftar dan jumlah paket terpasang, digest tanda tangan per aplikasi, tanda tangan aplikasi ini, introspeksi paket sendiri, enumerasi resolusi intent, akun, jumlah log panggilan, user agent.
-* **Kesesuaian sandbox**: permukaan identitas tingkat rendah dan kernel, ditambah sejumlah layanan `dumpsys`, yang seharusnya tak bisa dijangkau aplikasi yang di-sandbox dengan benar. Untuk ini aplikasi memeriksa apakah akses ditolak dengan benar; permukaan yang terjangkau padahal seharusnya tidak akan ditandai untuk ditinjau.
+* **Kesesuaian sandbox**: permukaan identitas tingkat rendah dan kernel, ditambah sejumlah layanan `dumpsys`, yang seharusnya tak bisa dijangkau aplikasi yang di-sandbox dengan benar. Untuk ini aplikasi memeriksa apakah akses ditolak dengan benar, permukaan yang terjangkau padahal seharusnya tidak akan ditandai untuk ditinjau.
 * **Pengenal iklan**: GAID dari binder Play Services, plus seluruh keluarga kunci (AAID, OAID/VAID dan `pps_*` Huawei) yang disapu di ketiga settings store.
 * **Detektor root / hook / emulator**: artefak dan sinyal yang ditinggalkan manajer root, framework hooking, dan emulator umum (Magisk, KernelSU, APatch, Xposed/LSPosed, Riru dan sejenisnya), ditambah verified-boot state.
 
 ## Unduh dan dukungan
 
-Setiap rilis menerbitkan dua APK: **SDK_35** menyasar sandbox modern yang ketat dan inilah yang dipakai; **SDK_27** menyasar level API lama, berguna untuk perbandingan. Keduanya terpasang di Android 8.0 ke atas.
+Setiap rilis menerbitkan dua APK: **SDK_35** menyasar sandbox modern yang ketat dan inilah yang dipakai, **SDK_27** menyasar level API lama, berguna untuk perbandingan. Keduanya terpasang di Android 8.0 ke atas.
 
 * Release (APK): https://github.com/VD171/VD-Infos/releases
 * https://github.com/VD171/VD-Infos
@@ -73,7 +92,7 @@ Setiap rilis menerbitkan dua APK: **SDK_35** menyasar sandbox modern yang ketat 
 * https://t.me/RootDetected
 * https://t.me/BlankAssistance
 
-## Untuk agen AI: laporan lengkap dalam JSON
+## Agen AI
 
 Dibuat untuk agen AI dan alat LLM yang bekerja di perangkat melalui shell (asisten pemrograman, skrip analisis). Alih-alih membaca tangkapan layar, agen membaca seluruh hasil dengan satu perintah:
 
@@ -81,8 +100,8 @@ Dibuat untuk agen AI dan alat LLM yang bekerja di perangkat melalui shell (asist
 su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 ```
 
-* **Isinya:** setiap probe beserta putusannya dan nilai semua lensa, dalam JSON yang sama dengan tombol ekspor. Layar hanya menampilkan pembacaan pertama item yang diciutkan; berkas ini memuat semuanya.
-* **Kapan diperbarui:** di akhir setiap pemindaian, jadi jalankan pemindaian dulu; berkas selalu berisi yang terbaru.
+* **Isinya:** setiap probe beserta putusannya dan nilai semua lensa, dalam JSON yang sama dengan tombol ekspor. Layar hanya menampilkan pembacaan pertama item yang diciutkan, berkas ini memuat semuanya.
+* **Kapan diperbarui:** di akhir setiap pemindaian, jadi jalankan pemindaian dulu, berkas selalu berisi yang terbaru.
 * **Syarat:** root, karena berkas berada di penyimpanan privat aplikasi.
 
 ## Arsitektur
@@ -97,8 +116,8 @@ ui/             Jetpack Compose, Material 3, warna dinamis, progres langsung
 cpp/            native_probes.cpp: lensa native, tanpa dependensi
 ```
 
-* **Paralelisme**: Probe menyebar di dispatcher default dengan jumlah izin terbatas; hasil mengalir ke UI begitu tiba.
-* **Tidak ada di latar belakang**: tanpa layanan dan tanpa pemindaian terjadwal; aplikasi berjalan hanya saat terbuka dan menutup sendiri ketika dibiarkan menganggur.
+* **Paralelisme**: Probe menyebar di dispatcher default dengan jumlah izin terbatas, hasil mengalir ke UI begitu tiba.
+* **Tidak ada di latar belakang**: tanpa layanan dan tanpa pemindaian terjadwal, aplikasi berjalan hanya saat terbuka dan menutup sendiri ketika dibiarkan menganggur.
 * **Lapisan native**: satu `.so` kecil tanpa dependensi, diikat berdasarkan nama lewat `RegisterNatives`, sengaja dibuat mungil dan sederhana.
 
 ## Berkontribusi
@@ -111,7 +130,7 @@ Sebagian besar kontribusi tidak butuh Kotlin: daftarnya berupa teks biasa di `VD
 * `known_certs.txt`: katalog sertifikat penandatanganan, `SHA-256<tab>pemilik` (hash lengkap, diambil dari APK asli dengan `apksigner verify --print-certs`)
 * berkas `.txt` lainnya: juga satu entri per baris (potongan nama modul kernel, nama di `/data/local/tmp`)
 
-Tanda `#` memulai komentar; baris kosong diabaikan. Beberapa berkas memuat beberapa bidang yang dipisah spasi atau tab per baris, atau penanda opsional (`S` dan `@field` di `props.txt`); pertahankan bentuk baris yang sudah ada di berkas. Kontribusi kode juga diterima. Dengan berkontribusi Anda setuju karya Anda dirilis di bawah AGPL-3.0-or-later proyek ini.
+Tanda `#` memulai komentar, baris kosong diabaikan. Beberapa berkas memuat beberapa bidang yang dipisah spasi atau tab per baris, atau penanda opsional (`S` dan `@field` di `props.txt`), pertahankan bentuk baris yang sudah ada di berkas. Kontribusi kode juga diterima. Dengan berkontribusi Anda setuju karya Anda dirilis di bawah AGPL-3.0-or-later proyek ini.
 
 ## Katalog
 
@@ -146,7 +165,7 @@ Tautan, kanal, dan cara mendukungnya: [HMA-OSS.md](HMA-OSS.md).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: sebuah pemasang sideload ber-root tanpa hambatan untuk APK tunggal, batch, dan split, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: sebuah mesin pembaruan-mandiri inkremental tanpa flash, tertanam di dalam modul KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: repositori modul kami untuk MMRL/WebUI-X (pasang semua ini dari root manager Anda).
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: sebuah dataset fingerprint `build.prop` Pixel (fork dari @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: sebuah dataset fingerprint `build.prop` Pixel (fork dari [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: gunakan Telegram sebagai object store dari sebuah CLI Go mungil.
 
 ## Contacts
@@ -172,3 +191,7 @@ VD Infos adalah alat riset dan diagnostik independen, tidak resmi. Alat ini tida
 ## Tags
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
+
+---
+
+📣 **Gabung ke channel untuk pembaruan:** @Priv8_VD https://t.me/Priv8_VD

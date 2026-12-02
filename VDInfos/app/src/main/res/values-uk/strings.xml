@@ -218,11 +218,14 @@
     <string name="t_installed_input_methods">Встановлені методи введення</string>
     <string name="t_installed_packages">Встановлені пакети</string>
     <string name="t_installed_packages_diff">Встановлені пакети: розбіжність (JVM проти pm)</string>
+    <string name="t_pkg_changed_ghost">Змінені, але відсутні пакети</string>
     <string name="t_installed_packages_list">Встановлені пакети (список)</string>
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (версія)</string>
     <string name="t_kernel_version_string">Ядро (рядок версії)</string>
+    <string name="t_kptr_restrict">Розкриття вказівників ядра</string>
     <string name="t_kernel_version_claim">Заявлена версія ядра (ro.kernel.version проти uname)</string>
+    <string name="t_kernel_script_scan">Писемність версії ядра</string>
     <string name="t_kernel_build_date">Дата збірки ядра проти ROM</string>
     <string name="t_kernel_config">Конфіг ядра (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Модулі та символи ядра</string>
@@ -264,6 +267,7 @@
     <string name="t_updated_system">Оновлені системні застосунки (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS увімкнено</string>
+    <string name="t_selinux_injected_rules">Впроваджені правила SELinux</string>
     <string name="t_selinux_context_self">Контекст SELinux (власний)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Версія політики SELinux</string>
@@ -305,6 +309,9 @@
     <string name="t_vendor_patch_level">Рівень патча vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Хеш verified boot / дайджест vbmeta</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta проти рантайму</string>
+    <string name="t_vbmeta_empty_digest">vbmeta-дайджест порожнього вводу</string>
+    <string name="t_attest_ext_count">Кількість розширень атестації</string>
+    <string name="t_oversized_challenge">Завеликий запит атестації</string>
     <string name="t_prov_fingerprint">RKP fingerprint проти пристрою</string>
     <string name="t_device_id">Ідентичність пристрою з атестації проти Build</string>
     <string name="t_prov_manufacturer">Виробник RKP проти пристрою</string>
@@ -329,6 +336,7 @@
     <string name="t_wi_fi_network_id">ID мережі Wi-Fi</string>
     <string name="t_widevine_device_id">ID пристрою Widevine</string>
     <string name="t_widevine_vendor_version">Виробник/версія Widevine</string>
+    <string name="t_widevine_sentinel">Sentinel-ID Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Менеджери Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -372,6 +380,7 @@
     <string name="t_tracerpid_iso">Зневаджувач підключено</string>
     <string name="t_fd_iso">Відкриті дескриптори</string>
     <string name="t_selinux_iso">Контекст безпеки</string>
+    <string name="t_selinux_ksu_domain">SELinux-домен KernelSU</string>
     <string name="t_su_iso">Доступ суперкористувача</string>
     <string name="t_prop_dual_iso">Системні властивості</string>
     <string name="t_smaps_iso">Записувана виконувана пам\'ять</string>
@@ -432,6 +441,7 @@
     <string name="t_vpn_interfaces">Тунельні інтерфейси</string>
     <string name="t_location_providers">Провайдери місцезнаходження</string>
     <string name="t_mock_location">Фіктивне місцезнаходження</string>
+    <string name="t_loc_contract_integrity">Цілісність контракту геолокації</string>
     <string name="t_debugger_attached">Зневаджувач підключено</string>
     <string name="t_device_secure">Блокування екрана задано</string>
     <string name="t_sensor_vendors">Виробники датчиків</string>
@@ -450,6 +460,7 @@
     <string name="t_proc_cwd">Робочий каталог</string>
     <string name="t_proc_root">Корінь файлової системи</string>
     <string name="t_seccomp">Режим seccomp</string>
+    <string name="t_ptrace_self_attach">Активний анти-дебаг</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Ефективні capabilities</string>
     <string name="t_cap_bounding">Bounding capabilities</string>
@@ -465,6 +476,9 @@
     <string name="t_su_libc_inline_hook">Розв\'язання su через шари</string>
     <string name="t_native_lib_origin">Походження нативної бібліотеки (dladdr)</string>
     <string name="t_uid_coherence">Узгодженість UID/GID</string>
+    <string name="t_dex_path_injection">Впровадження в classpath</string>
+    <string name="t_uid_identity">Розбіжність ідентичності UID</string>
+    <string name="t_adb_runtime">Суперечність середовища ADB</string>
     <string name="t_uid_priority_fake">Пріоритет планування процесів</string>
     <string name="t_uid_hidden_running">Запущені UID проти списку пакетів</string>
     <string name="t_settings_read_gate">Шлюз читання обмеженого налаштування</string>
@@ -562,7 +576,19 @@
     <string name="t_map_files_leak">Походження відображених файлів</string>
     <string name="t_anon_elf_struct">Структура ELF в анонімній пам\'яті</string>
     <string name="t_anon_minor">Прихована файлова система</string>
+    <string name="t_mediastore_ghost">Індекс проти файлової системи</string>
+    <string name="t_pkg_enum_divergence">Перелічувач проти списку пакетів</string>
+    <string name="t_pif_residue">Залишки Play Integrity Fix</string>
+    <string name="t_signal_handlers">Обробники сигналів помилок</string>
+    <string name="t_xposed_runtime">Присутність Xposed під час виконання</string>
+    <string name="t_smaps_dirty_code">Пропатчений системний код</string>
+    <string name="t_setup_date">Витік дати налаштування</string>
+    <string name="t_symlink_consistency">Узгодженість readlink символьного посилання</string>
+    <string name="t_custom_rom_paths">Маркери кастомної ROM</string>
+    <string name="t_vdso_anomaly">Аномалія відображення vDSO</string>
     <string name="t_sb_tee_signer">Профіль атестації StrongBox</string>
+    <string name="t_manufacturer_xref">Перехресна перевірка виробника</string>
+    <string name="t_sb_intermediate_subject">Маркер ЦС StrongBox</string>
     <string name="t_strongbox_level">Рівень атестації на основі StrongBox</string>
     <string name="t_sb_capability">Профіль можливостей StrongBox</string>
     <string name="t_sb_enforced">Рівень забезпечення ключа StrongBox</string>

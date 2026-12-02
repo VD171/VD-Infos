@@ -859,6 +859,42 @@ object IntegrityExtraProbes {
                 NativeBridge.ids()?.uid?.let { uidVerdict(it, owner) }
             },
         )))
+        add(probe("integrity:uid_identity", ctx.getString(R.string.t_uid_identity), Category.INTEGRITY, listOf(
+            jm("expected: our runtime UID matches our own ApplicationInfo and package list") { "coherent" },
+            jm("Process.myUid vs applicationInfo.uid vs getPackagesForUid (app-clone/virtualization drift)") { c ->
+                val myUid = Process.myUid()
+                val aiUid = c.applicationInfo.uid
+                val pkgs = runCatching { c.packageManager.getPackagesForUid(myUid)?.toList() }.getOrNull()
+                val issues = mutableListOf<String>()
+                if (myUid != aiUid) issues += "myUid=$myUid!=ai=$aiUid"
+                if (pkgs != null && pkgs.isNotEmpty() && c.packageName !in pkgs) issues += "pkg-absent-in-uid"
+                if (issues.isEmpty()) "coherent" else issues.joinToString(";")
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:dex_path_injection", ctx.getString(R.string.t_dex_path_injection), Category.INTEGRITY, listOf(
+            jm("expected: this app's classloader loads only its own APK and splits") { "own" },
+            jm("foreign dex/apk/jar prepended before our own, or a virtualization-host path in the classpath") { c ->
+                val ai = c.applicationInfo
+                val own = buildList {
+                    ai.sourceDir?.let { add(it) }; ai.publicSourceDir?.let { add(it) }
+                    ai.splitSourceDirs?.forEach { add(it) }
+                }.toSet()
+                val cl = c.classLoader.toString()
+                val paths = Regex("\"([^\"]+\\.(?:apk|jar|dex|zip))\"").findAll(cl).map { it.groupValues[1] }.toList()
+                if (paths.isEmpty()) return@jm Sentinels.RESTRICTED
+                val ownIdx = paths.indexOfFirst { it in own }
+                if (ownIdx < 0) return@jm Sentinels.RESTRICTED
+                val hostTokens = listOf("vmos", "vphonegaga", "x8zs", "gspace", "virtualapp", "virtualxposed", "parallel", "dualspace", "dkplat")
+                val prepended = if (ownIdx > 0) paths.take(ownIdx).filter { p ->
+                    p !in own && !p.startsWith("/system/") && !p.startsWith("/apex/") &&
+                        !p.startsWith("/vendor/") && !p.startsWith("/product/")
+                } else emptyList()
+                val hostHit = paths.filter { p -> hostTokens.any { p.contains(it, ignoreCase = true) } }
+                val flagged = (prepended + hostHit).distinct()
+                if (flagged.isEmpty()) "own"
+                else "INJECTED(${flagged.size}): " + flagged.take(3).joinToString(",") { it.substringAfterLast('/') }
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
 
         add(probe("integrity:uid_priority_fake", ctx.getString(R.string.t_uid_priority_fake), Category.INTEGRITY, listOf(
             jm("expected: no priority syscall returns EINVAL for a valid selector") { "clean" },
@@ -928,6 +964,135 @@ object IntegrityExtraProbes {
             sm("pm query-content-providers 2>/dev/null | grep -i document | head || echo ${Sentinels.ABSENT}",
                 "pm query-content-providers | grep document", compare = false),
         )))
+
+        add(probe("integrity:pif_residue", ctx.getString(R.string.t_pif_residue), Category.INTEGRITY, listOf(
+            jm("expected: no Play-Integrity-Fix spoof properties present") { "none" },
+            jm("pihooks_* / pixelprops.* / spoof.gms properties present (PIF module residue)") {
+                val keys = listOf(
+                    "persist.sys.spoof.gms", "persist.sys.pixelprops.pi", "persist.sys.pixelprops.gms",
+                    "persist.sys.pixelprops.gapps", "persist.sys.pixelprops.google",
+                    "persist.sys.pihooks_BRAND", "persist.sys.pihooks_MODEL", "persist.sys.pihooks_DEVICE",
+                    "persist.sys.pihooks_FINGERPRINT", "persist.sys.pihooks_SECURITY_PATCH")
+                val present = keys.filter { k ->
+                    val v = SystemProps.get(k)?.trim()?.lowercase()
+                    v != null && v.isNotEmpty() && v !in listOf("0", "false", "off", "disabled")
+                }
+                if (present.isEmpty()) "none"
+                else "PIF-RESIDUE(${present.size}): " + present.joinToString(",") { it.substringAfterLast('.') }
+            },
+        ), solution = ctx.getString(R.string.sol_spoof)))
+        add(probe("integrity:adb_runtime", ctx.getString(R.string.t_adb_runtime), Category.INTEGRITY, listOf(
+            jm("expected: no live ADB/JDWP debug bridge while adbd is stopped") { "coherent" },
+            jm("JDWP control socket live while init.svc.adbd reports stopped (resurrected debug bridge)") {
+                val jdwp = NativeBridge.jdwpControlSocket() ?: return@jm Sentinels.RESTRICTED
+                val adbd = SystemProps.get("init.svc.adbd")?.trim()?.lowercase()
+                when {
+                    jdwp.startsWith("err") -> Sentinels.RESTRICTED
+                    jdwp == "observed" && adbd == "stopped" -> "CONTRADICTION: JDWP live but adbd stopped"
+                    else -> "coherent"
+                }
+            },
+            jm("detail", compare = false) {
+                "jdwp=${NativeBridge.jdwpControlSocket() ?: Sentinels.RESTRICTED} init.svc.adbd=${SystemProps.get("init.svc.adbd")?.ifEmpty { null } ?: Sentinels.ABSENT}"
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:vdso", ctx.getString(R.string.t_vdso_anomaly), Category.INTEGRITY, listOf(
+            jm("expected: a single read-only [vdso] mapping at the kernel-reported base") { "ok" },
+            nm("[vdso] count / writability / base vs AT_SYSINFO_EHDR") {
+                NativeBridge.vdsoAnomalies()?.let { if (it == "n/a") Sentinels.RESTRICTED else it }
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:signal_handlers", ctx.getString(R.string.t_signal_handlers), Category.INTEGRITY, listOf(
+            jm("expected: fault-signal handlers resolve into named libraries, not anonymous/injected code") { "clean" },
+            nm("SIGTRAP/BUS/SEGV/ILL handlers landing in anonymous or frida/gadget mappings") {
+                NativeBridge.signalHandlers()
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:xposed_runtime", ctx.getString(R.string.t_xposed_runtime), Category.INTEGRITY, listOf(
+            jm("expected: no Xposed/LSPosed framework resolvable in this process") { "absent" },
+            jm("Xposed/LSPosed bridge classes resolvable, or a framework token in the classloader chain (active hook framework)") { c ->
+                val classes = listOf(
+                    "de.robv.android.xposed.XposedBridge", "de.robv.android.xposed.XposedHelpers",
+                    "io.github.libxposed.api.XposedInterface", "org.lsposed.lspd.core.Main",
+                    "org.lsposed.lspd.service.LSPosedService")
+                val loaders = listOfNotNull(c.classLoader, Thread.currentThread().contextClassLoader)
+                val hits = mutableListOf<String>()
+                for (n in classes) for (ld in loaders) {
+                    if (runCatching { Class.forName(n, false, ld) }.isSuccess) { hits += n.substringAfterLast('.'); break }
+                }
+                val tokens = listOf("lsposed", "xposed", "edxposed", "lspd", "libxposed", "lsplant")
+                var ld: ClassLoader? = c.classLoader; var depth = 0
+                while (ld != null && depth < 12) {
+                    if (tokens.any { ld!!.javaClass.name.lowercase().contains(it) }) { hits += "loader:${ld.javaClass.simpleName}"; break }
+                    ld = ld.parent; depth++
+                }
+                val uh = Thread.getDefaultUncaughtExceptionHandler()?.javaClass?.name?.lowercase()
+                if (uh != null && tokens.any { uh.contains(it) }) hits += "uncaught-handler"
+                if (hits.isEmpty()) "absent" else "PRESENT: " + hits.distinct().take(4).joinToString(",")
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:smaps_dirty_code", ctx.getString(R.string.t_smaps_dirty_code), Category.INTEGRITY, listOf(
+            jm("expected: system/vendor/apex executable pages are clean (file-backed, not patched)") { "clean" },
+            nm("dirty (copy-on-write) pages on an executable system mapping = in-place patched system code") {
+                NativeBridge.smapsDirtySystemCode()?.let { if (it == "n/a") Sentinels.RESTRICTED else it }
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:custom_rom_paths", ctx.getString(R.string.t_custom_rom_paths), Category.INTEGRITY, listOf(
+            jm("expected: no custom-ROM platform markers present (stock)") { "stock" },
+            jm("custom-ROM marker files present (LineageOS/crDroid/PixelExperience platform-res, recovery addon.d)") {
+                val paths = listOf(
+                    "/system/addon.d", "/system/bin/install-recovery.sh",
+                    "/system/framework/org.lineageos.platform-res.apk", "/system/framework/crdroid-res.apk",
+                    "/system/framework/org.pixelexperience.platform-res.apk", "/product/overlay/LineageSettingsProvider.apk")
+                val hits = paths.filter {
+                    runCatching { File(it).exists() }.getOrDefault(false) ||
+                        runCatching { NativeBridge.exists(it) }.getOrDefault(false)
+                }
+                if (hits.isEmpty()) "stock" else "CUSTOM-ROM: " + hits.joinToString(",") { it.substringAfterLast('/') }
+            },
+        ), solution = ctx.getString(R.string.sol_rom_identity)))
+        add(probe("integrity:setup_date", ctx.getString(R.string.t_setup_date), Category.INTEGRITY, listOf(
+            jm("device setup-date leak via world-traversable /data/vendor dir mtimes (info)", compare = false) {
+                val dirs = listOf("/data/vendor/hardware", "/data/vendor/shading", "/data/vendor/shading_otp", "/data/vendor/cam_ulog")
+                val out = dirs.mapNotNull { d ->
+                    runCatching { android.system.Os.stat(d).st_mtime }.getOrNull()?.let { "${d.substringAfterLast('/')}=$it" }
+                }
+                if (out.isEmpty()) Sentinels.RESTRICTED else out.joinToString(" ")
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("integrity:symlink_consistency", ctx.getString(R.string.t_symlink_consistency), Category.INTEGRITY, listOf(
+            jm("expected: readlink of our own symlink returns its exact target across lenses") { "consistent" },
+            jm("own symlink; Java readlink vs native readlink(2) must agree (readlink hook/sanitizer)") { c ->
+                runCatching {
+                    val link = File(c.filesDir, "vdl_probe")
+                    runCatching { link.delete() }
+                    val target = "/system/bin/sh"
+                    android.system.Os.symlink(target, link.path)
+                    val j = runCatching { android.system.Os.readlink(link.path) }.getOrNull()
+                    val n = runCatching { NativeBridge.readlink(link.path) }.getOrNull()
+                    runCatching { link.delete() }
+                    when {
+                        j == null && n == null -> Sentinels.RESTRICTED
+                        j == target && n == target -> "consistent"
+                        else -> "MISMATCH j=$j n=$n (readlink hook)"
+                    }
+                }.getOrDefault(Sentinels.RESTRICTED)
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:pkg_enum_divergence", ctx.getString(R.string.t_pkg_enum_divergence), Category.PACKAGES, listOf(
+            jm("expected: every package any LIVE secondary enumerator (system-service lists, active-service declarations, default-app roles) reveals is also listed by PackageManager (QUERY_ALL_PACKAGES)") { "0" },
+            jm("packages a live secondary service enumerates but PackageManager does not list (installed-yet-hidden; media-owner residue excluded as it survives uninstall)") { c ->
+                PkgLeakCache.get(c)?.filterKeys { it != "MediaStoreOwner" }?.values?.flatten()?.distinct()?.size?.toString() ?: Sentinels.RESTRICTED
+            },
+            jm("detail", compare = false) { c ->
+                val m = PkgLeakCache.get(c) ?: return@jm Sentinels.RESTRICTED
+                if (m.isEmpty()) return@jm "clean"
+                m.entries.joinToString("\n") { (k, v) ->
+                    val note = if (k == "MediaStoreOwner") " (info only, not voting: may be residual media of an uninstalled app)" else ""
+                    "$k$note: ${v.joinToString(", ")}"
+                }
+            },
+        ), sensitive = true))
 
         add(probe("integrity:zero_width_names", ctx.getString(R.string.t_zero_width_names), Category.INTEGRITY, listOf(
             jm("File.list Android/data+obb") { aggInvisible(zwDirs) { p -> jvmInvisible(p, invisRanges) } },
@@ -1233,5 +1398,97 @@ object IntegrityExtraProbes {
         return names.joinToString(",") { w ->
             "$w=${NativeBridge.readFile("/sys/class/net/$w/operstate")?.trim() ?: "?"}"
         }
+    }
+}
+
+private fun pkgEnumLeaks(c: Context): LinkedHashMap<String, List<String>>? {
+    val base = runCatching { c.packageManager.getInstalledPackages(0).map { it.packageName }.toHashSet() }
+        .getOrNull() ?: return null
+    if (base.isEmpty()) return null
+    val out = LinkedHashMap<String, List<String>>()
+    fun diff(name: String, got: Set<String>?) {
+        if (got == null) return
+        val leak = got.filter { it.isNotEmpty() && it !in base }.distinct().sorted()
+        if (leak.isNotEmpty()) out[name] = leak
+    }
+    diff("LauncherApps", runCatching {
+        val la = c.getSystemService(Context.LAUNCHER_APPS_SERVICE) as android.content.pm.LauncherApps
+        la.getActivityList(null, android.os.Process.myUserHandle()).map { it.componentName.packageName }.toHashSet()
+    }.getOrNull())
+    diff("AccessibilityServices", runCatching {
+        val am = c.getSystemService(Context.ACCESSIBILITY_SERVICE) as android.view.accessibility.AccessibilityManager
+        am.installedAccessibilityServiceList.mapNotNull { it.resolveInfo?.serviceInfo?.packageName }.toHashSet()
+    }.getOrNull())
+    diff("InputMethods", runCatching {
+        val imm = c.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+        imm.inputMethodList.map { it.packageName }.toHashSet()
+    }.getOrNull())
+    diff("AppWidgetProviders", runCatching {
+        android.appwidget.AppWidgetManager.getInstance(c).installedProviders.map { it.provider.packageName }.toHashSet()
+    }.getOrNull())
+    diff("SpellCheckers", runCatching {
+        val tsm = c.getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE) as android.view.textservice.TextServicesManager
+        tsm.enabledSpellCheckerInfos.map { it.packageName }.toHashSet()
+    }.getOrNull())
+    diff("SecureServices", runCatching {
+        val cr = c.contentResolver
+        val pkgs = HashSet<String>()
+        for (k in listOf("enabled_notification_listeners", "enabled_accessibility_services",
+                "autofill_service", "voice_interaction_service", "assistant", "default_input_method")) {
+            val v = android.provider.Settings.Secure.getString(cr, k) ?: continue
+            for (comp in v.split(":")) {
+                val p = comp.substringBefore("/").trim()
+                if (p.isNotEmpty() && "/" in comp) pkgs.add(p)
+            }
+        }
+        pkgs
+    }.getOrNull())
+    diff("DefaultApps", runCatching {
+        val s = HashSet<String>()
+        runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(c)?.let { s.add(it) } }
+        runCatching { (c.getSystemService(Context.TELECOM_SERVICE) as android.telecom.TelecomManager).defaultDialerPackage?.let { s.add(it) } }
+        runCatching {
+            val home = android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME)
+            c.packageManager.resolveActivity(home, 0)?.activityInfo?.packageName?.let { s.add(it) }
+        }
+        runCatching {
+            val br = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("http://a.example"))
+                .addCategory(android.content.Intent.CATEGORY_BROWSABLE)
+            c.packageManager.resolveActivity(br, 0)?.activityInfo?.packageName?.let { s.add(it) }
+        }
+        s
+    }.getOrNull())
+    diff("WallpaperService", runCatching {
+        android.app.WallpaperManager.getInstance(c).wallpaperInfo?.packageName?.let { setOf(it) } ?: emptySet()
+    }.getOrNull())
+    diff("DeviceAdmins", runCatching {
+        val dpm = c.getSystemService(Context.DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager
+        dpm.activeAdmins?.map { it.packageName }?.toHashSet() ?: hashSetOf()
+    }.getOrNull())
+    diff("AccountAuthenticators", runCatching {
+        android.accounts.AccountManager.get(c).authenticatorTypes.map { it.packageName }.toHashSet()
+    }.getOrNull())
+    if (android.os.Build.VERSION.SDK_INT >= 29) diff("MediaStoreOwner", runCatching {
+        val s = HashSet<String>()
+        c.contentResolver.query(
+            android.provider.MediaStore.Files.getContentUri("external"),
+            arrayOf(android.provider.MediaStore.MediaColumns.OWNER_PACKAGE_NAME), null, null, null,
+        )?.use { cur ->
+            val col = cur.getColumnIndex(android.provider.MediaStore.MediaColumns.OWNER_PACKAGE_NAME)
+            if (col >= 0) while (cur.moveToNext()) cur.getString(col)?.let { s.add(it) }
+        }
+        s
+    }.getOrNull())
+    return out
+}
+
+private object PkgLeakCache {
+    private var at = 0L
+    private var value: LinkedHashMap<String, List<String>>? = null
+    fun get(c: Context): LinkedHashMap<String, List<String>>? {
+        val now = System.currentTimeMillis()
+        if (value != null && now - at < 20_000) return value
+        value = pkgEnumLeaks(c); at = now
+        return value
     }
 }

@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · [Deutsch](../de/EXPORT-FORMAT.md) · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · [Français](../fr/EXPORT-FORMAT.md) · [हिन्दी](../hi/EXPORT-FORMAT.md) · [Bahasa Indonesia](../id/EXPORT-FORMAT.md) · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · [Português](../pt/EXPORT-FORMAT.md) · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · Українська · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # Формат експорту
 
-Звіт, який експортує VD Infos - і `last_snapshot.json`, який він записує після кожного сканування -
+Звіт, який експортує VD Infos, і `last_snapshot.json`, який він записує після кожного сканування,
 це один об'єкт JSON зі стабільною, задокументованою формою. Ця сторінка є схемою. Вона описує
-структуру, щоб інструмент міг її розібрати; вона не перелічує окремі проби й не тлумачить для вас
+структуру, щоб інструмент міг її розібрати, вона не перелічує окремі проби й не тлумачить для вас
 жодного зчитування.
 
 ## Верхній рівень: знімок
@@ -27,7 +51,7 @@
 
 ## Результат
 
-Кожен запис у `results` - це проба зі своїм присудом і зчитуванням кожної лінзи.
+Кожен запис у `results`, це проба зі своїм присудом і зчитуванням кожної лінзи.
 
 ```json
 {
@@ -127,14 +151,14 @@
 Коли `spec.sensitive` дорівнює `true`, зчитування проби несуть значення, що несе особу
 (серійний номер, IMEI, MAC-адресу, рекламний ідентифікатор тощо). У **поширеному чи
 експортованому** звіті ці значення та їхні деталі замінюються маркером редагування, щоб звіт,
-вставлений у публічне місце, не витікав особистих ідентифікаторів; проба, її присуд і структура
+вставлений у публічне місце, не витікав особистих ідентифікаторів, проба, її присуд і структура
 збережені. `last_snapshot.json` **на пристрої**, який може прочитати лише застосунок або root,
 зберігає справжні значення.
 
 ## Як його читати
 
 Мінімальний розбір: ітеруйте `results`, читайте кожен `verdict`, а для повної картини вишикуйте
-`values` за їхньою `lens`. Форма вище стабільна між випусками; розбирайте за цими іменами полів, а
+`values` за їхньою `lens`. Форма вище стабільна між випусками, розбирайте за цими іменами полів, а
 не за позиціями на екрані.
 
 Див. [ШІ-агенти](AI-AGENTS.md) про те, як отримати файл на пристрої.
@@ -143,4 +167,4 @@
 
 ---
 
-> _Ця документація створена за допомогою Claude (Anthropic) і підтримується VD171. Виправлення та покращення вітаються; див. [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Ця документація створена за допомогою Claude (Anthropic) і підтримується VD171. Виправлення та покращення вітаються, див. [CONTRIBUTING.md](CONTRIBUTING.md)._

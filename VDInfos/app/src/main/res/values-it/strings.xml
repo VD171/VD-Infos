@@ -194,7 +194,9 @@
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (versione)</string>
     <string name="t_kernel_version_string">Kernel (stringa di versione)</string>
+    <string name="t_kptr_restrict">Esposizione puntatori kernel</string>
     <string name="t_kernel_version_claim">Versione dichiarata del kernel (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Script versione kernel</string>
     <string name="t_kernel_build_date">Data di build del kernel vs ROM</string>
     <string name="t_kernel_config">Config del kernel (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Moduli e simboli del kernel</string>
@@ -231,6 +233,7 @@
     <string name="t_updated_system">App di sistema aggiornate (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS attivo</string>
+    <string name="t_selinux_injected_rules">Regole SELinux iniettate</string>
     <string name="t_selinux_context_self">Contesto SELinux (proprio)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Versione della policy SELinux</string>
@@ -261,6 +264,9 @@
     <string name="t_ufs_vendor">Produttore UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">Coerenza di UID/GID</string>
+    <string name="t_dex_path_injection">Iniezione classpath</string>
+    <string name="t_uid_identity">Deriva identità UID</string>
+    <string name="t_adb_runtime">Contraddizione runtime ADB</string>
     <string name="t_uptime_s">Uptime (s)</string>
     <string name="t_user_serial_number">Numero di serie dell\'utente</string>
     <string name="t_oaid">OAID (id anonimo MSA)</string>
@@ -290,6 +296,7 @@
     <string name="t_wi_fi_network_id">ID rete Wi-Fi</string>
     <string name="t_widevine_device_id">ID dispositivo Widevine</string>
     <string name="t_widevine_vendor_version">Produttore/versione Widevine</string>
+    <string name="t_widevine_sentinel">ID sentinella Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">App gestore di Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -319,6 +326,7 @@
     <string name="t_tracerpid_iso">Debugger collegato</string>
     <string name="t_fd_iso">Handle aperti</string>
     <string name="t_selinux_iso">Contesto di sicurezza</string>
+    <string name="t_selinux_ksu_domain">Dominio SELinux KernelSU</string>
     <string name="t_su_iso">Accesso superutente</string>
     <string name="t_prop_dual_iso">Proprietà di sistema</string>
     <string name="t_smaps_iso">Memoria eseguibile scrivibile</string>
@@ -378,6 +386,7 @@
     <string name="t_vpn_interfaces">Interfacce di tunnel</string>
     <string name="t_location_providers">Provider di posizione</string>
     <string name="t_mock_location">Posizione fittizia</string>
+    <string name="t_loc_contract_integrity">Integrità del contratto di posizione</string>
     <string name="t_debugger_attached">Debugger collegato</string>
     <string name="t_device_secure">Blocco schermo impostato</string>
     <string name="t_sensor_vendors">Produttori dei sensori</string>
@@ -396,6 +405,7 @@
     <string name="t_proc_cwd">Directory di lavoro</string>
     <string name="t_proc_root">Radice del filesystem</string>
     <string name="t_seccomp">Modalità seccomp</string>
+    <string name="t_ptrace_self_attach">Anti-debug attivo</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Capability effettive</string>
     <string name="t_cap_bounding">Capability bounding</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">Discrepanza: l\'app è il proprio installer</string>
     <string name="t_isrc_landscape">Panoramica sorgente installazione (tutte le app per installer)</string>
     <string name="t_installed_packages_diff">Pacchetti installati: divergenti (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Pacchetti modificati ma assenti</string>
     <string name="t_installed_applications_diff">Applicazioni installate: divergenti (JVM x pm)</string>
     <string name="t_selinux_status">Pagina status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonda della policy SELinux (tipi + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">Immagine di codice in memoria anonima</string>
     <string name="t_anon_exec_orphan">Memoria eseguibile senza backing</string>
     <string name="t_anon_minor">Filesystem nascosto</string>
+    <string name="t_mediastore_ghost">Indice vs filesystem</string>
+    <string name="t_pkg_enum_divergence">Enumeratore vs elenco pacchetti</string>
+    <string name="t_pif_residue">Residui di Play Integrity Fix</string>
+    <string name="t_signal_handlers">Gestori dei segnali di errore</string>
+    <string name="t_xposed_runtime">Presenza runtime di Xposed</string>
+    <string name="t_smaps_dirty_code">Codice di sistema modificato</string>
+    <string name="t_setup_date">Fuga data di configurazione</string>
+    <string name="t_symlink_consistency">Coerenza readlink symlink</string>
+    <string name="t_custom_rom_paths">Marcatori ROM personalizzata</string>
+    <string name="t_vdso_anomaly">Anomalia mappatura vDSO</string>
     <string name="t_sb_tee_signer">Profilo di attestation StrongBox</string>
+    <string name="t_manufacturer_xref">Controllo incrociato produttore</string>
+    <string name="t_sb_intermediate_subject">Marcatore CA StrongBox</string>
     <string name="t_sb_capability">Profilo delle capability StrongBox</string>
     <string name="t_sb_enforced">Livello di applicazione della chiave StrongBox</string>
     <string name="t_sb_version">Versione di attestazione StrongBox</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">Fingerprint RKP vs dispositivo</string>
     <string name="t_prov_manufacturer">Produttore RKP vs dispositivo</string>
     <string name="t_prov_vbmeta_reuse">vbmeta RKP vs runtime</string>
+    <string name="t_vbmeta_empty_digest">Digest vbmeta di input vuoto</string>
+    <string name="t_attest_ext_count">Conteggio estensioni di attestazione</string>
+    <string name="t_oversized_challenge">Challenge di attestazione sovradimensionata</string>
     <string name="t_prov_verdict">Verdetto verified boot RKP</string>
     <string name="t_settings_stock_baseline">Baseline impostazioni sviluppatore/sicurezza</string>
     <string name="t_signature_source">Coerenza dell\'origine del certificato di firma</string>

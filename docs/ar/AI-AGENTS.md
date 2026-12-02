@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../AI-AGENTS.md) · العربية · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
 
 ---
@@ -5,7 +29,7 @@
 # VD Infos لوكلاء الذكاء الاصطناعي
 
 VD Infos **مبني ليُقرأ بواسطة الآلات، لا بواسطة الناس فقط**. يُنتج مُصحِّح طرق الجهاز قدرًا
-كبيرًا من الأدلة المنظّمة - كل قيمة، مقروءة عبر كل طريقة، مصفوفة للمقارنة - وهذه الأدلة
+كبيرًا من الأدلة المنظّمة, كل قيمة، مقروءة عبر كل طريقة، مصفوفة للمقارنة, وهذه الأدلة
 أكثر فائدة بكثير للوكيل كبيانات منها كلقطة شاشة. لذلك تكون النتيجة بأكملها متاحة كمستند
 واحد قابل للقراءة آليًا، والتطبيق مصمّم حول ذلك من الأساس.
 
@@ -14,7 +38,7 @@ VD Infos **مبني ليُقرأ بواسطة الآلات، لا بواسطة �
 
 ## لماذا هو صديق للوكلاء
 
-- **مستند واحد، لا شاشة.** الفحص بأكمله - كل مسبار، كل عدسة، كل حكم - هو كائن JSON واحد. لا
+- **مستند واحد، لا شاشة.** الفحص بأكمله, كل مسبار، كل عدسة، كل حكم, هو كائن JSON واحد. لا
   OCR، ولا كشط شاشة، ولا نقر عبر البطاقات المطوية.
 - **نفس البيانات التي تملكها الواجهة.** الملف ليس ملخصًا. إنه بالضبط ما يحتفظ به التطبيق
   داخليًا: تُظهر الشاشة القراءة الأولى لعنصر مطوي، والملف يحوي كلها.
@@ -43,7 +67,7 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 1. تأكد من أن التطبيق مثبّت (ملف APK **SDK_35** من
    [Releases](https://github.com/VD171/VD-Infos/releases)).
-2. شغّل فحصًا - شخص ينقر على الفحص، أو أتمتة تشغّل شاشة الفحص في التطبيق - وانتظر حتى
+2. شغّل فحصًا, شخص ينقر على الفحص، أو أتمتة تشغّل شاشة الفحص في التطبيق, وانتظر حتى
    ينتهي.
 3. اقرأ `files/last_snapshot.json` بالأمر أعلاه.
 4. حلّله باستخدام [صيغة التصدير](EXPORT-FORMAT.md) كمخطَّطك: كرّر على المسابير، واقرأ
@@ -69,9 +93,9 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 ## صفحات ذات صلة
 
-- [صيغة التصدير](EXPORT-FORMAT.md) - مخطَّط الـ JSON، حقلًا بحقل.
-- [دليل المستخدم](USER-GUIDE.md) - التثبيت والفحص والمشاركة.
-- [البنية](ARCHITECTURE.md) - كيف يُركَّب التطبيق.
+- [صيغة التصدير](EXPORT-FORMAT.md), مخطَّط الـ JSON، حقلًا بحقل.
+- [دليل المستخدم](USER-GUIDE.md), التثبيت والفحص والمشاركة.
+- [البنية](ARCHITECTURE.md), كيف يُركَّب التطبيق.
 
 <!-- doc-footer -->
 

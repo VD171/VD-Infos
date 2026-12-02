@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · [Deutsch](../de/EXPORT-FORMAT.md) · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · Français · [हिन्दी](../hi/EXPORT-FORMAT.md) · [Bahasa Indonesia](../id/EXPORT-FORMAT.md) · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · [Português](../pt/EXPORT-FORMAT.md) · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · [Українська](../uk/EXPORT-FORMAT.md) · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # Format d'export
 
-Le rapport que VD Infos exporte - et le `last_snapshot.json` qu'il écrit après chaque analyse -
+Le rapport que VD Infos exporte, et le `last_snapshot.json` qu'il écrit après chaque analyse,
 est un objet JSON à la forme stable et documentée. Cette page est le schéma. Elle
-décrit la structure pour qu'un outil puisse l'analyser ; elle n'énumère pas les sondes individuelles
+décrit la structure pour qu'un outil puisse l'analyser, elle n'énumère pas les sondes individuelles
 ni n'interprète aucune lecture à votre place.
 
 ## Niveau supérieur : l'instantané
@@ -127,14 +151,14 @@ Chaque entrée dans `results` est une sonde avec son verdict et la lecture de ch
 Quand `spec.sensitive` est `true`, les lectures de la sonde portent une valeur porteuse d'identité
 (un numéro de série, IMEI, adresse MAC, identifiant publicitaire et autres). Dans le rapport **partagé ou exporté**
 ces valeurs, et leurs détails, sont remplacés par un marqueur de caviardage pour qu'un
-rapport collé dans un lieu public ne divulgue pas d'identifiants personnels ; la sonde, son
+rapport collé dans un lieu public ne divulgue pas d'identifiants personnels, la sonde, son
 verdict et la structure sont préservés. Le `last_snapshot.json` **sur l'appareil**,
 lisible seulement par l'application ou par root, conserve les valeurs réelles.
 
 ## Lire ceci
 
 Une analyse minimale : itérez `results`, lisez chaque `verdict`, et pour une image complète alignez
-les `values` par leur `lens`. La forme ci-dessus est stable d'une version à l'autre ; analysez contre
+les `values` par leur `lens`. La forme ci-dessus est stable d'une version à l'autre, analysez contre
 ces noms de champ plutôt que des positions à l'écran.
 
 Voir [Agents IA](AI-AGENTS.md) pour savoir comment obtenir le fichier sur l'appareil.
@@ -143,4 +167,4 @@ Voir [Agents IA](AI-AGENTS.md) pour savoir comment obtenir le fichier sur l'appa
 
 ---
 
-> _Cette documentation a été générée avec Claude (Anthropic) et est maintenue par VD171. Les corrections et améliorations sont les bienvenues ; voir [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Cette documentation a été générée avec Claude (Anthropic) et est maintenue par VD171. Les corrections et améliorations sont les bienvenues, voir [CONTRIBUTING.md](CONTRIBUTING.md)._

@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · فارسی · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
 
 ---
@@ -5,8 +29,8 @@
 # VD Infos برای عامل‌های هوش مصنوعی
 
 VD Infos **ساخته شده تا به‌دست ماشین‌ها خوانده شود، نه فقط به‌دست مردم**. یک اشکال‌زدای متدهای
-دستگاه شواهد ساختارمند زیادی تولید می‌کند - هر مقدار، خوانده‌شده از طریق هر
-متد، کنار هم چیده‌شده برای مقایسه - و این شواهد برای یک عامل به‌صورت داده بسیار مفیدتر است
+دستگاه شواهد ساختارمند زیادی تولید می‌کند, هر مقدار، خوانده‌شده از طریق هر
+متد، کنار هم چیده‌شده برای مقایسه, و این شواهد برای یک عامل به‌صورت داده بسیار مفیدتر است
 تا به‌صورت تصویر صفحه. پس کل نتیجه به‌صورت یک سند ماشین‌خوان در دسترس است،
 و برنامه از همان بنیاد حول آن طراحی شده است.
 
@@ -15,8 +39,8 @@ VD Infos **ساخته شده تا به‌دست ماشین‌ها خوانده �
 
 ## چرا برای عامل‌ها دوستانه است
 
-- **یک سند، نه یک صفحه.** کل اسکن - هر کاوشگر، هر عدسی، هر
-  حکم - یک شیء JSON واحد است. بدون OCR، بدون خراشیدن صفحه، بدون ضربه‌زدن در میان
+- **یک سند، نه یک صفحه.** کل اسکن, هر کاوشگر، هر عدسی، هر
+  حکم, یک شیء JSON واحد است. بدون OCR، بدون خراشیدن صفحه، بدون ضربه‌زدن در میان
   کارت‌های جمع‌شده.
 - **همان داده‌ای که رابط دارد.** فایل یک خلاصه نیست. دقیقاً همان چیزی است که برنامه
   به‌صورت درونی نگه می‌دارد: صفحه نخستین خوانش یک مورد جمع‌شده را نشان می‌دهد، فایل
@@ -49,8 +73,8 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 1. مطمئن شوید برنامه نصب است (APK **SDK_35** از
    [انتشارها](https://github.com/VD171/VD-Infos/releases)).
-2. یک اسکن را راه بیندازید - یک شخص روی اسکن ضربه می‌زند، یا یک خودکارسازی صفحهٔ اسکن
-   برنامه را باز می‌کند - و منتظر بمانید تا تمام شود.
+2. یک اسکن را راه بیندازید, یک شخص روی اسکن ضربه می‌زند، یا یک خودکارسازی صفحهٔ اسکن
+   برنامه را باز می‌کند, و منتظر بمانید تا تمام شود.
 3. `files/last_snapshot.json` را با فرمان بالا بخوانید.
 4. آن را با [قالب خروجی](EXPORT-FORMAT.md) به‌عنوان طرحوارهٔ خود تجزیه کنید: روی
    کاوشگرها تکرار کنید، `verdict` هر یک را بخوانید، و `values` هر عدسی را کنار هم بچینید.
@@ -78,9 +102,9 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 ## صفحه‌های مرتبط
 
-- [قالب خروجی](EXPORT-FORMAT.md) - طرحوارهٔ JSON، فیلد به فیلد.
-- [راهنمای کاربری](USER-GUIDE.md) - نصب، اسکن و به‌اشتراک‌گذاری.
-- [معماری](ARCHITECTURE.md) - اینکه برنامه چگونه کنار هم چیده شده است.
+- [قالب خروجی](EXPORT-FORMAT.md), طرحوارهٔ JSON، فیلد به فیلد.
+- [راهنمای کاربری](USER-GUIDE.md), نصب، اسکن و به‌اشتراک‌گذاری.
+- [معماری](ARCHITECTURE.md), اینکه برنامه چگونه کنار هم چیده شده است.
 
 <!-- doc-footer -->
 

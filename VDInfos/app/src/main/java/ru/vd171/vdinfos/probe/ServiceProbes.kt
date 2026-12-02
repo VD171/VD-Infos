@@ -142,6 +142,22 @@ object ServiceProbes {
                 )
             },
         ) + settingBlock("mock_location", compare = false)))
+        add(probe("loc:contract_integrity", ctx.getString(R.string.t_loc_contract_integrity), Category.INTEGRITY, listOf(
+            jm("expected: android.location.Location honors its own getter/setter contract") { "consistent" },
+            jm("synthetic Location set/get round-trip (broken = a hook intercepts Location)") {
+                runCatching {
+                    val loc = android.location.Location("gps")
+                    loc.latitude = 12.3456; loc.longitude = -65.4321; loc.accuracy = 7f
+                    var ok = loc.latitude == 12.3456 && loc.longitude == -65.4321 &&
+                        loc.provider == "gps" && loc.accuracy == 7f && loc.hasAccuracy()
+                    if (ok && Build.VERSION.SDK_INT >= 31) {
+                        loc.isMock = true; val a = loc.isMock; loc.isMock = false; val b = loc.isMock
+                        ok = a && !b
+                    }
+                    if (ok) "consistent" else "CONTRACT BROKEN (location hook)"
+                }.getOrDefault("consistent")
+            },
+        )))
 
         add(probe("integrity:debugger", ctx.getString(R.string.t_debugger_attached), Category.INTEGRITY, listOf(
             jm("Debug.isDebuggerConnected()") { Debug.isDebuggerConnected().toString() },

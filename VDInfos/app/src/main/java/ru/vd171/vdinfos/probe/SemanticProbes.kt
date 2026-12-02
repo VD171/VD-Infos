@@ -185,6 +185,32 @@ object SemanticProbes {
             nm("native read /proc/sys/kernel/version") { NativeBridge.readFile("/proc/sys/kernel/version", 256)?.trim()?.ifEmpty { null } },
             jm("version field of /proc/version") { verOf(runCatching { File("/proc/version").readText() }.getOrNull()) },
         )))
+        add(probe("kernel:kptr_restrict", ctx.getString(R.string.t_kptr_restrict), Category.INTEGRITY, listOf(
+            jm("expected: kernel symbol addresses are hidden from apps (kptr_restrict enforced)") { "restricted" },
+            jm("/proc/kallsyms first symbols: do they expose non-zero addresses?") {
+                val lines = runCatching { File("/proc/kallsyms").bufferedReader().useLines { s -> s.take(24).toList() } }
+                    .getOrNull()?.takeIf { it.isNotEmpty() } ?: return@jm Sentinels.RESTRICTED
+                val nonZero = lines.count { ln ->
+                    val addr = ln.substringBefore(' ')
+                    addr.isNotEmpty() && addr.any { it != '0' }
+                }
+                if (nonZero > lines.size / 2) "EXPOSED (kptr_restrict off, custom/debug kernel)" else "restricted"
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("kernel:script_scan", ctx.getString(R.string.t_kernel_script_scan), Category.INTEGRITY, listOf(
+            jm("expected: the kernel version string is plain Latin/ASCII (no emoji/CJK branding)") { "plain" },
+            jm("emoji / CJK / kana / Hangul codepoints in the kernel version string (community-kernel marker)") {
+                val s = (NativeBridge.uname()?.version ?: "") + " " +
+                    (runCatching { File("/proc/version").readText() }.getOrNull() ?: "")
+                if (s.isBlank()) return@jm Sentinels.RESTRICTED
+                val flagged = s.codePoints().toArray().filter { cp ->
+                    (cp in 0x1F300..0x1FAFF) || (cp in 0x2600..0x27BF) ||
+                        (cp in 0x4E00..0x9FFF) || (cp in 0x3040..0x30FF) || (cp in 0xAC00..0xD7AF)
+                }
+                if (flagged.isEmpty()) "plain"
+                else "NON-LATIN(${flagged.size}): " + flagged.take(4).joinToString(",") { "U+%04X".format(it) }
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
         add(probe("kernel:version_claim", ctx.getString(R.string.t_kernel_version_claim), Category.INTEGRITY, listOf(
             jm("ro.kernel.version prop consistent with real uname release (expected)") { "consistent" },
             jm("ro.kernel.version (prop) vs uname(2).release, major.minor") {

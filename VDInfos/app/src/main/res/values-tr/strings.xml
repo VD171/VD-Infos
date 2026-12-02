@@ -202,7 +202,9 @@
     <string name="t_kernel_release">Çekirdek (sürüm)</string>
     <string name="t_kernel_version">Çekirdek (versiyon)</string>
     <string name="t_kernel_version_string">Çekirdek (sürüm dizesi)</string>
+    <string name="t_kptr_restrict">Çekirdek işaretçisi ifşası</string>
     <string name="t_kernel_version_claim">Çekirdek sürüm iddiası (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Çekirdek sürümü yazısı</string>
     <string name="t_kernel_build_date">Çekirdek derleme tarihi vs ROM</string>
     <string name="t_kernel_config">Çekirdek yapılandırması (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Çekirdek modülleri ve sembolleri</string>
@@ -239,6 +241,7 @@
     <string name="t_updated_system">Güncellenmiş sistem uygulamaları (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS etkin</string>
+    <string name="t_selinux_injected_rules">Enjekte SELinux kuralları</string>
     <string name="t_selinux_context_self">SELinux bağlamı (kendi)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy sürümü</string>
@@ -269,6 +272,9 @@
     <string name="t_ufs_vendor">UFS satıcısı</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">UID/GID tutarlılığı</string>
+    <string name="t_dex_path_injection">Classpath enjeksiyonu</string>
+    <string name="t_uid_identity">UID kimlik sapması</string>
+    <string name="t_adb_runtime">ADB çalışma zamanı çelişkisi</string>
     <string name="t_uptime_s">Çalışma süresi (sn)</string>
     <string name="t_user_serial_number">Kullanıcı seri numarası</string>
     <string name="t_oaid">OAID (MSA anonim kimlik)</string>
@@ -298,6 +304,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi ağ kimliği</string>
     <string name="t_widevine_device_id">Widevine cihaz kimliği</string>
     <string name="t_widevine_vendor_version">Widevine satıcı/sürüm</string>
+    <string name="t_widevine_sentinel">Widevine nöbetçi kimliği</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed yönetici uygulamaları</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -327,6 +334,7 @@
     <string name="t_tracerpid_iso">Hata ayıklayıcı bağlı</string>
     <string name="t_fd_iso">Açık tanıtıcılar</string>
     <string name="t_selinux_iso">Güvenlik bağlamı</string>
+    <string name="t_selinux_ksu_domain">KernelSU SELinux alanı</string>
     <string name="t_su_iso">Süper kullanıcı erişimi</string>
     <string name="t_prop_dual_iso">Sistem özellikleri</string>
     <string name="t_smaps_iso">Yazılabilir yürütülebilir bellek</string>
@@ -386,6 +394,7 @@
     <string name="t_vpn_interfaces">Tünel arayüzleri</string>
     <string name="t_location_providers">Konum sağlayıcıları</string>
     <string name="t_mock_location">Sahte konum</string>
+    <string name="t_loc_contract_integrity">Konum sözleşmesi bütünlüğü</string>
     <string name="t_debugger_attached">Hata ayıklayıcı bağlı</string>
     <string name="t_device_secure">Ekran kilidi ayarlı</string>
     <string name="t_sensor_vendors">Sensör satıcıları</string>
@@ -404,6 +413,7 @@
     <string name="t_proc_cwd">Çalışma dizini</string>
     <string name="t_proc_root">Dosya sistemi kökü</string>
     <string name="t_seccomp">seccomp modu</string>
+    <string name="t_ptrace_self_attach">Etkin hata ayıklama önleme</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Etkin capability\'ler</string>
     <string name="t_cap_bounding">Bounding capability\'ler</string>
@@ -437,6 +447,7 @@
     <string name="t_isrc_gap_self_declared_installer">Tutarsızlık: uygulama kendi installer’ı</string>
     <string name="t_isrc_landscape">Kurulum kaynağı manzarası (tüm uygulamalar kurucuya göre)</string>
     <string name="t_installed_packages_diff">Yüklü paketler: farklı (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Değişen ama olmayan paketler</string>
     <string name="t_installed_applications_diff">Yüklü uygulamalar: farklı (JVM x pm)</string>
     <string name="t_selinux_status">SELinux status sayfası (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux politika sondası (tipler + AVC)</string>
@@ -474,7 +485,19 @@
     <string name="t_elf_in_anon">Anonim bellekte kod imajı</string>
     <string name="t_anon_exec_orphan">Dayanaksız yürütülebilir bellek</string>
     <string name="t_anon_minor">Gizli dosya sistemi</string>
+    <string name="t_mediastore_ghost">Dizin vs dosya sistemi</string>
+    <string name="t_pkg_enum_divergence">Numaralandırıcı vs paket listesi</string>
+    <string name="t_pif_residue">Play Integrity Fix kalıntısı</string>
+    <string name="t_signal_handlers">Hata sinyali işleyicileri</string>
+    <string name="t_xposed_runtime">Xposed çalışma zamanı varlığı</string>
+    <string name="t_smaps_dirty_code">Yamalı sistem kodu</string>
+    <string name="t_setup_date">Kurulum tarihi sızıntısı</string>
+    <string name="t_symlink_consistency">Sembolik bağ readlink tutarlılığı</string>
+    <string name="t_custom_rom_paths">Özel ROM işaretleri</string>
+    <string name="t_vdso_anomaly">vDSO eşleme anomalisi</string>
     <string name="t_sb_tee_signer">StrongBox attestation profili</string>
+    <string name="t_manufacturer_xref">Üretici çapraz kontrolü</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA işareti</string>
     <string name="t_sb_capability">StrongBox capability profili</string>
     <string name="t_sb_enforced">StrongBox anahtar uygulama düzeyi</string>
     <string name="t_sb_version">StrongBox doğrulama sürümü</string>
@@ -515,6 +538,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint ile cihaz</string>
     <string name="t_prov_manufacturer">RKP üretici ile cihaz</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta ile runtime</string>
+    <string name="t_vbmeta_empty_digest">Boş girdi vbmeta özeti</string>
+    <string name="t_attest_ext_count">Doğrulama uzantısı sayısı</string>
+    <string name="t_oversized_challenge">Aşırı büyük doğrulama görevi</string>
     <string name="t_prov_verdict">RKP verified boot kararı</string>
     <string name="t_settings_stock_baseline">Geliştirici/güvenlik ayarları temel çizgisi</string>
     <string name="t_signature_source">İmzalama sertifikası kaynağı tutarlılığı</string>

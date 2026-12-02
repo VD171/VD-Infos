@@ -75,7 +75,31 @@ object ParanoidProbes {
         add(linkItem("proc:cwd", ctx.getString(R.string.t_proc_cwd), "/proc/self/cwd", Category.PROCESS))
         add(linkItem("proc:root", ctx.getString(R.string.t_proc_root), "/proc/self/root", Category.INTEGRITY))
 
-        add(statusItem("proc:seccomp", ctx.getString(R.string.t_seccomp), "Seccomp", Category.SECURITY))
+        add(probe("proc:seccomp_mode", ctx.getString(R.string.t_seccomp), Category.SECURITY, listOf(
+            jm("expected: app under a seccomp-bpf filter (mode 2)") { "2" },
+            jm("prctl PR_GET_SECCOMP") {
+                when (val m = NativeBridge.seccompMode()) { null, -2 -> Sentinels.RESTRICTED; else -> m.toString() }
+            },
+            jm("/proc/self/status Seccomp") {
+                when (val m = NativeBridge.seccompProcMode()) { null, -1 -> Sentinels.RESTRICTED; else -> m.toString() }
+            },
+            jm("Seccomp_filters count", compare = false) {
+                NativeBridge.seccompFilters()?.takeIf { it >= 0 }?.toString() ?: Sentinels.RESTRICTED
+            },
+        )))
+
+        add(probe("proc:ptrace_self_attach", ctx.getString(R.string.t_ptrace_self_attach), Category.SECURITY, listOf(
+            jm("expected: self-attach succeeds, no tracer owns this process") {
+                val r = PtraceCache.get(); if (r == 0 || r == 1) "no-tracer" else Sentinels.RESTRICTED
+            },
+            jm("active ptrace self-attach") {
+                when (PtraceCache.get()) {
+                    0 -> "no-tracer"
+                    1 -> "TRACER-PRESENT"
+                    else -> Sentinels.RESTRICTED
+                }
+            },
+        )))
         add(statusItem("proc:nonewprivs", ctx.getString(R.string.t_no_new_privs), "NoNewPrivs", Category.SECURITY))
         add(statusItem("proc:capeff", ctx.getString(R.string.t_cap_effective), "CapEff", Category.SECURITY))
         add(statusItem("proc:capbnd", ctx.getString(R.string.t_cap_bounding), "CapBnd", Category.SECURITY))
@@ -107,5 +131,17 @@ object ParanoidProbes {
             nm("compiled-in arch", compare = false) { NativeBridge.arch() },
             sm("uname -m", "uname -m"),
         )))
+    }
+}
+
+private object PtraceCache {
+    private var at = 0L
+    private var value: Int? = null
+    private var computed = false
+    fun get(): Int? {
+        val now = System.currentTimeMillis()
+        if (computed && now - at < 20_000) return value
+        value = NativeBridge.ptraceSelfAttach(); at = now; computed = true
+        return value
     }
 }

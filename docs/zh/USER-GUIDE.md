@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../USER-GUIDE.md) · [العربية](../ar/USER-GUIDE.md) · [Čeština](../cs/USER-GUIDE.md) · [Deutsch](../de/USER-GUIDE.md) · [Español](../es/USER-GUIDE.md) · [فارسی](../fa/USER-GUIDE.md) · [Français](../fr/USER-GUIDE.md) · [हिन्दी](../hi/USER-GUIDE.md) · [Bahasa Indonesia](../id/USER-GUIDE.md) · [Italiano](../it/USER-GUIDE.md) · [日本語](../ja/USER-GUIDE.md) · [한국어](../ko/USER-GUIDE.md) · [Nederlands](../nl/USER-GUIDE.md) · [Polski](../pl/USER-GUIDE.md) · [Português](../pt/USER-GUIDE.md) · [Русский](../ru/USER-GUIDE.md) · [Svenska](../sv/USER-GUIDE.md) · [ไทย](../th/USER-GUIDE.md) · [Türkçe](../tr/USER-GUIDE.md) · [Українська](../uk/USER-GUIDE.md) · [Tiếng Việt](../vi/USER-GUIDE.md) · 中文
 
 ---
@@ -27,8 +51,8 @@ VD Infos 是一个**设备方法调试器**。它通过每一种能够读取某�
 
 Android 把你设备的大量信息交给你安装的每一个应用。VD Infos 向你展示一个普通应用能读取到什么的示例，
 它以一个*方法调试器*的方式来做这件事：对每一条信息，它都通过**每一种能读取该信息的方法**去读取它的
-值 - 平台 API、系统属性、原生调用、系统管理器、内容
-提供者、文件、系统调用，以及硬件密钥证明（TEE） - 并把它们并排排列，供你比较。它是一面镜头，而不是一
+值, 平台 API、系统属性、原生调用、系统管理器、内容
+提供者、文件、系统调用，以及硬件密钥证明（TEE）, 并把它们并排排列，供你比较。它是一面镜头，而不是一
 台裁决机器：它把读数呈现出来，把阅读它们这件事留给你。
 
 ## 2. 它不是什么
@@ -48,8 +72,8 @@ Android 把你设备的大量信息交给你安装的每一个应用。VD Infos 
 
 每个发行版都发布**两个 APK**：
 
-- **SDK_35** - 面向严格的现代沙箱。这是该用的那个。
-- **SDK_27** - 面向更旧的 API 级别。它仅对并排比较有用；大多数人并不需要它。
+- **SDK_35**, 面向严格的现代沙箱。这是该用的那个。
+- **SDK_27**, 面向更旧的 API 级别。它仅对并排比较有用；大多数人并不需要它。
 
 两者都能安装在 Android 8.0 及更新版本上。请从
 [Releases](https://github.com/VD171/VD-Infos/releases) 页面下载它们。
@@ -72,15 +96,15 @@ Android 把你设备的大量信息交给你安装的每一个应用。VD Infos 
 每一项都是一张卡片，把来自每一面镜头的读数并排排列（Java SDK 方法、原生方法、shell 等等）。卡片的
 颜色让你一眼就能看出这些读数彼此之间的关系：
 
-- **匹配** - 每一面镜头都一致。各方法返回了相同的值。
-- **分歧** - 这些镜头不一致。某个方法返回了与其他方法不同的东西。
-- **信息** - 为参考而显示的读数，不参与投票。
-- **单一 / 不可用** - 只有一面镜头能读取它，或没有任何一面能读取。
+- **匹配**, 每一面镜头都一致。各方法返回了相同的值。
+- **分歧**, 这些镜头不一致。某个方法返回了与其他方法不同的东西。
+- **信息**, 为参考而显示的读数，不参与投票。
+- **单一 / 不可用**, 只有一面镜头能读取它，或没有任何一面能读取。
 
 卡片始终显示读数的完整矩阵，因此你能确切看到哪面镜头说了什么。折叠的卡片显示它的第一个读数；展开它
 即可看到全部。
 
-应用替你发声到此为止。**某个给定的分歧在你的设备上意味着什么、该如何处理，是你自己要去调查的** - 这
+应用替你发声到此为止。**某个给定的分歧在你的设备上意味着什么、该如何处理，是你自己要去调查的**, 这
 正是调试器的全部要点：它把证据摆在你面前，让你去读。使用搜索框按属性或值过滤，并使用过滤芯片来收窄
 列表。
 
@@ -88,9 +112,9 @@ Android 把你设备的大量信息交给你安装的每一个应用。VD Infos 
 
 分享和保存操作把**整个结果**交给你，而不只是屏幕上的内容：
 
-- **分享 / 另存为 JSON** - 完整的报告，机器可读形式，与应用内部所持有的是同一份数据。这是用来保存或
+- **分享 / 另存为 JSON**, 完整的报告，机器可读形式，与应用内部所持有的是同一份数据。这是用来保存或
   喂给工具的格式。
-- **以文本分享** - 一份关于各项分歧的紧凑、人类可读的摘要。
+- **以文本分享**, 一份关于各项分歧的紧凑、人类可读的摘要。
 
 承载身份的值（序列号、IMEI、MAC 地址、广告 ID 之类）在**导出的报告中被遮蔽**，这样你粘贴到公共帖子
 里的报告就不会泄露你自己的标识符；裁决与结构被保留。只有你（或 root）才能读取的设备上副本保留真实值。
@@ -124,7 +148,7 @@ VD Infos 的构建是为了被工具读取，而不仅仅是被人读取。每�
 
 **我该用哪个 APK？** SDK_35。SDK_27 构建只为比较而存在。
 
-**为什么有些项显示不可用？** 因为该方法在你的设备上无法读取那个值 - 缺少某个权限、某条沙箱规则，或是
+**为什么有些项显示不可用？** 因为该方法在你的设备上无法读取那个值, 缺少某个权限、某条沙箱规则，或是
 不存在的硬件。这本身就是比较的一部分。
 
 **我在哪里报告问题或建议一个检测目标？** 参见

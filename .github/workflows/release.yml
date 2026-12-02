@@ -60,6 +60,10 @@ jobs:
         with:
           ref: ${{ github.event.inputs.ref || github.ref }}
 
+      # Every bundled binary must ship a PROVENANCE.json that names it (HARD).
+      - name: Audit bundled binary provenance
+        run: sh .github/scripts/provenance-check.sh .
+
       - name: Set up JDK 17
         uses: actions/setup-java@7a6d8a8234af8eb26422e24e3006232cccaa061b # v4.6.0
         with:
@@ -150,9 +154,9 @@ jobs:
       - name: Prepare release notes
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          awk -v h="## [$VER]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f{print}' CHANGELOG.md > body.md
+          awk -v h="## [$VER]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f{print}' CHANGELOG.md | sed -e '1{/^$/d}' > body.md
           if [ ! -s body.md ]; then echo "See the commit history for the changes in this version." > body.md; fi
-          printf '\n---\n\n📣 Join the channel for updates: @Priv8_VD https://t.me/Priv8_VD\n' >> body.md
+          printf '\n---\n📣 **Join the channel for updates:** @Priv8_VD https://t.me/Priv8_VD\n' >> body.md
           cat body.md
 
       - name: Publish release (bot-authored, no draft)

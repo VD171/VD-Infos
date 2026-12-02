@@ -26,6 +26,8 @@ package ru.vd171.vdinfos.probe
 
 import android.content.Context
 import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import ru.vd171.vdinfos.R
 import ru.vd171.vdinfos.core.model.Category
 import ru.vd171.vdinfos.core.model.Sentinels
@@ -36,6 +38,42 @@ import java.io.File
 object IntegrityProbes {
 
     private val PROBE_COMPONENT = Regex("Probe_[0-9a-fA-F]{8,}")
+
+    private fun allFilesAccess(): Boolean =
+        Build.VERSION.SDK_INT >= 30 && Environment.isExternalStorageManager()
+
+    private fun mediaStoreGhostFolders(c: Context): LinkedHashMap<String, Int>? {
+        if (!allFilesAccess()) return null
+        val dirCount = LinkedHashMap<String, Int>()
+        runCatching {
+            c.contentResolver.query(
+                MediaStore.Files.getContentUri("external"),
+                arrayOf(MediaStore.Files.FileColumns.DATA), null, null, null,
+            )?.use { cur ->
+                val col = cur.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
+                while (cur.moveToNext()) {
+                    val parent = (cur.getString(col) ?: continue).substringBeforeLast('/', "")
+                    if (parent.isNotEmpty()) dirCount[parent] = (dirCount[parent] ?: 0) + 1
+                }
+            }
+        }
+        val ghosts = LinkedHashMap<String, Int>()
+        for ((dir, count) in dirCount) {
+            if (NativeBridge.statPresence(dir, 0) == "absent") ghosts[dir] = count
+        }
+        return ghosts
+    }
+
+    private object GhostCache {
+        private var at = 0L
+        private var value: LinkedHashMap<String, Int>? = null
+        fun get(c: Context): LinkedHashMap<String, Int>? {
+            val now = System.currentTimeMillis()
+            if (value != null && now - at < 20_000) return value
+            value = mediaStoreGhostFolders(c); at = now
+            return value
+        }
+    }
 
     private fun managerDoors(c: Context): String {
         val pm = c.packageManager
@@ -683,6 +721,20 @@ object IntegrityProbes {
                     "iso system-zygote: enforce=${sy["seenforce"] ?: "n/a"} ${sy["sectx"] ?: "unavailable"}"
             },
         )))
+        add(probe("integrity:selinux_ksu_domain", ctx.getString(R.string.t_selinux_ksu_domain), Category.INTEGRITY, listOf(
+            jm("expected: the live SELinux policy defines no KernelSU domain (stock)") { "stock" },
+            jm("ksu/ksu_file SELinux types validated in the live policy via the app-zygote carrier (defined = KernelSU present even if its paths/modules are hidden)") { c ->
+                val o = isoExtra(c, ru.vd171.vdinfos.iso.IsoMapsService::class.java)["seoracle"]
+                if (o == null || o == "na" || !o.startsWith("controls=1"))
+                    return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val ksu = Regex("ksu=(\\S+)").find(o)?.groupValues?.getOrNull(1)
+                val ksuFile = Regex("ksufile=(\\S+)").find(o)?.groupValues?.getOrNull(1)
+                if (ksu == "1" || ksuFile == "1") "KSU DOMAIN DEFINED (ksu=$ksu ksu_file=$ksuFile)" else "stock"
+            },
+            jm("carrier oracle detail", compare = false) { c ->
+                isoExtra(c, ru.vd171.vdinfos.iso.IsoMapsService::class.java)["seoracle"] ?: "unavailable"
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
 
         add(probe("integrity:su_isolated", ctx.getString(R.string.t_su_iso), Category.INTEGRITY, listOf(
             jm("expected: no su visible to file/access/stat/native in any process") { "clean" },
@@ -910,6 +962,26 @@ object IntegrityProbes {
                 NativeBridge.anonHoles()?.let { "stable=${it.stableCount} raw=${it.rawCount} holes=${it.holes}\nchurn=runs${it.churnRuns}/minors${it.churnMinors}\nwindow=${it.window}" } ?: Sentinels.NONE
             },
         )))
+
+        add(probe("integrity:mediastore_ghost", ctx.getString(R.string.t_mediastore_ghost), Category.INTEGRITY, listOf(
+            jm("expected: no folder is indexed by MediaStore while the filesystem reports it does not exist") {
+                if (allFilesAccess()) "0" else Sentinels.RESTRICTED
+            },
+            jm("folders MediaStore indexes files under, that a raw-syscall stat reports ENOENT (hidden at the VFS but left in the index)") { c ->
+                GhostCache.get(c)?.size?.toString() ?: Sentinels.RESTRICTED
+            },
+            jm("detail", compare = false) { c ->
+                val g = GhostCache.get(c) ?: return@jm Sentinels.RESTRICTED
+                if (g.isEmpty()) return@jm "clean"
+                val byRoot = LinkedHashMap<String, IntArray>()
+                for ((dir, cnt) in g) {
+                    val root = dir.split('/').take(5).joinToString("/")
+                    val acc = byRoot.getOrPut(root) { intArrayOf(0, 0) }
+                    acc[0]++; acc[1] += cnt
+                }
+                byRoot.entries.joinToString("\n") { "${it.key}  (${it.value[0]} folders, ${it.value[1]} files indexed, VFS=ENOENT)" }
+            },
+        ), sensitive = false))
 
         add(probe("integrity:frida_port", ctx.getString(R.string.t_frida_port), Category.INTEGRITY, listOf(
             jm("frida ports closed (expected)") { "closed" },

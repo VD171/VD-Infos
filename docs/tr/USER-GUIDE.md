@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../USER-GUIDE.md) · [العربية](../ar/USER-GUIDE.md) · [Čeština](../cs/USER-GUIDE.md) · [Deutsch](../de/USER-GUIDE.md) · [Español](../es/USER-GUIDE.md) · [فارسی](../fa/USER-GUIDE.md) · [Français](../fr/USER-GUIDE.md) · [हिन्दी](../hi/USER-GUIDE.md) · [Bahasa Indonesia](../id/USER-GUIDE.md) · [Italiano](../it/USER-GUIDE.md) · [日本語](../ja/USER-GUIDE.md) · [한국어](../ko/USER-GUIDE.md) · [Nederlands](../nl/USER-GUIDE.md) · [Polski](../pl/USER-GUIDE.md) · [Português](../pt/USER-GUIDE.md) · [Русский](../ru/USER-GUIDE.md) · [Svenska](../sv/USER-GUIDE.md) · [ไทย](../th/USER-GUIDE.md) · Türkçe · [Українська](../uk/USER-GUIDE.md) · [Tiếng Việt](../vi/USER-GUIDE.md) · [中文](../zh/USER-GUIDE.md)
 
 ---
@@ -29,16 +53,16 @@ herhangi bir belirli bulguyu yorumlamaz: karşılaştırma, kendi cihazınızda,
 Android, cihazınızın bilgilerinin büyük bir bölümünü kurduğunuz her uygulamaya verir. VD Infos size
 sıradan bir uygulamanın neyi okuyabileceğine dair bir örnek gösterir ve bunu bir *metot hata
 ayıklayıcısı* olarak yapar: her bilgi parçası için değeri **onu okuyabilen her metot** aracılığıyla
-okur - platform API'leri, sistem özellikleri, yerel çağrılar, sistem
-yöneticileri, content providers, dosyalar, syscalls ve donanım anahtar doğrulaması (TEE) - ve
+okur, platform API'leri, sistem özellikleri, yerel çağrılar, sistem
+yöneticileri, content providers, dosyalar, syscalls ve donanım anahtar doğrulaması (TEE), ve
 karşılaştırabilmeniz için bunları dizer. O bir mercektir, bir hüküm makinesi değil: okumaları
 yüzeye çıkarır ve onların okunmasını size bırakır.
 
 ## 2. Ne değildir
 
 - O bir temizleyici, bir hızlandırıcı veya bir gizleme aracı **değildir**. Sisteminizde hiçbir şeyi
-  değiştirmez; yalnızca okur ve karşılaştırır.
-- O bir geçti/kaldı puanı **değildir**. Size ham okumaları gösterir; bunların kurulumunuz için ne
+  değiştirmez, yalnızca okur ve karşılaştırır.
+- O bir geçti/kaldı puanı **değildir**. Size ham okumaları gösterir, bunların kurulumunuz için ne
   anlama geldiği, cihazınızda, sizin yargılamanız içindir.
 - İnternete ihtiyaç **duymaz** ve internet engellenmişken tamamen çalışır.
 
@@ -47,16 +71,16 @@ yüzeye çıkarır ve onların okunmasını size bırakır.
 - Android 8.0 (API 26) veya daha yenisi.
 - Başlatmak için özel bir izin gerekmez. Bazı okumalar yalnızca eşleşen izni verdiğinizde
   kullanılabilir hale gelir (örneğin kullanım erişimi) ve bazıları yalnızca köklendirilmiş bir
-  cihazda bulunur; bir
+  cihazda bulunur, bir
   okumanın kullanılamadığı yerde, uygulama yalnızca kullanılamadığını gösterir.
 
 ## 4. Hangi APK kurulmalı
 
 Her sürüm **iki APK** yayınlar:
 
-- **SDK_35** - katı modern sanal alanı hedefler. Kullanılacak olan budur.
-- **SDK_27** - daha eski bir API düzeyini hedefler. Yalnızca yan
-  yana karşılaştırma için kullanışlıdır; çoğu kişinin buna ihtiyacı yoktur.
+- **SDK_35**, katı modern sanal alanı hedefler. Kullanılacak olan budur.
+- **SDK_27**, daha eski bir API düzeyini hedefler. Yalnızca yan
+  yana karşılaştırma için kullanışlıdır, çoğu kişinin buna ihtiyacı yoktur.
 
 Her ikisi de Android 8.0 ve daha yenisine kurulur. Bunları
 [Releases](https://github.com/VD171/VD-Infos/releases) sayfasından indirin.
@@ -65,7 +89,7 @@ Her ikisi de Android 8.0 ve daha yenisine kurulur. Bunları
 
 1. **SDK_35** APK'sini Releases'ten indirin ve kurun (tarayıcınızdan veya dosya yöneticinizden
    kurulumlara izin vermeniz gerekebilir).
-2. Uygulamayı açın. Doğrudan tarama ekranına açılır; hesap, oturum açma veya kurulum yoktur.
+2. Uygulamayı açın. Doğrudan tarama ekranına açılır, hesap, oturum açma veya kurulum yoktur.
 3. İsteğe bağlı olarak, ona bağlı okumaların kilidini açmak için uygulamanın sorduğu bir izni (örneğin
    kullanım erişimi) verin. Bu tamamen isteğe bağlıdır.
 
@@ -83,16 +107,16 @@ Yeniden çalıştırmak için yeniden tarayın: her tarama önceki sonucun yerin
 Her öğe, her mercekten (Java SDK metodu, yerel metot, kabuk vb.) gelen okumaları dizen bir karttır.
 Kartın rengi, bu okumaların birbirleriyle nasıl ilişkili olduğunu bir bakışta söyler:
 
-- **Eşleşme** - her mercek hemfikirdi. Metotlar aynı değeri döndürdü.
-- **Ayrışma** - mercekler hemfikir değildi. Bir metot diğerlerinden farklı bir şey döndürdü.
-- **Bilgi** - referans için gösterilen, oylanmayan bir okuma.
-- **Tekil / kullanılamaz** - yalnızca bir mercek okuyabildi veya hiçbiri okuyamadı.
+- **Eşleşme**, her mercek hemfikirdi. Metotlar aynı değeri döndürdü.
+- **Ayrışma**, mercekler hemfikir değildi. Bir metot diğerlerinden farklı bir şey döndürdü.
+- **Bilgi**, referans için gösterilen, oylanmayan bir okuma.
+- **Tekil / kullanılamaz**, yalnızca bir mercek okuyabildi veya hiçbiri okuyamadı.
 
 Kart her zaman okumaların tam matrisini gösterir, böylece hangi merceğin ne dediğini tam olarak
-görebilirsiniz. Daraltılmış bir kart ilk okumasını gösterir; hepsini görmek için genişletin.
+görebilirsiniz. Daraltılmış bir kart ilk okumasını gösterir, hepsini görmek için genişletin.
 
 Uygulama sizin adınıza bu kadar konuşur. **Belirli bir ayrışmanın cihazınızda ne anlama geldiği ve
-bununla ne yapılacağı, araştırmanız içindir** - bir hata ayıklayıcının bütün amacı budur: kanıtı
+bununla ne yapılacağı, araştırmanız içindir**, bir hata ayıklayıcının bütün amacı budur: kanıtı
 önünüze koyar ve onu okumanıza izin verir. Mülke veya değere göre filtrelemek için arama kutusunu ve
 listeyi daraltmak için filtre çiplerini kullanın.
 
@@ -100,13 +124,13 @@ listeyi daraltmak için filtre çiplerini kullanın.
 
 Paylaş ve kaydet eylemleri size yalnızca ekrandakini değil, **tüm sonucu** verir:
 
-- **JSON olarak paylaş / kaydet** - uygulamanın dahili olarak tuttuğu verinin aynısı olan, makine
+- **JSON olarak paylaş / kaydet**, uygulamanın dahili olarak tuttuğu verinin aynısı olan, makine
   tarafından okunabilir biçimdeki tam rapor. Bu, saklanacak veya bir araca beslenecek biçimdir.
-- **Metin olarak paylaş** - ayrışmaların kompakt, insan tarafından okunabilir bir özeti.
+- **Metin olarak paylaş**, ayrışmaların kompakt, insan tarafından okunabilir bir özeti.
 
 Kimlik taşıyan değerler (seri numaraları, IMEI, MAC adresleri, reklam kimlikleri ve benzeri)
 **dışa aktarılan raporda maskelenir**, böylece herkese açık bir konuya yapıştırdığınız bir rapor kendi
-tanımlayıcılarınızı sızdırmaz; hükümler ve yapı korunur. Yalnızca sizin (veya root'un) okuyabildiği
+tanımlayıcılarınızı sızdırmaz, hükümler ve yapı korunur. Yalnızca sizin (veya root'un) okuyabildiği
 cihazdaki kopya gerçek değerleri saklar.
 
 ## 9. Yapay zeka ajanları için
@@ -127,7 +151,7 @@ Dinamik renkli Material 3 kullanır ve açık/koyu ayarınızı izler.
 
 Her şey cihazda çalışır. Hiçbir okuma hiçbir yere gönderilmez ve bir rapor cihazdan yalnızca onu
 açıkça paylaştığınızda veya kaydettiğinizde ayrılır. Her tarama, araçların okuyabilmesi için tam
-raporunu uygulamanın özel depolamasında (`files/last_snapshot.json`) saklar; o dosyayı yalnızca
+raporunu uygulamanın özel depolamasında (`files/last_snapshot.json`) saklar, o dosyayı yalnızca
 uygulamanın kendisi veya root okuyabilir, bir sonraki tarama onun üzerine yazar ve o asla cihazdan
 ayrılmaz. Tam beyan için [Gizlilik](PRIVACY.md) sayfasına bakın.
 
@@ -137,21 +161,21 @@ ayrılmaz. Tam beyan için [Gizlilik](PRIVACY.md) sayfasına bakın.
 
 **Root'a ihtiyaç duyuyor mu?** Hayır. Uygulama root olmadan çalışır. Bir avuç okuma yalnızca
 köklendirilmiş bir cihazda bulunur ve özel rapor dosyası yalnızca root veya uygulamanın kendisi
-tarafından geri okunabilir; geri kalan her şey root'suz çalışır.
+tarafından geri okunabilir, geri kalan her şey root'suz çalışır.
 
-**İnternete ihtiyaç duyuyor mu?** Hayır. Tamamen çevrimdışı çalışır; isterseniz ağ erişimini
+**İnternete ihtiyaç duyuyor mu?** Hayır. Tamamen çevrimdışı çalışır, isterseniz ağ erişimini
 engelleyin.
 
 **Hangi APK'yi kullanmalıyım?** SDK_35. SDK_27 derlemesi yalnızca karşılaştırma için vardır.
 
-**Bazı öğeler neden kullanılamaz diyor?** Çünkü o metot o değeri cihazınızda okuyamadı - eksik bir
+**Bazı öğeler neden kullanılamaz diyor?** Çünkü o metot o değeri cihazınızda okuyamadı, eksik bir
 izin, bir sanal alan kuralı veya mevcut olmayan donanım. Bu da karşılaştırmanın bir parçasıdır.
 
 **Bir sorunu nereye bildiririm veya bir algılama hedefi nasıl öneririm?** [Katkıda bulunma](CONTRIBUTING.md)
-sayfasına bakın; çoğu algılama listesi düz metindir ve koda ihtiyaç duymaz.
+sayfasına bakın, çoğu algılama listesi düz metindir ve koda ihtiyaç duymaz.
 
 <!-- doc-footer -->
 
 ---
 
-> _Bu belgeler Claude (Anthropic) ile oluşturulmuş olup VD171 tarafından yürütülmektedir. Düzeltmeler ve iyileştirmeler memnuniyetle karşılanır; bkz. [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Bu belgeler Claude (Anthropic) ile oluşturulmuş olup VD171 tarafından yürütülmektedir. Düzeltmeler ve iyileştirmeler memnuniyetle karşılanır, bkz. [CONTRIBUTING.md](CONTRIBUTING.md)._

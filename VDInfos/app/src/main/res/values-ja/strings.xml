@@ -201,7 +201,9 @@
     <string name="t_kernel_release">カーネル (release)</string>
     <string name="t_kernel_version">カーネル（バージョン）</string>
     <string name="t_kernel_version_string">カーネル（バージョン文字列）</string>
+    <string name="t_kptr_restrict">カーネルポインタの露出</string>
     <string name="t_kernel_version_claim">カーネルのバージョン主張（ro.kernel.version 対 uname）</string>
+    <string name="t_kernel_script_scan">カーネルバージョンの文字種</string>
     <string name="t_kernel_build_date">カーネルのビルド日 対 ROM</string>
     <string name="t_kernel_config">カーネル設定（/proc/config.gz）</string>
     <string name="t_kernel_module_scan">カーネルのモジュールとシンボル</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">更新されたシステムアプリ (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS 有効</string>
+    <string name="t_selinux_injected_rules">注入されたSELinuxルール</string>
     <string name="t_selinux_context_self">SELinux コンテキスト（自身）</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy バージョン</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">UFS ベンダー</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">UID/GID の整合性</string>
+    <string name="t_dex_path_injection">クラスパス注入</string>
+    <string name="t_uid_identity">UIDアイデンティティのずれ</string>
+    <string name="t_adb_runtime">ADBランタイムの矛盾</string>
     <string name="t_uptime_s">稼働時間（秒）</string>
     <string name="t_user_serial_number">ユーザーシリアル番号</string>
     <string name="t_oaid">OAID（MSA 匿名 id）</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi ネットワーク ID</string>
     <string name="t_widevine_device_id">Widevine 端末 ID</string>
     <string name="t_widevine_vendor_version">Widevine ベンダー/バージョン</string>
+    <string name="t_widevine_sentinel">WidevineセンチネルID</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed マネージャーアプリ</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">デバッガー接続</string>
     <string name="t_fd_iso">開いているハンドル</string>
     <string name="t_selinux_iso">セキュリティコンテキスト</string>
+    <string name="t_selinux_ksu_domain">KernelSUのSELinuxドメイン</string>
     <string name="t_su_iso">スーパーユーザーアクセス</string>
     <string name="t_prop_dual_iso">システムプロパティ</string>
     <string name="t_smaps_iso">書き込み可能な実行メモリ</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">トンネルインターフェース</string>
     <string name="t_location_providers">位置情報プロバイダー</string>
     <string name="t_mock_location">モックロケーション</string>
+    <string name="t_loc_contract_integrity">位置情報コントラクトの整合性</string>
     <string name="t_debugger_attached">デバッガー接続済み</string>
     <string name="t_device_secure">画面ロック設定済み</string>
     <string name="t_sensor_vendors">センサーベンダー</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">作業ディレクトリ</string>
     <string name="t_proc_root">ファイルシステムルート</string>
     <string name="t_seccomp">seccomp モード</string>
+    <string name="t_ptrace_self_attach">アクティブなアンチデバッグ</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">実効 capability</string>
     <string name="t_cap_bounding">Bounding capability</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">不整合: アプリが自身の installer</string>
     <string name="t_isrc_landscape">インストールソース全体像（インストーラー別全アプリ）</string>
     <string name="t_installed_packages_diff">インストール済みパッケージ: 相違 (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">変更されたが存在しないパッケージ</string>
     <string name="t_installed_applications_diff">インストール済みアプリケーション: 相違 (JVM x pm)</string>
     <string name="t_selinux_status">SELinux status ページ (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux ポリシープローブ (型 + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">匿名メモリ内のコードイメージ</string>
     <string name="t_anon_exec_orphan">裏付けのない実行可能メモリ</string>
     <string name="t_anon_minor">隠されたファイルシステム</string>
+    <string name="t_mediastore_ghost">インデックスとファイルシステム</string>
+    <string name="t_pkg_enum_divergence">列挙子とパッケージ一覧</string>
+    <string name="t_pif_residue">Play Integrity Fixの残留</string>
+    <string name="t_signal_handlers">フォールトシグナルハンドラ</string>
+    <string name="t_xposed_runtime">Xposedランタイムの存在</string>
+    <string name="t_smaps_dirty_code">パッチされたシステムコード</string>
+    <string name="t_setup_date">セットアップ日の漏洩</string>
+    <string name="t_symlink_consistency">シンボリックリンクreadlinkの一貫性</string>
+    <string name="t_custom_rom_paths">カスタムROMマーカー</string>
+    <string name="t_vdso_anomaly">vDSOマッピングの異常</string>
     <string name="t_sb_tee_signer">StrongBox attestation プロファイル</string>
+    <string name="t_manufacturer_xref">メーカーのクロスチェック</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA マーカー</string>
     <string name="t_sb_capability">StrongBox capability プロファイル</string>
     <string name="t_sb_enforced">StrongBox 鍵の適用レベル</string>
     <string name="t_sb_version">StrongBox アテステーションのバージョン</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint 対 端末</string>
     <string name="t_prov_manufacturer">RKP メーカー 対 端末</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 対 ランタイム</string>
+    <string name="t_vbmeta_empty_digest">空入力のvbmetaダイジェスト</string>
+    <string name="t_attest_ext_count">認証拡張の数</string>
+    <string name="t_oversized_challenge">過大な認証チャレンジ</string>
     <string name="t_prov_verdict">RKP の verified boot 判定</string>
     <string name="t_settings_stock_baseline">開発者/セキュリティ設定のベースライン</string>
     <string name="t_signature_source">署名証明書ソースの整合</string>

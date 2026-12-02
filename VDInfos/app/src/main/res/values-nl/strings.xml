@@ -202,7 +202,9 @@
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (versie)</string>
     <string name="t_kernel_version_string">Kernel (versietekst)</string>
+    <string name="t_kptr_restrict">Blootstelling van kernelpointers</string>
     <string name="t_kernel_version_claim">Geclaimde kernelversie (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Kernelversie-schrift</string>
     <string name="t_kernel_build_date">Kernel-builddatum vs ROM</string>
     <string name="t_kernel_config">Kernelconfig (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Kernelmodules en -symbolen</string>
@@ -239,6 +241,7 @@
     <string name="t_updated_system">Bijgewerkte systeem-apps (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS ingeschakeld</string>
+    <string name="t_selinux_injected_rules">Geïnjecteerde SELinux-regels</string>
     <string name="t_selinux_context_self">SELinux-context (zelf)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy-versie</string>
@@ -269,6 +272,9 @@
     <string name="t_ufs_vendor">UFS-leverancier</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">UID-/GID-samenhang</string>
+    <string name="t_dex_path_injection">Classpath-injectie</string>
+    <string name="t_uid_identity">UID-identiteitsafwijking</string>
+    <string name="t_adb_runtime">ADB-runtime-tegenstrijdigheid</string>
     <string name="t_uptime_s">Uptime (s)</string>
     <string name="t_user_serial_number">Gebruikersserienummer</string>
     <string name="t_oaid">OAID (MSA anonieme id)</string>
@@ -298,6 +304,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi-netwerk-id</string>
     <string name="t_widevine_device_id">Widevine-apparaat-id</string>
     <string name="t_widevine_vendor_version">Widevine-leverancier/versie</string>
+    <string name="t_widevine_sentinel">Widevine-sentinel-ID</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed-manager-apps</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -327,6 +334,7 @@
     <string name="t_tracerpid_iso">Debugger gekoppeld</string>
     <string name="t_fd_iso">Open handles</string>
     <string name="t_selinux_iso">Beveiligingscontext</string>
+    <string name="t_selinux_ksu_domain">KernelSU-SELinux-domein</string>
     <string name="t_su_iso">Supergebruikerstoegang</string>
     <string name="t_prop_dual_iso">Systeemeigenschappen</string>
     <string name="t_smaps_iso">Beschrijfbaar uitvoerbaar geheugen</string>
@@ -386,6 +394,7 @@
     <string name="t_vpn_interfaces">Tunnelinterfaces</string>
     <string name="t_location_providers">Locatieproviders</string>
     <string name="t_mock_location">Neplocatie</string>
+    <string name="t_loc_contract_integrity">Integriteit van locatiecontract</string>
     <string name="t_debugger_attached">Debugger gekoppeld</string>
     <string name="t_device_secure">Schermvergrendeling ingesteld</string>
     <string name="t_sensor_vendors">Sensorleveranciers</string>
@@ -404,6 +413,7 @@
     <string name="t_proc_cwd">Werkmap</string>
     <string name="t_proc_root">Bestandssysteem-root</string>
     <string name="t_seccomp">seccomp-modus</string>
+    <string name="t_ptrace_self_attach">Actieve anti-debug</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Effectieve capabilities</string>
     <string name="t_cap_bounding">Bounding capabilities</string>
@@ -437,6 +447,7 @@
     <string name="t_isrc_gap_self_declared_installer">Discrepantie: app is zijn eigen installer</string>
     <string name="t_isrc_landscape">Installatiebronlandschap (alle apps per installer)</string>
     <string name="t_installed_packages_diff">Geïnstalleerde pakketten: afwijkend (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Gewijzigde maar afwezige pakketten</string>
     <string name="t_installed_applications_diff">Geïnstalleerde applicaties: afwijkend (JVM x pm)</string>
     <string name="t_selinux_status">SELinux-statuspagina (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux-policysonde (typen + AVC)</string>
@@ -474,7 +485,19 @@
     <string name="t_elf_in_anon">Code-image in anoniem geheugen</string>
     <string name="t_anon_exec_orphan">Niet-ondersteund uitvoerbaar geheugen</string>
     <string name="t_anon_minor">Verborgen bestandssysteem</string>
+    <string name="t_mediastore_ghost">Index vs bestandssysteem</string>
+    <string name="t_pkg_enum_divergence">Enumerator vs pakketlijst</string>
+    <string name="t_pif_residue">Play Integrity Fix-resten</string>
+    <string name="t_signal_handlers">Foutsignaal-handlers</string>
+    <string name="t_xposed_runtime">Xposed-runtime-aanwezigheid</string>
+    <string name="t_smaps_dirty_code">Gepatchte systeemcode</string>
+    <string name="t_setup_date">Setup-datumlek</string>
+    <string name="t_symlink_consistency">Symlink-readlink-consistentie</string>
+    <string name="t_custom_rom_paths">Custom-ROM-markeringen</string>
+    <string name="t_vdso_anomaly">vDSO-mappinganomalie</string>
     <string name="t_sb_tee_signer">StrongBox-attestation-profiel</string>
+    <string name="t_manufacturer_xref">Fabrikant-kruiscontrole</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA-markering</string>
     <string name="t_sb_capability">StrongBox-capability-profiel</string>
     <string name="t_sb_enforced">StrongBox-sleutel-afdwingingsniveau</string>
     <string name="t_sb_version">StrongBox-attestatieversie</string>
@@ -515,6 +538,9 @@
     <string name="t_prov_fingerprint">RKP-fingerprint vs. apparaat</string>
     <string name="t_prov_manufacturer">RKP-fabrikant vs. apparaat</string>
     <string name="t_prov_vbmeta_reuse">RKP-vbmeta vs. runtime</string>
+    <string name="t_vbmeta_empty_digest">vbmeta-digest van lege invoer</string>
+    <string name="t_attest_ext_count">Aantal attestatie-extensies</string>
+    <string name="t_oversized_challenge">Te grote attest-challenge</string>
     <string name="t_prov_verdict">RKP-verified-boot-oordeel</string>
     <string name="t_settings_stock_baseline">Basislijn ontwikkelaars-/beveiligingsinstellingen</string>
     <string name="t_signature_source">Coherentie van ondertekeningscertificaatbron</string>

@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../BUILDING.md) · [العربية](../ar/BUILDING.md) · [Čeština](../cs/BUILDING.md) · [Deutsch](../de/BUILDING.md) · [Español](../es/BUILDING.md) · [فارسی](../fa/BUILDING.md) · [Français](../fr/BUILDING.md) · [हिन्दी](../hi/BUILDING.md) · [Bahasa Indonesia](../id/BUILDING.md) · [Italiano](../it/BUILDING.md) · [日本語](../ja/BUILDING.md) · [한국어](../ko/BUILDING.md) · [Nederlands](../nl/BUILDING.md) · Polski · [Português](../pt/BUILDING.md) · [Русский](../ru/BUILDING.md) · [Svenska](../sv/BUILDING.md) · [ไทย](../th/BUILDING.md) · [Türkçe](../tr/BUILDING.md) · [Українська](../uk/BUILDING.md) · [Tiếng Việt](../vi/BUILDING.md) · [中文](../zh/BUILDING.md)
 
 ---
@@ -24,8 +48,8 @@ lokalnie.
 
 To produkuje **dwa pliki APK**, po jednym na flavor:
 
-- **modern** (`SDK_35`) - ścisła nowoczesna piaskownica, kompilacja do użycia.
-- **compat** (`SDK_27`) - starszy cel API, wyłącznie do porównania obok siebie.
+- **modern** (`SDK_35`), ścisła nowoczesna piaskownica, kompilacja do użycia.
+- **compat** (`SDK_27`), starszy cel API, wyłącznie do porównania obok siebie.
 
 Wyniki lądują w:
 
@@ -50,7 +74,7 @@ APK wychodzi niepodpisane. Dostarcz własny keystore, aby podpisać własne komp
 ## Dwa flavory
 
 Aplikacja dostarcza dwa flavory celowo. Celują w różne poziomy API i budują z tego
-samego źródła; różni się tylko cel i kilka strzeżonych ścieżek kodu. Zmiana,
+samego źródła, różni się tylko cel i kilka strzeżonych ścieżek kodu. Zmiana,
 która dotyka kodu natywnego lub ścieżki specyficznej dla flavora, powinna być zbudowana i sprawdzona w
 **obu** flavorach, nie tylko w tym, nad którym iterujesz.
 
@@ -58,7 +82,7 @@ która dotyka kodu natywnego lub ścieżki specyficznej dla flavora, powinna by�
 
 Natywna soczewka to pojedyncza, pozbawiona zależności jednostka translacji C++ budowana przez NDK jako
 jedno małe `.so`, związane po nazwie przez `RegisterNatives`. Jest kompilowana jako część
-normalnej kompilacji Gradle; nie ma oddzielnego kroku. Jest utrzymana celowo maleńka i prosta.
+normalnej kompilacji Gradle, nie ma oddzielnego kroku. Jest utrzymana celowo maleńka i prosta.
 
 ## Gdzie co się mieści
 
@@ -75,4 +99,4 @@ Zobacz [Architektura](ARCHITECTURE.md), aby dowiedzieć się, jak elementy do si
 
 ---
 
-> _Ta dokumentacja została wygenerowana za pomocą Claude (Anthropic) i jest utrzymywana przez VD171. Poprawki i ulepszenia są mile widziane; zobacz [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Ta dokumentacja została wygenerowana za pomocą Claude (Anthropic) i jest utrzymywana przez VD171. Poprawki i ulepszenia są mile widziane, zobacz [CONTRIBUTING.md](CONTRIBUTING.md)._

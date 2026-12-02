@@ -1,4 +1,28 @@
-> **Languages:** [English](../CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [فارسی](../fa/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · 한국어 · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Português](../pt/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Svenska](../sv/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [中文](../zh/CONTRIBUTING.md)
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
+> **Languages:** [English](../../CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [فارسی](../fa/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · 한국어 · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Português](../pt/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Svenska](../sv/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [中文](../zh/CONTRIBUTING.md)
 
 ---
 
@@ -13,12 +37,12 @@ VD Infos에 관심을 가져 주셔서 감사합니다. 기여를 환영합니�
 `VDInfos/app/src/main/assets/data/` 아래의 **평문 텍스트 목록** 으로 존재합니다. 대상을 더하거나
 빼는 것은 한 줄을 편집하고 풀 리퀘스트를 여는 일입니다.
 
-- `*_apps.txt` - 한 줄에 하나의 패키지 이름.
-- `props.txt` - 시스템 속성 목록, `CATEGORY<tab>key`.
-- `spoof_keys.txt` - 설정 행렬, `key:TYPE`.
-- `known_certs.txt` - 서명 인증서 목록, `SHA-256<tab>owner` (실제 APK에서
+- `*_apps.txt`, 한 줄에 하나의 패키지 이름.
+- `props.txt`, 시스템 속성 목록, `CATEGORY<tab>key`.
+- `spoof_keys.txt`, 설정 행렬, `key:TYPE`.
+- `known_certs.txt`, 서명 인증서 목록, `SHA-256<tab>owner` (실제 APK에서
   `apksigner verify --print-certs` 로 얻은 전체 해시).
-- 그 밖의 `.txt` 파일 - 한 줄에 하나의 항목 (커널 모듈 이름 조각, 파일 이름 등).
+- 그 밖의 `.txt` 파일, 한 줄에 하나의 항목 (커널 모듈 이름 조각, 파일 이름 등).
 
 `#` 으로 주석이 시작되고 빈 줄은 무시됩니다. 일부 파일은 한 줄에 공백 또는 탭으로 구분된 필드를
 몇 개, 또는 선택적 표식을 담습니다. 파일에 이미 있는 줄의 형태를 유지하세요.

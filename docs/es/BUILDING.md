@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../BUILDING.md) · [العربية](../ar/BUILDING.md) · [Čeština](../cs/BUILDING.md) · [Deutsch](../de/BUILDING.md) · Español · [فارسی](../fa/BUILDING.md) · [Français](../fr/BUILDING.md) · [हिन्दी](../hi/BUILDING.md) · [Bahasa Indonesia](../id/BUILDING.md) · [Italiano](../it/BUILDING.md) · [日本語](../ja/BUILDING.md) · [한국어](../ko/BUILDING.md) · [Nederlands](../nl/BUILDING.md) · [Polski](../pl/BUILDING.md) · [Português](../pt/BUILDING.md) · [Русский](../ru/BUILDING.md) · [Svenska](../sv/BUILDING.md) · [ไทย](../th/BUILDING.md) · [Türkçe](../tr/BUILDING.md) · [Українська](../uk/BUILDING.md) · [Tiếng Việt](../vi/BUILDING.md) · [中文](../zh/BUILDING.md)
 
 ---
@@ -24,8 +48,8 @@ localmente.
 
 Esto produce **dos APK**, uno por flavor:
 
-- **modern** (`SDK_35`) - la sandbox moderna y estricta, la compilación a usar.
-- **compat** (`SDK_27`) - un objetivo de API más antiguo, solo para comparación lado a lado.
+- **modern** (`SDK_35`), la sandbox moderna y estricta, la compilación a usar.
+- **compat** (`SDK_27`), un objetivo de API más antiguo, solo para comparación lado a lado.
 
 Las salidas aterrizan en:
 
@@ -50,7 +74,7 @@ el APK sale sin firmar. Provee tu propio keystore para firmar tus propias compil
 ## Los dos flavors
 
 La aplicación distribuye dos flavors a propósito. Apuntan a distintos niveles de API y
-compilan desde la misma fuente; solo difieren el objetivo y unas pocas rutas de código protegidas. Un
+compilan desde la misma fuente, solo difieren el objetivo y unas pocas rutas de código protegidas. Un
 cambio que toca código nativo o una ruta específica de un flavor debe compilarse y verificarse en
 **ambos** flavors, no solo en el que estás iterando.
 
@@ -58,7 +82,7 @@ cambio que toca código nativo o una ruta específica de un flavor debe compilar
 
 La lente nativa es una única unidad de traducción C++ sin dependencias compilada por el NDK como
 un pequeño `.so`, vinculada por nombre a través de `RegisterNatives`. Se compila como parte de la
-compilación normal de Gradle; no hay un paso separado. Se mantiene deliberadamente diminuta y simple.
+compilación normal de Gradle, no hay un paso separado. Se mantiene deliberadamente diminuta y simple.
 
 ## Dónde viven las cosas
 
@@ -75,4 +99,4 @@ Consulta [Arquitectura](ARCHITECTURE.md) para saber cómo encajan las piezas, y
 
 ---
 
-> _Esta documentación se generó con Claude (Anthropic) y la mantiene VD171. Las correcciones y mejoras son bienvenidas; consulta [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Esta documentación se generó con Claude (Anthropic) y la mantiene VD171. Las correcciones y mejoras son bienvenidas, consulta [CONTRIBUTING.md](CONTRIBUTING.md)._

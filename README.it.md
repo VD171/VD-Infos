@@ -1,6 +1,25 @@
 <!--
-  VD INFOS: device method debugger: read every device info by every method, then compare.
-  Copyright (C) 2026  VD171. SPDX-License-Identifier: AGPL-3.0-or-later
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
 -->
 
 # VD Infos
@@ -33,7 +52,7 @@
   <a href="https://xdaforums.com/t/VD-Infos.4097379/">XDA thread</a>
 </p>
 
-> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · Italiano · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 <p align="center">
   <img src="images/vdinfos-01.png" height="420"/>
@@ -43,9 +62,9 @@
 
 ---
 
-Android è un sistema operativo potentissimo e versatile; ciò che nessuno ti dice è che tutti i tuoi dati personali e le informazioni riservate sono a disposizione di ogni applicazione che installi, e proteggerti da queste invasioni della privacy è un obbligo. VD Infos ti mostra un esempio di ciò che può essere catturato dal tuo dispositivo, e lo fa come un *debugger di metodi*: per ogni informazione legge il valore con **ogni metodo in grado di leggerlo**: API del framework, interfacce native, comandi di shell, i manager di sistema, i content provider, i file, le syscall e l'attestation della chiave hardware (TEE), e li allinea perché tu possa confrontarli. Quando una lettura è in disaccordo con le altre, qualcosa nel mezzo sta riscrivendo quella superficie: un framework di hooking, uno spoofer, uno shim del resolver. **NESSUNA INFORMAZIONE VIENE MEMORIZZATA, INVIATA O TRASMESSA AD ALCUN FILE¹ O SERVER**: tutto gira sul dispositivo, i valori che portano identità sono mascherati finché non li riveli, e un report lascia il dispositivo solo quando lo condividi o lo salvi esplicitamente; se vuoi, blocca l'accesso a internet con un firewall o semplicemente spegnilo.
+Android è un sistema operativo potentissimo e versatile, ciò che nessuno ti dice è che tutti i tuoi dati personali e le informazioni riservate sono a disposizione di ogni applicazione che installi, e proteggerti da queste invasioni della privacy è un obbligo. VD Infos ti mostra un esempio di ciò che può essere catturato dal tuo dispositivo, e lo fa come un *debugger di metodi*: per ogni informazione legge il valore con **ogni metodo in grado di leggerlo**: API del framework, interfacce native, comandi di shell, i manager di sistema, i content provider, i file, le syscall e l'attestation della chiave hardware (TEE), e li allinea perché tu possa confrontarli. Quando una lettura è in disaccordo con le altre, qualcosa nel mezzo sta riscrivendo quella superficie: un framework di hooking, uno spoofer, uno shim del resolver. **NESSUNA INFORMAZIONE VIENE MEMORIZZATA, INVIATA O TRASMESSA AD ALCUN FILE¹ O SERVER**: tutto gira sul dispositivo, i valori che portano identità sono mascherati finché non li riveli, e un report lascia il dispositivo solo quando lo condividi o lo salvi esplicitamente, se vuoi, blocca l'accesso a internet con un firewall o semplicemente spegnilo.
 
-> **¹ Eccezione:** ogni scansione conserva il report completo nella memoria privata dell'app (`files/last_snapshot.json`). Solo l'app stessa o root possono leggerlo, la scansione successiva lo sovrascrive e non lascia mai il dispositivo. Esiste perché gli agenti IA possano leggere il risultato completo; vedi **Per gli agenti IA: il report completo in JSON**.
+> **¹ Eccezione:** ogni scansione conserva il report completo nella memoria privata dell'app (`files/last_snapshot.json`). Solo l'app stessa o root possono leggerlo, la scansione successiva lo sovrascrive e non lascia mai il dispositivo. Esiste perché gli agenti IA possano leggere il risultato completo, vedi **Per gli agenti IA: il report completo in JSON**.
 
 ## Cosa ispeziona
 
@@ -59,13 +78,13 @@ Ogni elemento è letto con ogni metodo in grado di leggerlo (SDK Java / nativo /
 * **Kernel / processo / sistema**: `uname`, boot id, uptime, UID/PID, SELinux, fuso orario, locale, ambiente, servizi/processi in esecuzione.
 * **Hardware / media**: CPU, memoria, sensori, display, fotocamere, system features, GPU, ID DRM Widevine.
 * **Pacchetti / account / WebView**: elenco e conteggio dei pacchetti installati, digest di firma per app, firma di questa app, auto-ispezione del proprio pacchetto, enumerazioni di risoluzione degli intent, account, conteggio del registro chiamate, user agent.
-* **Conformità del sandbox**: superfici di identità di basso livello e del kernel, più un insieme di servizi `dumpsys`, che un'app correttamente isolata nel sandbox non dovrebbe poter raggiungere. Per queste l'app verifica se l'accesso viene correttamente rifiutato; una superficie raggiungibile quando non dovrebbe esserlo viene segnalata per la revisione.
+* **Conformità del sandbox**: superfici di identità di basso livello e del kernel, più un insieme di servizi `dumpsys`, che un'app correttamente isolata nel sandbox non dovrebbe poter raggiungere. Per queste l'app verifica se l'accesso viene correttamente rifiutato, una superficie raggiungibile quando non dovrebbe esserlo viene segnalata per la revisione.
 * **Identificatori pubblicitari**: il GAID dal binder di Play Services, più l'intera famiglia di chiavi (AAID, OAID/VAID e i `pps_*` di Huawei) scandagliata nei tre settings store.
 * **Rilevatori di root / hook / emulatore**: artefatti e segnali lasciati dai comuni gestori di root, framework di hooking ed emulatori (Magisk, KernelSU, APatch, Xposed/LSPosed, Riru e simili), più lo stato di verified-boot.
 
 ## Download e supporto
 
-Ogni release pubblica due APK: **SDK_35** punta al sandbox moderno e rigoroso ed è quello da usare; **SDK_27** punta a un livello API più vecchio, utile per il confronto. Entrambi si installano su Android 8.0 e successivi.
+Ogni release pubblica due APK: **SDK_35** punta al sandbox moderno e rigoroso ed è quello da usare, **SDK_27** punta a un livello API più vecchio, utile per il confronto. Entrambi si installano su Android 8.0 e successivi.
 
 * Release (APK): https://github.com/VD171/VD-Infos/releases
 * https://github.com/VD171/VD-Infos
@@ -73,7 +92,7 @@ Ogni release pubblica due APK: **SDK_35** punta al sandbox moderno e rigoroso ed
 * https://t.me/RootDetected
 * https://t.me/BlankAssistance
 
-## Per gli agenti IA: il report completo in JSON
+## Agenti IA
 
 Pensato per agenti IA e strumenti LLM che lavorano sul dispositivo tramite una shell (assistenti di programmazione, script di analisi). Invece di leggere screenshot, l'agente legge l'intero risultato con un solo comando:
 
@@ -81,8 +100,8 @@ Pensato per agenti IA e strumenti LLM che lavorano sul dispositivo tramite una s
 su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 ```
 
-* **Cosa contiene:** ogni sonda con il suo verdetto e il valore di tutte le lenti, nello stesso JSON del pulsante di esportazione. Lo schermo mostra solo la prima lettura di un elemento compresso; il file le contiene tutte.
-* **Quando si aggiorna:** alla fine di ogni scansione, quindi esegui prima una scansione; il file contiene sempre la più recente.
+* **Cosa contiene:** ogni sonda con il suo verdetto e il valore di tutte le lenti, nello stesso JSON del pulsante di esportazione. Lo schermo mostra solo la prima lettura di un elemento compresso, il file le contiene tutte.
+* **Quando si aggiorna:** alla fine di ogni scansione, quindi esegui prima una scansione, il file contiene sempre la più recente.
 * **Requisito:** root, perché il file si trova nella memoria privata dell'app.
 
 ## Architettura
@@ -97,8 +116,8 @@ ui/             Jetpack Compose, Material 3, colore dinamico, progresso live
 cpp/            native_probes.cpp: la lente nativa, senza dipendenze
 ```
 
-* **Parallelismo**: Le sonde si diramano sul dispatcher predefinito con un numero di permessi limitato; i risultati confluiscono nella UI man mano che arrivano.
-* **Niente in background**: nessun servizio né scansioni pianificate; l'app gira solo mentre è aperta e si chiude da sola quando resta inattiva.
+* **Parallelismo**: Le sonde si diramano sul dispatcher predefinito con un numero di permessi limitato, i risultati confluiscono nella UI man mano che arrivano.
+* **Niente in background**: nessun servizio né scansioni pianificate, l'app gira solo mentre è aperta e si chiude da sola quando resta inattiva.
 * **Livello nativo**: un piccolo `.so` senza dipendenze, collegato per nome tramite `RegisterNatives`, tenuto deliberatamente minuscolo e semplice.
 
 ## Contribuire
@@ -111,7 +130,7 @@ La maggior parte dei contributi non richiede Kotlin: gli elenchi sono testo semp
 * `known_certs.txt`: il catalogo dei certificati di firma, `SHA-256<tab>proprietario` (hash completo, preso da un APK reale con `apksigner verify --print-certs`)
 * altri file `.txt`: anche una voce per riga (frammenti di nome dei moduli del kernel, nomi in `/data/local/tmp`)
 
-Un `#` inizia un commento; le righe vuote sono ignorate. Alcuni file contengono più campi separati da spazio o tab per riga, o marcatori opzionali (`S` e `@field` in `props.txt`); mantieni la forma delle righe già presenti nel file. Anche i contributi di codice sono benvenuti. Contribuendo accetti che il tuo lavoro sia distribuito sotto la AGPL-3.0-or-later di questo progetto.
+Un `#` inizia un commento, le righe vuote sono ignorate. Alcuni file contengono più campi separati da spazio o tab per riga, o marcatori opzionali (`S` e `@field` in `props.txt`), mantieni la forma delle righe già presenti nel file. Anche i contributi di codice sono benvenuti. Contribuendo accetti che il tuo lavoro sia distribuito sotto la AGPL-3.0-or-later di questo progetto.
 
 ## Catalogo
 
@@ -146,7 +165,7 @@ I suoi link, i canali e come sostenerlo: [HMA-OSS.md](HMA-OSS.md).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: un installer sideload con root e senza attriti per APK singoli, in batch e split, con un interruttore per il verificatore Play Protect e lo spoofing della sorgente di installazione.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: un motore di autoaggiornamento incrementale e senza flash, integrato nei moduli KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: il nostro repository di moduli per MMRL/WebUI-X (installa tutti questi dal tuo gestore root).
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: un dataset di fingerprint `build.prop` dei Pixel (fork di @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: un dataset di fingerprint `build.prop` dei Pixel (fork di [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: usa Telegram come object store da una piccola CLI in Go.
 
 ## Contacts
@@ -172,3 +191,7 @@ VD Infos è uno strumento di ricerca e diagnostica indipendente e non ufficiale.
 ## Tags
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
+
+---
+
+📣 **Unisciti al canale per gli aggiornamenti:** @Priv8_VD https://t.me/Priv8_VD

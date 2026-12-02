@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · [Deutsch](../de/EXPORT-FORMAT.md) · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · [Français](../fr/EXPORT-FORMAT.md) · [हिन्दी](../hi/EXPORT-FORMAT.md) · [Bahasa Indonesia](../id/EXPORT-FORMAT.md) · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · Português · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · [Українська](../uk/EXPORT-FORMAT.md) · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # Formato de exportação
 
-O relatório que o VD Infos exporta - e o `last_snapshot.json` que ele escreve após cada varredura -
+O relatório que o VD Infos exporta, e o `last_snapshot.json` que ele escreve após cada varredura,
 é um objeto JSON com um formato estável e documentado. Esta página é o schema. Ela
-descreve a estrutura para que uma ferramenta possa analisá-la; ela não lista as sondas
+descreve a estrutura para que uma ferramenta possa analisá-la, ela não lista as sondas
 individuais nem interpreta nenhuma leitura para você.
 
 ## Nível superior: o snapshot
@@ -127,14 +151,14 @@ Cada entrada em `results` é uma sonda com seu veredito e cada leitura de lente.
 Quando `spec.sensitive` é `true`, as leituras da sonda carregam um valor que carrega identidade
 (um número de série, IMEI, endereço MAC, ID de publicidade e afins). No relatório **compartilhado ou exportado**
 esses valores, e seus detalhes, são substituídos por um marcador de redação para que um
-relatório colado em um lugar público não vaze identificadores pessoais; a sonda, seu
+relatório colado em um lugar público não vaze identificadores pessoais, a sonda, seu
 veredito e a estrutura são preservados. O `last_snapshot.json` **no dispositivo**,
 legível apenas pelo app ou pelo root, mantém os valores reais.
 
 ## Lendo o arquivo
 
 Uma análise mínima: itere por `results`, leia cada `verdict` e, para um quadro completo, alinhe
-os `values` pela sua `lens`. O formato acima é estável entre lançamentos; analise com base nesses
+os `values` pela sua `lens`. O formato acima é estável entre lançamentos, analise com base nesses
 nomes de campos em vez de posições na tela.
 
 Veja [Agentes de IA](AI-AGENTS.md) para como obter o arquivo no dispositivo.
@@ -143,4 +167,4 @@ Veja [Agentes de IA](AI-AGENTS.md) para como obter o arquivo no dispositivo.
 
 ---
 
-> _Esta documentação foi gerada com o Claude (Anthropic) e é mantida por VD171. Correções e melhorias são bem-vindas; veja [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Esta documentação foi gerada com o Claude (Anthropic) e é mantida por VD171. Correções e melhorias são bem-vindas, veja [CONTRIBUTING.md](CONTRIBUTING.md)._

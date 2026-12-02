@@ -38,12 +38,16 @@
 #include <cstdint>
 #include <cstdlib>
 #include <vector>
+#include <sys/auxv.h>
+#include <cctype>
 #include <unordered_set>
 #include <algorithm>
 #include <csignal>
 #include <csetjmp>
 #include <pthread.h>
 #include <sys/wait.h>
+#include <sys/prctl.h>
+#include <sys/ptrace.h>
 #include <sys/syscall.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
@@ -54,6 +58,7 @@
 #include <sys/sysmacros.h>
 #include <arpa/inet.h>
 #include <sys/socket.h>
+#include <sys/un.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <linux/netlink.h>
@@ -2330,6 +2335,255 @@ jstring nUidPriorityScanSel(JNIEnv* env, jobject, jintArray juids, jint sel) {
     return toJstring(env, "UID_FAKE EINVAL(valid selector) " + leak);
 }
 
+#ifndef PR_SET_PTRACER
+#define PR_SET_PTRACER 0x59616d61
+#endif
+#ifndef PR_GET_SECCOMP
+#define PR_GET_SECCOMP 21
+#endif
+
+static int asUtoa(unsigned v, char* buf) {
+    char tmp[16]; int n = 0;
+    if (v == 0) { buf[0] = '0'; return 1; }
+    while (v > 0 && n < 16) { tmp[n++] = (char)('0' + (v % 10)); v /= 10; }
+    for (int i = 0; i < n; i++) buf[i] = tmp[n - 1 - i];
+    return n;
+}
+
+static int asTracerPid(pid_t pid) {
+    char path[32]; int p = 0;
+    for (const char* s = "/proc/"; *s; s++) path[p++] = *s;
+    p += asUtoa((unsigned)pid, path + p);
+    for (const char* s = "/status"; *s; s++) path[p++] = *s;
+    path[p] = '\0';
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return -1;
+    char buf[4096]; ssize_t total = 0, r;
+    while (total < (ssize_t)sizeof(buf) - 1 &&
+           (r = read(fd, buf + total, sizeof(buf) - 1 - total)) > 0) total += r;
+    close(fd);
+    if (total <= 0) return -1;
+    for (ssize_t i = 0; i + 10 <= total; i++) {
+        bool m = true;
+        for (int k = 0; k < 10; k++) if (buf[i + k] != "TracerPid:"[k]) { m = false; break; }
+        if (!m) continue;
+        ssize_t j = i + 10;
+        while (j < total && (buf[j] == ' ' || buf[j] == '\t')) j++;
+        int val = 0; bool any = false;
+        while (j < total && buf[j] >= '0' && buf[j] <= '9') { val = val * 10 + (buf[j] - '0'); j++; any = true; }
+        return any ? val : -1;
+    }
+    return -1;
+}
+
+jint nPtraceSelfAttach(JNIEnv*, jobject) {
+    pid_t parent = getpid();
+    int pfd[2];
+    if (pipe(pfd) != 0) return -1;
+    pid_t child = fork();
+    if (child < 0) { close(pfd[0]); close(pfd[1]); return -1; }
+    if (child == 0) {
+        close(pfd[1]);
+        char g;
+        while (read(pfd[0], &g, 1) < 0 && errno == EINTR) {}
+        close(pfd[0]);
+        installSigsys();
+        if (sigsetjmp(g_sysJmp, 1) != 0) _exit(3);
+        g_sysArmed = 1;
+        errno = 0;
+        long r = ptrace(PTRACE_ATTACH, parent, nullptr, nullptr);
+        int e = errno;
+        g_sysArmed = 0;
+        if (r == 0) {
+            int st;
+            while (waitpid(parent, &st, 0) < 0 && errno == EINTR) {}
+            ptrace(PTRACE_DETACH, parent, nullptr, nullptr);
+            _exit(0);
+        }
+        if (e == EPERM) { int tp = asTracerPid(parent); _exit(tp > 0 ? 1 : 2); }
+        _exit(2);
+    }
+    close(pfd[0]);
+    prctl(PR_SET_PTRACER, (unsigned long)child, 0, 0, 0);
+    while (write(pfd[1], "g", 1) < 0 && errno == EINTR) {}
+    close(pfd[1]);
+    int st = 0;
+    while (waitpid(child, &st, 0) < 0 && errno == EINTR) {}
+    prctl(PR_SET_PTRACER, 0, 0, 0, 0);
+    if (WIFEXITED(st)) return (jint) WEXITSTATUS(st);
+    return 2;
+}
+
+jint nSeccompMode(JNIEnv*, jobject) {
+    long r;
+    int blocked = rawSyscallGuarded(&r, __NR_prctl, PR_GET_SECCOMP, 0, 0, 0);
+    if (blocked) return -2;
+    return (jint) r;
+}
+
+static int procStatusInt(const char* key) {
+    int klen = (int)strlen(key);
+    int fd = open("/proc/self/status", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return -1;
+    char buf[8192]; ssize_t total = 0, r;
+    while (total < (ssize_t)sizeof(buf) - 1 &&
+           (r = read(fd, buf + total, sizeof(buf) - 1 - total)) > 0) total += r;
+    close(fd);
+    if (total <= 0) return -1;
+    for (ssize_t i = 0; i + klen <= total; i++) {
+        if ((i == 0 || buf[i - 1] == '\n') && strncmp(buf + i, key, klen) == 0) {
+            ssize_t j = i + klen;
+            while (j < total && (buf[j] == ' ' || buf[j] == '\t')) j++;
+            int val = 0; bool any = false;
+            while (j < total && buf[j] >= '0' && buf[j] <= '9') { val = val * 10 + (buf[j] - '0'); j++; any = true; }
+            return any ? val : -1;
+        }
+    }
+    return -1;
+}
+
+jint nSeccompProcMode(JNIEnv*, jobject) { return (jint) procStatusInt("Seccomp:"); }
+jint nSeccompFilters(JNIEnv*, jobject)  { return (jint) procStatusInt("Seccomp_filters:"); }
+
+jstring nVdsoAnomalies(JNIEnv* env, jclass) {
+    std::string maps = readFileRaw("/proc/self/maps", 8u << 20);
+    unsigned long auxv = getauxval(AT_SYSINFO_EHDR);
+    int count = 0; bool writable = false; unsigned long start = 0;
+    std::istringstream ls(maps); std::string line;
+    while (std::getline(ls, line)) {
+        if (line.find("[vdso]") == std::string::npos) continue;
+        count++;
+        unsigned long a = 0, b = 0; char perms[5] = {0};
+        if (sscanf(line.c_str(), "%lx-%lx %4s", &a, &b, perms) >= 3) {
+            if (start == 0) start = a;
+            if (perms[1] == 'w') writable = true;
+        }
+    }
+    std::string r;
+    if (count == 0 && auxv == 0) {
+        r = "n/a";
+    } else {
+        if (count != 1) r += "count=" + std::to_string(count) + " ";
+        if (writable) r += "writable ";
+        if (auxv != 0 && start != 0 && auxv != start) r += "base-mismatch ";
+        if (r.empty()) r = "ok";
+    }
+    return env->NewStringUTF(r.c_str());
+}
+
+jstring nSignalHandlers(JNIEnv* env, jclass) {
+    std::string maps = readFileRaw("/proc/self/maps", 8u << 20);
+    struct Rg { unsigned long a, b; std::string path; };
+    std::vector<Rg> rgs;
+    { std::istringstream ls(maps); std::string line;
+      while (std::getline(ls, line)) {
+          unsigned long a = 0, b = 0; char perms[5] = {0}; int n = 0;
+          if (sscanf(line.c_str(), "%lx-%lx %4s %*x %*x:%*x %*u %n", &a, &b, perms, &n) >= 3) {
+              std::string path = (n > 0 && (size_t) n <= line.size()) ? line.substr(n) : "";
+              rgs.push_back({a, b, path});
+          }
+      }
+    }
+    int sigs[] = {SIGTRAP, SIGBUS, SIGSEGV, SIGILL};
+    const char* names[] = {"TRAP", "BUS", "SEGV", "ILL"};
+    std::string r;
+    for (int i = 0; i < 4; i++) {
+        struct sigaction sa {};
+        if (sigaction(sigs[i], nullptr, &sa) != 0) continue;
+        void* h = (sa.sa_flags & SA_SIGINFO) ? (void*) sa.sa_sigaction : (void*) sa.sa_handler;
+        if (h == (void*) SIG_DFL || h == (void*) SIG_IGN || h == nullptr) continue;
+        unsigned long addr = (unsigned long) h;
+        std::string path; bool found = false;
+        for (auto& g : rgs) if (addr >= g.a && addr < g.b) { path = g.path; found = true; break; }
+        std::string low = path;
+        for (auto& c : low) c = (char) tolower((unsigned char) c);
+        bool anon = !found || path.empty() || path[0] == '[';
+        bool susp = low.find("frida") != std::string::npos || low.find("gadget") != std::string::npos;
+        if (anon || susp)
+            r += std::string(names[i]) + "@" + (path.empty() ? "[anon]" : path) + " ";
+    }
+    return env->NewStringUTF(r.empty() ? "clean" : r.c_str());
+}
+
+jstring nJdwpControlSocket(JNIEnv* env, jclass) {
+    int fd = socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0);
+    if (fd < 0) return env->NewStringUTF("err:socket");
+    struct sockaddr_un addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sun_family = AF_UNIX;
+    const char* name = "jdwp-control";
+    addr.sun_path[0] = '\0';
+    memcpy(addr.sun_path + 1, name, strlen(name));
+    socklen_t len = (socklen_t)(sizeof(sa_family_t) + 1 + strlen(name));
+    int r = connect(fd, reinterpret_cast<struct sockaddr*>(&addr), len);
+    int e = errno;
+    close(fd);
+    if (r == 0) return env->NewStringUTF("observed");
+    if (e == EACCES || e == EPERM) return env->NewStringUTF("observed");
+    if (e == ECONNREFUSED || e == ENOENT) return env->NewStringUTF("not-observed");
+    return env->NewStringUTF((std::string("err:") + std::to_string(e)).c_str());
+}
+
+jstring nSmapsDirtySystemCode(JNIEnv* env, jclass) {
+    std::string sm = readFileRaw("/proc/self/smaps", 16u << 20);
+    if (sm.empty()) return env->NewStringUTF("n/a");
+    std::istringstream ls(sm); std::string line;
+    bool inSys = false; long curDirty = 0; std::string curPath;
+    std::string worst; long worstKb = 0;
+    auto flush = [&]() {
+        if (inSys && curDirty >= 8 && curDirty > worstKb) { worstKb = curDirty; worst = curPath; }
+    };
+    while (std::getline(ls, line)) {
+        unsigned long a = 0, b = 0; char perms[5] = {0}; int n = 0;
+        if (sscanf(line.c_str(), "%lx-%lx %4s %*x %*x:%*x %*u %n", &a, &b, perms, &n) >= 3) {
+            flush();
+            std::string pp = (n > 0 && (size_t) n <= line.size()) ? line.substr(n) : "";
+            size_t s = pp.find_first_not_of(' ');
+            pp = (s != std::string::npos) ? pp.substr(s) : "";
+            inSys = (perms[2] == 'x') &&
+                (pp.rfind("/system/", 0) == 0 || pp.rfind("/vendor/", 0) == 0 ||
+                 pp.rfind("/apex/", 0) == 0 || pp.rfind("/system_ext/", 0) == 0 ||
+                 pp.rfind("/product/", 0) == 0);
+            curPath = pp; curDirty = 0;
+        } else if (inSys && (line.rfind("Private_Dirty:", 0) == 0 || line.rfind("Shared_Dirty:", 0) == 0)) {
+            long kb = 0; sscanf(line.c_str(), "%*[^0-9]%ld", &kb); curDirty += kb;
+        }
+    }
+    flush();
+    if (worstKb >= 8) {
+        std::string base = worst.substr(worst.find_last_of('/') + 1);
+        return env->NewStringUTF((base + " dirty=" + std::to_string(worstKb) + "kB").c_str());
+    }
+    return env->NewStringUTF("clean");
+}
+
+static int seValidateContext(const char* ctx) {
+    int fd = open("/sys/fs/selinux/context", O_RDWR | O_CLOEXEC);
+    if (fd < 0) return -errno;
+    ssize_t w = write(fd, ctx, strlen(ctx));
+    int e = errno;
+    close(fd);
+    if (w >= 0) return 1;
+    return (e == EINVAL) ? 0 : -e;
+}
+
+jstring nSelinuxOracle(JNIEnv* env, jclass) {
+    char self[256] = {0};
+    int f = open("/proc/self/attr/current", O_RDONLY | O_CLOEXEC);
+    if (f >= 0) {
+        ssize_t n = read(f, self, sizeof(self) - 1);
+        close(f);
+        if (n > 0) { self[n] = 0; for (ssize_t i = 0; i < n; i++) if (self[i] == '\n' || self[i] == 0) { self[i] = 0; break; } }
+    }
+    int posV = seValidateContext(self[0] ? self : "u:r:untrusted_app:s0");
+    int negV = seValidateContext("u:r:vd_sentinel_absent_domain:s0");
+    if (!(posV == 1 && negV == 0)) return env->NewStringUTF("controls=0");
+    int ksu1 = seValidateContext("u:r:ksu:s0");
+    int ksuf1 = seValidateContext("u:object_r:ksu_file:s0");
+    std::string r = "controls=1 ksu=" + std::to_string(ksu1) + " ksufile=" + std::to_string(ksuf1);
+    return env->NewStringUTF(r.c_str());
+}
+
 const JNINativeMethod kMethods[] = {
     {"nSysProp",  "(Ljava/lang/String;)Ljava/lang/String;",  reinterpret_cast<void*>(nSysProp)},
     {"nUname",    "()Ljava/lang/String;",                     reinterpret_cast<void*>(nUname)},
@@ -2378,6 +2632,15 @@ const JNINativeMethod kMethods[] = {
     {"nUidLiveScanSel", "(III)[I",                            reinterpret_cast<void*>(nUidLiveScanSel)},
     {"nUidPriorityScanSel", "([II)Ljava/lang/String;",        reinterpret_cast<void*>(nUidPriorityScanSel)},
     {"nPropList",   "()[B",                                   reinterpret_cast<void*>(nPropList)},
+    {"nPtraceSelfAttach", "()I",                              reinterpret_cast<void*>(nPtraceSelfAttach)},
+    {"nSeccompMode",      "()I",                              reinterpret_cast<void*>(nSeccompMode)},
+    {"nSeccompProcMode",  "()I",                              reinterpret_cast<void*>(nSeccompProcMode)},
+    {"nSeccompFilters",   "()I",                              reinterpret_cast<void*>(nSeccompFilters)},
+    {"nVdsoAnomalies",    "()Ljava/lang/String;",             reinterpret_cast<void*>(nVdsoAnomalies)},
+    {"nSignalHandlers",   "()Ljava/lang/String;",             reinterpret_cast<void*>(nSignalHandlers)},
+    {"nJdwpControlSocket", "()Ljava/lang/String;",            reinterpret_cast<void*>(nJdwpControlSocket)},
+    {"nSmapsDirtySystemCode", "()Ljava/lang/String;",         reinterpret_cast<void*>(nSmapsDirtySystemCode)},
+    {"nSelinuxOracle",    "()Ljava/lang/String;",             reinterpret_cast<void*>(nSelinuxOracle)},
 };
 
 }

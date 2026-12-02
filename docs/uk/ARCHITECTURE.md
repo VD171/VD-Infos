@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../ARCHITECTURE.md) · [العربية](../ar/ARCHITECTURE.md) · [Čeština](../cs/ARCHITECTURE.md) · [Deutsch](../de/ARCHITECTURE.md) · [Español](../es/ARCHITECTURE.md) · [فارسی](../fa/ARCHITECTURE.md) · [Français](../fr/ARCHITECTURE.md) · [हिन्दी](../hi/ARCHITECTURE.md) · [Bahasa Indonesia](../id/ARCHITECTURE.md) · [Italiano](../it/ARCHITECTURE.md) · [日本語](../ja/ARCHITECTURE.md) · [한국어](../ko/ARCHITECTURE.md) · [Nederlands](../nl/ARCHITECTURE.md) · [Polski](../pl/ARCHITECTURE.md) · [Português](../pt/ARCHITECTURE.md) · [Русский](../ru/ARCHITECTURE.md) · [Svenska](../sv/ARCHITECTURE.md) · [ไทย](../th/ARCHITECTURE.md) · [Türkçe](../tr/ARCHITECTURE.md) · Українська · [Tiếng Việt](../vi/ARCHITECTURE.md) · [中文](../zh/ARCHITECTURE.md)
 
 ---
@@ -11,18 +35,18 @@
 ## Цілі дизайну
 
 - **Одне значення, кожен метод.** Для кожної одиниці інформації зчитуйте її через кожен метод,
-  що може її зчитати, і вишиковуйте зчитування. Налагоджувач виносить докази на поверхню; він не
+  що може її зчитати, і вишиковуйте зчитування. Налагоджувач виносить докази на поверхню, він не
   виносить присуду.
 - **На пристрої й тихо.** Жодної мережі, жодного облікового запису, жодної фонової роботи.
   Застосунок працює лише доки він відкритий.
-- **Читаний машинами.** Увесь результат - це один машиночитаний документ, тож інструмент отримує
+- **Читаний машинами.** Увесь результат, це один машиночитаний документ, тож інструмент отримує
   ту саму картину, що й людина. Див. [ШІ-агенти](AI-AGENTS.md).
 - **Малий там, де це важливо.** Нативний компонент навмисно тримають
   крихітним і простим.
 
 ## Лінзи
 
-*Лінза* - це один спосіб зчитати значення. Те саме значення зчитується через кілька, щоб їх можна
+*Лінза*, це один спосіб зчитати значення. Те саме значення зчитується через кілька, щоб їх можна
 було порівняти:
 
 | Лінза | Що це |
@@ -33,8 +57,8 @@
 | **Shell via JNI** | Та сама команда, породжена з нативного коду. |
 | **TEE / Attestation** | Апаратно підкріплена атестація ключів, де вона застосовна. |
 
-Вишиковування лінз - це вся ідея: застосунок показує, де зчитування збігаються, а де різняться. Що
-означає різниця для певного значення на певному пристрої - читати вам.
+Вишиковування лінз, це вся ідея: застосунок показує, де зчитування збігаються, а де різняться. Що
+означає різниця для певного значення на певному пристрої, читати вам.
 
 ## Як проходить сканування
 
@@ -47,7 +71,7 @@ ui/             Jetpack Compose, Material 3, dynamic colour, live progress
 cpp/            native_probes.cpp: the native lens, dependency-free
 ```
 
-- **Паралелізм.** Проби розгортаються по диспетчеру з обмеженою кількістю дозволів; результати
+- **Паралелізм.** Проби розгортаються по диспетчеру з обмеженою кількістю дозволів, результати
   надходять потоком до UI у міру завершення, з живим індикатором прогресу.
 - **Нічого у фоні.** Жодних служб і жодних запланованих сканувань. Застосунок зчитує лише доки
   відкритий і закриває себе, коли його лишають без діла.
@@ -64,7 +88,7 @@ cpp/            native_probes.cpp: the native lens, dependency-free
 ## Розширення його
 
 Більшість того, що шукає застосунок, живе як **списки звичайного тексту** під
-`assets/data/`, а не як код. Додавання чи видалення цілі - це редагування одного рядка. Див.
+`assets/data/`, а не як код. Додавання чи видалення цілі, це редагування одного рядка. Див.
 [Внесок](CONTRIBUTING.md).
 
 ## Чого VD Infos ніколи не робить
@@ -79,4 +103,4 @@ cpp/            native_probes.cpp: the native lens, dependency-free
 
 ---
 
-> _Ця документація створена за допомогою Claude (Anthropic) і підтримується VD171. Виправлення та покращення вітаються; див. [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Ця документація створена за допомогою Claude (Anthropic) і підтримується VD171. Виправлення та покращення вітаються, див. [CONTRIBUTING.md](CONTRIBUTING.md)._

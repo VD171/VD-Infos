@@ -1,18 +1,42 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · ไทย · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
 
 ---
 
 # VD Infos สำหรับเอเจนต์ AI
 
-VD Infos **สร้างขึ้นเพื่อให้เครื่องอ่าน ไม่ใช่เฉพาะคนเท่านั้น** เครื่องมือดีบักเมธอดของอุปกรณ์ผลิตหลักฐานเชิงโครงสร้างจำนวนมาก -
-ทุกค่า อ่านผ่านทุกเมธอด จัดเรียงไว้เพื่อเปรียบเทียบ - และหลักฐานนั้นมีประโยชน์ต่อเอเจนต์มากกว่าในฐานะข้อมูลมากกว่าในฐานะภาพหน้าจอ
+VD Infos **สร้างขึ้นเพื่อให้เครื่องอ่าน ไม่ใช่เฉพาะคนเท่านั้น** เครื่องมือดีบักเมธอดของอุปกรณ์ผลิตหลักฐานเชิงโครงสร้างจำนวนมาก,
+ทุกค่า อ่านผ่านทุกเมธอด จัดเรียงไว้เพื่อเปรียบเทียบ, และหลักฐานนั้นมีประโยชน์ต่อเอเจนต์มากกว่าในฐานะข้อมูลมากกว่าในฐานะภาพหน้าจอ
 ดังนั้นผลลัพธ์ทั้งหมดจึงพร้อมใช้งานในรูปเอกสารเดียวที่เครื่องอ่านได้ และแอปถูกออกแบบรอบสิ่งนั้นตั้งแต่พื้นฐาน
 
 หากคุณเป็นผู้ช่วยเขียนโค้ด AI, เครื่องมือ LLM, สคริปต์วิเคราะห์ หรือระบบอัตโนมัติใด ๆ ที่เข้าถึงอุปกรณ์ผ่านเชลล์ หน้านี้มีไว้สำหรับคุณ
 
 ## เหตุใดมันจึงเป็นมิตรกับเอเจนต์
 
-- **เอกสารเดียว ไม่ใช่หน้าจอ** การสแกนทั้งหมด - ทุกโพรบ ทุกเลนส์ ทุกคำตัดสิน - เป็นออบเจกต์ JSON เดียว ไม่มี OCR
+- **เอกสารเดียว ไม่ใช่หน้าจอ** การสแกนทั้งหมด, ทุกโพรบ ทุกเลนส์ ทุกคำตัดสิน, เป็นออบเจกต์ JSON เดียว ไม่มี OCR
   ไม่มีการขูดหน้าจอ ไม่มีการแตะผ่านการ์ดที่ยุบอยู่
 - **ข้อมูลเดียวกับที่ UI มี** ไฟล์นี้ไม่ใช่บทสรุป มันคือสิ่งที่แอปเก็บไว้ภายในอย่างแน่นอน: หน้าจอแสดงการอ่านค่าแรกของรายการที่ยุบอยู่
   ไฟล์มีทั้งหมด
@@ -39,7 +63,7 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 ## โฟลว์ของเอเจนต์ทั่วไป
 
 1. ตรวจสอบให้แน่ใจว่าติดตั้งแอปแล้ว (APK **SDK_35** จาก [Releases](https://github.com/VD171/VD-Infos/releases))
-2. ทริกเกอร์การสแกน - คนแตะสแกน หรือระบบอัตโนมัติเปิดหน้าจอสแกนของแอป - และรอให้มันเสร็จสิ้น
+2. ทริกเกอร์การสแกน, คนแตะสแกน หรือระบบอัตโนมัติเปิดหน้าจอสแกนของแอป, และรอให้มันเสร็จสิ้น
 3. อ่าน `files/last_snapshot.json` ด้วยคำสั่งด้านบน
 4. แยกวิเคราะห์มันด้วย[รูปแบบการส่งออก](EXPORT-FORMAT.md) เป็นสคีมาของคุณ: วนซ้ำโพรบต่าง ๆ อ่าน `verdict` ของแต่ละตัว
    และจัดเรียง `values` แบบต่อเลนส์
@@ -62,9 +86,9 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 ## หน้าที่เกี่ยวข้อง
 
-- [รูปแบบการส่งออก](EXPORT-FORMAT.md) - สคีมา JSON ทีละฟิลด์
-- [คู่มือผู้ใช้](USER-GUIDE.md) - การติดตั้ง การสแกน และการแชร์
-- [สถาปัตยกรรม](ARCHITECTURE.md) - แอปถูกประกอบขึ้นอย่างไร
+- [รูปแบบการส่งออก](EXPORT-FORMAT.md), สคีมา JSON ทีละฟิลด์
+- [คู่มือผู้ใช้](USER-GUIDE.md), การติดตั้ง การสแกน และการแชร์
+- [สถาปัตยกรรม](ARCHITECTURE.md), แอปถูกประกอบขึ้นอย่างไร
 
 <!-- doc-footer -->
 

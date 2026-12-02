@@ -113,6 +113,44 @@ object AttestProbes {
             am("attestation verifiedBootHash", compare = false, tag = "TEE StrongBox") { Attestation.recordStrongBox?.verifiedBootHashHex },
             jm("canonical vbmeta digest (Pixel DB, exact claimed build)") { canonicalVbmeta(it) },
         ) + propTrio("ro.boot.vbmeta.digest"), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:vbmeta_empty_digest", ctx.getString(R.string.t_vbmeta_empty_digest), Category.INTEGRITY, listOf(
+            jm("expected: a real vbmeta digest, not the hash of empty input") { "real digest" },
+            jm("ro.boot.vbmeta.digest vs the digest of empty input (libavb never emits that)") {
+                val d = SystemProps.get("ro.boot.vbmeta.digest")?.trim()?.lowercase()
+                    ?.replace(":", "")?.replace(" ", "")
+                if (d.isNullOrEmpty()) return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                fun ed(a: String) = java.security.MessageDigest.getInstance(a)
+                    .digest(ByteArray(0)).joinToString("") { "%02x".format(it) }
+                if (d == ed("SHA-256") || d == ed("SHA-512"))
+                    "EMPTY-INPUT DIGEST (resetprop boot-hash spoof)" else "real digest"
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:ext_count", ctx.getString(R.string.t_attest_ext_count), Category.INTEGRITY, listOf(
+            jm("expected: exactly one certificate carries the key-attestation extension") { "1" },
+            am("certificates in the chain carrying the attestation extension (>1 = injected extension)") {
+                Attestation.record?.attestExtCount?.toString()
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:oversized_challenge", ctx.getString(R.string.t_oversized_challenge), Category.INTEGRITY, listOf(
+            jm("a 4096-byte attestation challenge: accepted or rejected (genuine KeyMint caps it; device-variable, info)", compare = false) {
+                val ks = runCatching { java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) } }.getOrNull()
+                    ?: return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val alias = "vdi_oversized_chal"
+                runCatching { ks.deleteEntry(alias) }
+                val accepted = runCatching {
+                    val kpg = java.security.KeyPairGenerator.getInstance(
+                        android.security.keystore.KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
+                    kpg.initialize(
+                        android.security.keystore.KeyGenParameterSpec.Builder(alias, android.security.keystore.KeyProperties.PURPOSE_SIGN)
+                            .setDigests(android.security.keystore.KeyProperties.DIGEST_SHA256)
+                            .setAttestationChallenge(ByteArray(4096))
+                            .build())
+                    kpg.generateKeyPair(); true
+                }.getOrDefault(false)
+                runCatching { ks.deleteEntry(alias) }
+                if (accepted) "accepted (challenge not capped)" else "rejected (capped)"
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
 
         add(probe("attest:prov_vbmeta_reuse", ctx.getString(R.string.t_prov_vbmeta_reuse), Category.INTEGRITY, listOf(
             am("RKP vbmeta_digest (.30)") { hexDigest(Attestation.record?.provVbmetaDigest) },

@@ -201,7 +201,9 @@
     <string name="t_kernel_release">内核 (release)</string>
     <string name="t_kernel_version">内核（版本）</string>
     <string name="t_kernel_version_string">内核（版本字符串）</string>
+    <string name="t_kptr_restrict">内核指针暴露</string>
     <string name="t_kernel_version_claim">内核版本声明（ro.kernel.version 对比 uname）</string>
+    <string name="t_kernel_script_scan">内核版本文字</string>
     <string name="t_kernel_build_date">内核编译日期 对比 ROM</string>
     <string name="t_kernel_config">内核配置（/proc/config.gz）</string>
     <string name="t_kernel_module_scan">内核模块与符号</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">已更新的系统应用 (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS 已启用</string>
+    <string name="t_selinux_injected_rules">注入的 SELinux 规则</string>
     <string name="t_selinux_context_self">SELinux 上下文（自身）</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy 版本</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">UFS 厂商</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">UID/GID 一致性</string>
+    <string name="t_dex_path_injection">类路径注入</string>
+    <string name="t_uid_identity">UID 身份偏移</string>
+    <string name="t_adb_runtime">ADB 运行时矛盾</string>
     <string name="t_uptime_s">运行时间（秒）</string>
     <string name="t_user_serial_number">用户序列号</string>
     <string name="t_oaid">OAID（MSA 匿名 id）</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi 网络 ID</string>
     <string name="t_widevine_device_id">Widevine 设备 ID</string>
     <string name="t_widevine_vendor_version">Widevine 厂商/版本</string>
+    <string name="t_widevine_sentinel">Widevine 哨兵 ID</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed 管理器应用</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">已附加调试器</string>
     <string name="t_fd_iso">打开的句柄</string>
     <string name="t_selinux_iso">安全上下文</string>
+    <string name="t_selinux_ksu_domain">KernelSU SELinux 域</string>
     <string name="t_su_iso">超级用户访问</string>
     <string name="t_prop_dual_iso">系统属性</string>
     <string name="t_smaps_iso">可写可执行内存</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">隧道接口</string>
     <string name="t_location_providers">位置提供者</string>
     <string name="t_mock_location">模拟位置</string>
+    <string name="t_loc_contract_integrity">定位契约完整性</string>
     <string name="t_debugger_attached">调试器已附加</string>
     <string name="t_device_secure">已设置屏幕锁</string>
     <string name="t_sensor_vendors">传感器厂商</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">工作目录</string>
     <string name="t_proc_root">文件系统根</string>
     <string name="t_seccomp">seccomp 模式</string>
+    <string name="t_ptrace_self_attach">主动反调试</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">有效 capability</string>
     <string name="t_cap_bounding">Bounding capability</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">差异: 应用是自己的 installer</string>
     <string name="t_isrc_landscape">安装来源全貌（按安装程序的所有应用）</string>
     <string name="t_installed_packages_diff">已安装软件包: 差异 (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">已变更但缺失的软件包</string>
     <string name="t_installed_applications_diff">已安装应用程序: 差异 (JVM x pm)</string>
     <string name="t_selinux_status">SELinux status 页 (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux 策略探针 (类型 + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">匿名内存中的代码映像</string>
     <string name="t_anon_exec_orphan">无后备的可执行内存</string>
     <string name="t_anon_minor">隐藏的文件系统</string>
+    <string name="t_mediastore_ghost">索引与文件系统</string>
+    <string name="t_pkg_enum_divergence">枚举器与软件包列表</string>
+    <string name="t_pif_residue">Play Integrity Fix 残留</string>
+    <string name="t_signal_handlers">故障信号处理程序</string>
+    <string name="t_xposed_runtime">Xposed 运行时存在</string>
+    <string name="t_smaps_dirty_code">被篡改的系统代码</string>
+    <string name="t_setup_date">设置日期泄露</string>
+    <string name="t_symlink_consistency">符号链接 readlink 一致性</string>
+    <string name="t_custom_rom_paths">定制 ROM 标记</string>
+    <string name="t_vdso_anomaly">vDSO 映射异常</string>
     <string name="t_sb_tee_signer">StrongBox 认证画像</string>
+    <string name="t_manufacturer_xref">制造商交叉核对</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA 标记</string>
     <string name="t_sb_capability">StrongBox capability 配置文件</string>
     <string name="t_sb_enforced">StrongBox 密钥强制级别</string>
     <string name="t_sb_version">StrongBox 证明版本</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint 与设备</string>
     <string name="t_prov_manufacturer">RKP 制造商与设备</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 与运行时</string>
+    <string name="t_vbmeta_empty_digest">空输入的 vbmeta 摘要</string>
+    <string name="t_attest_ext_count">认证扩展数量</string>
+    <string name="t_oversized_challenge">超大认证质询</string>
     <string name="t_prov_verdict">RKP 的 verified boot 判定</string>
     <string name="t_settings_stock_baseline">开发者/安全设置基线</string>
     <string name="t_signature_source">签名证书来源一致性</string>

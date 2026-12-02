@@ -201,7 +201,9 @@
     <string name="t_kernel_release">เคอร์เนล (release)</string>
     <string name="t_kernel_version">เคอร์เนล (เวอร์ชัน)</string>
     <string name="t_kernel_version_string">เคอร์เนล (สตริงเวอร์ชัน)</string>
+    <string name="t_kptr_restrict">การเปิดเผยพอยน์เตอร์เคอร์เนล</string>
     <string name="t_kernel_version_claim">การอ้างเวอร์ชันเคอร์เนล (ro.kernel.version เทียบกับ uname)</string>
+    <string name="t_kernel_script_scan">สคริปต์เวอร์ชันเคอร์เนล</string>
     <string name="t_kernel_build_date">วันที่บิลด์เคอร์เนล เทียบกับ ROM</string>
     <string name="t_kernel_config">คอนฟิกเคอร์เนล (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">โมดูลและสัญลักษณ์เคอร์เนล</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">แอประบบที่อัปเดต (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">เปิด SELinux MLS แล้ว</string>
+    <string name="t_selinux_injected_rules">กฎ SELinux ที่ถูกแทรก</string>
     <string name="t_selinux_context_self">บริบท SELinux (ตนเอง)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">เวอร์ชัน policy SELinux</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">ผู้จำหน่าย UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">ความสอดคล้องของ UID/GID</string>
+    <string name="t_dex_path_injection">การแทรก classpath</string>
+    <string name="t_uid_identity">การเบี่ยงเบนตัวตน UID</string>
+    <string name="t_adb_runtime">ความขัดแย้งรันไทม์ ADB</string>
     <string name="t_uptime_s">เวลาทำงาน (วินาที)</string>
     <string name="t_user_serial_number">หมายเลขซีเรียลผู้ใช้</string>
     <string name="t_oaid">OAID (id นิรนาม MSA)</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">ID เครือข่าย Wi-Fi</string>
     <string name="t_widevine_device_id">ID อุปกรณ์ Widevine</string>
     <string name="t_widevine_vendor_version">ผู้จำหน่าย/เวอร์ชัน Widevine</string>
+    <string name="t_widevine_sentinel">Sentinel ID ของ Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">แอปจัดการ Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">แนบดีบักเกอร์แล้ว</string>
     <string name="t_fd_iso">แฮนเดิลที่เปิดอยู่</string>
     <string name="t_selinux_iso">บริบทความปลอดภัย</string>
+    <string name="t_selinux_ksu_domain">โดเมน SELinux ของ KernelSU</string>
     <string name="t_su_iso">การเข้าถึงซูเปอร์ยูสเซอร์</string>
     <string name="t_prop_dual_iso">คุณสมบัติระบบ</string>
     <string name="t_smaps_iso">หน่วยความจำที่เขียนและเรียกใช้ได้</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">อินเทอร์เฟซทันเนล</string>
     <string name="t_location_providers">ผู้ให้บริการตำแหน่ง</string>
     <string name="t_mock_location">ตำแหน่งจำลอง</string>
+    <string name="t_loc_contract_integrity">ความสมบูรณ์ของสัญญาตำแหน่ง</string>
     <string name="t_debugger_attached">แนบตัวดีบักแล้ว</string>
     <string name="t_device_secure">ตั้งค่าล็อกหน้าจอแล้ว</string>
     <string name="t_sensor_vendors">ผู้จำหน่ายเซ็นเซอร์</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">ไดเรกทอรีทำงาน</string>
     <string name="t_proc_root">รากระบบไฟล์</string>
     <string name="t_seccomp">โหมด seccomp</string>
+    <string name="t_ptrace_self_attach">ป้องกันดีบักแบบแอ็กทีฟ</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">capability ที่มีผล</string>
     <string name="t_cap_bounding">Bounding capability</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">ความไม่สอดคล้อง: แอปเป็น installer ของตัวเอง</string>
     <string name="t_isrc_landscape">ภาพรวมแหล่งติดตั้ง (แอปทั้งหมดตามตัวติดตั้ง)</string>
     <string name="t_installed_packages_diff">แพ็กเกจที่ติดตั้ง: ต่างกัน (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">แพ็กเกจที่เปลี่ยนแต่ไม่พบ</string>
     <string name="t_installed_applications_diff">แอปพลิเคชันที่ติดตั้ง: ต่างกัน (JVM x pm)</string>
     <string name="t_selinux_status">หน้า status ของ SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">โพรบนโยบาย SELinux (ชนิด + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">อิมเมจโค้ดในหน่วยความจำนิรนาม</string>
     <string name="t_anon_exec_orphan">หน่วยความจำที่เรียกใช้ได้ที่ไม่มีไฟล์หนุนหลัง</string>
     <string name="t_anon_minor">ระบบไฟล์ที่ซ่อนอยู่</string>
+    <string name="t_mediastore_ghost">ดัชนีกับระบบไฟล์</string>
+    <string name="t_pkg_enum_divergence">ตัวแจงนับกับรายการแพ็กเกจ</string>
+    <string name="t_pif_residue">ร่องรอย Play Integrity Fix</string>
+    <string name="t_signal_handlers">ตัวจัดการสัญญาณข้อผิดพลาด</string>
+    <string name="t_xposed_runtime">การมีอยู่ของ Xposed รันไทม์</string>
+    <string name="t_smaps_dirty_code">โค้ดระบบที่ถูกแพตช์</string>
+    <string name="t_setup_date">การรั่วของวันที่ตั้งค่า</string>
+    <string name="t_symlink_consistency">ความสอดคล้อง readlink ของ symlink</string>
+    <string name="t_custom_rom_paths">เครื่องหมาย ROM กำหนดเอง</string>
+    <string name="t_vdso_anomaly">ความผิดปกติของการแมป vDSO</string>
     <string name="t_sb_tee_signer">โปรไฟล์ attestation ของ StrongBox</string>
+    <string name="t_manufacturer_xref">ตรวจสอบไขว้ผู้ผลิต</string>
+    <string name="t_sb_intermediate_subject">เครื่องหมาย CA ของ StrongBox</string>
     <string name="t_sb_capability">โปรไฟล์ capability StrongBox</string>
     <string name="t_sb_enforced">ระดับการบังคับใช้คีย์ StrongBox</string>
     <string name="t_sb_version">เวอร์ชันการรับรอง StrongBox</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint เทียบกับอุปกรณ์</string>
     <string name="t_prov_manufacturer">ผู้ผลิต RKP เทียบกับอุปกรณ์</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta เทียบกับ runtime</string>
+    <string name="t_vbmeta_empty_digest">ไดเจสต์ vbmeta ของอินพุตว่าง</string>
+    <string name="t_attest_ext_count">จำนวนส่วนขยายการรับรอง</string>
+    <string name="t_oversized_challenge">ความท้าทายการรับรองขนาดใหญ่เกิน</string>
     <string name="t_prov_verdict">คำตัดสิน verified boot จาก RKP</string>
     <string name="t_settings_stock_baseline">เส้นฐานการตั้งค่านักพัฒนา/ความปลอดภัย</string>
     <string name="t_signature_source">ความสอดคล้องของแหล่งใบรับรองการเซ็น</string>

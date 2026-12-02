@@ -85,6 +85,15 @@ object NativeBridge {
     private external fun nUidPriorityScanSel(uids: IntArray, sel: Int): String?
     private external fun nUidLiveScan(start: Int, end: Int): IntArray?
     private external fun nUidLiveScanSel(start: Int, end: Int, sel: Int): IntArray?
+    private external fun nPtraceSelfAttach(): Int
+    private external fun nSeccompMode(): Int
+    private external fun nSeccompProcMode(): Int
+    private external fun nSeccompFilters(): Int
+    private external fun nVdsoAnomalies(): String?
+    private external fun nSignalHandlers(): String?
+    private external fun nJdwpControlSocket(): String?
+    private external fun nSmapsDirtySystemCode(): String?
+    private external fun nSelinuxOracle(): String?
 
     private inline fun <T> guard(block: () -> T?): T? =
         if (!available) null else runCatching(block).getOrNull()
@@ -115,6 +124,16 @@ object NativeBridge {
     fun exists(path: String): Boolean = guard { nExists(path) } ?: false
 
     fun statPresence(path: String, method: Int): String = guard { nStatPresence(path, method) } ?: "n/a"
+
+    fun ptraceSelfAttach(): Int? = guard { nPtraceSelfAttach() }
+    fun seccompMode(): Int? = guard { nSeccompMode() }
+    fun vdsoAnomalies(): String? = guard { nVdsoAnomalies() }
+    fun signalHandlers(): String? = guard { nSignalHandlers() }
+    fun jdwpControlSocket(): String? = guard { nJdwpControlSocket() }
+    fun smapsDirtySystemCode(): String? = guard { nSmapsDirtySystemCode() }
+    fun selinuxOracle(): String? = guard { nSelinuxOracle() }
+    fun seccompProcMode(): Int? = guard { nSeccompProcMode() }
+    fun seccompFilters(): Int? = guard { nSeccompFilters() }
 
     fun readlink(path: String): String? = guard { nReadlink(path) }
 

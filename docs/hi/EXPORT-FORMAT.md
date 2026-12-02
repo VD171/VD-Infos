@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · [Deutsch](../de/EXPORT-FORMAT.md) · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · [Français](../fr/EXPORT-FORMAT.md) · हिन्दी · [Bahasa Indonesia](../id/EXPORT-FORMAT.md) · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · [Português](../pt/EXPORT-FORMAT.md) · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · [Українська](../uk/EXPORT-FORMAT.md) · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # एक्सपोर्ट प्रारूप
 
-VD Infos जो रिपोर्ट एक्सपोर्ट करता है - और `last_snapshot.json` जो वह हर स्कैन के बाद लिखता है -
+VD Infos जो रिपोर्ट एक्सपोर्ट करता है, और `last_snapshot.json` जो वह हर स्कैन के बाद लिखता है,
 वह एक स्थिर, प्रलेखित आकार वाला एक JSON ऑब्जेक्ट है। यह पृष्ठ स्कीमा है। यह संरचना का
-वर्णन करता है ताकि कोई टूल इसे पार्स कर सके; यह न तो अलग-अलग जाँचों को सूचीबद्ध करता है और न
+वर्णन करता है ताकि कोई टूल इसे पार्स कर सके, यह न तो अलग-अलग जाँचों को सूचीबद्ध करता है और न
 आपके लिए किसी पठन की व्याख्या करता है।
 
 ## शीर्ष स्तर: स्नैपशॉट
@@ -127,13 +151,13 @@ VD Infos जो रिपोर्ट एक्सपोर्ट करता �
 जब `spec.sensitive` `true` होता है, तो जाँच के पठन एक पहचान-वाहक मान ले जाते हैं
 (एक सीरियल, IMEI, MAC पता, विज्ञापन आईडी और इसी तरह)। **साझा या एक्सपोर्ट की गई** रिपोर्ट में
 वे मान, और उनके विवरण, एक रिडैक्शन मार्कर से बदल दिए जाते हैं ताकि किसी सार्वजनिक स्थान पर पेस्ट
-की गई रिपोर्ट व्यक्तिगत पहचानकर्ताओं को लीक न करे; जाँच, उसका निर्णय और संरचना संरक्षित रहते हैं।
+की गई रिपोर्ट व्यक्तिगत पहचानकर्ताओं को लीक न करे, जाँच, उसका निर्णय और संरचना संरक्षित रहते हैं।
 **डिवाइस पर** `last_snapshot.json`, जिसे केवल ऐप या रूट पढ़ सकता है, असली मान रखता है।
 
 ## इसे पढ़ना
 
 एक न्यूनतम पार्स: `results` को इटरेट करें, हर `verdict` पढ़ें, और पूरे चित्र के लिए `values` को
-उनके `lens` के अनुसार पंक्तिबद्ध करें। ऊपर दिया गया आकार रिलीज़ों में स्थिर है; स्क्रीन की स्थितियों
+उनके `lens` के अनुसार पंक्तिबद्ध करें। ऊपर दिया गया आकार रिलीज़ों में स्थिर है, स्क्रीन की स्थितियों
 के बजाय इन फ़ील्ड नामों के विरुद्ध पार्स करें।
 
 डिवाइस पर फ़ाइल कैसे प्राप्त करें, इसके लिए [AI एजेंट्स](AI-AGENTS.md) देखें।
@@ -142,4 +166,4 @@ VD Infos जो रिपोर्ट एक्सपोर्ट करता �
 
 ---
 
-> _यह दस्तावेज़ Claude (Anthropic) से तैयार किया गया है और इसे VD171 द्वारा अनुरक्षित किया जाता है। सुधार और संशोधन का स्वागत है; देखें [CONTRIBUTING.md](CONTRIBUTING.md)।_
+> _यह दस्तावेज़ Claude (Anthropic) से तैयार किया गया है और इसे VD171 द्वारा अनुरक्षित किया जाता है। सुधार और संशोधन का स्वागत है, देखें [CONTRIBUTING.md](CONTRIBUTING.md)।_

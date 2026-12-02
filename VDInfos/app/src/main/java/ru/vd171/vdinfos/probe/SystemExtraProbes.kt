@@ -92,6 +92,16 @@ object SystemExtraProbes {
             source = "getInstalledApplications() ⊖ pm list packages") { c ->
             diffLenses(c.packageManager.getInstalledApplications(0).map { it.packageName }, nomesPm)
         })
+        add(probe("pkg:changed_ghost", ctx.getString(R.string.t_pkg_changed_ghost), Category.PACKAGES, listOf(
+            jm("packages changed this boot but absent from getInstalledPackages now (info: uninstall or hidden-after-change)", compare = false) { c ->
+                val pm = c.packageManager
+                val changed = runCatching { pm.getChangedPackages(0)?.packageNames }.getOrNull()
+                    ?: return@jm Sentinels.RESTRICTED
+                val installed = runCatching { pm.getInstalledPackages(0).map { it.packageName }.toHashSet() }.getOrNull() ?: hashSetOf()
+                val ghost = changed.distinct().filter { it !in installed && it != c.packageName }
+                if (ghost.isEmpty()) "none" else "CHANGED-ABSENT(${ghost.size}): ${ghost.take(6).joinToString(",")}"
+            },
+        )))
         add(jprobe("pkg:installer", ctx.getString(R.string.t_this_app_installer), Category.PACKAGES,
             source = "PackageManager.getInstallerPackageName") { c ->
             @Suppress("DEPRECATION") c.packageManager.getInstallerPackageName(c.packageName)
@@ -139,6 +149,25 @@ object SystemExtraProbes {
                 drm.getPropertyString("vendor") + " / " + drm.getPropertyString("version")
             } finally { if (Build.VERSION.SDK_INT >= 28) drm.close() else @Suppress("DEPRECATION") drm.release() }
         })
+        add(probe("media:widevine_sentinel", ctx.getString(R.string.t_widevine_sentinel), Category.MEDIA, listOf(
+            jm("expected: a genuine Widevine identity, not the L1 + sentinel systemId placeholder") { "genuine" },
+            jm("Widevine securityLevel L1 with sentinel systemId 2147483647 (spoofed-L1 placeholder)") {
+                val widevine = UUID(-0x121074568629b532L, -0x5c37d8232ae2de13L)
+                val drm = runCatching { MediaDrm(widevine) }.getOrNull() ?: return@jm Sentinels.RESTRICTED
+                try {
+                    val level = runCatching { drm.getPropertyString("securityLevel") }.getOrNull()
+                    val sysId = runCatching { drm.getPropertyString("systemId") }.getOrNull()
+                    if (level == "L1" && sysId == "2147483647") "SENTINEL (spoofed L1, systemId=2147483647)" else "genuine"
+                } finally { if (Build.VERSION.SDK_INT >= 28) drm.close() else @Suppress("DEPRECATION") drm.release() }
+            },
+            jm("detail", compare = false) {
+                val widevine = UUID(-0x121074568629b532L, -0x5c37d8232ae2de13L)
+                val drm = runCatching { MediaDrm(widevine) }.getOrNull() ?: return@jm Sentinels.RESTRICTED
+                try {
+                    "level=${runCatching { drm.getPropertyString("securityLevel") }.getOrNull()} systemId=${runCatching { drm.getPropertyString("systemId") }.getOrNull()}"
+                } finally { if (Build.VERSION.SDK_INT >= 28) drm.close() else @Suppress("DEPRECATION") drm.release() }
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
 
         add(jprobe("web:ua_webview", ctx.getString(R.string.t_webview_user_agent), Category.WEBVIEW,
             source = "WebSettings.getDefaultUserAgent") { c -> WebSettings.getDefaultUserAgent(c) })

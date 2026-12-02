@@ -220,11 +220,14 @@
     <string name="t_installed_input_methods">Installed input methods</string>
     <string name="t_installed_packages">Installed packages</string>
     <string name="t_installed_packages_diff">Installed packages: divergent (JVM vs pm)</string>
+    <string name="t_pkg_changed_ghost">Changed-but-absent packages</string>
     <string name="t_installed_packages_list">Installed packages (list)</string>
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (version)</string>
     <string name="t_kernel_version_string">Kernel (version string)</string>
+    <string name="t_kptr_restrict">Kernel pointer exposure</string>
     <string name="t_kernel_version_claim">Kernel version claim (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Kernel version script</string>
     <string name="t_kernel_build_date">Kernel build date vs ROM</string>
     <string name="t_kernel_config">Kernel config (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Kernel modules and symbols</string>
@@ -266,6 +269,7 @@
     <string name="t_updated_system">Updated system apps (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS enabled</string>
+    <string name="t_selinux_injected_rules">Injected SELinux rules</string>
     <string name="t_selinux_context_self">SELinux context (self)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy version</string>
@@ -307,6 +311,9 @@
     <string name="t_vendor_patch_level">Vendor patch level</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta digest</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs runtime</string>
+    <string name="t_vbmeta_empty_digest">Empty-input vbmeta digest</string>
+    <string name="t_attest_ext_count">Attestation extension count</string>
+    <string name="t_oversized_challenge">Oversized attest challenge</string>
     <string name="t_prov_fingerprint">RKP fingerprint vs device</string>
     <string name="t_device_id">Attestation device identity vs Build</string>
     <string name="t_prov_manufacturer">RKP manufacturer vs device</string>
@@ -331,6 +338,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi network id</string>
     <string name="t_widevine_device_id">Widevine device ID</string>
     <string name="t_widevine_vendor_version">Widevine vendor/version</string>
+    <string name="t_widevine_sentinel">Widevine sentinel ID</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed manager apps</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -374,6 +382,7 @@
     <string name="t_tracerpid_iso">Debugger attached</string>
     <string name="t_fd_iso">Open handles</string>
     <string name="t_selinux_iso">Security context</string>
+    <string name="t_selinux_ksu_domain">KernelSU SELinux domain</string>
     <string name="t_su_iso">Superuser access</string>
     <string name="t_prop_dual_iso">System properties</string>
     <string name="t_smaps_iso">Writable executable memory</string>
@@ -434,6 +443,7 @@
     <string name="t_vpn_interfaces">Tunnel interfaces</string>
     <string name="t_location_providers">Location providers</string>
     <string name="t_mock_location">Fake location</string>
+    <string name="t_loc_contract_integrity">Location contract integrity</string>
     <string name="t_debugger_attached">Debugger attached</string>
     <string name="t_device_secure">Lock screen set</string>
     <string name="t_sensor_vendors">Sensor vendors</string>
@@ -452,6 +462,7 @@
     <string name="t_proc_cwd">Working directory</string>
     <string name="t_proc_root">Filesystem root</string>
     <string name="t_seccomp">Seccomp mode</string>
+    <string name="t_ptrace_self_attach">Active anti-debug</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Effective capabilities</string>
     <string name="t_cap_bounding">Bounding capabilities</string>
@@ -467,6 +478,9 @@
     <string name="t_su_libc_inline_hook">su resolution across layers</string>
     <string name="t_native_lib_origin">Native library origin (dladdr)</string>
     <string name="t_uid_coherence">UID/GID coherence</string>
+    <string name="t_dex_path_injection">Classpath injection</string>
+    <string name="t_uid_identity">UID identity drift</string>
+    <string name="t_adb_runtime">ADB runtime contradiction</string>
     <string name="t_uid_priority_fake">Process scheduling priority</string>
     <string name="t_uid_hidden_running">Running UIDs vs package list</string>
     <string name="t_settings_read_gate">Restricted setting read gate</string>
@@ -564,7 +578,19 @@
     <string name="t_map_files_leak">Mapped file origins</string>
     <string name="t_anon_elf_struct">ELF structure in anonymous memory</string>
     <string name="t_anon_minor">Hidden filesystem</string>
+    <string name="t_mediastore_ghost">Index vs filesystem</string>
+    <string name="t_pkg_enum_divergence">Enumerator vs package list</string>
+    <string name="t_pif_residue">Play Integrity Fix residue</string>
+    <string name="t_signal_handlers">Fault-signal handlers</string>
+    <string name="t_xposed_runtime">Xposed runtime presence</string>
+    <string name="t_smaps_dirty_code">Patched system code</string>
+    <string name="t_setup_date">Setup-date leak</string>
+    <string name="t_symlink_consistency">Symlink readlink consistency</string>
+    <string name="t_custom_rom_paths">Custom-ROM markers</string>
+    <string name="t_vdso_anomaly">vDSO mapping anomaly</string>
     <string name="t_sb_tee_signer">StrongBox attestation profile</string>
+    <string name="t_manufacturer_xref">Manufacturer cross-check</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA marker</string>
     <string name="t_strongbox_level">StrongBox-backed attestation level</string>
     <string name="t_sb_capability">StrongBox capability profile</string>
     <string name="t_sb_enforced">StrongBox key enforcement level</string>

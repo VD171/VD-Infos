@@ -201,7 +201,9 @@
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (phiên bản)</string>
     <string name="t_kernel_version_string">Kernel (chuỗi phiên bản)</string>
+    <string name="t_kptr_restrict">Lộ con trỏ kernel</string>
     <string name="t_kernel_version_claim">Tuyên bố phiên bản kernel (ro.kernel.version so với uname)</string>
+    <string name="t_kernel_script_scan">Chữ viết phiên bản kernel</string>
     <string name="t_kernel_build_date">Ngày build kernel so với ROM</string>
     <string name="t_kernel_config">Cấu hình kernel (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Module và ký hiệu kernel</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">Ứng dụng hệ thống đã cập nhật (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS đã bật</string>
+    <string name="t_selinux_injected_rules">Quy tắc SELinux bị tiêm</string>
     <string name="t_selinux_context_self">Ngữ cảnh SELinux (chính mình)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Phiên bản policy SELinux</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">Nhà cung cấp UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">Tính nhất quán UID/GID</string>
+    <string name="t_dex_path_injection">Tiêm classpath</string>
+    <string name="t_uid_identity">Lệch danh tính UID</string>
+    <string name="t_adb_runtime">Mâu thuẫn runtime ADB</string>
     <string name="t_uptime_s">Thời gian hoạt động (s)</string>
     <string name="t_user_serial_number">Số serial người dùng</string>
     <string name="t_oaid">OAID (id ẩn danh MSA)</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">ID mạng Wi-Fi</string>
     <string name="t_widevine_device_id">ID thiết bị Widevine</string>
     <string name="t_widevine_vendor_version">Nhà cung cấp/phiên bản Widevine</string>
+    <string name="t_widevine_sentinel">ID sentinel Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Ứng dụng quản lý Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">Trình gỡ lỗi đã đính kèm</string>
     <string name="t_fd_iso">Handle đang mở</string>
     <string name="t_selinux_iso">Ngữ cảnh bảo mật</string>
+    <string name="t_selinux_ksu_domain">Miền SELinux KernelSU</string>
     <string name="t_su_iso">Quyền truy cập siêu người dùng</string>
     <string name="t_prop_dual_iso">Thuộc tính hệ thống</string>
     <string name="t_smaps_iso">Bộ nhớ thực thi ghi được</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">Giao diện tunnel</string>
     <string name="t_location_providers">Nhà cung cấp vị trí</string>
     <string name="t_mock_location">Vị trí giả</string>
+    <string name="t_loc_contract_integrity">Tính toàn vẹn hợp đồng vị trí</string>
     <string name="t_debugger_attached">Trình gỡ lỗi đã gắn</string>
     <string name="t_device_secure">Đã đặt khóa màn hình</string>
     <string name="t_sensor_vendors">Nhà cung cấp cảm biến</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">Thư mục làm việc</string>
     <string name="t_proc_root">Gốc hệ thống tệp</string>
     <string name="t_seccomp">Chế độ seccomp</string>
+    <string name="t_ptrace_self_attach">Chống gỡ lỗi chủ động</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Capability hiệu lực</string>
     <string name="t_cap_bounding">Capability bounding</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">Khác biệt: ứng dụng tự làm installer của chính nó</string>
     <string name="t_isrc_landscape">Toàn cảnh nguồn cài đặt (tất cả ứng dụng theo trình cài)</string>
     <string name="t_installed_packages_diff">Gói đã cài đặt: khác biệt (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Gói đã thay đổi nhưng vắng mặt</string>
     <string name="t_installed_applications_diff">Ứng dụng đã cài đặt: khác biệt (JVM x pm)</string>
     <string name="t_selinux_status">Trang status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Thăm dò chính sách SELinux (kiểu + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">Ảnh mã trong bộ nhớ ẩn danh</string>
     <string name="t_anon_exec_orphan">Bộ nhớ thực thi không nền</string>
     <string name="t_anon_minor">Hệ thống tập tin ẩn</string>
+    <string name="t_mediastore_ghost">Chỉ mục so với hệ thống tệp</string>
+    <string name="t_pkg_enum_divergence">Trình liệt kê so với danh sách gói</string>
+    <string name="t_pif_residue">Dấu vết Play Integrity Fix</string>
+    <string name="t_signal_handlers">Trình xử lý tín hiệu lỗi</string>
+    <string name="t_xposed_runtime">Sự hiện diện Xposed runtime</string>
+    <string name="t_smaps_dirty_code">Mã hệ thống bị vá</string>
+    <string name="t_setup_date">Rò rỉ ngày thiết lập</string>
+    <string name="t_symlink_consistency">Tính nhất quán readlink symlink</string>
+    <string name="t_custom_rom_paths">Dấu hiệu ROM tùy chỉnh</string>
+    <string name="t_vdso_anomaly">Bất thường ánh xạ vDSO</string>
     <string name="t_sb_tee_signer">Hồ sơ chứng thực StrongBox</string>
+    <string name="t_manufacturer_xref">Đối chiếu nhà sản xuất</string>
+    <string name="t_sb_intermediate_subject">Dấu CA StrongBox</string>
     <string name="t_sb_capability">Hồ sơ capability StrongBox</string>
     <string name="t_sb_enforced">Mức thực thi khóa StrongBox</string>
     <string name="t_sb_version">Phiên bản chứng thực StrongBox</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint so với thiết bị</string>
     <string name="t_prov_manufacturer">Nhà sản xuất RKP so với thiết bị</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta so với runtime</string>
+    <string name="t_vbmeta_empty_digest">Digest vbmeta đầu vào rỗng</string>
+    <string name="t_attest_ext_count">Số lượng tiện ích mở rộng chứng thực</string>
+    <string name="t_oversized_challenge">Thử thách chứng thực quá cỡ</string>
     <string name="t_prov_verdict">Phán quyết verified boot từ RKP</string>
     <string name="t_settings_stock_baseline">Đường cơ sở cài đặt nhà phát triển/bảo mật</string>
     <string name="t_signature_source">Tính nhất quán nguồn chứng chỉ ký</string>

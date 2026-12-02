@@ -134,10 +134,12 @@ object IsoChecks {
         NativeBridge.mapsDeletedExec()?.let { "${it.delCount}/${it.outCount}" } ?: "na"
     }.getOrDefault("na")
 
+    fun selinuxOracle(): String = runCatching { NativeBridge.selinuxOracle() }.getOrNull() ?: "na"
+
     fun extras(suPaths: List<String>, propKeys: List<String>): String =
         "tracerpid=${tracerPid()}|fd=${fdScan()}|seenforce=${seLinuxEnforce()}|sectx=${seLinuxContext()}" +
             "|sectxbad=${seLinuxContextBad()}|su=${suScan(suPaths)}|smaprwx=${smapsRwx()}|propnj=${propDual(propKeys)}" +
-            "|mnt=${mountMarkers()}|anonelf=${anonElf()}|mapsexec=${mapsExec()}"
+            "|mnt=${mountMarkers()}|anonelf=${anonElf()}|mapsexec=${mapsExec()}|seoracle=${selinuxOracle()}"
 
     fun parse(blob: String?): Map<String, String> =
         blob?.split('|')?.mapNotNull {

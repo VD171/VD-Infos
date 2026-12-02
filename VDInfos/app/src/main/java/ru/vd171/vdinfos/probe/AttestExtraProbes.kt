@@ -185,6 +185,19 @@ object AttestExtraProbes {
             "jvm:    chal=${jvm?.challengeHex?.take(24) ?: "-"} sec=${jvm?.securityLevel ?: "-"} ${rotTuple(jvm) ?: "-"} signer=${s(jvm?.signerSerial)}"
     }
 
+    private fun isUsefulMfr(v: String?): Boolean = !v.isNullOrBlank() && !v.equals(Build.UNKNOWN, ignoreCase = true)
+    private fun normMfr(v: String): String = v.uppercase(java.util.Locale.US).filter { it.isLetterOrDigit() }
+    private fun mfrAgree(a: String, b: String): Boolean {
+        val x = normMfr(a); val y = normMfr(b)
+        return x.isNotEmpty() && y.isNotEmpty() && (x == y || x.contains(y) || y.contains(x))
+    }
+    private fun manufacturerForAttestation(): String? = runCatching {
+        val getField = Class::class.java.getDeclaredMethod("getDeclaredField", String::class.java)
+        val f = getField.invoke(Build::class.java, "MANUFACTURER_FOR_ATTESTATION") as java.lang.reflect.Field
+        f.isAccessible = true
+        (f.get(null) as? String)?.takeIf { it.isNotBlank() }
+    }.getOrNull()
+
     fun tasks(ctx: Context): List<ProbeTask> = buildList {
 
         add(probe("attest:sb_tee_signer", ctx.getString(R.string.t_sb_tee_signer), Category.INTEGRITY, listOf(
@@ -218,6 +231,39 @@ object AttestExtraProbes {
                         "tee=${tee?.signerSubject}/${serialFp(tee?.signerSerial) ?: none}"
                 },
             ),
+        )))
+
+        add(probe("attest:sb_intermediate_subject", ctx.getString(R.string.t_sb_intermediate_subject), Category.INTEGRITY, listOf(
+            jm("expected: a StrongBox attestation chain carries an intermediate whose subject contains StrongBox") {
+                if (Attestation.recordStrongBox?.sbIntermediateOrgMarker != null) "present"
+                else ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+            },
+            jm("intermediate subject marker in the StrongBox chain") {
+                when (Attestation.recordStrongBox?.sbIntermediateOrgMarker) {
+                    true -> "present"
+                    false -> "absent"
+                    null -> ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                }
+            },
+        )))
+
+        add(probe("attest:manufacturer_xref", ctx.getString(R.string.t_manufacturer_xref), Category.INTEGRITY, listOf(
+            jm("expected: every available manufacturer source agrees") { "coherent" },
+            jm("manufacturer across build / property / attestation-field / attested-cert / provisioning") {
+                val srcs = listOf(
+                    "build" to Build.MANUFACTURER,
+                    "property" to NativeBridge.sysprop("ro.product.manufacturer"),
+                    "attestation-field" to manufacturerForAttestation(),
+                    "attested-cert" to Attestation.record?.manufacturer,
+                    "provisioning" to Attestation.record?.provManufacturer,
+                ).mapNotNull { (k, v) -> if (isUsefulMfr(v)) k to v!! else null }
+                if (srcs.size < 2) return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                for (i in srcs.indices) for (j in i + 1 until srcs.size) {
+                    if (!mfrAgree(srcs[i].second, srcs[j].second))
+                        return@jm "mismatch: ${srcs[i].first}=${srcs[i].second} vs ${srcs[j].first}=${srcs[j].second}"
+                }
+                "coherent"
+            },
         )))
 
         add(probe("attest:strongbox_level", ctx.getString(R.string.t_strongbox_level), Category.INTEGRITY, listOf(

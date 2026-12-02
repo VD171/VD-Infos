@@ -204,7 +204,9 @@
     <string name="t_kernel_release">Jádro (release)</string>
     <string name="t_kernel_version">Jádro (verze)</string>
     <string name="t_kernel_version_string">Jádro (řetězec verze)</string>
+    <string name="t_kptr_restrict">Odhalení ukazatelů jádra</string>
     <string name="t_kernel_version_claim">Tvrzení o verzi jádra (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Písmo verze jádra</string>
     <string name="t_kernel_build_date">Datum sestavení jádra vs ROM</string>
     <string name="t_kernel_config">Konfigurace jádra (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Moduly a symboly jádra</string>
@@ -241,6 +243,7 @@
     <string name="t_updated_system">Aktualizované systémové aplikace (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS povoleno</string>
+    <string name="t_selinux_injected_rules">Vložená pravidla SELinux</string>
     <string name="t_selinux_context_self">Kontext SELinux (vlastní)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Verze politiky SELinux</string>
@@ -271,6 +274,9 @@
     <string name="t_ufs_vendor">Dodavatel UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">Soudržnost UID/GID</string>
+    <string name="t_dex_path_injection">Injekce classpath</string>
+    <string name="t_uid_identity">Posun identity UID</string>
+    <string name="t_adb_runtime">Rozpor běhu ADB</string>
     <string name="t_uptime_s">Doba běhu (s)</string>
     <string name="t_user_serial_number">Sériové číslo uživatele</string>
     <string name="t_oaid">OAID (anonymní id MSA)</string>
@@ -300,6 +306,7 @@
     <string name="t_wi_fi_network_id">ID sítě Wi-Fi</string>
     <string name="t_widevine_device_id">ID zařízení Widevine</string>
     <string name="t_widevine_vendor_version">Dodavatel/verze Widevine</string>
+    <string name="t_widevine_sentinel">Sentinel ID Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Aplikace správce Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -329,6 +336,7 @@
     <string name="t_tracerpid_iso">Připojený ladicí program</string>
     <string name="t_fd_iso">Otevřené popisovače</string>
     <string name="t_selinux_iso">Bezpečnostní kontext</string>
+    <string name="t_selinux_ksu_domain">SELinux doména KernelSU</string>
     <string name="t_su_iso">Přístup superuživatele</string>
     <string name="t_prop_dual_iso">Vlastnosti systému</string>
     <string name="t_smaps_iso">Zapisovatelná spustitelná paměť</string>
@@ -388,6 +396,7 @@
     <string name="t_vpn_interfaces">Rozhraní tunelu</string>
     <string name="t_location_providers">Poskytovatelé polohy</string>
     <string name="t_mock_location">Falešná poloha</string>
+    <string name="t_loc_contract_integrity">Integrita kontraktu polohy</string>
     <string name="t_debugger_attached">Debugger připojen</string>
     <string name="t_device_secure">Zámek obrazovky nastaven</string>
     <string name="t_sensor_vendors">Dodavatelé senzorů</string>
@@ -406,6 +415,7 @@
     <string name="t_proc_cwd">Pracovní adresář</string>
     <string name="t_proc_root">Kořen souborového systému</string>
     <string name="t_seccomp">Režim seccomp</string>
+    <string name="t_ptrace_self_attach">Aktivní anti-debug</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Efektivní capability</string>
     <string name="t_cap_bounding">Bounding capability</string>
@@ -439,6 +449,7 @@
     <string name="t_isrc_gap_self_declared_installer">Nesoulad: aplikace je vlastní installer</string>
     <string name="t_isrc_landscape">Přehled zdrojů instalace (všechny aplikace dle instalátoru)</string>
     <string name="t_installed_packages_diff">Nainstalované balíčky: odlišné (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Změněné, ale chybějící balíčky</string>
     <string name="t_installed_applications_diff">Nainstalované aplikace: odlišné (JVM x pm)</string>
     <string name="t_selinux_status">Stránka status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonda politiky SELinux (typy + AVC)</string>
@@ -476,7 +487,19 @@
     <string name="t_elf_in_anon">Obraz kódu v anonymní paměti</string>
     <string name="t_anon_exec_orphan">Nepodložená spustitelná paměť</string>
     <string name="t_anon_minor">Skrytý souborový systém</string>
+    <string name="t_mediastore_ghost">Index vs souborový systém</string>
+    <string name="t_pkg_enum_divergence">Enumerátor vs seznam balíčků</string>
+    <string name="t_pif_residue">Zbytky Play Integrity Fix</string>
+    <string name="t_signal_handlers">Obsluhy chybových signálů</string>
+    <string name="t_xposed_runtime">Přítomnost Xposed za běhu</string>
+    <string name="t_smaps_dirty_code">Záplatovaný systémový kód</string>
+    <string name="t_setup_date">Únik data nastavení</string>
+    <string name="t_symlink_consistency">Konzistence readlink symlinku</string>
+    <string name="t_custom_rom_paths">Značky custom ROM</string>
+    <string name="t_vdso_anomaly">Anomálie mapování vDSO</string>
     <string name="t_sb_tee_signer">Profil StrongBox atestace</string>
+    <string name="t_manufacturer_xref">Křížová kontrola výrobce</string>
+    <string name="t_sb_intermediate_subject">Značka CA StrongBox</string>
     <string name="t_sb_capability">Profil capability StrongBox</string>
     <string name="t_sb_enforced">Úroveň vynucení klíče StrongBox</string>
     <string name="t_sb_version">Verze atestace StrongBox</string>
@@ -517,6 +540,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint vs zařízení</string>
     <string name="t_prov_manufacturer">RKP výrobce vs zařízení</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs runtime</string>
+    <string name="t_vbmeta_empty_digest">Otisk vbmeta prázdného vstupu</string>
+    <string name="t_attest_ext_count">Počet rozšíření atestace</string>
+    <string name="t_oversized_challenge">Nadměrná výzva atestace</string>
     <string name="t_prov_verdict">RKP verdikt verified boot</string>
     <string name="t_settings_stock_baseline">Baseline nastavení vývojáře/zabezpečení</string>
     <string name="t_signature_source">Koherence zdroje podpisového certifikátu</string>

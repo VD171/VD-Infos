@@ -201,7 +201,9 @@
     <string name="t_kernel_release">커널 (release)</string>
     <string name="t_kernel_version">커널(버전)</string>
     <string name="t_kernel_version_string">커널 (버전 문자열)</string>
+    <string name="t_kptr_restrict">커널 포인터 노출</string>
     <string name="t_kernel_version_claim">커널 버전 주장 (ro.kernel.version 대 uname)</string>
+    <string name="t_kernel_script_scan">커널 버전 문자</string>
     <string name="t_kernel_build_date">커널 빌드 날짜 대 ROM</string>
     <string name="t_kernel_config">커널 설정 (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">커널 모듈과 심볼</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">업데이트된 시스템 앱 (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS 사용 설정됨</string>
+    <string name="t_selinux_injected_rules">주입된 SELinux 규칙</string>
     <string name="t_selinux_context_self">SELinux 컨텍스트(자신)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">SELinux policy 버전</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">UFS 공급업체</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">UID/GID 일관성</string>
+    <string name="t_dex_path_injection">클래스패스 주입</string>
+    <string name="t_uid_identity">UID 신원 불일치</string>
+    <string name="t_adb_runtime">ADB 런타임 모순</string>
     <string name="t_uptime_s">가동 시간(초)</string>
     <string name="t_user_serial_number">사용자 시리얼 번호</string>
     <string name="t_oaid">OAID(MSA 익명 id)</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">Wi-Fi 네트워크 ID</string>
     <string name="t_widevine_device_id">Widevine 기기 ID</string>
     <string name="t_widevine_vendor_version">Widevine 공급업체/버전</string>
+    <string name="t_widevine_sentinel">Widevine 센티넬 ID</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Xposed 관리자 앱</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">디버거 연결됨</string>
     <string name="t_fd_iso">열린 핸들</string>
     <string name="t_selinux_iso">보안 컨텍스트</string>
+    <string name="t_selinux_ksu_domain">KernelSU SELinux 도메인</string>
     <string name="t_su_iso">슈퍼유저 접근</string>
     <string name="t_prop_dual_iso">시스템 속성</string>
     <string name="t_smaps_iso">쓰기 가능 실행 메모리</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">터널 인터페이스</string>
     <string name="t_location_providers">위치 제공자</string>
     <string name="t_mock_location">모의 위치</string>
+    <string name="t_loc_contract_integrity">위치 계약 무결성</string>
     <string name="t_debugger_attached">디버거 연결됨</string>
     <string name="t_device_secure">화면 잠금 설정됨</string>
     <string name="t_sensor_vendors">센서 공급업체</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">작업 디렉터리</string>
     <string name="t_proc_root">파일 시스템 루트</string>
     <string name="t_seccomp">seccomp 모드</string>
+    <string name="t_ptrace_self_attach">능동 안티디버그</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">유효 capability</string>
     <string name="t_cap_bounding">Bounding capability</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">불일치: 앱이 자신의 installer</string>
     <string name="t_isrc_landscape">설치 소스 전경 (설치자별 전체 앱)</string>
     <string name="t_installed_packages_diff">설치된 패키지: 불일치 (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">변경되었으나 없는 패키지</string>
     <string name="t_installed_applications_diff">설치된 애플리케이션: 불일치 (JVM x pm)</string>
     <string name="t_selinux_status">SELinux status 페이지 (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux 정책 프로브 (타입 + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">익명 메모리의 코드 이미지</string>
     <string name="t_anon_exec_orphan">뒷받침 없는 실행 가능 메모리</string>
     <string name="t_anon_minor">숨겨진 파일 시스템</string>
+    <string name="t_mediastore_ghost">인덱스 대 파일 시스템</string>
+    <string name="t_pkg_enum_divergence">열거자 대 패키지 목록</string>
+    <string name="t_pif_residue">Play Integrity Fix 잔여물</string>
+    <string name="t_signal_handlers">오류 신호 처리기</string>
+    <string name="t_xposed_runtime">Xposed 런타임 존재</string>
+    <string name="t_smaps_dirty_code">패치된 시스템 코드</string>
+    <string name="t_setup_date">설정 날짜 유출</string>
+    <string name="t_symlink_consistency">심볼릭 링크 readlink 일관성</string>
+    <string name="t_custom_rom_paths">커스텀 ROM 마커</string>
+    <string name="t_vdso_anomaly">vDSO 매핑 이상</string>
     <string name="t_sb_tee_signer">StrongBox attestation 프로필</string>
+    <string name="t_manufacturer_xref">제조사 교차 확인</string>
+    <string name="t_sb_intermediate_subject">StrongBox CA 마커</string>
     <string name="t_sb_capability">StrongBox capability 프로파일</string>
     <string name="t_sb_enforced">StrongBox 키 적용 수준</string>
     <string name="t_sb_version">StrongBox 증명 버전</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint 대 기기</string>
     <string name="t_prov_manufacturer">RKP 제조사 대 기기</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 대 런타임</string>
+    <string name="t_vbmeta_empty_digest">빈 입력 vbmeta 다이제스트</string>
+    <string name="t_attest_ext_count">증명 확장 개수</string>
+    <string name="t_oversized_challenge">과대 증명 챌린지</string>
     <string name="t_prov_verdict">RKP verified boot 판정</string>
     <string name="t_settings_stock_baseline">개발자/보안 설정 기준선</string>
     <string name="t_signature_source">서명 인증서 출처 일관성</string>

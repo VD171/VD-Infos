@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · 한국어 · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
 
 ---
@@ -5,7 +29,7 @@
 # AI 에이전트를 위한 VD Infos
 
 VD Infos는 **사람뿐 아니라 기계가 읽도록 만들어졌습니다**. 기기 메서드 디버거는 구조화된 증거를
-많이 만들어 냅니다 - 모든 값을, 모든 메서드를 통해 읽어, 비교를 위해 늘어놓은 것입니다 - 그리고
+많이 만들어 냅니다, 모든 값을, 모든 메서드를 통해 읽어, 비교를 위해 늘어놓은 것입니다, 그리고
 그 증거는 스크린샷보다 데이터로서 에이전트에게 훨씬 더 유용합니다. 그래서 결과 전체가 하나의
 기계 판독 가능 문서로 제공되며, 앱은 처음부터 그것을 중심으로 설계되었습니다.
 
@@ -14,7 +38,7 @@ VD Infos는 **사람뿐 아니라 기계가 읽도록 만들어졌습니다**. �
 
 ## 왜 에이전트 친화적인가
 
-- **화면이 아니라 하나의 문서.** 스캔 전체 - 모든 프로브, 모든 렌즈, 모든 판정 - 가 하나의 JSON
+- **화면이 아니라 하나의 문서.** 스캔 전체, 모든 프로브, 모든 렌즈, 모든 판정, 가 하나의 JSON
   객체입니다. OCR도, 화면 스크래핑도, 접힌 카드를 눌러 넘길 필요도 없습니다.
 - **UI가 가진 것과 같은 데이터.** 이 파일은 요약이 아닙니다. 앱이 내부에 담고 있는 것 그 자체
   입니다. 화면은 접힌 항목의 첫 번째 읽은 값을 보여 주지만, 파일은 그 전부를 가지고 있습니다.
@@ -45,7 +69,7 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 1. 앱이 설치되어 있는지 확인합니다
    ([Releases](https://github.com/VD171/VD-Infos/releases) 의 **SDK_35** APK).
-2. 스캔을 트리거합니다 - 사람이 스캔을 누르거나, 자동화가 앱의 스캔 화면을 실행합니다 - 그리고
+2. 스캔을 트리거합니다, 사람이 스캔을 누르거나, 자동화가 앱의 스캔 화면을 실행합니다, 그리고
    끝날 때까지 기다립니다.
 3. 위의 명령으로 `files/last_snapshot.json` 을 읽습니다.
 4. 스키마로 [내보내기 형식](EXPORT-FORMAT.md) 을 사용해 그것을 파싱합니다. 프로브를 순회하며
@@ -72,9 +96,9 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 ## 관련 페이지
 
-- [내보내기 형식](EXPORT-FORMAT.md) - JSON 스키마, 필드별로.
-- [사용자 안내서](USER-GUIDE.md) - 설치, 스캔, 공유.
-- [아키텍처](ARCHITECTURE.md) - 앱이 어떻게 조립되어 있는가.
+- [내보내기 형식](EXPORT-FORMAT.md), JSON 스키마, 필드별로.
+- [사용자 안내서](USER-GUIDE.md), 설치, 스캔, 공유.
+- [아키텍처](ARCHITECTURE.md), 앱이 어떻게 조립되어 있는가.
 
 <!-- doc-footer -->
 

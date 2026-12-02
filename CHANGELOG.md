@@ -1,3 +1,27 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 # Changelog
 
 All notable changes to VD Infos. Dates are ISO (YYYY-MM-DD).
@@ -5,6 +29,10 @@ All notable changes to VD Infos. Dates are ISO (YYYY-MM-DD).
 The 2.x line is a ground-up rewrite; the last public 1.x release was
 [v1.11-beta6](https://github.com/VD171/VD-Infos/releases/tag/v1.11-beta6)
 (2024-12-02). Everything between it and 2.00 is the rewrite described below.
+
+## [2.25] - 2026-11-23
+
+- **New probe: `integrity:mediastore_ghost` (index vs filesystem).** The media index records every file by path in a userspace database, and hiding a folder at the filesystem layer does not scrub that database, so a concealed folder keeps leaking its name through the index while a raw-syscall `stat` reports it gone: listed yet non-existent, a divergence a plain look at the folder cannot show. The probe reads the full file index (it declares All Files Access and, without it, stays a non-voting restricted result), groups the indexed paths by folder, and flags every folder the index points into that the filesystem reports `ENOENT` for. A folder that merely denies access (`EACCES`) is not counted, so ordinary scoped-storage permission is not mistaken for a hidden folder. The detail is summarised per top-level root, and the probe is marked sensitive, so an exported report masks the paths while keeping the verdict.
 
 ## [2.24] - 2026-11-21
 
@@ -18,33 +46,33 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **Seven probe solution hints corrected.** `integrity:loop_orphan`, `integrity:debug_ramdisk`, `integrity:stock_path_hidden`, `integrity:rom_identity`, `dev:version_cluster`, `integrity:multiuser_oracle` and `attest:prov_manufacturer` each displayed a neighboring probe's fix text (for example the path-visibility probe read as lock-state advice); each now carries its own solution, translated across every locale.
 - **Coverage checkup (2026-11-19): the probe set grew substantially since 2.22, across attestation, in-process integrity and identity coherence.** The families added this cycle (each read user-side, no root), beyond the entries individually noted below:
-  - StrongBox and provisioning attestation: `attest:sb_capability`, `attest:sb_chain`, `attest:sb_enforced`, `attest:sb_latency`, `attest:sb_rkp`, `attest:sb_version`, `attest:device_id`, `attest:prov_manufacturer`, `attest:prov_verdict`, `attest:prov_fingerprint`, `attest:prov_vbmeta_reuse` - hardware-keystore capability, attestation chain and provisioning-identity surfaces.
-  - Claimed-Pixel coherence: `integrity:pixel_perception`, `integrity:pixel_corpus_match`, `integrity:pixel_build` - a device presenting as a Pixel is cross-checked against a corpus of real Google builds.
-  - Isolated-process cross-check: `integrity:su_isolated`, `integrity:selinux_isolated`, `integrity:smaps_isolated`, `integrity:prop_dual_isolated`, `integrity:maps_isolated`, `integrity:mountinfo_isolated`, `integrity:tracerpid_isolated`, `integrity:fd_isolated` - the same reading taken in an isolated child and compared with the main process.
-  - Executable-memory and loader integrity: `integrity:named_anon_exec`, `integrity:zygisk_loader_footprint`, `integrity:anon_exec_orphan`, `integrity:anon_elf_struct`, `integrity:gap_mapped`, `integrity:map_files_leak`, `integrity:linker_maps_gap`, `integrity:inline_hooks`, `integrity:libc_identity` - the integrity of the process's own code mappings and linker view.
-  - Signing-key coherence: `integrity:signing_keys`, `integrity:signature_source_coherence`, `integrity:signature_sweep`, `integrity:platform_signer`, `integrity:otacerts_signing_key` - app and platform signing identity across sources.
-  - Cross-surface coherence: `integrity:boot_triad_coherence`, `dev:version_cluster`, `dev:fingerprint_rebuild`, `integrity:lock_state_coherence`, `integrity:perm_path_coherence`, `integrity:zygote_gid_coherence`, `integrity:atexit_drift`, `tel:baseband_coherence` - boot state, version and fingerprint, lock state and related identity signals read through more than one route and compared.
+  - StrongBox and provisioning attestation: `attest:sb_capability`, `attest:sb_chain`, `attest:sb_enforced`, `attest:sb_latency`, `attest:sb_rkp`, `attest:sb_version`, `attest:device_id`, `attest:prov_manufacturer`, `attest:prov_verdict`, `attest:prov_fingerprint`, `attest:prov_vbmeta_reuse`, hardware-keystore capability, attestation chain and provisioning-identity surfaces.
+  - Claimed-Pixel coherence: `integrity:pixel_perception`, `integrity:pixel_corpus_match`, `integrity:pixel_build`, a device presenting as a Pixel is cross-checked against a corpus of real Google builds.
+  - Isolated-process cross-check: `integrity:su_isolated`, `integrity:selinux_isolated`, `integrity:smaps_isolated`, `integrity:prop_dual_isolated`, `integrity:maps_isolated`, `integrity:mountinfo_isolated`, `integrity:tracerpid_isolated`, `integrity:fd_isolated`, the same reading taken in an isolated child and compared with the main process.
+  - Executable-memory and loader integrity: `integrity:named_anon_exec`, `integrity:zygisk_loader_footprint`, `integrity:anon_exec_orphan`, `integrity:anon_elf_struct`, `integrity:gap_mapped`, `integrity:map_files_leak`, `integrity:linker_maps_gap`, `integrity:inline_hooks`, `integrity:libc_identity`, the integrity of the process's own code mappings and linker view.
+  - Signing-key coherence: `integrity:signing_keys`, `integrity:signature_source_coherence`, `integrity:signature_sweep`, `integrity:platform_signer`, `integrity:otacerts_signing_key`, app and platform signing identity across sources.
+  - Cross-surface coherence: `integrity:boot_triad_coherence`, `dev:version_cluster`, `dev:fingerprint_rebuild`, `integrity:lock_state_coherence`, `integrity:perm_path_coherence`, `integrity:zygote_gid_coherence`, `integrity:atexit_drift`, `tel:baseband_coherence`, boot state, version and fingerprint, lock state and related identity signals read through more than one route and compared.
   - ROM-identity depth: `integrity:stock_path_hidden`, `integrity:debug_ramdisk`, `integrity:loop_orphan`, `integrity:rom_identity`.
   - System surfaces: `integrity:procnet_frida`, `integrity:procnet_tun`, `integrity:setuid_root`, `integrity:adb_usb_exposure`, `integrity:feature_spoof`, `integrity:statfs_consistency`, `integrity:hidden_app_usage_leak`, `integrity:launch_sender_pkg_leak`, `integrity:phantom_monitor_prop`, `integrity:phantom_monitor_setting`, `integrity:verifier_adb_installs`, `build.field:build_vs_prop`, `settings:stock_baseline`.
-- **The exported report redacts sensitive probes.** A probe flagged `sensitive` (IMEI, serial, Widevine DRM id, Wi-Fi/Bluetooth MAC, IMSI, line number, advertising id, accounts, call log, per-OEM UUIDs) carries the user's own identifiers, and reports are shared on public threads. The share/export path (`Exporter.toJson`/`toText`) now masks the value, detail and reveal of those probes while keeping the probe, its verdict and the structure, so a divergence stays visible without leaking the identifier. The on-device snapshot keeps the real values; only the export is masked - `sensitive` already meant "mask in the UI", now it also masks in the export.
-- **`prop:variants:*` votes red only on the device codename.** Only a split of `ro.product.*.device` (generics dropped) turns the card red - the stable identity anchor that proves a mixed/Frankenstein ROM; every other field (name, model, brand, fingerprint, incremental, build id...) legitimately varies per partition on a stock device and is shown as info, never a divergence. Resolves the false split on Transsion/TECNO stock treble (issue #8), together with the `prop:generic_identity` generics below. Needs no per-firmware alias database for the anchor itself: a stock device has a coherent codename.
+- **The exported report redacts sensitive probes.** A probe flagged `sensitive` (IMEI, serial, Widevine DRM id, Wi-Fi/Bluetooth MAC, IMSI, line number, advertising id, accounts, call log, per-OEM UUIDs) carries the user's own identifiers, and reports are shared on public threads. The share/export path (`Exporter.toJson`/`toText`) now masks the value, detail and reveal of those probes while keeping the probe, its verdict and the structure, so a divergence stays visible without leaking the identifier. The on-device snapshot keeps the real values; only the export is masked, `sensitive` already meant "mask in the UI", now it also masks in the export.
+- **`prop:variants:*` votes red only on the device codename.** Only a split of `ro.product.*.device` (generics dropped) turns the card red, the stable identity anchor that proves a mixed/Frankenstein ROM; every other field (name, model, brand, fingerprint, incremental, build id...) legitimately varies per partition on a stock device and is shown as info, never a divergence. Resolves the false split on Transsion/TECNO stock treble (issue #8), together with the `prop:generic_identity` generics below. Needs no per-firmware alias database for the anchor itself: a stock device has a coherent codename.
 - **The heap cross-reference probes read memory fault-safe.** `integrity:heap_hook_xref` and `integrity:hidden_region_xref` walked heap words parsed from a `/proc/self/maps` snapshot with a raw dereference, which `SIGSEGV`s if a region is unmapped by the allocator/GC between the snapshot and the dense scan. Each page is now copied through a kernel-validated pipe write (returns `EFAULT` instead of raising a signal when the page is gone), the same primitive the hidden-region scan already used to test pointer readability.
 - **The UID liveness scan isolates the ioprio syscalls in a forked child.** `integrity:uid_hidden_running` called `ioprio_get`/`ioprio_set` in-process; outside the stock app seccomp allowlist these raise `SIGSYS` and kill the app. The ioprio lenses now run in a forked child with a `SIGSYS` handler (matching `integrity:uid_priority_fake`, already isolated), degrading to not-applicable on a device that refuses them; `getpriority`/`setpriority` (allowlisted) stay in-process.
 - **The UID priority scan is allocation-free after fork.** `integrity:uid_priority_fake` built its result with heap allocation inside the forked child; in a multithreaded process a sibling thread holding the allocator lock at fork time could deadlock the child and hang the scan. The child now writes fixed-size binary records (stack only) and the parent formats them, the pattern the sibling liveness scan already used. Same verdict, no behavior change.
 - **New probe: `art.dexopt_self` (ART dexopt self-coherence).** Reads the app's own `base.odex` compiler-filter straight from the oat header and cross-checks `/proc/self/maps` for odex execution and the boot image, reporting the real dexopt state (AOT and running, verify-only, interpreted despite an odex, no boot image, no odex). A diagnostic health row, not a verdict: it surfaces when the app runs interpreted because its odex is stale against a refreshed ART boot image. Reads the compiler-filter itself rather than inferring AOT-vs-verify from the odex size, so a small verify-filter odex no longer misreads as AOT.
-- **New probe: `integrity:multiuser_oracle` (hidden user / private-space errno oracle).** `/data/user` is world-traversable (mode 0511) so an app can `stat /data/user/<N>` by id even though it cannot list the directory. A secondary user's dir carries a different MCS category, so the app gets EACCES (present-denied) for a user that exists and ENOENT for one that does not - an errno oracle for *users*, like the data-dir oracle is for packages. A `UserManager` in the personal user does not list a private space (Android 15+), so a `/data/user/<N>` present via errno but invisible to `UserManager.getUserProfiles()` is the inconsistency (idea from a community report). Probes the common ids (0, 1, 10-20, 100 (on request), 150 = Samsung Secure Folder, 999 = MIUI/HyperOS dual-apps), gates on a bogus-id liveness check, and carries a raw-syscall twin. Verified reachable on device (user 0 reads present via errno); clean baseline on a single-user device; a legitimate work profile known to `UserManager` is not flagged.
-- **New probe: `attest:synth_paradox`.** When the hardware attestation says the device is locked and verified-boot is green yet a root directory (`/data/adb`) is still visible on-device, the two cannot both be true on honest hardware - it is a fake-relock or a keybox that forges a clean root of trust while the system stays rooted. The root signal is read through a raw `statPresence` syscall so a libc hook cannot hide it from the paradox check.
-- **New probe: `pkg:pairip_wrapper`.** Scans installed packages for PairIP (`com.pairip.*`) licensing/anti-tamper wrapper components and flags any that were not installed from the Play Store - an off-store PairIP-wrapped app is a repackage/tamper tell. Enumerated per-package to stay under the binder transaction limit.
-- **`integrity:root_dirs_present` hardened on three axes.** (1) Only affirmative findings show now: `absent` (not found) and `blocked` (the syscall itself barred for the app, e.g. seccomp on `openat2`/`faccessat2`) are suppressed, leaving only `present`/`present(denied)`/`indeterminate`. (2) A `present(denied)` whose parent directory is opaque (no execute bit, e.g. `/cache` at mode 644) is suppressed - the EACCES comes from the parent, not from the path existing, so `/cache/.magisk` no longer reads as present when it is absent (verified on device). (3) Added raw-syscall lenses (`newfstatat`/`faccessat`/`statx` via direct `syscall()`) that a libc inline hook cannot spoof the way it spoofs the libc wrappers.
+- **New probe: `integrity:multiuser_oracle` (hidden user / private-space errno oracle).** `/data/user` is world-traversable (mode 0511) so an app can `stat /data/user/<N>` by id even though it cannot list the directory. A secondary user's dir carries a different MCS category, so the app gets EACCES (present-denied) for a user that exists and ENOENT for one that does not, an errno oracle for *users*, like the data-dir oracle is for packages. A `UserManager` in the personal user does not list a private space (Android 15+), so a `/data/user/<N>` present via errno but invisible to `UserManager.getUserProfiles()` is the inconsistency (idea from a community report). Probes the common ids (0, 1, 10-20, 100 (on request), 150 = Samsung Secure Folder, 999 = MIUI/HyperOS dual-apps), gates on a bogus-id liveness check, and carries a raw-syscall twin. Verified reachable on device (user 0 reads present via errno); clean baseline on a single-user device; a legitimate work profile known to `UserManager` is not flagged.
+- **New probe: `attest:synth_paradox`.** When the hardware attestation says the device is locked and verified-boot is green yet a root directory (`/data/adb`) is still visible on-device, the two cannot both be true on honest hardware, it is a fake-relock or a keybox that forges a clean root of trust while the system stays rooted. The root signal is read through a raw `statPresence` syscall so a libc hook cannot hide it from the paradox check.
+- **New probe: `pkg:pairip_wrapper`.** Scans installed packages for PairIP (`com.pairip.*`) licensing/anti-tamper wrapper components and flags any that were not installed from the Play Store, an off-store PairIP-wrapped app is a repackage/tamper tell. Enumerated per-package to stay under the binder transaction limit.
+- **`integrity:root_dirs_present` hardened on three axes.** (1) Only affirmative findings show now: `absent` (not found) and `blocked` (the syscall itself barred for the app, e.g. seccomp on `openat2`/`faccessat2`) are suppressed, leaving only `present`/`present(denied)`/`indeterminate`. (2) A `present(denied)` whose parent directory is opaque (no execute bit, e.g. `/cache` at mode 644) is suppressed, the EACCES comes from the parent, not from the path existing, so `/cache/.magisk` no longer reads as present when it is absent (verified on device). (3) Added raw-syscall lenses (`newfstatat`/`faccessat`/`statx` via direct `syscall()`) that a libc inline hook cannot spoof the way it spoofs the libc wrappers.
 - **`integrity:datadir_errno_oracle` gates its leak verdict on channel liveness.** If `/data/data` is opaque to the app (a nonexistent name reads denied instead of absent) the present-set is unreliable and every non-visible target would read as a false leak; the verdict now reports clean when the channel is dead, the same unobservable-means-no-claim rule as `root_dirs_present`.
 - **`integrity:keychain_blacklist` stats both blacklists and surfaces the setup/reset-date.** The `/data/misc/keychain` blacklists (`pubkey_blacklist.txt` and now `serial_blacklist.txt`) are world-traversable and their mtime is the factory-reset / first-setup date, readable by any app; a secondary surface reads the same date from unmodified empty `vendor_data_file` dirs. Surfaces an existing user-side fingerprint; does not change a verdict.
 - **Isolated app-zygote/system-zygote child gains the anon-injection scan.** The isolated child now ships `anonExecElf` (ELF header in a nameless mapping) and `mapsDeletedExec` to `IsoChecks.extras`, surfaced as a main-vs-isolated row in `integrity:elf_in_anon`; the child previously only had a coarse rx-anon count and was blind to the strongest selective-injection tell.
 - **`pathItem` su/root-path probes gain a raw-syscall lens.** `integrity:su` (and the magisk/kernelsu/apatch/xposed/emulator path families) add a raw `faccessat(2)` lens; a single libc `access()` hook otherwise spoofs the whole set to absent.
 - **`integrity:ime_verdict` gains synthetic-entry and subtype lenses.** Flags an `InputMethodInfo` whose `serviceInfo.applicationInfo.flags == 0` (an injected dummy a real app never has, installer-independent) and surfaces the current-subtype/enabled-subtype-count surface that an IME hook also spoofs.
 - **`attest:verified_boot_key` flags an all-zero key.** A zeroed `rootOfTrust.verifiedBootKey` is a keybox/spoof tell; shown as a reference row.
-- **`prop:generic_identity` allowlist covers Transsion TSSI.** Infinix/Tecno/itel ship a stock treble system image (`sys_tssi_64_armv82`, brand Infinix, release-keys) whose generic system-partition identity (`TSSI`, `FULL-64-ARMV82`) read as a cross-partition split; added `tssi`/`*/tssi/*`/`full-64-armv*`/`full-32-armv*`, same benign-generic class as qssi/missi/ossi. A genuine custom/GSI is still caught by the signing-keys split, untouched. The allowlist is now also future-proofed structurally - `*ssi` (any vendor single-system-image suffix, present and future), `*armv*` and `sys_*` (generic ARM build-target device names) - so a new OEM's stock treble image drops from the vote without a new per-OEM line, no band-aid per device; verified zero match against 167 real device identities (Pixel + multi-OEM corpus).
+- **`prop:generic_identity` allowlist covers Transsion TSSI.** Infinix/Tecno/itel ship a stock treble system image (`sys_tssi_64_armv82`, brand Infinix, release-keys) whose generic system-partition identity (`TSSI`, `FULL-64-ARMV82`) read as a cross-partition split; added `tssi`/`*/tssi/*`/`full-64-armv*`/`full-32-armv*`, same benign-generic class as qssi/missi/ossi. A genuine custom/GSI is still caught by the signing-keys split, untouched. The allowlist is now also future-proofed structurally, `*ssi` (any vendor single-system-image suffix, present and future), `*armv*` and `sys_*` (generic ARM build-target device names), so a new OEM's stock treble image drops from the vote without a new per-OEM line, no band-aid per device; verified zero match against 167 real device identities (Pixel + multi-OEM corpus).
 
-- **Refusal vocabulary no longer reads as a divergence.** On a genuine locked device the `sandbox:*` family and `id:serial` flagged red because the lenses reported the same refusal in different words: the Java file lens emitted `FileNotFoundException` (its message carried only the human phrase "Permission denied" / "No such file", not the errno token) while the native and shell lenses said `EACCES` / `ENOENT`, and `id:serial` voted `NOT_PERMITTED` (Build.SERIAL) against `DENIED` (getSerial()). The Java lens now maps the human phrases to the errno token, and the verdict collapses the permission-denied synonyms (`EACCES`/`DENIED`/`NOT_PERMITTED`/`EPERM`/`PERMISSION_DENIED`) to one class before comparing. `ENOENT` (absent) stays distinct from a refusal, and a real value read where another lens is denied still diverges - only the wording stopped voting.
+- **Refusal vocabulary no longer reads as a divergence.** On a genuine locked device the `sandbox:*` family and `id:serial` flagged red because the lenses reported the same refusal in different words: the Java file lens emitted `FileNotFoundException` (its message carried only the human phrase "Permission denied" / "No such file", not the errno token) while the native and shell lenses said `EACCES` / `ENOENT`, and `id:serial` voted `NOT_PERMITTED` (Build.SERIAL) against `DENIED` (getSerial()). The Java lens now maps the human phrases to the errno token, and the verdict collapses the permission-denied synonyms (`EACCES`/`DENIED`/`NOT_PERMITTED`/`EPERM`/`PERMISSION_DENIED`) to one class before comparing. `ENOENT` (absent) stays distinct from a refusal, and a real value read where another lens is denied still diverges, only the wording stopped voting.
 
 - **New probe: native keystore2 vs JVM attestation.** `attest:native_vs_jvm` requests a hardware attestation through two independent code paths (native and JVM) and compares the records; a divergence between the paths is the tell that one is being rewritten. Native lens loads on API 33+ only; not-applicable below.
 
@@ -53,9 +81,9 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **New probe: FLAG_SECURE self-verify.** `integrity:flagsecure_honored` sets `FLAG_SECURE` on the app's own window, reads it back, then clears it. A screenshot-unlock hook that strips the bit shows up as a flag read back absent (`STRIPPED`). The SurfaceFlinger compositor-side variant leaves the window flag set and is out of scope here.
 
 - **EC-vs-RSA attestation split into three probes.** The old single `attest:keybox_ec_vs_rsa` card is replaced by three, each with its own verdict:
-  - `attest:rot_ec_vs_rsa` - compares the root of trust read through an EC request vs an RSA request; a divergence means a keybox that does not cover both paths. Security level is not voted (the EC key is StrongBox-requested, the RSA one is not).
-  - `attest:leaf_sig_alg` - checks the RSA attestation leaf's certificate signature against what a genuine chain uses.
-  - `attest:batch_key_ec_vs_rsa` - compares the attestation signers and the attested device identity across the EC and RSA chains; an unexpected relationship between them is the tell. Serial and identity show as SHA-256 fingerprints, raw behind an eye and out of the exported JSON, like `attest:sb_tee_signer`.
+  - `attest:rot_ec_vs_rsa`, compares the root of trust read through an EC request vs an RSA request; a divergence means a keybox that does not cover both paths. Security level is not voted (the EC key is StrongBox-requested, the RSA one is not).
+  - `attest:leaf_sig_alg`, checks the RSA attestation leaf's certificate signature against what a genuine chain uses.
+  - `attest:batch_key_ec_vs_rsa`, compares the attestation signers and the attested device identity across the EC and RSA chains; an unexpected relationship between them is the tell. Serial and identity show as SHA-256 fingerprints, raw behind an eye and out of the exported JSON, like `attest:sb_tee_signer`.
 
 - **New probe: network-type spoof consistency.** `net:nettype_consistency` compares the transport the framework reports (`hasTransport`) against the active interface name (`LinkProperties.getInterfaceName`) and the wlan state from sysfs. "mobile" over a `wlan` interface is the spoof.
 
@@ -75,7 +103,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **New probe: UID priority masking.** `integrity:uid_priority_fake` cross-checks per-UID scheduling and priority answers from several syscalls, in a forked child. A malformed or inconsistent reply for a valid UID is the tell of a layer masking that UID.
 
-- **New probe: hidden running apps.** `integrity:uid_hidden_running` finds UIDs in the app range that answer as live but are invisible to the package manager - an app left running under a UID erased from the package list. Listed UIDs are matched back to known package names (`assets/data/*.txt`) where the hiding leaks a package-manager path, otherwise left as bare UIDs (no root fallback). Counterpart to `integrity:uid_priority_fake`.
+- **New probe: hidden running apps.** `integrity:uid_hidden_running` finds UIDs in the app range that answer as live but are invisible to the package manager, an app left running under a UID erased from the package list. Listed UIDs are matched back to known package names (`assets/data/*.txt`) where the hiding leaks a package-manager path, otherwise left as bare UIDs (no root fallback). Counterpart to `integrity:uid_priority_fake`.
 
 - **New probe: restricted setting read gate.** `integrity:settings_read_gate` reads a key that Android 12+ redacts from apps targeting SDK 31+. It runs only when both the device and the app target are 31+ (so the SDK-27 compat flavor is not-applicable, not divergent); there, a non-null value is the tell of a hiding layer answering before the platform's read check.
 
@@ -99,9 +127,9 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **New property keys in the catalog.** `ril.rfcal_date`, `ril.manufacturedate`, `ro.product.nickname` (under Device), `persist.sys.exif.model` (under Model).
 
-- **The boot-count cross-check is directional now.** `Phenotype_boot_count` (Play services) legitimately trails `boot_count` when GMS skips a boot-commit, so only the impossible direction - the snapshot ahead of `boot_count` (a reset) - fires. Zeroing `boot_count` to fake a fresh device is still caught; trailing no longer false-flags.
+- **The boot-count cross-check is directional now.** `Phenotype_boot_count` (Play services) legitimately trails `boot_count` when GMS skips a boot-commit, so only the impossible direction, the snapshot ahead of `boot_count` (a reset), fires. Zeroing `boot_count` to fake a fresh device is still caught; trailing no longer false-flags.
 
-- **Repeated per-partition properties are cross-checked by lineage.** `prop:variants:*` reads every partition variant a device exposes (partitions in `assets/data/partitions.txt`, fields and scope in `prop_families.txt`): identity fields (brand, manufacturer, device, tags, type) must match across all partitions, lineage fields (fingerprint, model, build id, dates, versions) within each lineage (system/vendor/product/bootimage) - so a GRF device with different system/vendor Android versions reads clean while a partial fingerprint change splits a lineage. Shows the full matrix. `prop:enum_vs_getprop` diffs the native property enumeration (`__system_property_foreach`) against `getprop` from another process. Partition discovery is dynamic.
+- **Repeated per-partition properties are cross-checked by lineage.** `prop:variants:*` reads every partition variant a device exposes (partitions in `assets/data/partitions.txt`, fields and scope in `prop_families.txt`): identity fields (brand, manufacturer, device, tags, type) must match across all partitions, lineage fields (fingerprint, model, build id, dates, versions) within each lineage (system/vendor/product/bootimage), so a GRF device with different system/vendor Android versions reads clean while a partial fingerprint change splits a lineage. Shows the full matrix. `prop:enum_vs_getprop` diffs the native property enumeration (`__system_property_foreach`) against `getprop` from another process. Partition discovery is dynamic.
 
 - **`integrity:buildprop_vs_runtime` reads the real per-partition paths.** It was checking `/system_ext/build.prop` and `/product/build.prop`, which many devices keep under `.../etc/`; paths now come from `partitions.txt` and cover every partition, `system_dlkm`/`vendor_dlkm` included.
 
@@ -111,7 +139,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **`/data/local/tmp` is listed, not just probed by name.** `integrity:local_tmp_list` does a `getdents64` and surfaces any entry an app can reach, module drops included. A locked device keeps it unlistable (EACCES, the clean answer); a visible entry means residue is app-reachable.
 
-- **Divergences are confirmed by a second read.** On `MISMATCH` the engine re-measures once and reports the settled read only if the divergence does not reproduce - it never downgrades one that survives, so a real detection is never hidden, only flicker (a racy provider/binder lens) is removed. Cached probes (attestation, GPU) are unaffected.
+- **Divergences are confirmed by a second read.** On `MISMATCH` the engine re-measures once and reports the settled read only if the divergence does not reproduce, it never downgrades one that survives, so a real detection is never hidden, only flicker (a racy provider/binder lens) is removed. Cached probes (attestation, GPU) are unaffected.
 
 - **Fixed: the `content://settings` `call(GET_<store>)` phantom that faked identifier divergences.** On some devices (ColorOS/OnePlus) `call("GET_global", key)` intermittently returned a phantom `"0"` for a key in another namespace, flickering `id:android_id`, `id:ads`, the `spoof:*` sweep and some `set:*` red then green. The call reader now drops a lone `"0"` when a real value exists in another store, keeping a genuine `"0"` (adb_enabled etc.) intact.
 
@@ -125,7 +153,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **Signing certificates now say whose they are.** A community-editable catalog `assets/data/known_certs.txt` (`SHA-256<tab>owner`) labels a known certificate wherever the app prints one (installer cross-check, initiator-signature gap, signing digests, this app's own signature). Ships with Google, Motorola, Xiaomi (`CN=MIUI`), Telegram, Indus Appstore and VD171 keys.
 
-- **The installer-certificate check names the installer.** Both lenses of `isrc:self_initiator_sig` print the initiating package next to the hash (`com.miui.packageinstaller: c9009d01… [Xiaomi, CN=MIUI]`), and a note lists the causes; the verdict is unchanged. Seen on Xiaomi.eu HyperOS 3: `getPackageInfo()` reports Xiaomi's cert for the installer while the install record holds another (`f87bd41b…`) - that ROM re-signs the system, so the two APIs genuinely disagree and the divergence stays.
+- **The installer-certificate check names the installer.** Both lenses of `isrc:self_initiator_sig` print the initiating package next to the hash (`com.miui.packageinstaller: c9009d01… [Xiaomi, CN=MIUI]`), and a note lists the causes; the verdict is unchanged. Seen on Xiaomi.eu HyperOS 3: `getPackageInfo()` reports Xiaomi's cert for the installer while the install record holds another (`f87bd41b…`), that ROM re-signs the system, so the two APIs genuinely disagree and the divergence stays.
 
 ## [2.20] - 2026-09-23
 
@@ -153,14 +181,14 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **The SIM/network operator fields no longer diverge on a dual-SIM phone.** `TelephonyManager`
   follows the active-data subscription while the `gsm.*` operator props without a slot suffix follow
   whatever slot the RIL last wrote, so on a dual-SIM phone with two carriers the JVM and the prop
-  read different SIMs (e.g. 51001 vs 51010) - a slot ambiguity, not a hook, unresolvable from an app.
+  read different SIMs (e.g. 51001 vs 51010), a slot ambiguity, not a hook, unresolvable from an app.
   The six operator/name/ISO fields (SIM and network) now show every value but leave the prop out of
   the verdict, so the value is still visible and the false divergence is gone.
 
 - **The initiator-certificate cross-check now covers every app, not only the known stores.** The
   all-apps `initiator cert recorded != installed` gap was gated to initiators in the built-in store
   list, so an app installed by a custom or unlisted installer that was later re-signed slipped past
-  it - the self probe had no such gate. It now checks any installed initiator that is not a bare
+  it, the self probe had no such gate. It now checks any installed initiator that is not a bare
   sideloader; a v3 key rotation still shares the lineage and does not trip.
 
 - **New: the loaded SELinux policy answers for itself.** `selinux:status` reads the kernel status
@@ -171,7 +199,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **New: root/Xposed managers checked through every PackageManager door.** `integrity:manager_doors`
   asks the same "is this manager here?" through the package list, `getPackageInfo`, `getApplicationInfo`,
   the launch intent, the component tables and `getPackagesHoldingPermissions`, and flags a manager that
-  answers on one door but hides on another - the seam a detector walks through by broadcasting straight
+  answers on one door but hides on another, the seam a detector walks through by broadcasting straight
   at a `Probe_<random>` receiver. Seven detector-target packages were added to the lists.
 
 - **Three settings-spoof keys added to the matrix, to mirror the house apply/verify set.**
@@ -192,28 +220,28 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   and injection, rebuilt in VD Infos' idiom in a new `FrontierProbes`. For the structural
   `/proc` reads the verdict is driven by LENS AGREEMENT on a normalised digest, never a raw threshold,
   so a filter that hides an entry from one lens diverges while an unusually-laid-out ROM does not
-  false-positive. (1) `net:sock_diag` - a confined app must be denied a `NETLINK_SOCK_DIAG` socket; a
+  false-positive. (1) `net:sock_diag`, a confined app must be denied a `NETLINK_SOCK_DIAG` socket; a
   reply means the netlink policy was loosened (new native entry point, and by design it answers on the
-  compat/`untrusted_app_27` build and refuses on modern). (2) `mount:peer_gap` - the mount peer-group
-  id set read three ways; a per-lens gap is a hidden mount. (3) `mount:fdinfo_mnt` - an open descriptor
+  compat/`untrusted_app_27` build and refuses on modern). (2) `mount:peer_gap`, the mount peer-group
+  id set read three ways; a per-lens gap is a hidden mount. (3) `mount:fdinfo_mnt`, an open descriptor
   whose mount id is absent from the mount table points at a hidden mount. (4) `proc:readproc_gid`
-  - a supplementary-group trace some app-hiders leave. (5) `proc:fd_graph` - a
-  descriptor census (informational). (6) `mem:anon_exec` - executable pages with no backing file, a
-  typical injection residue, counted and cross-checked. (7) `kernel:selfbuild` - non-stock kernel
-  build markers a stock kernel never carries. (8) `tee:soter` - the Tencent Soter service
-  program against its service property. (9) `proc:cgroup_format` - a cloned/dual-app container diverging
+  - a supplementary-group trace some app-hiders leave. (5) `proc:fd_graph`, a
+  descriptor census (informational). (6) `mem:anon_exec`, executable pages with no backing file, a
+  typical injection residue, counted and cross-checked. (7) `kernel:selfbuild`, non-stock kernel
+  build markers a stock kernel never carries. (8) `tee:soter`, the Tencent Soter service
+  program against its service property. (9) `proc:cgroup_format`, a cloned/dual-app container diverging
   from the canonical unified cgroup path. All strings localised across the 21 locales.
   Probe count 913 -> 922; the READMEs' count is updated in every locale.
 
 - **Detector-blacklist parity: 52 packages added, curated by philosophy.** The missing
-  stealth-relevant entries from a detector's package blacklist were routed into the matching lists -
+  stealth-relevant entries from a detector's package blacklist were routed into the matching lists,
   `root_tools_apps` (+17), `suspicious_apps` (+30), `hiding_apps` (+3), `xposed_manager_apps` (+2). The
   pure game-cheat / injection-cheat cluster (21 packages) was intentionally left out: it only adds noise
   to a privacy-phone scan and does not bear on the stealth audit.
 
 ## [2.19.1] - 2026-09-21
 
-- **The installer-cert probe no longer cries wolf over a key rotation.** `self_initiator_sig` and the all-apps `initiator cert recorded != installed` gap now compare the whole signing lineage (same identity if the cert sets share any certificate), so an installer that rotated its key (v3 rotation, e.g. Google Play) no longer diverges; only a disjoint set - a swapped or repackaged installer - does.
+- **The installer-cert probe no longer cries wolf over a key rotation.** `self_initiator_sig` and the all-apps `initiator cert recorded != installed` gap now compare the whole signing lineage (same identity if the cert sets share any certificate), so an installer that rotated its key (v3 rotation, e.g. Google Play) no longer diverges; only a disjoint set, a swapped or repackaged installer, does.
 
 ## [2.19] - 2026-09-21
 
@@ -232,7 +260,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **The security-patch probes point at the fix that applies to each.** The three attested-patch probes (OS, vendor, boot) now name the keybox tools that change attestation (TrickyStore `security_patch.txt`, OhMyKeymint `config.toml [trust]`); the two framework-vs-property probes say those will not help there, since the gap is a property override to align with resetprop.
 - **Two lenses that say the same thing in different words no longer look divergent.** When every comparable reading of a probe is a yes/no word (`true`/`1`/`yes`/`on`/`enabled` vs `false`/`0`/`no`/`off`/`disabled`), the verdict is decided on polarity, not exact text. Non-boolean values (a model name, a patch level, a SIM operator) are compared exactly as before.
 
-- **A finished scan with nothing to report says so.** On a COMPLETED scan with no divergence the headline turns green with a trophy and a check. It reports agreement between lenses, not a clean device - a hook that rewrites every route coherently reads this way too.
+- **A finished scan with nothing to report says so.** On a COMPLETED scan with no divergence the headline turns green with a trophy and a check. It reports agreement between lenses, not a clean device, a hook that rewrites every route coherently reads this way too.
 
 - **The "how to fix" stopped offering a fix that does not fix.** Five probes (loaded kernel modules, an inline libc hook, `/data/local/tmp` drops, root backup tools by path, this app's debuggable flag) carried the hide-a-package note, which does not apply to them; the note stays only on the eight probes that list installed apps.
 - **A lens that cannot see no longer answers "no".** On a modern target an app cannot enumerate network interfaces or list `/sys/class/net`, so the tun/ppp/tap readings answered `false` out of blindness and outvoted the connectivity API's correct active-VPN. They report the new `RESTRICTED` token (shown, never votes); where the platform allows the look (compat target, older releases) they answer as before.
@@ -265,11 +293,11 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 ## [2.16.2] - 2026-09-14
 
-- **A shell blocked by the sandbox no longer fakes a divergence.** On a modern target the `untrusted_app` domain refuses a spawned shell `pm`/`settings`/`dumpsys` (EACCES) while the JVM/JNI API reads the fact; that shell EACCES was voting against the value another lens read. A shell EACCES/DENIED no longer votes when a non-shell lens read the value (it still votes when every lens refuses, and on the compat target). `absent`/`(none)` - the command ran and found nothing - still votes, so the advertising-id injection and spoofed-value tells are untouched.
+- **A shell blocked by the sandbox no longer fakes a divergence.** On a modern target the `untrusted_app` domain refuses a spawned shell `pm`/`settings`/`dumpsys` (EACCES) while the JVM/JNI API reads the fact; that shell EACCES was voting against the value another lens read. A shell EACCES/DENIED no longer votes when a non-shell lens read the value (it still votes when every lens refuses, and on the compat target). `absent`/`(none)`, the command ran and found nothing, still votes, so the advertising-id injection and spoofed-value tells are untouched.
 
 ## [2.16.1] - 2026-09-14
 
-- **Per-key spoof-consistency compares the value, not which store holds it.** A "moved" setting (`adb_enabled` etc. live in Global) makes read paths report the key in different sets of stores (`global=0,system=0` vs `global=0,secure=0,system=0`) - same value, different membership. The `spoof:<key>` probes compared the whole `store=value` token; they now compare the distinct value(s) only, so a consistent value across stores is consistent while a real injection (value on one path, absent on another) still diverges. Same logic `spoof:sweep` already used.
+- **Per-key spoof-consistency compares the value, not which store holds it.** A "moved" setting (`adb_enabled` etc. live in Global) makes read paths report the key in different sets of stores (`global=0,system=0` vs `global=0,secure=0,system=0`), same value, different membership. The `spoof:<key>` probes compared the whole `store=value` token; they now compare the distinct value(s) only, so a consistent value across stores is consistent while a real injection (value on one path, absent on another) still diverges. Same logic `spoof:sweep` already used.
 
 ## [2.16] - 2026-09-13
 
@@ -279,17 +307,17 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **INT settings are also read through `getInt`, not only `getString`.** A spoofer can hook `getInt` without `getString` (XPL-EX-style modules hook them separately); INT-typed keys are now read through `getInt` across the three stores next to the `getString` sweep. Types come from the central matrix.
 - **The validators now cover what a root layer typically spoofs.** 38 system properties gained a cross-method validator; the advertising-id family (`ad_aaid` and siblings) is read through all five property/settings routes; six more HMA-spoofed settings keys joined the matrix.
 
-- **Spoof consistency went UNIVERSAL: every setting, not just our matrix.** `spoof:sweep` enumerates each store (`global`/`secure`/`system`) and, for every key the provider exposes, compares the cached API value (`Settings.*.getString`, what hooks target) against the raw provider `query` - any key whose two doors disagree is a spoof covering one and not the other. Plus the injection case: a key served by the API but absent from the provider in all three stores (the `ad_aaid` pattern), cross-store so a "moved" setting (e.g. `adb_enabled`) is not mistaken for one. ~26 s, cheaper than the old per-key matrix; the curated per-key probes stay as the full-8-path detail for high-value keys.
+- **Spoof consistency went UNIVERSAL: every setting, not just our matrix.** `spoof:sweep` enumerates each store (`global`/`secure`/`system`) and, for every key the provider exposes, compares the cached API value (`Settings.*.getString`, what hooks target) against the raw provider `query`, any key whose two doors disagree is a spoof covering one and not the other. Plus the injection case: a key served by the API but absent from the provider in all three stores (the `ad_aaid` pattern), cross-store so a "moved" setting (e.g. `adb_enabled`) is not mistaken for one. ~26 s, cheaper than the old per-key matrix; the curated per-key probes stay as the full-8-path detail for high-value keys.
 
 - **The device's own firmware props are the ruler: bootimage partition added.** The `init_boot`/`boot` ramdisk carries its own build identity (`ro.bootimage.build.id`, `ro.product.bootimage.model/name`), so a fingerprint/model spoof that does not cover every partition's build identity diverges from the ones it did rewrite. 18 firmware props were added, each read by getprop / native read_callback / native property_get / shell (`ro.bootimage.build.*`, `ro.product.bootimage.*`, `ro.mot.build.guid`, `ro.hardware.soc.manufacturer`, `ro.build.ab_update`, `ro.treble.enabled`, `ro.boot.dynamic_partitions`); SELinux-restricted ones come back null with all lenses agreeing (no false positive). The bootimage product variant joins the `dev:model/brand/...` family view as non-voting context.
 
-- **The advertising / anonymous-device IDs of Chinese OEMs are read now too.** The MSA-alliance identifiers (OAID, VAID, AAID, UDID) on Xiaomi/MIUI and similar are read two ways each - `com.android.id.impl.IdProviderImpl` by reflection and the `com.miui.idprovider` provider - and crossed, so a spoof covering one path stands out. Null without the MSA provider (e.g. Motorola). `UserManager.getUserCreationTime` is read too.
+- **The advertising / anonymous-device IDs of Chinese OEMs are read now too.** The MSA-alliance identifiers (OAID, VAID, AAID, UDID) on Xiaomi/MIUI and similar are read two ways each, `com.android.id.impl.IdProviderImpl` by reflection and the `com.miui.idprovider` provider, and crossed, so a spoof covering one path stands out. Null without the MSA provider (e.g. Motorola). `UserManager.getUserCreationTime` is read too.
 
 - **Structural property-area tamper, not just the value.** `integrity:prop_area_holes` inspects the structural layout of the bionic property store, not only the property values, and reports `AVAILABLE`, `CONTEXTS`, `HOLES`. A runtime property override can leave a structural footprint that value-level getters do not expose.
 
-- **The process's supplementary groups are surfaced (AID_READPROC).** The running process's group set is read three ways (`/proc/self/status` file / native / shell) and crossed; the presence of the read-proc supplementary group means the app can read other processes' `/proc` - a privilege an ordinary app never holds.
+- **The process's supplementary groups are surfaced (AID_READPROC).** The running process's group set is read three ways (`/proc/self/status` file / native / shell) and crossed; the presence of the read-proc supplementary group means the app can read other processes' `/proc`, a privilege an ordinary app never holds.
 
-- **Two builds now, one variable: the target SDK.** A `compat` flavor (applicationId suffix `.compat`) targets SDK 27 (`untrusted_app_27` domain), the default `modern` targets 35 (strict `untrusted_app`); comparing their snapshots isolates what the platform gates on target SDK. `self:targetSdk` and `selinux:attr_current` print the target and domain, and the launcher icon badges the number. On a Motorola Android 16, target 27 restored package visibility (509 vs 482 packages) but not `ip`/netlink or `/sys/class/net` - so there the netlink lockdown is the ROM's SELinux policy, not the target SDK.
+- **Two builds now, one variable: the target SDK.** A `compat` flavor (applicationId suffix `.compat`) targets SDK 27 (`untrusted_app_27` domain), the default `modern` targets 35 (strict `untrusted_app`); comparing their snapshots isolates what the platform gates on target SDK. `self:targetSdk` and `selinux:attr_current` print the target and domain, and the launcher icon badges the number. On a Motorola Android 16, target 27 restored package visibility (509 vs 482 packages) but not `ip`/netlink or `/sys/class/net`, so there the netlink lockdown is the ROM's SELinux policy, not the target SDK.
 - **The target SDK is shown in the header and About dialog**, read at runtime, so the build states its sandbox.
 - **The catalogue of root, hiding and detection apps was widened.** The root-manager set gained current Magisk and KernelSU forks; three sets were added (apps requiring root; root/emulator/Play Integrity detectors; remote-access/ssh/root file managers) plus root-adjacent tools. Each is checked in-process (`getPackageInfo`) against `pm list packages`, matched by exact name.
 - **A false divergence on long properties is gone.** The 92-byte `__system_property_get` reports `TOO_LONG_FOR_92B_API` for a value past its buffer (a long fingerprint); that now counts as an instrument limit, shown but not voting.
@@ -301,12 +329,12 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 ## [2.15]
 
 - **A dead string, for the third time, so the build enforces it now.** Removing a
-  probe kept leaving its title behind - a text declared in both languages that
+  probe kept leaving its title behind, a text declared in both languages that
   nothing ever shows, which is work handed to whoever translates the app next. The
   written rule ("audit the strings in the same pass") failed three times because it
   is a rule someone has to remember; lint fails on an unused resource now.
   The guard is enforced by lint, and was validated by planting an unused string
-  and confirming the build fails on it - a guard that does not fire grants
+  and confirming the build fails on it, a guard that does not fire grants
   confidence without protection.
   On its first run it caught a real defect: the manifest declared
   `android:roundIcon="@mipmap/ic_launcher"`, pointing the ROUND icon at the square
@@ -318,7 +346,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   unique reading (the provider driven from a command line) moved in and the twin
   went. And a broken instrument was still voting: on `ime:all` the popen twin
   answered `EXIT:255` and took part in the verdict while its JVM sibling had
-  silently dropped the same failure - the failure semantics had been aligned for
+  silently dropped the same failure, the failure semantics had been aligned for
   errors the SHELL reports and not for the ones the native side reports itself.
   Everything else was already at zero: no property or settings key read through a
   partial set of doors, no duplicated reading, no `read_callback` without its
@@ -326,11 +354,11 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   timeout that votes on nothing. 777 probes, 3522 readings, and the only divergences
   left on either device are the genuine ones.
 - **Everything `/proc/self` exposes that nothing was reading.** 22 probes, each
-  through every door that reaches it - the Java file API, `readlink`/`open` from
+  through every door that reaches it, the Java file API, `readlink`/`open` from
   JNI, `android.system.Os` (the Java door to the same syscall) and the shell.
   The namespaces are the sharpest: a process confined to its own MOUNT namespace
   sees a filesystem nobody else sees, which is precisely how Magisk and KernelSU
-  hide their mounts from an app - and BOTH test devices show it, the app's `mnt`
+  hide their mounts from an app, and BOTH test devices show it, the app's `mnt`
   sitting outside the range the other namespaces use. Plus the real executable, the
   filesystem root (a root that is not `/` means chroot), the kernel's own account of
   this process's privileges (seccomp mode, NoNewPrivs, effective and bounding
@@ -339,27 +367,27 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   three different layers. `readlink` had been implemented in the JNI layer and wired
   to nothing; it now has four consumers.
   Three defects, all caught by measuring: the shell readings were
-  reading THE WRONG PROCESS (`/proc/self` in a shell is the shell - `proc:exe`
+  reading THE WRONG PROCESS (`/proc/self` in a shell is the shell, `proc:exe`
   answered `/system/bin/toybox`, the readlink binary describing itself, and the
   thread count came from `awk`); `File.canonicalPath` resolves the PATH and never
   the link target, so it answered `/proc/27822/ns/mnt` where the others answered
   `mnt:[4026535778]`; and the architecture came in two vocabularies (`arm64-v8a`
   from the ABI, `aarch64` from the kernel). With the pid named, hidepid refuses
-  those shell readings - which is the honest answer, and they are kept visible as
+  those shell readings, which is the honest answer, and they are kept visible as
   context because a device where the shell CAN read another process is the anomaly.
 - **Readings that used one libc door and not the other.** bionic has two entry
-  points into the property store and the app is meant to use both - the 92-byte one
+  points into the property store and the app is meant to use both, the 92-byte one
   is what shipped a placeholder as a value in 2.13. Ten probes had only the callback
   side, and a further gap surfaced: the audit script matched
   `sysprop("literal-key")` and was blind to every call that passes the key as a
   VARIABLE, which is how the 24 Build fields, the radio properties and a whole
   helper read theirs. All paired now, and the check no longer depends on the key
-  being spelled out - it counts the calls to each function, and the snapshot is
+  being spelled out, it counts the calls to each function, and the snapshot is
   checked directly for probes carrying one door without the other. Zero, on both
   devices, 3435 readings.
 - **The reading rows were breaking the list apart.** A long source took the whole
   row and squeezed the trailing context chip to its minimum width, which rendered
-  the word ONE LETTER PER LINE - a tall column of characters that pushed everything
+  the word ONE LETTER PER LINE, a tall column of characters that pushed everything
   around it. The source takes the flexible space now and wraps; the chip keeps its
   size. The labels that grew today were trimmed too (the longest went from 91
   characters to 77), and the popen reading stopped repeating the key its siblings
@@ -370,7 +398,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   without a namespace is an `Invalid namespace` error), so it now says
   `settings get {global,secure,system} <key>`, which is what runs. Then the refusals
   themselves: `settings` and `content` print sentences that read like content, and
-  `content` prints a whole Java stack trace WITH THE PID IN IT - two runs, two pids,
+  `content` prints a whole Java stack trace WITH THE PID IN IT, two runs, two pids,
   two texts, and the routes "diverged" over a refusal both had received. Both are
   refusal tokens now. And `popen` was losing stderr: appending `2>&1` binds the
   redirect to the LAST process of a pipeline, so everything before it escaped
@@ -379,9 +407,9 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   failures, which do not vote.
 - **The settings keys had the same one-sided gap as the properties, in a worse
   place.** Six keys were read through one or two doors while the `set:` items got
-  the full treatment - the three stores, the provider query and the shell. Worst of
+  the full treatment, the three stores, the provider query and the shell. Worst of
   them: `android_id`, the identifier a privacy app is opened for, was split across
-  two probes and NEITHER was complete - one had the three stores without the
+  two probes and NEITHER was complete, one had the three stores without the
   provider, the other the provider without the stores. And the incomplete keys were
   `advertising_id`, `limit_ad_tracking`, `mock_location`, `http_proxy` and
   `enabled_input_methods`: precisely the ones somebody rewrites. Asking for a
@@ -389,11 +417,11 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **Duplicated readings, and a hole I opened inside the fix for holes.** Converting
   the semantic probes to the shared property block replaced the Java line and left
   the native one standing next to it, so seven probes read the same key twice
-  through the same lens - the four attestation items, `id:imei`, and `cpu:abi` and
+  through the same lens, the four attestation items, `id:imei`, and `cpu:abi` and
   `net:hostname` with `getprop` in duplicate. Worse: when the block was given a
   normaliser it DROPPED the shell routes instead of applying the normaliser to
-  them, which left the four attestation probes - the ones that compare the TEE
-  against the property - with no `getprop` at all. The property was checked against
+  them, which left the four attestation probes, the ones that compare the TEE
+  against the property, with no `getprop` at all. The property was checked against
   the TEE through the Java and native doors only: the exact "rigorous here, casual
   there" hole this block exists to close, reintroduced inside the block itself. The
   command runs the same now and its output goes through the normaliser in Kotlin,
@@ -402,7 +430,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 - **The app was rigorous where the data is anonymous and casual where it is
   sensitive.** Cross-checking every probe against every other by what each reading
   actually touches found 13 properties read exhaustively in one place and through a
-  single door in another - and the single door was always the Java one, the layer a
+  single door in another, and the single door was always the Java one, the layer a
   hook rewrites. `prop:ro.serialno` was read five ways while `id:serial`, the probe
   a person opens to find out whether they are exposed, reached for
   `ril.serialnumber` with a lone `SystemProperties.get`. Same for `id:imei`
@@ -410,11 +438,11 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   `sys:selinux` and `hw:low_ram`. A well-made spoofer would have had the app lying
   on the identity screen and telling the truth on the properties screen.
   Rather than patch the 13, asking for a property now returns all of its doors at
-  once - the same lesson as pairing the shell routes in the constructor. The four
+  once, the same lesson as pairing the shell routes in the constructor. The four
   attestation probes fold the property into the TEE's vocabulary before comparing
   ("green" to "verified", a date to YYYYMM), and that normalisation used to reach
   only the Java reading; the block applies it to every route, or the other three
-  would "diverge" over notation - the classic false positive of comparing the
+  would "diverge" over notation, the classic false positive of comparing the
   same fact written two different ways.
   The file dimension was checked too and had one gap: `/proc/meminfo` was read three
   ways in one probe and two in another. `id:serial` now carries 17 readings,
@@ -434,10 +462,10 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   camera enumerations, `AccountManager`, `CallLog`, `MediaDrm` and the dynamic
   telephony states.
 - **Four of those additions were wrong on the first try, and the device said so.**
-  `nproc` answered 4 where the device has 8 - it honours this process's CPU affinity
+  `nproc` answered 4 where the device has 8, it honours this process's CPU affinity
   and Android confines an app to a cpuset, so it answers "how many may I use?", a
   different and genuinely interesting question, now shown without voting. The whole
-  of `/proc/meminfo` is dynamic - MemFree moves between readings - so comparing the
+  of `/proc/meminfo` is dynamic, MemFree moves between readings, so comparing the
   text diverged on every scan. The APK-on-disk reading silently inherited the
   `compare=false` of the dumpsys reading next to it, leaving the probe with a single
   voter, which was the very thing being fixed. And a probe comparing the framework's
@@ -445,58 +473,58 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   directory, so the comparison would be permanently one-sided.
   That last one also exposed the pipeline trap AGAIN, in the half I had not
   fixed: `ls /denied | sort | paste` exits 0 because the status is the last
-  command's, so ls's complaint flowed down the pipe and was taken for data - the
+  command's, so ls's complaint flowed down the pipe and was taken for data, the
   same shape that once reported "cat/proc/self/cmdline" as a package name. The
   shell's error SHAPE is now rejected as a value in `Exec.run` too, not only in
   `runOrReason`.
 - **Three false divergences reported by users, all from the same mistake: comparing
   readings that do not answer the same question, or do not speak the same language.**
-  `Hostname` compared `net.hostname` - the name the device ANNOUNCES to the network,
-  which vendors fill with the model - against the kernel's own hostname, which is
+  `Hostname` compared `net.hostname`, the name the device ANNOUNCES to the network,
+  which vendors fill with the model, against the kernel's own hostname, which is
   `localhost` on every Android; it diverged on every device whose vendor sets the
   property. `SELinux enforce` showed `1`, `1`, `1`, `Enforcing`, `enforcing`: the
   same fact in three vocabularies, so `getenforce` is folded into the file's
-  notation and the two finally compare - a `getenforce` that disagreed with `/sys`
+  notation and the two finally compare, a `getenforce` that disagreed with `/sys`
   is now a real finding instead of a hidden one. And the attested OS version came
   out as `0.0.15` against `Build.VERSION.RELEASE` = `15`: the record encodes MMmmss
   (150000 = Android 15) but some vendors write the bare major, and dividing that by
   10000 invented a disagreement where the TEE and the framework agreed completely.
-  Neither test device exercises this fix - both report proper MMmmss - so it is
+  Neither test device exercises this fix, both report proper MMmmss, so it is
   verified by walking the function through its cases, not by a device. Said plainly
   because "verified on both devices" would have been false here.
 - **A refusal now keeps the sentence behind the token.** `NOT_PERMITTED` next to
   another lens's `NOT_PERMITTED` is what makes the agreement visible, so the token
-  has to be short - but the system's own words carry the diagnosis, and "The uid
+  has to be short, but the system's own words carry the diagnosis, and "The uid
   10337 does not meet the requirements to access device identifiers" names both the
   uid and the rule. The token compares, the sentence is kept as a detail under it,
-  and it travels in the shared text digest too - that digest is what people paste
+  and it travels in the shared text digest too, that digest is what people paste
   into a message, and `NOT_PERMITTED` alone does not say which uid was refused by
   which rule.
   The two test devices show exactly why the split is needed: Android 16 says
-  "The uid 10458" and Android 12 says "The user 14122" - identical refusals, wording
+  "The uid 10458" and Android 12 says "The user 14122", identical refusals, wording
   that differs by version. Comparing the sentences would have measured the wording.
 - **The divergence counter uses a real plural** instead of "divergence(s)".
 - **Every shell command is now run both ways, by construction.** Pairing them at
   each call site left 668 readings through the JVM against 464 through popen: 204
   commands asked only through `ProcessBuilder`, the surface a root-hiding framework
   rewrites. The invariant moved into `probe()`, so the next person to add a probe
-  cannot forget it - a `Method` carries its command now, which is what makes the
+  cannot forget it, a `Method` carries its command now, which is what makes the
   twin buildable. 3268 readings, 668 on each shell route, none unpaired.
   And the pairing immediately earned its keep: four probes started diverging on
   both devices because the JVM route normalised a refusal to `EACCES` while the
   native twin passed through "cat: /proc/version: Permission denied". The routes
-  agreed completely about the device and disagreed only about wording - the
+  agreed completely about the device and disagreed only about wording, the
   normalisation lived inside `runOrReason`, which only the JVM route calls. Two
   lenses answering the same question must answer in the same vocabulary, or the
   comparison measures the translator instead of the fact. A full scan costs about 37s and 31s on the two test devices, up from 28s and 21s.
 - **31 dead string resources removed.** Declared in both languages and referenced by
   no code: 26 `p_*` (friendly names for properties, from before the probes started
   using the property key itself as the title) and 5 `i_*` (integrity titles that
-  moved to the `t_*` set). They broke nothing, but they were not harmless either -
+  moved to the `t_*` set). They broke nothing, but they were not harmless either,
   anyone translating the app into a third language would have translated 31 texts
   that never reach the screen.
 - **A refusal and a broken instrument are not the same thing.** `EACCES`, `DENIED`,
-  `NOT_PERMITTED` and `absent` are answers ABOUT THE DEVICE - it was asked and it
+  `NOT_PERMITTED` and `absent` are answers ABOUT THE DEVICE, it was asked and it
   said no, which is exactly what conformance looks like, so they must be compared.
   `EXIT:n`, `SIGNAL:n`, `TIMEOUT`, `NO_STATUS` and `ERR(...)` say something else:
   "I could not find out". A reading that did not find out no longer votes on the
@@ -508,7 +536,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   handling. The native side no longer claims a status it does not have.
 - **The lens names were hiding the very distinction that gives them value.** A shell
   command run by the JVM and the same command run through popen are not the same
-  vantage point - one goes through `ProcessBuilder`, the surface a root-hiding
+  vantage point, one goes through `ProcessBuilder`, the surface a root-hiding
   framework rewrites, and the other does not. They are now `JVM+SH` and `JNI+SH`,
   and popen readings have their own lens instead of being filed under `JNI` next to
   direct syscalls.
@@ -518,18 +546,18 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   against the kernel's TracerPid), whether a lock screen is really set, the sensor
   vendors and input devices that give an emulator away, and the nine app ops this
   package holds. `loc:test_providers` first mixed three different questions into
-  one probe - is a fake provider installed, may THIS app mock location, and a legacy
-  setting - the same mistake as comparing `/sys/fs/selinux/enforce` with
+  one probe, is a fake provider installed, may THIS app mock location, and a legacy
+  setting, the same mistake as comparing `/sys/fs/selinux/enforce` with
   `ro.boot.selinux`. Only the first one votes.
 - **`android.system.Os`: the Java door to the syscalls the native lens already
-  calls.** Not a repetition - a hook on the framework wrapper does not touch libc,
+  calls.** Not a repetition, a hook on the framework wrapper does not touch libc,
   and one on libc does not touch this. Added next to the existing readings for the
   pid, this app's uid, `/data` size, the hostname and the root artefact paths, which
   now have three routes to the same question (libc `access()`, `Os.stat()`, and the
   shell). The environment variables gained it too, and there the pair is pointed:
   `System.getenv` returns a COPY cached when the VM started, `Os.getenv` asks libc
   now. The reference lists `Os.gethostname()` as public and the compiler
-  disagrees - it lives in libcore, not the SDK; `uname().nodename` is the public
+  disagrees, it lives in libcore, not the SDK; `uname().nodename` is the public
   door to the same kernel answer.
 - **Four questions the framework answers and this app never asked**: running in a
   test harness, in a user test harness, driven by Monkey, and low-RAM device. The
@@ -544,47 +572,47 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   framework that rewrites one and not the others shows up as a disagreement.
   This was first limited to the "sensitive" properties to save forks, which was
   wrong twice: `sensitive` means "mask in the UI", not "a spoofer cares", so
-  `ro.build.fingerprint` and `ro.boot.verifiedbootstate` - the two most rewritten
-  properties on a device - got one route FEWER than an unset IMEI property. And the
+  `ro.build.fingerprint` and `ro.boot.verifiedbootstate`, the two most rewritten
+  properties on a device, got one route FEWER than an unset IMEI property. And the
   fork is not the expensive part: popen averages 0.27s per reading against 0.47s for
   the JVM route, so the cheaper route was the one being rationed. A full scan is
   3002 readings in 28 seconds.
 - **Shell commands ran through the JVM only, which is the one place a hook lives.**
   `ProcessBuilder`/`Runtime.exec` is among the most hooked surfaces on Android: a
   framework hiding root from an app rewrites it there, in Java. Asking only through
-  that route is asking exactly where the lie is told. A native route was added -
-  `popen()` from JNI, which forks and execs without ever touching the hooked class -
+  that route is asking exactly where the lie is told. A native route was added,
+  `popen()` from JNI, which forks and execs without ever touching the hooked class,
   and the twelve commands where a lie would pay are now run both ways: the root
   artefact paths, the `su` binary, `which su`, the injected-library grep over
   `/proc/self/maps`, the mount markers, the SELinux context, TracerPid and the
   verified boot state. A disagreement between the two IS the hook. Measured on both
   devices, including one with Magisk: they agree, which is what conformance looks
-  like - and it is now a measurement instead of an assumption.
+  like, and it is now a measurement instead of an assumption.
 - `grep` exits 1 when nothing matches, so a process with no injected libraries
   reported a silent null: the absence was never stated. It says `absent` now.
 - The divergence counter uses a real plural resource instead of "(s)".
 - **The `content` command was never asked anything.** Providers were read through
   the Java ContentResolver only; the other shell route into the same store did not
-  exist in any probe. It does answer an app - with "Error while accessing provider",
+  exist in any probe. It does answer an app, with "Error while accessing provider",
   because it reaches the store through `getContentProviderExternal`, which needs
-  shell/root - so the refusal is now on screen as the conformant reading, and a
+  shell/root, so the refusal is now on screen as the conformant reading, and a
   device that answers is the anomaly. Added as ONE conformance probe plus a reading
   on the Android ID: a single `content query` costs 2-3 seconds from inside an
   app, and chaining the three settings stores blew the timeout, reporting TIMEOUT 22
-  times and hiding the real answer. The `gservices` provider stays out - the command
+  times and hiding the real answer. The `gservices` provider stays out, the command
   cannot reach it even as root, only the Java lens can.
 - **A placeholder is not an answer.** `Build.SERIAL` is hardcoded to the literal
-  "unknown" for any app targeting O+ - the framework saying "you do not get this",
+  "unknown" for any app targeting O+, the framework saying "you do not get this",
   the same disguise as the old `__system_property_get` placeholder. Read raw it
   contradicted `getSerial()`, which refuses out loud, and the probe reported a
   divergence where the two actually AGREE: the app is denied the serial. Both
   normalise to the one refusal token now, so a conformant device matches and only a
   device that hands the serial over stands out. Scoped to that one reading on
   purpose: `unknown` is the genuine content of `ro.bootloader` and `ro.carrier` on
-  some devices, where all three lenses agree on it - normalising by value instead of
+  some devices, where all three lenses agree on it, normalising by value instead of
   by origin would have turned 18 true readings into false refusals.
 - **Two false divergences that only a second device could show.** The ABI lists were
-  joined with `", "` on the Java side and with `","` in the property - formatting,
+  joined with `", "` on the Java side and with `","` in the property, formatting,
   not disagreement, and invisible on a device with a single ABI. And `sys:selinux`
   was mixing two different questions: `/sys/fs/selinux/enforce` is the running
   state, `ro.boot.selinux` is what the bootloader was told. They only looked
@@ -598,7 +626,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   because the two speak different vocabularies for the same thing. those
   properties carry ONE VALUE PER SIM SLOT (`72423,`, `false,false`,
   `LOADED,NOT_READY`) while the API answers for the default subscription, so both
-  new lenses keep the first slot - comparing raw would have flagged all ten.
+  new lenses keep the first slot, comparing raw would have flagged all ten.
   This app's own package name, uid, and the packages sharing that uid now compare
   against `/proc/<pid>/cmdline`, `getuid()`, `id -u` and `pm list packages --uid`.
 - **A pipeline's exit status is the last command's, and that reported an error as a
@@ -616,9 +644,9 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   with nothing to compare against: a device that DOES hand an ordinary app the IMEI
   had no divergence to show. Permission-shaped failures now become a value
   (`NOT_PERMITTED`, `EACCES`, `DENIED`, `EPERM`, `ENOENT`); a genuine defect still
-  reports as an error. Sixteen probes moved out of ERROR on the test device -
+  reports as an error. Sixteen probes moved out of ERROR on the test device,
   IMEI/IMSI/ICCID/MEID, cell info, line number, `/proc/version`, `/proc/stat`,
-  `/sys/fs/selinux/*` and the restricted settings keys - and `Build.SERIAL` vs
+  `/sys/fs/selinux/*` and the restricted settings keys, and `Build.SERIAL` vs
   `Build.getSerial()` was revealed as a real divergence: the framework answers
   `unknown` through one path and refuses through the other.
 - **All three lenses now speak the same refusal.** Java reporting `EACCES` while
@@ -626,7 +654,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
   either extreme: it looks like a comparison and is not one. `/proc/version`,
   `/proc/stat`, `/sys/fs/selinux/enforce` and `policyvers` agree across the three.
 - **Build fields are no longer read one way only.** All 24 fields with a canonical
-  system property gained the native and shell readings - a `Build.*` constant is
+  system property gained the native and shell readings, a `Build.*` constant is
   initialised from a property, so the property is the second, independent way to
   read the same thing, and the pair is what catches a spoof applied to one side.
 - **Three shell lenses were dead and reported nothing.** `ls -d` over the root
@@ -783,7 +811,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 - **TEE / attestation lens.** Generates a hardware-attested KeyStore key and parses
   the key-attestation record (verified boot state, device-locked, patch levels,
-  root-of-trust, and - when supported - brand/device/model from the secure
+  root-of-trust, and, when supported, brand/device/model from the secure
   hardware), placing each next to the property/Build reading. The attestation record
   is signed by the TEE, so a spoofer that rewrites Build.* and properties cannot
   rewrite it: any mismatch is a strong tell. Offline only (no network).
@@ -800,7 +828,7 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 ## [2.05]
 
 - **Bulk collectors**: full installed-package list, per-app signing digests, and
-  running services/processes (the last two return only this app on modern Android -
+  running services/processes (the last two return only this app on modern Android,
   itself informative).
 - App header now shows the version dynamically (from `BuildConfig`), so it always
   matches the build.
@@ -850,13 +878,13 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 
 ## [2.01]
 
-- **Bilingual app**: every user-facing string moved to resources - English default
+- **Bilingual app**: every user-facing string moved to resources, English default
   (`values/`) plus pt-BR (`values-pt/`); the app follows the device language.
 - **Bilingual docs**: `README.md` (English) and `README.pt.md`.
 - **License**: GNU **AGPL-3.0-or-later** (was MIT). Copyleft with the network
   clause, chosen to keep forks of a research/anti-detection tool open.
 
-## [2.00] - rewrite
+## [2.00]: rewrite
 
 A ground-up rewrite around a single idea: read every fact twice (Java SDK vs
 native/JNI) and surface the divergences. Divergence means a likely hook
@@ -867,7 +895,7 @@ native/JNI) and surface the divergences. Divergence means a likely hook
   through libc/syscalls via JNI; a **verdict** flags where they disagree.
 - **Native lens (JNI).** `__system_property_get`, `uname(2)`, raw `open()/read()`
   of `/proc` and `/sys`, per-interface MAC from `/sys/class/net`, `getuid`,
-  `statvfs`, and an `access()`-based root/hook artifact scan - no shell process.
+  `statvfs`, and an `access()`-based root/hook artifact scan, no shell process.
 - **Parallelism.** ~380 probes fan out over coroutines with bounded concurrency
   and stream into the UI as they complete (was a single serial `AsyncTask`).
 - **Background action.** A WorkManager job re-scans on a schedule, diffs against
@@ -909,7 +937,7 @@ Last public 1.x release. Highlights:
   "This Package" view showing how the app sees itself.
 - More Build/SIM/system props; simpler exception and build-date handling.
 
-### 1.10 and earlier - 2024-03-22 and before
+### 1.10 and earlier: 2024-03-22 and before
 
 `1.10`, `1.09`, `1.08`, `1.06` and the rest: see the
 [releases page](https://github.com/VD171/VD-Infos/releases) for their notes and
@@ -931,4 +959,4 @@ signed APKs.
 
 ---
 
-> _This documentation was generated with Claude (Anthropic) and is maintained by VD171. Corrections and improvements are welcome; see [CONTRIBUTING.md](docs/CONTRIBUTING.md)._
+> _This documentation was generated with Claude (Anthropic) and is maintained by VD171. Corrections and improvements are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md)._

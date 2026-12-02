@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · [Deutsch](../de/EXPORT-FORMAT.md) · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · [Français](../fr/EXPORT-FORMAT.md) · [हिन्दी](../hi/EXPORT-FORMAT.md) · Bahasa Indonesia · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · [Português](../pt/EXPORT-FORMAT.md) · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · [Українська](../uk/EXPORT-FORMAT.md) · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # Format ekspor
 
-Laporan yang diekspor VD Infos - dan `last_snapshot.json` yang ia tulis setelah setiap pemindaian -
+Laporan yang diekspor VD Infos, dan `last_snapshot.json` yang ia tulis setelah setiap pemindaian,
 adalah satu objek JSON dengan bentuk yang stabil dan terdokumentasi. Halaman ini adalah skemanya. Ia
-mendeskripsikan struktur sehingga sebuah alat dapat menguraikannya; ia tidak mendaftar masing-masing sonda
+mendeskripsikan struktur sehingga sebuah alat dapat menguraikannya, ia tidak mendaftar masing-masing sonda
 maupun menafsirkan pembacaan apa pun untuk Anda.
 
 ## Level teratas: snapshot
@@ -127,14 +151,14 @@ Setiap entri dalam `results` adalah sonda dengan vonisnya dan setiap pembacaan l
 Ketika `spec.sensitive` bernilai `true`, pembacaan sonda membawa sebuah nilai yang membawa identitas
 (nomor seri, IMEI, alamat MAC, ID iklan, dan sejenisnya). Dalam laporan yang **dibagikan atau diekspor**
 nilai-nilai itu, dan detailnya, diganti dengan penanda redaksi sehingga sebuah
-laporan yang ditempel di tempat publik tidak membocorkan pengidentifikasi pribadi; sonda, vonisnya,
+laporan yang ditempel di tempat publik tidak membocorkan pengidentifikasi pribadi, sonda, vonisnya,
 dan strukturnya dipertahankan. `last_snapshot.json` **di perangkat**,
 yang hanya dapat dibaca oleh aplikasi atau oleh root, menyimpan nilai asli.
 
 ## Membacanya
 
 Penguraian minimal: iterasi `results`, baca setiap `verdict`, dan untuk gambaran lengkap sejajarkan
-`values` berdasarkan `lens` mereka. Bentuk di atas stabil lintas rilis; urai berdasarkan
+`values` berdasarkan `lens` mereka. Bentuk di atas stabil lintas rilis, urai berdasarkan
 nama field ini alih-alih posisi layar.
 
 Lihat [Agen AI](AI-AGENTS.md) untuk cara memperoleh berkas di perangkat.
@@ -143,4 +167,4 @@ Lihat [Agen AI](AI-AGENTS.md) untuk cara memperoleh berkas di perangkat.
 
 ---
 
-> _Dokumentasi ini dibuat dengan Claude (Anthropic) dan dikelola oleh VD171. Koreksi dan perbaikan dipersilakan; lihat [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Dokumentasi ini dibuat dengan Claude (Anthropic) dan dikelola oleh VD171. Koreksi dan perbaikan dipersilakan, lihat [CONTRIBUTING.md](CONTRIBUTING.md)._

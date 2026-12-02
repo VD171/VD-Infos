@@ -202,7 +202,9 @@
     <string name="t_kernel_release">کرنل (release)</string>
     <string name="t_kernel_version">کرنل (نسخه)</string>
     <string name="t_kernel_version_string">هسته (رشتهٔ نسخه)</string>
+    <string name="t_kptr_restrict">افشای اشاره‌گر هسته</string>
     <string name="t_kernel_version_claim">ادعای نسخهٔ هسته (ro.kernel.version در برابر uname)</string>
+    <string name="t_kernel_script_scan">خط نسخه هسته</string>
     <string name="t_kernel_build_date">تاریخ ساخت هسته در برابر ROM</string>
     <string name="t_kernel_config">پیکربندی هسته (‎/proc/config.gz)</string>
     <string name="t_kernel_module_scan">ماژول‌ها و نمادهای هسته</string>
@@ -239,6 +241,7 @@
     <string name="t_updated_system">برنامه‌های سیستمی به‌روز شده (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS فعال</string>
+    <string name="t_selinux_injected_rules">قوانین تزریق‌شده SELinux</string>
     <string name="t_selinux_context_self">زمینه SELinux (خود)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">نسخه policy SELinux</string>
@@ -269,6 +272,9 @@
     <string name="t_ufs_vendor">فروشنده UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">همخوانی UID/GID</string>
+    <string name="t_dex_path_injection">تزریق classpath</string>
+    <string name="t_uid_identity">انحراف هویت UID</string>
+    <string name="t_adb_runtime">تناقض زمان اجرای ADB</string>
     <string name="t_uptime_s">زمان روشن‌بودن (ثانیه)</string>
     <string name="t_user_serial_number">شماره سریال کاربر</string>
     <string name="t_oaid">OAID (شناسه ناشناس MSA)</string>
@@ -298,6 +304,7 @@
     <string name="t_wi_fi_network_id">شناسه شبکه Wi-Fi</string>
     <string name="t_widevine_device_id">شناسه دستگاه Widevine</string>
     <string name="t_widevine_vendor_version">فروشنده/نسخه Widevine</string>
+    <string name="t_widevine_sentinel">شناسه نگهبان Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">برنامه‌های مدیر Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -327,6 +334,7 @@
     <string name="t_tracerpid_iso">اشکال‌زدا متصل</string>
     <string name="t_fd_iso">دسته‌های باز</string>
     <string name="t_selinux_iso">زمینه امنیتی</string>
+    <string name="t_selinux_ksu_domain">دامنه SELinux کرنل‌اس‌یو</string>
     <string name="t_su_iso">دسترسی ابرکاربر</string>
     <string name="t_prop_dual_iso">ویژگی‌های سیستم</string>
     <string name="t_smaps_iso">حافظه قابل‌نوشتن و اجرایی</string>
@@ -386,6 +394,7 @@
     <string name="t_vpn_interfaces">رابط‌های tunnel</string>
     <string name="t_location_providers">ارائه‌دهندگان مکان</string>
     <string name="t_mock_location">مکان جعلی</string>
+    <string name="t_loc_contract_integrity">یکپارچگی قرارداد موقعیت</string>
     <string name="t_debugger_attached">اشکال‌زدا متصل شده</string>
     <string name="t_device_secure">قفل صفحه تنظیم شده</string>
     <string name="t_sensor_vendors">فروشندگان حسگر</string>
@@ -404,6 +413,7 @@
     <string name="t_proc_cwd">دایرکتوری کاری</string>
     <string name="t_proc_root">ریشه سیستم فایل</string>
     <string name="t_seccomp">حالت seccomp</string>
+    <string name="t_ptrace_self_attach">ضد اشکال‌زدایی فعال</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">capabilityهای مؤثر</string>
     <string name="t_cap_bounding">capabilityهای bounding</string>
@@ -437,6 +447,7 @@
     <string name="t_isrc_gap_self_declared_installer">ناهمخوانی: برنامه installer خودش است</string>
     <string name="t_isrc_landscape">تصویر منبع نصب (همه برنامه‌ها بر اساس نصب‌کننده)</string>
     <string name="t_installed_packages_diff">بسته‌های نصب‌شده: متفاوت (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">بسته‌های تغییریافته اما غایب</string>
     <string name="t_installed_applications_diff">برنامه‌های نصب‌شده: متفاوت (JVM x pm)</string>
     <string name="t_selinux_status">صفحهٔ status سلینوکس (policyload/seq)</string>
     <string name="t_selinux_policy_probe">کاوشگر سیاست SELinux (نوع‌ها + AVC)</string>
@@ -474,7 +485,19 @@
     <string name="t_elf_in_anon">ایمیج کد در حافظه ناشناس</string>
     <string name="t_anon_exec_orphan">حافظه اجرایی بدون پشتوانه</string>
     <string name="t_anon_minor">سیستم فایل پنهان</string>
+    <string name="t_mediastore_ghost">فهرست در برابر سیستم فایل</string>
+    <string name="t_pkg_enum_divergence">شمارشگر در برابر فهرست بسته‌ها</string>
+    <string name="t_pif_residue">باقیمانده Play Integrity Fix</string>
+    <string name="t_signal_handlers">کنترل‌کننده‌های سیگنال خطا</string>
+    <string name="t_xposed_runtime">حضور Xposed در زمان اجرا</string>
+    <string name="t_smaps_dirty_code">کد سیستم وصله‌شده</string>
+    <string name="t_setup_date">نشت تاریخ راه‌اندازی</string>
+    <string name="t_symlink_consistency">سازگاری readlink پیوند نمادین</string>
+    <string name="t_custom_rom_paths">نشانه‌های ROM سفارشی</string>
+    <string name="t_vdso_anomaly">ناهنجاری نگاشت vDSO</string>
     <string name="t_sb_tee_signer">پروفایل attestation StrongBox</string>
+    <string name="t_manufacturer_xref">بررسی متقابل سازنده</string>
+    <string name="t_sb_intermediate_subject">نشانگر CA استرانگ‌باکس</string>
     <string name="t_sb_capability">پروفایل capability StrongBox</string>
     <string name="t_sb_enforced">سطح اعمال کلید StrongBox</string>
     <string name="t_sb_version">نسخه گواهی StrongBox</string>
@@ -515,6 +538,9 @@
     <string name="t_prov_fingerprint">fingerprint RKP در برابر دستگاه</string>
     <string name="t_prov_manufacturer">سازنده RKP در برابر دستگاه</string>
     <string name="t_prov_vbmeta_reuse">vbmeta از RKP در برابر runtime</string>
+    <string name="t_vbmeta_empty_digest">چکیده vbmeta ورودی خالی</string>
+    <string name="t_attest_ext_count">تعداد افزونه‌های گواهی</string>
+    <string name="t_oversized_challenge">چالش گواهی بیش‌ازحد بزرگ</string>
     <string name="t_prov_verdict">حکم verified boot از RKP</string>
     <string name="t_settings_stock_baseline">خط پایه تنظیمات توسعه‌دهنده/امنیت</string>
     <string name="t_signature_source">انسجام منبع گواهی امضا</string>

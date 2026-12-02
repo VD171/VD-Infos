@@ -98,6 +98,8 @@ object Attestation {
         val rotLevel: String? = null,
         val originLevel: String? = null,
         val purposeLevel: String? = null,
+        val sbIntermediateOrgMarker: Boolean? = null,
+        val attestExtCount: Int? = null,
     )
 
     val record: Record? by lazy { runCatching { build(ALIAS, PRIMARY) }.getOrNull() }
@@ -361,6 +363,13 @@ object Attestation {
         val rootName = x509.lastOrNull()?.let {
             rdn(it.subjectX500Principal.getName(javax.security.auth.x500.X500Principal.RFC1779), "CN")
         }
+        val sbOrgMarker: Boolean? = if (x509.size >= 3) {
+            x509.drop(1).dropLast(1).any {
+                it.subjectX500Principal.getName(javax.security.auth.x500.X500Principal.RFC1779)
+                    .contains("STRONGBOX", ignoreCase = true)
+            }
+        } else null
+        val attestExtCount = x509.count { it.getExtensionValue(EXT_OID) != null }
         var provVbmeta: String? = null; var provFp: String? = null; var provBootVerdict: String? = null; var provManuf: String? = null
         val provisioningInfo = x509.asReversed().firstNotNullOfOrNull { c ->
             c.getExtensionValue(PROV_OID)?.let { raw ->
@@ -398,6 +407,8 @@ object Attestation {
             attestationAppId = attAppId,
             moduleHashHex = moduleHash, chainLen = chain.size,
             rotLevel = rotLevel, originLevel = originLevel, purposeLevel = purposeLevel,
+            sbIntermediateOrgMarker = sbOrgMarker,
+            attestExtCount = attestExtCount,
         )
     }
 

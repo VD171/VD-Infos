@@ -1,12 +1,36 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 > **Languages:** [English](../EXPORT-FORMAT.md) · [العربية](../ar/EXPORT-FORMAT.md) · [Čeština](../cs/EXPORT-FORMAT.md) · Deutsch · [Español](../es/EXPORT-FORMAT.md) · [فارسی](../fa/EXPORT-FORMAT.md) · [Français](../fr/EXPORT-FORMAT.md) · [हिन्दी](../hi/EXPORT-FORMAT.md) · [Bahasa Indonesia](../id/EXPORT-FORMAT.md) · [Italiano](../it/EXPORT-FORMAT.md) · [日本語](../ja/EXPORT-FORMAT.md) · [한국어](../ko/EXPORT-FORMAT.md) · [Nederlands](../nl/EXPORT-FORMAT.md) · [Polski](../pl/EXPORT-FORMAT.md) · [Português](../pt/EXPORT-FORMAT.md) · [Русский](../ru/EXPORT-FORMAT.md) · [Svenska](../sv/EXPORT-FORMAT.md) · [ไทย](../th/EXPORT-FORMAT.md) · [Türkçe](../tr/EXPORT-FORMAT.md) · [Українська](../uk/EXPORT-FORMAT.md) · [Tiếng Việt](../vi/EXPORT-FORMAT.md) · [中文](../zh/EXPORT-FORMAT.md)
 
 ---
 
 # Exportformat
 
-Der Bericht, den VD Infos exportiert - und die `last_snapshot.json`, die es nach jedem
-Scan schreibt - ist ein JSON-Objekt mit einer stabilen, dokumentierten Form. Diese Seite
-ist das Schema. Sie beschreibt die Struktur, damit ein Werkzeug sie parsen kann; sie
+Der Bericht, den VD Infos exportiert, und die `last_snapshot.json`, die es nach jedem
+Scan schreibt, ist ein JSON-Objekt mit einer stabilen, dokumentierten Form. Diese Seite
+ist das Schema. Sie beschreibt die Struktur, damit ein Werkzeug sie parsen kann, sie
 listet nicht die einzelnen Sonden auf und deutet keinen Messwert für Sie.
 
 ## Oberste Ebene: der Snapshot
@@ -128,7 +152,7 @@ Wenn `spec.sensitive` `true` ist, tragen die Messwerte der Sonde einen
 identitätstragenden Wert (eine Seriennummer, IMEI, MAC-Adresse, Werbe-ID und
 dergleichen). Im **geteilten oder exportierten** Bericht werden diese Werte und ihre
 Details durch einen Schwärzungsmarker ersetzt, damit ein an einen öffentlichen Ort
-eingefügter Bericht keine persönlichen Kennungen preisgibt; die Sonde, ihr Urteil und
+eingefügter Bericht keine persönlichen Kennungen preisgibt, die Sonde, ihr Urteil und
 die Struktur bleiben erhalten. Die `last_snapshot.json` **auf dem Gerät**, lesbar nur von
 der App oder von root, behält die echten Werte.
 
@@ -136,7 +160,7 @@ der App oder von root, behält die echten Werte.
 
 Ein minimaler Parse: iterieren Sie über `results`, lesen Sie jedes `verdict`, und reihen
 Sie für ein vollständiges Bild die `values` nach ihrer `lens` auf. Die obige Form ist
-über Veröffentlichungen hinweg stabil; parsen Sie gegen diese Feldnamen statt gegen
+über Veröffentlichungen hinweg stabil, parsen Sie gegen diese Feldnamen statt gegen
 Bildschirmpositionen.
 
 Siehe [KI-Agenten](AI-AGENTS.md) für den Erhalt der Datei auf dem Gerät.
@@ -145,4 +169,4 @@ Siehe [KI-Agenten](AI-AGENTS.md) für den Erhalt der Datei auf dem Gerät.
 
 ---
 
-> _Diese Dokumentation wurde mit Claude (Anthropic) erstellt und wird von VD171 gepflegt. Korrekturen und Verbesserungen sind willkommen; siehe [CONTRIBUTING.md](CONTRIBUTING.md)._
+> _Diese Dokumentation wurde mit Claude (Anthropic) erstellt und wird von VD171 gepflegt. Korrekturen und Verbesserungen sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md)._

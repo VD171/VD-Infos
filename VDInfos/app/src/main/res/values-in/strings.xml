@@ -201,7 +201,9 @@
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (versi)</string>
     <string name="t_kernel_version_string">Kernel (string versi)</string>
+    <string name="t_kptr_restrict">Paparan pointer kernel</string>
     <string name="t_kernel_version_claim">Klaim versi kernel (ro.kernel.version vs uname)</string>
+    <string name="t_kernel_script_scan">Skrip versi kernel</string>
     <string name="t_kernel_build_date">Tanggal build kernel vs ROM</string>
     <string name="t_kernel_config">Konfig kernel (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Modul dan simbol kernel</string>
@@ -238,6 +240,7 @@
     <string name="t_updated_system">Aplikasi sistem yang diperbarui (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS aktif</string>
+    <string name="t_selinux_injected_rules">Aturan SELinux yang disuntikkan</string>
     <string name="t_selinux_context_self">Konteks SELinux (sendiri)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Versi policy SELinux</string>
@@ -268,6 +271,9 @@
     <string name="t_ufs_vendor">Vendor UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">Koherensi UID/GID</string>
+    <string name="t_dex_path_injection">Injeksi classpath</string>
+    <string name="t_uid_identity">Penyimpangan identitas UID</string>
+    <string name="t_adb_runtime">Kontradiksi runtime ADB</string>
     <string name="t_uptime_s">Uptime (d)</string>
     <string name="t_user_serial_number">Nomor seri pengguna</string>
     <string name="t_oaid">OAID (id anonim MSA)</string>
@@ -297,6 +303,7 @@
     <string name="t_wi_fi_network_id">ID jaringan Wi-Fi</string>
     <string name="t_widevine_device_id">ID perangkat Widevine</string>
     <string name="t_widevine_vendor_version">Vendor/versi Widevine</string>
+    <string name="t_widevine_sentinel">ID sentinel Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Aplikasi manajer Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -326,6 +333,7 @@
     <string name="t_tracerpid_iso">Debugger terpasang</string>
     <string name="t_fd_iso">Handle terbuka</string>
     <string name="t_selinux_iso">Konteks keamanan</string>
+    <string name="t_selinux_ksu_domain">Domain SELinux KernelSU</string>
     <string name="t_su_iso">Akses superuser</string>
     <string name="t_prop_dual_iso">Properti sistem</string>
     <string name="t_smaps_iso">Memori dapat ditulis dan dieksekusi</string>
@@ -385,6 +393,7 @@
     <string name="t_vpn_interfaces">Antarmuka tunnel</string>
     <string name="t_location_providers">Penyedia lokasi</string>
     <string name="t_mock_location">Lokasi palsu</string>
+    <string name="t_loc_contract_integrity">Integritas kontrak lokasi</string>
     <string name="t_debugger_attached">Debugger terpasang</string>
     <string name="t_device_secure">Kunci layar disetel</string>
     <string name="t_sensor_vendors">Vendor sensor</string>
@@ -403,6 +412,7 @@
     <string name="t_proc_cwd">Direktori kerja</string>
     <string name="t_proc_root">Root sistem file</string>
     <string name="t_seccomp">Mode seccomp</string>
+    <string name="t_ptrace_self_attach">Anti-debug aktif</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Capability efektif</string>
     <string name="t_cap_bounding">Capability bounding</string>
@@ -436,6 +446,7 @@
     <string name="t_isrc_gap_self_declared_installer">Celah: aplikasi adalah installer-nya sendiri</string>
     <string name="t_isrc_landscape">Lanskap sumber instalasi (semua aplikasi berdasarkan installer)</string>
     <string name="t_installed_packages_diff">Paket terpasang: berbeda (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Paket berubah tapi tak ada</string>
     <string name="t_installed_applications_diff">Aplikasi terpasang: berbeda (JVM x pm)</string>
     <string name="t_selinux_status">Halaman status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonda kebijakan SELinux (tipe + AVC)</string>
@@ -473,7 +484,19 @@
     <string name="t_elf_in_anon">Image kode di memori anonim</string>
     <string name="t_anon_exec_orphan">Memori dapat dieksekusi tanpa backing</string>
     <string name="t_anon_minor">Sistem berkas tersembunyi</string>
+    <string name="t_mediastore_ghost">Indeks vs sistem berkas</string>
+    <string name="t_pkg_enum_divergence">Enumerator vs daftar paket</string>
+    <string name="t_pif_residue">Residu Play Integrity Fix</string>
+    <string name="t_signal_handlers">Penangan sinyal kesalahan</string>
+    <string name="t_xposed_runtime">Kehadiran runtime Xposed</string>
+    <string name="t_smaps_dirty_code">Kode sistem yang ditambal</string>
+    <string name="t_setup_date">Kebocoran tanggal setup</string>
+    <string name="t_symlink_consistency">Konsistensi readlink symlink</string>
+    <string name="t_custom_rom_paths">Penanda ROM kustom</string>
+    <string name="t_vdso_anomaly">Anomali pemetaan vDSO</string>
     <string name="t_sb_tee_signer">Profil attestation StrongBox</string>
+    <string name="t_manufacturer_xref">Pemeriksaan silang pabrikan</string>
+    <string name="t_sb_intermediate_subject">Penanda CA StrongBox</string>
     <string name="t_sb_capability">Profil capability StrongBox</string>
     <string name="t_sb_enforced">Level penerapan kunci StrongBox</string>
     <string name="t_sb_version">Versi atestasi StrongBox</string>
@@ -514,6 +537,9 @@
     <string name="t_prov_fingerprint">Fingerprint RKP vs perangkat</string>
     <string name="t_prov_manufacturer">Produsen RKP vs perangkat</string>
     <string name="t_prov_vbmeta_reuse">vbmeta RKP vs runtime</string>
+    <string name="t_vbmeta_empty_digest">Digest vbmeta input kosong</string>
+    <string name="t_attest_ext_count">Jumlah ekstensi atestasi</string>
+    <string name="t_oversized_challenge">Tantangan atestasi kelebihan ukuran</string>
     <string name="t_prov_verdict">Putusan verified boot RKP</string>
     <string name="t_settings_stock_baseline">Baseline setelan developer/keamanan</string>
     <string name="t_signature_source">Koherensi sumber sertifikat penandatanganan</string>

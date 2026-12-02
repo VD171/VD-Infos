@@ -1,9 +1,33 @@
+<!--
+  ======================================================================
+   VD INFOS  ::  method debugger
+   Read every device info by every method, then compare.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Infos
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 # Catálogo: esconder o root e detectá-lo
 
 *Read this in [English](CATALOG.md).*
 
-- **Como se proteger** - guias, soluções de root, módulos de ocultação/integridade, frameworks Xposed, privacidade/spoofing, rede e utilitários.
-- **Detectar o root** - detectores nativos pra testar seu setup.
+- **Como se proteger**, guias, soluções de root, módulos de ocultação/integridade, frameworks Xposed, privacidade/spoofing, rede e utilitários.
+- **Detectar o root**, detectores nativos pra testar seu setup.
 
 Voltar ao README: [English](README.md) | [Português](README.pt.md).
 
@@ -23,8 +47,8 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 |---|---|---|
 | **Blank's Integrity Guide** | Um guia sobre como esconder o root e passar o Strong Integrity. | https://t.me/BlankAssistance/7/2437<br>https://t.me/BlankAssistance<br>https://t.me/BlankAssistance_Integrity<br>https://t.me/BlankAssistance_Guides<br>https://t.me/BlankAssistanceGuides_Backup |
 | **Android Root Detected by @VD_Priv8** | Soluções para dispositivos Android com Root e coisas sobre apps atuais detectando root. Também uma grande coleção de Links de Grupos & Canais do Telegram e Links do GitHub & outros Repositórios. | https://t.me/RootDetected |
-| **VD Infos** | Um app do @VD_Priv8 para inspecionar os sinais de integridade e atestação do aparelho - Play Integrity, certificação do Play Protect, atestação do keystore, prontidão de Wallet e RCS e mais - para testar o quão bem sua ocultação de root se sustenta. | https://github.com/VD171/VD-Infos |
-| **VD Google** | Um app do @VD_Priv8 que lê os internos do Google Play Services via root - RCS, Google Wallet e atestações do aparelho - para ver o que o Google lê do seu dispositivo. | https://github.com/VD171/VD-Google |
+| **VD Infos** | Um app do @VD_Priv8 para inspecionar os sinais de integridade e atestação do aparelho, Play Integrity, certificação do Play Protect, atestação do keystore, prontidão de Wallet e RCS e mais, para testar o quão bem sua ocultação de root se sustenta. | https://github.com/VD171/VD-Infos |
+| **VD Google** | Um app do @VD_Priv8 que lê os internos do Google Play Services via root, RCS, Google Wallet e atestações do aparelho, para ver o que o Google lê do seu dispositivo. | https://github.com/VD171/VD-Google |
 | **HUBERTHUB** | Tudo relacionado à root + algumas vezes Xiaomi. | https://t.me/HubertHub |
 | **Zer0 Zone** | Root & Xposed, Atuzalizações Tech & Fatos, Ferramentas. | https://t.me/z3ro_zone |
 | **DroidHub.pro** | Vários conteúdos sobre o Android. | https://t.me/droidhub_pro |
@@ -80,7 +104,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **AdAway** | Um bloqueador de anúncios para Android, grátis e de código aberto. | https://github.com/AdAway/AdAway |
 | **Cubic-AdBlock** | Um simples bloqueador de anúncios basedo no /etc/hosts. | https://github.com/Vaz15k/Cubic-AdBlock |
 | **MagicalProtection** | Bloqueio de anúncios completamente sem sistema. | https://github.com/programminghoch10/MagicalProtection |
-| **NetGuard** | Fornece maneiras simples e avançadas de bloquear o acesso à Internet - o root não é necessária. O acesso à sua conexão Wi-Fi e/ou móvel por apps e endereços podem ser permitidos ou negados individualmente. | https://www.netguard.me<br>https://github.com/M66B/NetGuard<br>https://xdaforums.com/t/closed-app-6-0-netguard-no-root-firewall.3233012/ |
+| **NetGuard** | Fornece maneiras simples e avançadas de bloquear o acesso à Internet, o root não é necessária. O acesso à sua conexão Wi-Fi e/ou móvel por apps e endereços podem ser permitidos ou negados individualmente. | https://www.netguard.me<br>https://github.com/M66B/NetGuard<br>https://xdaforums.com/t/closed-app-6-0-netguard-no-root-firewall.3233012/ |
 | **DNSNet** | Um blouqueador de host baseado em DNS para Android. | https://github.com/t895/DNSNet |
 | **Net-Switch** | Um módulo do Magisk para isolar apps de acessarem a internet no seu aparelho Android. Esta ferramenta dá à você controle total sobre quais apps podem enviar ou receber dados, aumentando a segurança, privacidade e economizando banda. | https://github.com/Rem01Gaming/net-switch |
 | **Bind Hosts** | Hosts sem sistema para APatch, KernelSU e Magisk. Totalmente independente, auto-atualizável. | https://github.com/bindhosts/bindhosts |
@@ -110,26 +134,26 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **Florida** | Frida-Server básico anti-detecção. | https://github.com/Ylarod/Florida |
 | **QtScrcpy** | Exibe e controla dispositivos Android via USB ou via rede. Não requer privilégios de root. | https://github.com/barry-ran/QtScrcpy |
 | **Infamick Script** | Um poderoso script de sistema para dispositivos Android rooted. Ele fornece acesso fácil a várias informações e configurações do sistema, tornando-o uma ferramenta essencial para todos os usuários. | https://github.com/Infamousmick/Infamick-script |
-| **APKEditor** | Poderoso editor de apk para Android - independente de aapt/aapt2. | https://github.com/REAndroid/APKEditor |
+| **APKEditor** | Poderoso editor de apk para Android, independente de aapt/aapt2. | https://github.com/REAndroid/APKEditor |
 | **APK-Explorer-Editor** | Uma ferramenta de código aberto para explorar o conteúdo de um APK instalado! | https://github.com/apk-editor/APK-Explorer-Editor |
 | **awesome-android-root** | Um índice curado de apps root, módulos Magisk/KernelSU/LSPosed e guias de root. | https://github.com/awesome-android-root/awesome-android-root |
 | **RiRi Root Realm** | Canal, chat e acervo sobre root, ocultação e as detecções da vez. | https://t.me/RiRiRootRealm<br>https://t.me/RiRiRRC |
 | **Hiding Root Methods** | Canais dedicados aos métodos de esconder o root e a quais detecções estão em jogo hoje. | https://t.me/HidingRootMethods<br>https://t.me/HidingRootDetections<br>https://t.me/disclosureofroot |
 | **ReSukiSU** | Um fork do SukiSU Ultra. | https://github.com/ReSukiSU/ReSukiSU<br>https://t.me/ReSukiSU |
-| **KernelPatch** | Patcheia e hooka o kernel do Linux só com a imagem stripped - o núcleo em que o APatch é construído. | https://github.com/bmax121/KernelPatch<br>https://t.me/APatchChannel |
+| **KernelPatch** | Patcheia e hooka o kernel do Linux só com a imagem stripped, o núcleo em que o APatch é construído. | https://github.com/bmax121/KernelPatch<br>https://t.me/APatchChannel |
 | **KPatch-Next** | Suporte a KPM (Kernel Patch Module) de forma independente, para Magisk e KernelSU. | https://github.com/KernelSU-Next/KPatch-Next<br>https://github.com/KernelSU-Next/KPatch-Next-Module<br>https://t.me/ksunext |
 | **Root My Pixel / Root My Galaxy / GhostLock** | Root em firmwares suportados de Pixel, Galaxy e OnePlus via CVE-2026-43499, com o bootloader ainda travado. | https://github.com/alex193a/Root-My-Pixel<br>https://github.com/BuSung-dev/Root-My-Galaxy<br>https://github.com/JoinChang/ghostlock-oneplus |
 | **SUSFS4KSU** | Os patches de kernel do SUSFS mais o módulo add-on que esconde mounts, caminhos e kstat dos detectores. | https://gitlab.com/simonpunk/susfs4ksu<br>https://github.com/sidex15/susfs4ksu-module<br>https://github.com/sidex15/susfs4ksu-binaries |
-| **SUSFS4KSU LKM** | O SUSFS como módulo de kernel carregável (.ko) - a ocultação do SUSFS carregada em runtime, sem recompilar o kernel. | https://github.com/inforcqb/susfs4ksu-lkm<br>https://github.com/matsuzaka-yuki/susfs-lkm-module<br>https://github.com/ymuuuu/susfs4ksu-lkm-x64 |
+| **SUSFS4KSU LKM** | O SUSFS como módulo de kernel carregável (.ko), a ocultação do SUSFS carregada em runtime, sem recompilar o kernel. | https://github.com/inforcqb/susfs4ksu-lkm<br>https://github.com/matsuzaka-yuki/susfs-lkm-module<br>https://github.com/ymuuuu/susfs4ksu-lkm-x64 |
 | **mountify** | Módulos montados globalmente via OverlayFS. | https://github.com/backslashxx/mountify |
 | **KernelSU MetaModules** | Backends de montagem intercambiáveis para o KernelSU: Magic Mount, OverlayFS e mount híbrido. | https://github.com/KernelSU-Modules-Repo/meta-mm<br>https://github.com/KernelSU-Modules-Repo/meta-overlayfs<br>https://github.com/Hybrid-Mount/meta-hybrid_mount<br>https://t.me/hybridmountchat |
-| **NoMount** | Um framework de redirecionamento de caminhos (VFS) para kernels Android - os arquivos do módulo são redirecionados em vez de montados. | https://github.com/maxsteeel/nomount<br>https://github.com/maxsteeel/Mirage |
+| **NoMount** | Um framework de redirecionamento de caminhos (VFS) para kernels Android, os arquivos do módulo são redirecionados em vez de montados. | https://github.com/maxsteeel/nomount<br>https://github.com/maxsteeel/Mirage |
 | **TargetedHide** | Um módulo para esconder root, mounts e rastros relacionados de uma lista de apps alvo. | https://github.com/VisionR1/TargetedHide |
 | **Lineage Hide** | Um módulo para esconder rastros de ROM custom (LineageOS e outras) dos apps. | https://github.com/null07089/Lineage_Hide |
 | **BRENE** | Um módulo SuSFS/KernelSU para kernels com patch de SuSFS. | https://github.com/rrr333nnn333/BRENE<br>https://t.me/rrr333nnn333channel |
 | **NoHello** | Um módulo Zygisk para esconder o root. | https://github.com/MhmRdd/NoHello<br>https://t.me/mhm72dd<br>https://t.me/welikeandroid |
 | **Zygisk Next** | Implementação independente do Zygisk, entregando a API do Zygisk ao Magisk, KernelSU e APatch. | https://github.com/Dr-TSNG/ZygiskNext<br>https://t.me/real5ec1cff<br>https://github.com/LSPosed/ZygiskNext |
-| **NeoZygisk** | Injeção no Zygote via ptrace - uma implementação independente do Zygisk, mantida. | https://github.com/JingMatrix/NeoZygisk |
+| **NeoZygisk** | Injeção no Zygote via ptrace, uma implementação independente do Zygisk, mantida. | https://github.com/JingMatrix/NeoZygisk |
 | **OnyxZygisk** | Injeção no Zygote via ptrace: a API do Zygisk para APatch/KernelSU/Magisk, com módulos FN (Functional Node) e WebUI. | https://github.com/OnyxZygisk/OnyxZygisk |
 | **Treat Wheel** | Um módulo Zygisk que limpa os rastros que o próprio Zygisk deixa para trás. | https://github.com/PerformanC/Treat-Wheel-Zygisk<br>https://t.me/zygote64_32<br>https://t.me/zygote32<br>https://t.me/performancorg |
 | **Zygisk-Loader** | Um módulo Zygisk dinâmico para trocar bibliotecas nativas dentro dos apps a quente, sem reiniciar. | https://github.com/HanSoBored/Zygisk-Loader |
@@ -144,7 +168,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **TargetedFix** | Correção de Play Integrity direcionada, aplicada só aos apps de uma lista-alvo. | https://github.com/VisionR1/TargetedFix |
 | **OhMyKeymint** | Trabalho de keystore/keymint para manter a attestation válida em aparelhos com root. | https://github.com/qwq233/OhMyKeymint |
 | **TEESimulator** | Simulação por software dos pares de chave com respaldo de hardware do Android, com key attestation. | https://github.com/JingMatrix/TEESimulator<br>https://github.com/Enginex0/TEESimulator-RS<br>https://github.com/XiaoTong6666/TEESimulator<br>https://t.me/superpowers9 |
-| **COPG / COPG-VD** | Spoofing de aparelho / CPU / GPU por app e global no Android com root - perfis de device, props e valores de API. | https://github.com/AlirezaParsi/COPG<br>https://github.com/VD171/COPG-VD |
+| **COPG / COPG-VD** | Spoofing de aparelho / CPU / GPU por app e global no Android com root, perfis de device, props e valores de API. | https://github.com/AlirezaParsi/COPG<br>https://github.com/VD171/COPG-VD |
 | **Device Faker** | Spoofing do modelo do aparelho por app, via Zygisk, controlado por arquivo de configuração. | https://github.com/Seyud/device_faker |
 | **Pixel Props build.prop** | Script bash para montar o seu próprio system.prop. | https://github.com/Pixel-Props/build.prop<br>https://t.me/PixelProps<br>https://t.me/pixelpropschat |
 | **AlterInstaller** | Falsifica os campos de instalador do package manager do Android. | https://github.com/chenxiaolong/AlterInstaller |
@@ -154,7 +178,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **Update Locker** | Um módulo Xposed que impede que seus apps sejam atualizados. | https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker |
 | **LSPosed** | A implementação do framework Xposed para Android 8.1+, rodando sobre Riru ou Zygisk. | https://github.com/LSPosed/LSPosed<br>https://xdaforums.com/t/lsposed-xposed-framework-8-1-13-0-simple-magisk-module.4228973/<br>https://t.me/LSPosed<br>https://t.me/LSPosedDiscussion<br>https://t.me/LSPosedArchives<br>https://t.me/lsposed_log |
 | **Vector** | Framework Xposed moderno, o sucessor da linhagem do LSPosed. | https://github.com/JingMatrix/Vector<br>https://github.com/Dev4Mod/Vector<br>https://github.com/JingMatrix/LSPosed |
-| **LSPatch by JingMatrix** | Fork mantido do LSPatch: embute o Vector no app patcheando o APK - sem root e sem Zygisk. | https://github.com/JingMatrix/LSPatch |
+| **LSPatch by JingMatrix** | Fork mantido do LSPatch: embute o Vector no app patcheando o APK, sem root e sem Zygisk. | https://github.com/JingMatrix/LSPatch |
 | **LSPosed_mod** | Um fork do LSPosed com recursos extras, mais uma interface de linha de comando para ele. | https://github.com/mywalkb/LSPosed_mod<br>https://github.com/AnatolyJacobs/LSPosed_CLI |
 | **LSP-IrenaX** | Um fork do LSPosed. | https://github.com/silvzr/LSP-IrenaX |
 | **AxManager** | Um app Android feito para dar controle mais profundo sobre os apps e o sistema. | https://github.com/fahrez182/AxManager<br>https://t.me/axeron_manager<br>https://t.me/axeron_manager_group |
@@ -164,7 +188,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **EzXHelper** | Uma biblioteca para facilitar o desenvolvimento de módulos Xposed. | https://github.com/KyuubiRan/EzXHelper<br>https://t.me/EzXHelper |
 | **LuaHook** | Um módulo para escrever hooks Xposed em Lua. | https://github.com/KuLiPai/LuaHook |
 | **Albatross** | Um framework de hook e reflexão de nova geração, feito para desempenho, segurança e extensibilidade. | https://github.com/AlbatrossHook/AlbatrossAndroid |
-| **DexKit** | Uma biblioteca de desofuscação de dex fácil e rápida - é como os módulos sobrevivem a alvos ofuscados. | https://github.com/LuckyPray/DexKit |
+| **DexKit** | Uma biblioteca de desofuscação de dex fácil e rápida, é como os módulos sobrevivem a alvos ofuscados. | https://github.com/LuckyPray/DexKit |
 | **CaptureSposed** | Módulo Xposed que desativa a API de detecção de screenshot introduzida no Android 14. | https://github.com/99keshav99/CaptureSposed |
 | **ih8SecureLock** | Impede que os apps bloqueiem e escutem seus screenshots, via Zygisk. | https://github.com/j-hc/ih8SecureLock |
 | **Simple Flag Secure** | Um módulo Magisk para desativar o FLAG_SECURE e liberar screenshot e gravação de tela nos apps que bloqueiam. | https://github.com/ShivamXD6/Simple-Flag-Secure |
@@ -178,14 +202,14 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **Storage Redirect module** | Um módulo Xposed que redireciona o caminho de armazenamento externo do app para o diretório privado dele. | https://github.com/AcE77505/storage-redirect-module |
 | **Amarok Hider** | Esconde seus arquivos e apps privados com um clique. | https://github.com/deltazefiro/Amarok-Hider |
 | **Hail** | Desativa, esconde, suspende ou desinstala apps do Android sem root. | https://github.com/aistra0528/Hail |
-| **Permission Manager X** | Gerenciador de permissões estendido para Android - ver, definir e vigiar permissões do manifest e AppOps. | https://github.com/mirfatif/PermissionManagerX<br>https://t.me/PermissionManagerX<br>https://t.me/mirfatifApps |
+| **Permission Manager X** | Gerenciador de permissões estendido para Android, ver, definir e vigiar permissões do manifest e AppOps. | https://github.com/mirfatif/PermissionManagerX<br>https://t.me/PermissionManagerX<br>https://t.me/mirfatifApps |
 | **App Manager** | Um gerenciador e visualizador de pacotes completo para Android. | https://github.com/MuntashirAkon/AppManager<br>https://xdaforums.com/t/app-5-0-foss-root-adb-app-manager-most-advanced-app-manager-for-android.4205945/<br>https://t.me/AppManagerChannel<br>https://t.me/AppManagerCommunity |
 | **LibChecker** | Um app para ver as bibliotecas usadas pelos apps do seu aparelho. | https://github.com/LibChecker/LibChecker |
 | **AlwaysTrustUserCerts** | Um módulo Magisk/KernelSU que adiciona os certificados de usuário à loja de CAs do sistema automaticamente. | https://github.com/NVISOsecurity/AlwaysTrustUserCerts |
 | **MoveCertificate** | Move os certificados de usuário para a loja do sistema no Android 7 ao 16, para Magisk, KernelSU e APatch. | https://github.com/ys1231/MoveCertificate |
 | **Cert Fixer** | Um módulo Magisk que copia todos os certificados de usuário para a loja de certificados do sistema. | https://github.com/pwnlogs/cert-fixer |
 | **zygisk_cacerts** | Injeta certificados de CA por processo via Zygisk, sem tocar na loja do sistema. | https://github.com/vvb2060/zygisk_cacerts<br>https://t.me/vvb2060Channel |
-| **AFWall+** | AFWall+ (Android Firewall +) - firewall para Android baseado em iptables. | https://github.com/ukanth/afwall<br>https://xdaforums.com/t/5-0-root-4-1-0-afwall-iptables-firewall-06-aug-2026.1957231/ |
+| **AFWall+** | AFWall+ (Android Firewall +), firewall para Android baseado em iptables. | https://github.com/ukanth/afwall<br>https://xdaforums.com/t/5-0-root-4-1-0-afwall-iptables-firewall-06-aug-2026.1957231/ |
 | **AdGuard Home for Root** | Um módulo para rodar o AdGuardHome no Android com facilidade. | https://github.com/twoone-3/AdGuardHomeForRoot |
 | **Surfing** | Módulos Magisk e KernelSU para os serviços Clash / mihomo. | https://github.com/GitMetaio/Surfing |
 | **box4magisk** | Usa proxy por túnel sing-box, clash, v2ray ou xray em aparelhos Android. | https://github.com/CHIZI-0618/box4magisk |
@@ -200,22 +224,22 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **APKUpdater** | Uma ferramenta open source que simplifica achar atualizações dos apps instalados. | https://github.com/rumboalla/APKUpdater |
 | **AntiSplit-M** | App para juntar APKs split (APKS/XAPK/APKM) de volta num .apk normal, no próprio aparelho. | https://github.com/AbdurazaaqMohammed/AntiSplit-M |
 | **APK Extractor** | Um extrator de APK simples e moderno. | https://github.com/Domilopment/apk-extractor |
-| **Payload Dumper** | Extrai o boot.img e qualquer outra partição de um OTA zip ou payload.bin - versões CLI, GUI e no próprio aparelho. | https://github.com/ssut/payload-dumper-go<br>https://github.com/rhythmcache/payload-dumper-rust<br>https://github.com/rajmani7584/Payload-Dumper-Android<br>https://github.com/5ec1cff/payload-dumper |
+| **Payload Dumper** | Extrai o boot.img e qualquer outra partição de um OTA zip ou payload.bin, versões CLI, GUI e no próprio aparelho. | https://github.com/ssut/payload-dumper-go<br>https://github.com/rhythmcache/payload-dumper-rust<br>https://github.com/rajmani7584/Payload-Dumper-Android<br>https://github.com/5ec1cff/payload-dumper |
 | **Kernel Flasher** | Um app Android para gravar, fazer backup e restaurar kernels. | https://github.com/fatalcoder524/KernelFlasher |
-| **avbroot** | Ferramenta para manipular e reassinar OTAs A/B do Android - é como se mantém o bootloader travado com chaves próprias. | https://github.com/chenxiaolong/avbroot |
+| **avbroot** | Ferramenta para manipular e reassinar OTAs A/B do Android, é como se mantém o bootloader travado com chaves próprias. | https://github.com/chenxiaolong/avbroot |
 | **MiTool / MiTools** | Destrava o bootloader, grava ROMs e roda as ferramentas de PC da Xiaomi a partir de outro celular, sem PC. | https://github.com/MiForge/MiTool<br>https://github.com/MiForge/MiTools<br>https://t.me/Offici5l_Channel<br>https://t.me/Offici5l_Group |
 | **mtkclient** | Utilitário de gravação e reparo MediaTek, mais o utilitário de bypass do exploit da BROM. | https://github.com/bkerler/mtkclient<br>https://github.com/MTK-bypass/bypass_utility<br>https://t.me/ocmt6768 |
 | **fenrir** | Controla a bootchain da MediaTek. | https://github.com/R0rt1z2/fenrir |
 | **Sshd4a** | Um servidor sshd para Android com acesso a shell e serviços rsync e scp/sftp. | https://github.com/tfonteyn/Sshd4a |
 | **android-dropbear** | Script de build e configuração para compilar o Dropbear (um servidor SSH pequeno) para Android. | https://github.com/ribbons/android-dropbear<br>https://github.com/mkj/dropbear |
-| **EasySSHFS** | SSHFS para Android - monta um sistema de arquivos remoto por SSH. | https://github.com/bobrofon/easysshfs |
+| **EasySSHFS** | SSHFS para Android, monta um sistema de arquivos remoto por SSH. | https://github.com/bobrofon/easysshfs |
 | **Termux Root Mods** | Um módulo que melhora a experiência do Termux em aparelhos com root. | https://github.com/rompelhd/TermuxRootMods<br>https://t.me/Termux_For_Android |
 | **jadx** | Decompilador de dex para Java. | https://github.com/skylot/jadx |
-| **molt-dex** | Uma skill de engenharia reversa e modding no Android, centrada em resolver código ofuscado por forma, não por nome - apktool, adb, scrcpy, DexKit e a API do Xposed. | https://github.com/ReSo7200/molt-dex |
+| **molt-dex** | Uma skill de engenharia reversa e modding no Android, centrada em resolver código ofuscado por forma, não por nome, apktool, adb, scrcpy, DexKit e a API do Xposed. | https://github.com/ReSo7200/molt-dex |
 | **Apktool** | Uma ferramenta para engenharia reversa de arquivos apk do Android, com front-end gráfico. | https://github.com/iBotPeaches/Apktool<br>https://github.com/AndnixSH/APKToolGUI |
-| **APK Studio / APKLab** | IDEs de desktop para engenharia reversa de pacotes Android - um standalone em Qt6 e uma extensão do VS Code. | https://github.com/vaibhavpandeyvpz/apkstudio<br>https://github.com/APKLab/APKLab |
+| **APK Studio / APKLab** | IDEs de desktop para engenharia reversa de pacotes Android, um standalone em Qt6 e uma extensão do VS Code. | https://github.com/vaibhavpandeyvpz/apkstudio<br>https://github.com/APKLab/APKLab |
 | **Bytecode Viewer** | Uma suíte de engenharia reversa de jar Java 8+ e APK Android (decompilador, editor, debugger e mais). | https://github.com/Konloch/bytecode-viewer |
-| **GDA** | Um decompilador nativo de Android rápido e poderoso para APK, DEX, ODEX e mais - sem precisar de JVM. | https://github.com/charles2gan/GDA-android-reversing-Tool |
+| **GDA** | Um decompilador nativo de Android rápido e poderoso para APK, DEX, ODEX e mais, sem precisar de JVM. | https://github.com/charles2gan/GDA-android-reversing-Tool |
 | **dalvikus** | Ferramenta de engenharia reversa de Android e editor de smali. | https://github.com/loerting/dalvikus |
 | **smali / baksmali** | O montador e desmontador do formato dex usado pelo Dalvik e ART. | https://github.com/JesusFreke/smali |
 | **objection** | Kit de exploração de apps móveis em tempo de execução, movido a Frida. | https://github.com/sensepost/objection |
@@ -225,7 +249,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **android-unpinner** | Remove o certificate pinning de APKs. | https://github.com/mitmproxy/android-unpinner |
 | **scrcpy** | Exibe e controla o seu aparelho Android pelo computador, por USB ou rede, sem root. | https://github.com/Genymobile/scrcpy |
 | **aya** | App de desktop para ADB no Android. | https://github.com/liriliri/aya |
-| **LogFox** | Um app para ler, capturar e compartilhar logs do Android - logcat, crashes e mais. | https://github.com/F0x1d/LogFox |
+| **LogFox** | Um app para ler, capturar e compartilhar logs do Android, logcat, crashes e mais. | https://github.com/F0x1d/LogFox |
 | **adb-enhanced** | Canivete suíço de linha de comando para testar e desenvolver no Android, sobre o adb. | https://github.com/ashishb/adb-enhanced |
 | **restoid** | Ferramenta de backup de apps do Android com root, movida a restic. | https://github.com/hddq/restoid |
 | **WhatsApp crypt tools** | Lida com os arquivos de backup .crypt12, .crypt14 e .crypt15 do WhatsApp, e lê o banco resultante. | https://github.com/ElDavoo/wa-crypt-tools<br>https://github.com/andreas-mausch/whatsapp-viewer |
@@ -234,11 +258,11 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **microG GmsCore** | Implementação livre do Play Services. | https://github.com/microg/GmsCore<br>https://t.me/microG |
 | **PlayIntegrityFix by tryigit** | Um fork do Play Integrity Fix focado em ROMs da China, com opções extras de spoofing. | https://github.com/tryigit/PlayIntegrityFix |
 | **Xpatch** | Reempacota um APK para ele carregar qualquer módulo Xposed instalado no aparelho, sem root. | https://github.com/WindySha/Xpatch |
-| **LSParanoid** | Ofuscador de strings para apps Android - é o que tira as strings do próprio módulo do alcance de um grep. | https://github.com/LSPosed/LSParanoid |
+| **LSParanoid** | Ofuscador de strings para apps Android, é o que tira as strings do próprio módulo do alcance de um grep. | https://github.com/LSPosed/LSParanoid |
 | **SPatch** | Uma ferramenta de dev para patchear binários em WinNT, iOS e Android. | https://github.com/OfficialKatana/SPatch |
 | **HideDroid** | Anonimização por app dos dados pessoais que o app coleta, guiada por uma política de privacidade. | https://github.com/0xdad0/HideDroid |
 | **GpsSetter** | Módulo Xposed que define a sua localização sem passar pelo mock location do Android. | https://github.com/Android1500/GpsSetter<br>https://t.me/officalgpssetter |
-| **Baileys** | API em TypeScript/JavaScript sobre socket para o WhatsApp Web - sem navegador e sem Selenium. | https://github.com/WhiskeySockets/Baileys |
+| **Baileys** | API em TypeScript/JavaScript sobre socket para o WhatsApp Web, sem navegador e sem Selenium. | https://github.com/WhiskeySockets/Baileys |
 | **MT Manager** | Gerenciador de arquivos do Android com editor de APK embutido: edição de dex/smali, de recursos e do manifest, e assinatura, tudo no próprio aparelho. | https://t.me/mtmanager<br>https://t.me/MT2Reversers |
 | **FolkPatch** | Root patcheando a partição de boot, sobre um branch estendido do APatch com UI/UX própria; o FolkTool concede o root e o FolkLite é o branch MIUIX. | https://github.com/LyraVoid/FolkPatch<br>https://github.com/LyraVoid/FolkTool<br>https://github.com/LyraVoid/FolkLite<br>https://t.me/FolkPatch<br>https://t.me/FolkPatch_Kernel<br>https://t.me/FolkPatch_Chat<br>https://t.me/FP_CI |
 | **KowSU** | Um fork do KernelSU focado no tema Material do manager. | https://github.com/KOWX712/KernelSU<br>https://t.me/kowsu_build<br>https://t.me/kowchannel |
@@ -253,7 +277,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **HideBusybox** | Esconde a detecção de busybox, em Java e C/C++ nativo. | https://github.com/rezadev05/hidebusybox |
 | **CSOLoader** | Um linker customizado para Android e Linux, sem rastro e independente do system-linker. | https://github.com/ThePedroo/CSOLoader |
 | **DebugAssistant** | Um sistema simples de captura de logcat como módulo Magisk. | https://github.com/ThePedroo/DebugAssistant |
-| **build.prop** | Um acervo navegável e auto-atualizado de fingerprints reais de build.prop de Pixel - as últimas 4 builds de cada canal (stable, beta, canary) por aparelho. | https://github.com/VictorGabriel7Dev/build.prop |
+| **build.prop** | Um acervo navegável e auto-atualizado de fingerprints reais de build.prop de Pixel, as últimas 4 builds de cada canal (stable, beta, canary) por aparelho. | https://github.com/VictorGabriel7Dev/build.prop |
 | **VD Backup** | Um módulo do @VD_Priv8 para backup e restauração completa de apps e dados com root (WebUI KernelSU/APatch/Magisk). Um sucessor aberto ao Swift Backup, Neo Backup e Android-DataBackup. | https://github.com/VD171/VD-Backup |
 | **VD Dropbear** | Um módulo do @VD_Priv8: servidor SSH (Dropbear) rooteado, standalone e totalmente configurável para KernelSU/APatch/Magisk, com WebUI, banner oculto e sftp-server/scp/rsync embutidos. | https://github.com/VD171/VD-dropbear |
 | **VD Modules** | O repositório de módulos MMRL / WebUI-X dos módulos do @VD_Priv8. | https://github.com/VD171/VD-Modules |

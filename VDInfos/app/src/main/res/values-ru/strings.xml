@@ -196,7 +196,9 @@
     <string name="t_kernel_release">Kernel (release)</string>
     <string name="t_kernel_version">Kernel (версия)</string>
     <string name="t_kernel_version_string">Ядро (строка версии)</string>
+    <string name="t_kptr_restrict">Раскрытие указателей ядра</string>
     <string name="t_kernel_version_claim">Заявленная версия ядра (ro.kernel.version против uname)</string>
+    <string name="t_kernel_script_scan">Письменность версии ядра</string>
     <string name="t_kernel_build_date">Дата сборки ядра против ROM</string>
     <string name="t_kernel_config">Конфиг ядра (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Модули и символы ядра</string>
@@ -233,6 +235,7 @@
     <string name="t_updated_system">Обновлённые системные приложения (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS включён</string>
+    <string name="t_selinux_injected_rules">Внедрённые правила SELinux</string>
     <string name="t_selinux_context_self">Контекст SELinux (свой)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">Версия политики SELinux</string>
@@ -263,6 +266,9 @@
     <string name="t_ufs_vendor">Производитель UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">Согласованность UID/GID</string>
+    <string name="t_dex_path_injection">Внедрение в classpath</string>
+    <string name="t_uid_identity">Расхождение идентичности UID</string>
+    <string name="t_adb_runtime">Противоречие среды ADB</string>
     <string name="t_uptime_s">Uptime (с)</string>
     <string name="t_user_serial_number">Серийный номер пользователя</string>
     <string name="t_oaid">OAID (анонимный id MSA)</string>
@@ -292,6 +298,7 @@
     <string name="t_wi_fi_network_id">ID сети Wi-Fi</string>
     <string name="t_widevine_device_id">ID устройства Widevine</string>
     <string name="t_widevine_vendor_version">Производитель/версия Widevine</string>
+    <string name="t_widevine_sentinel">Sentinel-ID Widevine</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">Менеджеры Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -321,6 +328,7 @@
     <string name="t_tracerpid_iso">Отладчик подключён</string>
     <string name="t_fd_iso">Открытые дескрипторы</string>
     <string name="t_selinux_iso">Контекст безопасности</string>
+    <string name="t_selinux_ksu_domain">SELinux-домен KernelSU</string>
     <string name="t_su_iso">Доступ суперпользователя</string>
     <string name="t_prop_dual_iso">Системные свойства</string>
     <string name="t_smaps_iso">Записываемая исполняемая память</string>
@@ -380,6 +388,7 @@
     <string name="t_vpn_interfaces">Туннельные интерфейсы</string>
     <string name="t_location_providers">Провайдеры местоположения</string>
     <string name="t_mock_location">Фиктивное местоположение</string>
+    <string name="t_loc_contract_integrity">Целостность контракта геолокации</string>
     <string name="t_debugger_attached">Отладчик подключён</string>
     <string name="t_device_secure">Блокировка экрана задана</string>
     <string name="t_sensor_vendors">Производители датчиков</string>
@@ -398,6 +407,7 @@
     <string name="t_proc_cwd">Рабочий каталог</string>
     <string name="t_proc_root">Корень файловой системы</string>
     <string name="t_seccomp">Режим seccomp</string>
+    <string name="t_ptrace_self_attach">Активный анти-отладчик</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">Эффективные capabilities</string>
     <string name="t_cap_bounding">Bounding capabilities</string>
@@ -438,6 +448,7 @@
     <string name="t_isrc_gap_self_declared_installer">Расхождение: приложение само себе installer</string>
     <string name="t_isrc_landscape">Ландшафт источников установки (все приложения по установщику)</string>
     <string name="t_installed_packages_diff">Установленные пакеты: расхождения (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">Изменённые, но отсутствующие пакеты</string>
     <string name="t_installed_applications_diff">Установленные приложения: расхождения (JVM x pm)</string>
     <string name="t_selinux_status">Страница status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Зонд политики SELinux (типы + AVC)</string>
@@ -475,7 +486,19 @@
     <string name="t_elf_in_anon">Образ кода в анонимной памяти</string>
     <string name="t_anon_exec_orphan">Неподкреплённая исполняемая память</string>
     <string name="t_anon_minor">Скрытая файловая система</string>
+    <string name="t_mediastore_ghost">Индекс против файловой системы</string>
+    <string name="t_pkg_enum_divergence">Перечислитель против списка пакетов</string>
+    <string name="t_pif_residue">Остатки Play Integrity Fix</string>
+    <string name="t_signal_handlers">Обработчики сигналов ошибок</string>
+    <string name="t_xposed_runtime">Присутствие Xposed во время выполнения</string>
+    <string name="t_smaps_dirty_code">Пропатченный системный код</string>
+    <string name="t_setup_date">Утечка даты настройки</string>
+    <string name="t_symlink_consistency">Согласованность readlink симлинка</string>
+    <string name="t_custom_rom_paths">Маркеры кастомной ROM</string>
+    <string name="t_vdso_anomaly">Аномалия отображения vDSO</string>
     <string name="t_sb_tee_signer">Профиль аттестации StrongBox</string>
+    <string name="t_manufacturer_xref">Перекрёстная проверка производителя</string>
+    <string name="t_sb_intermediate_subject">Маркер ЦС StrongBox</string>
     <string name="t_sb_capability">Профиль capabilities StrongBox</string>
     <string name="t_sb_enforced">Уровень обеспечения ключа StrongBox</string>
     <string name="t_sb_version">Версия аттестации StrongBox</string>
@@ -516,6 +539,9 @@
     <string name="t_prov_fingerprint">RKP fingerprint против устройства</string>
     <string name="t_prov_manufacturer">Производитель RKP против устройства</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta против рантайма</string>
+    <string name="t_vbmeta_empty_digest">vbmeta-дайджест пустого ввода</string>
+    <string name="t_attest_ext_count">Число расширений аттестации</string>
+    <string name="t_oversized_challenge">Завышенный запрос аттестации</string>
     <string name="t_prov_verdict">Вердикт verified boot из RKP</string>
     <string name="t_settings_stock_baseline">Базовая линия настроек разработчика/безопасности</string>
     <string name="t_signature_source">Согласованность источника сертификата подписи</string>

@@ -275,6 +275,29 @@ object DeepProbes {
             nm("open/read /sys/fs/selinux/mls") { NativeBridge.readFile("/sys/fs/selinux/mls", 8)?.trim() },
             sm("cat /sys/fs/selinux/mls", "cat mls"),
         )))
+        add(probe("selinux:injected_rules", ctx.getString(R.string.t_selinux_injected_rules), Category.SECURITY, listOf(
+            jm("expected: forbidden SELinux edges stay denied (no injected allow rules)") { "all denied" },
+            jm("forbidden edges the live policy allows (untrusted_app->magisk:binder, ->ksu_file/lsposed_file:read, system_server execmem)") {
+                val edges = listOf(
+                    arrayOf("u:r:untrusted_app:s0", "u:r:magisk:s0", "binder", "call"),
+                    arrayOf("u:r:untrusted_app:s0", "u:object_r:ksu_file:s0", "file", "read"),
+                    arrayOf("u:r:untrusted_app:s0", "u:object_r:lsposed_file:s0", "file", "read"),
+                    arrayOf("u:r:untrusted_app:s0", "u:object_r:xposed_data_file:s0", "file", "read"),
+                    arrayOf("u:r:system_server:s0", "u:r:system_server:s0", "process", "execmem"),
+                    arrayOf("u:r:shell:s0", "u:r:su:s0", "process", "transition"),
+                    arrayOf("u:r:adbd:s0", "u:r:su:s0", "binder", "call"),
+                )
+                val m = runCatching {
+                    Class.forName("android.os.SELinux").getMethod(
+                        "checkSELinuxAccess", String::class.java, String::class.java, String::class.java, String::class.java)
+                }.getOrNull() ?: return@jm Sentinels.RESTRICTED
+                val allowed = edges.filter { e ->
+                    runCatching { m.invoke(null, e[0], e[1], e[2], e[3]) as Boolean }.getOrDefault(false)
+                }
+                if (allowed.isEmpty()) "all denied"
+                else "ALLOWED(${allowed.size}): " + allowed.joinToString(";") { "${it[1]} ${it[3]}" }
+            },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
 
         add(probe("integrity:tracerpid", ctx.getString(R.string.t_tracerpid_debugger), Category.INTEGRITY, listOf(
             jm("grep TracerPid /proc/self/status") { grepLine(File("/proc/self/status").readText(), "TracerPid") },

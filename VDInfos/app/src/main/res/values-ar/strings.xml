@@ -206,7 +206,9 @@
     <string name="t_kernel_release">النواة (release)</string>
     <string name="t_kernel_version">النواة (الإصدار)</string>
     <string name="t_kernel_version_string">النواة (سلسلة الإصدار)</string>
+    <string name="t_kptr_restrict">كشف مؤشر النواة</string>
     <string name="t_kernel_version_claim">ادعاء إصدار النواة (ro.kernel.version مقابل uname)</string>
+    <string name="t_kernel_script_scan">نص إصدار النواة</string>
     <string name="t_kernel_build_date">تاريخ بناء النواة مقابل ROM</string>
     <string name="t_kernel_config">إعداد النواة (‎/proc/config.gz)</string>
     <string name="t_kernel_module_scan">وحدات النواة ورموزها</string>
@@ -243,6 +245,7 @@
     <string name="t_updated_system">تطبيقات النظام المحدثة (FLAG_UPDATED_SYSTEM_APP)</string>
     <string name="t_sdk_int">SDK int</string>
     <string name="t_selinux_mls_enabled">SELinux MLS مُفعّل</string>
+    <string name="t_selinux_injected_rules">قواعد SELinux محقونة</string>
     <string name="t_selinux_context_self">سياق SELinux (الذات)</string>
     <string name="t_selinux_enforce">SELinux enforce</string>
     <string name="t_selinux_policy_version">إصدار policy SELinux</string>
@@ -273,6 +276,9 @@
     <string name="t_ufs_vendor">مورّد UFS</string>
     <string name="t_uid">UID</string>
     <string name="t_uid_coherence">اتساق UID/GID</string>
+    <string name="t_dex_path_injection">حقن مسار الفئات</string>
+    <string name="t_uid_identity">انحراف هوية UID</string>
+    <string name="t_adb_runtime">تناقض تشغيل ADB</string>
     <string name="t_uptime_s">مدة التشغيل (ث)</string>
     <string name="t_user_serial_number">الرقم التسلسلي للمستخدم</string>
     <string name="t_oaid">OAID (معرّف MSA المجهول)</string>
@@ -302,6 +308,7 @@
     <string name="t_wi_fi_network_id">معرّف شبكة Wi-Fi</string>
     <string name="t_widevine_device_id">معرّف جهاز Widevine</string>
     <string name="t_widevine_vendor_version">مورّد/إصدار Widevine</string>
+    <string name="t_widevine_sentinel">معرّف Widevine الحارس</string>
     <string name="t_xposed_lsposed_riru">Xposed / LSPosed / Riru</string>
     <string name="t_xposed_manager_apps">تطبيقات مدير Xposed</string>
     <string name="t_cpuinfo">cpuinfo</string>
@@ -331,6 +338,7 @@
     <string name="t_tracerpid_iso">مصحح أخطاء مرفق</string>
     <string name="t_fd_iso">المقابض المفتوحة</string>
     <string name="t_selinux_iso">سياق الأمان</string>
+    <string name="t_selinux_ksu_domain">نطاق SELinux لـ KernelSU</string>
     <string name="t_su_iso">وصول المستخدم الخارق</string>
     <string name="t_prop_dual_iso">خصائص النظام</string>
     <string name="t_smaps_iso">ذاكرة قابلة للكتابة والتنفيذ</string>
@@ -390,6 +398,7 @@
     <string name="t_vpn_interfaces">واجهات النفق</string>
     <string name="t_location_providers">مزوّدو الموقع</string>
     <string name="t_mock_location">موقع وهمي</string>
+    <string name="t_loc_contract_integrity">سلامة عقد الموقع</string>
     <string name="t_debugger_attached">المُنقّح مُرفَق</string>
     <string name="t_device_secure">قفل الشاشة مضبوط</string>
     <string name="t_sensor_vendors">موردو المستشعرات</string>
@@ -408,6 +417,7 @@
     <string name="t_proc_cwd">دليل العمل</string>
     <string name="t_proc_root">جذر نظام الملفات</string>
     <string name="t_seccomp">وضع seccomp</string>
+    <string name="t_ptrace_self_attach">مكافحة التصحيح النشطة</string>
     <string name="t_no_new_privs">NoNewPrivs</string>
     <string name="t_cap_effective">capabilities الفعّالة</string>
     <string name="t_cap_bounding">capabilities الحدّية</string>
@@ -441,6 +451,7 @@
     <string name="t_isrc_gap_self_declared_installer">فجوة: التطبيق هو installer الخاص به</string>
     <string name="t_isrc_landscape">مشهد مصدر التثبيت (جميع التطبيقات حسب المثبّت)</string>
     <string name="t_installed_packages_diff">الحزم المثبّتة: متباينة (JVM x pm)</string>
+    <string name="t_pkg_changed_ghost">حزم متغيرة لكنها غائبة</string>
     <string name="t_installed_applications_diff">التطبيقات المثبّتة: متباينة (JVM x pm)</string>
     <string name="t_selinux_status">صفحة status الخاصة بـ SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">مسبار سياسة SELinux (الأنواع + AVC)</string>
@@ -478,7 +489,19 @@
     <string name="t_elf_in_anon">صورة كود في ذاكرة مجهولة</string>
     <string name="t_anon_exec_orphan">ذاكرة تنفيذ غير مدعومة</string>
     <string name="t_anon_minor">نظام ملفات مخفي</string>
+    <string name="t_mediastore_ghost">الفهرس مقابل نظام الملفات</string>
+    <string name="t_pkg_enum_divergence">المُعدِّد مقابل قائمة الحزم</string>
+    <string name="t_pif_residue">بقايا Play Integrity Fix</string>
+    <string name="t_signal_handlers">معالِجات إشارات الخطأ</string>
+    <string name="t_xposed_runtime">وجود Xposed وقت التشغيل</string>
+    <string name="t_smaps_dirty_code">كود نظام معدّل</string>
+    <string name="t_setup_date">تسريب تاريخ الإعداد</string>
+    <string name="t_symlink_consistency">اتساق readlink للرابط الرمزي</string>
+    <string name="t_custom_rom_paths">علامات ROM مخصص</string>
+    <string name="t_vdso_anomaly">شذوذ تعيين vDSO</string>
     <string name="t_sb_tee_signer">ملف إثبات StrongBox</string>
+    <string name="t_manufacturer_xref">فحص متقاطع للشركة المصنّعة</string>
+    <string name="t_sb_intermediate_subject">علامة CA لـ StrongBox</string>
     <string name="t_sb_capability">ملف تعريف capability لـ StrongBox</string>
     <string name="t_sb_enforced">مستوى فرض مفتاح StrongBox</string>
     <string name="t_sb_version">إصدار تصديق StrongBox</string>
@@ -519,6 +542,9 @@
     <string name="t_prov_fingerprint">بصمة RKP مقابل الجهاز</string>
     <string name="t_prov_manufacturer">مُصنِّع RKP مقابل الجهاز</string>
     <string name="t_prov_vbmeta_reuse">vbmeta من RKP مقابل وقت التشغيل</string>
+    <string name="t_vbmeta_empty_digest">بصمة vbmeta لإدخال فارغ</string>
+    <string name="t_attest_ext_count">عدد امتدادات الإثبات</string>
+    <string name="t_oversized_challenge">تحدي إثبات كبير الحجم</string>
     <string name="t_prov_verdict">حكم verified boot من RKP</string>
     <string name="t_settings_stock_baseline">خط أساس إعدادات المطور/الأمان</string>
     <string name="t_signature_source">اتساق مصدر شهادة التوقيع</string>
