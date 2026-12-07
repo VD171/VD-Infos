@@ -277,7 +277,7 @@ object DeepProbes {
         )))
         add(probe("selinux:injected_rules", ctx.getString(R.string.t_selinux_injected_rules), Category.SECURITY, listOf(
             jm("expected: forbidden SELinux edges stay denied (no injected allow rules)") { "all denied" },
-            jm("forbidden edges the live policy allows (untrusted_app->magisk:binder, ->ksu_file/lsposed_file:read, system_server execmem)") {
+            nm("forbidden SELinux edges the live policy allows, via raw selinuxfs security_compute_av (untrusted_app->magisk:binder, ->ksu_file/lsposed_file:read, system_server execmem)") {
                 val edges = listOf(
                     arrayOf("u:r:untrusted_app:s0", "u:r:magisk:s0", "binder", "call"),
                     arrayOf("u:r:untrusted_app:s0", "u:object_r:ksu_file:s0", "file", "read"),
@@ -287,15 +287,13 @@ object DeepProbes {
                     arrayOf("u:r:shell:s0", "u:r:su:s0", "process", "transition"),
                     arrayOf("u:r:adbd:s0", "u:r:su:s0", "binder", "call"),
                 )
-                val m = runCatching {
-                    Class.forName("android.os.SELinux").getMethod(
-                        "checkSELinuxAccess", String::class.java, String::class.java, String::class.java, String::class.java)
-                }.getOrNull() ?: return@jm Sentinels.RESTRICTED
-                val allowed = edges.filter { e ->
-                    runCatching { m.invoke(null, e[0], e[1], e[2], e[3]) as Boolean }.getOrDefault(false)
+                val verdicts = edges.map { e -> e to NativeBridge.selinuxComputeAv(e[0], e[1], e[2], e[3]) }
+                val allowed = verdicts.filter { it.second == "allowed" }
+                when {
+                    allowed.isNotEmpty() -> "ALLOWED(${allowed.size}): " + allowed.joinToString(";") { "${it.first[1]} ${it.first[3]}" }
+                    verdicts.all { it.second == null || it.second == "na" } -> Sentinels.RESTRICTED
+                    else -> "all denied"
                 }
-                if (allowed.isEmpty()) "all denied"
-                else "ALLOWED(${allowed.size}): " + allowed.joinToString(";") { "${it[1]} ${it[3]}" }
             },
         ), solution = ctx.getString(R.string.sol_root_detector)))
 

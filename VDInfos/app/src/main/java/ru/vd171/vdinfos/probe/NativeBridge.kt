@@ -94,6 +94,7 @@ object NativeBridge {
     private external fun nJdwpControlSocket(): String?
     private external fun nSmapsDirtySystemCode(): String?
     private external fun nSelinuxOracle(): String?
+    private external fun nSelinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String?
 
     private inline fun <T> guard(block: () -> T?): T? =
         if (!available) null else runCatching(block).getOrNull()
@@ -132,6 +133,8 @@ object NativeBridge {
     fun jdwpControlSocket(): String? = guard { nJdwpControlSocket() }
     fun smapsDirtySystemCode(): String? = guard { nSmapsDirtySystemCode() }
     fun selinuxOracle(): String? = guard { nSelinuxOracle() }
+    fun selinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String? =
+        guard { nSelinuxComputeAv(scon, tcon, tclass, perm) }
     fun seccompProcMode(): Int? = guard { nSeccompProcMode() }
     fun seccompFilters(): Int? = guard { nSeccompFilters() }
 

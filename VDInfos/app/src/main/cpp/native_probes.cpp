@@ -2584,6 +2584,54 @@ jstring nSelinuxOracle(JNIEnv* env, jclass) {
     return env->NewStringUTF(r.c_str());
 }
 
+static int seReadSmall(const char* path, char* buf, size_t n) {
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return -errno;
+    ssize_t r = read(fd, buf, n - 1);
+    close(fd);
+    if (r < 0) return -errno;
+    buf[r] = 0;
+    return (int) r;
+}
+
+jstring nSelinuxComputeAv(JNIEnv* env, jclass, jstring jscon, jstring jtcon, jstring jtclass, jstring jperm) {
+    const char* scon = env->GetStringUTFChars(jscon, nullptr);
+    const char* tcon = env->GetStringUTFChars(jtcon, nullptr);
+    const char* tclass = env->GetStringUTFChars(jtclass, nullptr);
+    const char* perm = env->GetStringUTFChars(jperm, nullptr);
+    const char* out = "na";
+    char path[256], buf[128];
+    if (scon && tcon && tclass && perm) {
+        snprintf(path, sizeof(path), "/sys/fs/selinux/class/%s/index", tclass);
+        if (seReadSmall(path, buf, sizeof(buf)) > 0) {
+            unsigned clsnum = (unsigned) strtoul(buf, nullptr, 10);
+            snprintf(path, sizeof(path), "/sys/fs/selinux/class/%s/perms/%s", tclass, perm);
+            if (seReadSmall(path, buf, sizeof(buf)) > 0) {
+                unsigned bitnum = (unsigned) strtoul(buf, nullptr, 10);
+                if (clsnum > 0 && bitnum >= 1 && bitnum <= 32) {
+                    unsigned av = 1u << (bitnum - 1);
+                    int fd = open("/sys/fs/selinux/access", O_RDWR | O_CLOEXEC);
+                    if (fd >= 0) {
+                        char q[512];
+                        int qn = snprintf(q, sizeof(q), "%s %s %u %x", scon, tcon, clsnum, av);
+                        if (qn > 0 && (size_t) qn < sizeof(q) && write(fd, q, (size_t) qn) == qn) {
+                            char resp[256] = {0};
+                            ssize_t rr = read(fd, resp, sizeof(resp) - 1);
+                            if (rr > 0) { resp[rr] = 0; unsigned allowed = (unsigned) strtoul(resp, nullptr, 16); out = (allowed & av) ? "allowed" : "denied"; }
+                        }
+                        close(fd);
+                    }
+                }
+            }
+        }
+    }
+    if (scon) env->ReleaseStringUTFChars(jscon, scon);
+    if (tcon) env->ReleaseStringUTFChars(jtcon, tcon);
+    if (tclass) env->ReleaseStringUTFChars(jtclass, tclass);
+    if (perm) env->ReleaseStringUTFChars(jperm, perm);
+    return env->NewStringUTF(out);
+}
+
 const JNINativeMethod kMethods[] = {
     {"nSysProp",  "(Ljava/lang/String;)Ljava/lang/String;",  reinterpret_cast<void*>(nSysProp)},
     {"nUname",    "()Ljava/lang/String;",                     reinterpret_cast<void*>(nUname)},
@@ -2641,6 +2689,7 @@ const JNINativeMethod kMethods[] = {
     {"nJdwpControlSocket", "()Ljava/lang/String;",            reinterpret_cast<void*>(nJdwpControlSocket)},
     {"nSmapsDirtySystemCode", "()Ljava/lang/String;",         reinterpret_cast<void*>(nSmapsDirtySystemCode)},
     {"nSelinuxOracle",    "()Ljava/lang/String;",             reinterpret_cast<void*>(nSelinuxOracle)},
+    {"nSelinuxComputeAv", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nSelinuxComputeAv)},
 };
 
 }

@@ -22,12 +22,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "akita/akita_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "akita/akita_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "9bef7c6f20ea13509ea95bd56d6ffdc6a8c23e90b568f186470d26f4f3325f1e"
+          "vbmeta_digest": "37218c0d955d1bdcfa2b5aee8394d7ced0ea1938fcfd069ad15caaef4fa09711"
         }
       },
       "first_api_level": 34,
@@ -56,12 +56,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "blazer/blazer_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B3",
+          "incremental": "16940461",
+          "latest": "blazer/blazer_16940461.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "b214f639457e6948623bcc8fb84883fbad3f79a047151c92e6fca5665ab10222"
+          "vbmeta_digest": "1a605e198ebe6883980c8fb4e7481cb97527861b7f3e382dab630aea262c0d79"
         }
       },
       "first_api_level": 36,
@@ -90,12 +90,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "bluejay/bluejay_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "bluejay/bluejay_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "69c63f3358f3b133fb8541ed6fe3ceb64578f9cfea4f9d381ae3e639d44a6778"
+          "vbmeta_digest": "c6615a297641e358e9d6a440c831635acd5613b6f2f967ffda7d1b092de4abd0"
         }
       },
       "first_api_level": 32,
@@ -124,12 +124,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "caiman/caiman_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "caiman/caiman_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "87f05d733278d836ca03b7697c7288fc8308638080a0f3a5f4946299348d6ef3"
+          "vbmeta_digest": "5e69d2026379e68b1b1715e9ac6ec1cde1b1310e9a561380954faee7912ce9c3"
         }
       },
       "first_api_level": 34,
@@ -158,12 +158,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "cheetah/cheetah_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "cheetah/cheetah_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "06677806c26b0aff35dc433578a19c00e7111d39b8c2104fb957ba0dd499544f"
+          "vbmeta_digest": "c12b3b94e8d4fa72a438778811b585798773944f770883f3617e609dc1b73627"
         }
       },
       "first_api_level": 33,
@@ -192,12 +192,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "comet/comet_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "comet/comet_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "d694ee989dcf60803c267ad29a9064b8eda7ba299a8521797777efa0cf078bc1"
+          "vbmeta_digest": "4e9e65129e3102705bc65fbdcbea160d048cc8a7c5bee0acac6592460106f1e2"
         }
       },
       "first_api_level": 34,
@@ -226,12 +226,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.B2",
-          "incremental": "16745534",
-          "latest": "cubs/cubs_16745534.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.A2",
+          "incremental": "16938170",
+          "latest": "cubs/cubs_16938170.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "525e2236cb52778234baa2cff2c7fb129e66e4e08f39987ac941ce9eb4080082"
+          "vbmeta_digest": "dcaec660773ea07950efb9d1835e80795f48d2e6e35a1e1cb78c5f1660b072d0"
         }
       },
       "first_api_level": 37,
@@ -260,12 +260,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "felix/felix_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "felix/felix_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "df8278b67a317eba997bbaeb525316e2fdc715fb635ebc3596e0c5faeb8e5358"
+          "vbmeta_digest": "b55ccef2b453df676ca94b1010224e09dd765ff67bec9b14534dce8ee5c581eb"
         }
       },
       "first_api_level": 33,
@@ -294,12 +294,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "frankel/frankel_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B3",
+          "incremental": "16940461",
+          "latest": "frankel/frankel_16940461.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "6bbb2eb5ac9d253feac5e0f6c17f176427e8fcf88805ae46b75e8d55eed67f69"
+          "vbmeta_digest": "03519ab0be38b86b58d1757104e9773213389396f06e5855f0c96c56d38e21a1"
         }
       },
       "first_api_level": 36,
@@ -328,12 +328,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.B2",
-          "incremental": "16745534",
-          "latest": "grizzly/grizzly_16745534.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.A2",
+          "incremental": "16938170",
+          "latest": "grizzly/grizzly_16938170.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "c3627b7032be874edbfd3122cd0cbc67a0e0227a2d52fac9d59b2064afb1d5ed"
+          "vbmeta_digest": "f003b0d337d52f2aadb08fb4ce8e373c4d94c0c60a87d680aee4d7c2ece752be"
         }
       },
       "first_api_level": 37,
@@ -362,12 +362,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "husky/husky_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "husky/husky_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "31791671d468c363ff90e645cb68df2e742d8ce4dc88e79017a741cf8a944153"
+          "vbmeta_digest": "b750c7d37c7c4b97360b5e2332f76711beffb525370b60035f70da722e2a230f"
         }
       },
       "first_api_level": 34,
@@ -396,12 +396,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.B2",
-          "incremental": "16745534",
-          "latest": "kodiak/kodiak_16745534.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.A2",
+          "incremental": "16938170",
+          "latest": "kodiak/kodiak_16938170.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "fa8b2cc4712523fd094293d23a05af33e56ea06c02efd9a6d2682c1b49238cdc"
+          "vbmeta_digest": "65a835ac6b440266c1d413ff8fe34c4d019aa76cc0de10712b8c5e32edb6bea6"
         }
       },
       "first_api_level": 37,
@@ -430,12 +430,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "komodo/komodo_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "komodo/komodo_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "7f0465106a204ce68729f23a4be3aa178e232f28b7b973ff5b5b70cef00e4532"
+          "vbmeta_digest": "5e7195f0294f3f32bd9297df27e9ce26564b71c7474886043bd1cc88172aced0"
         }
       },
       "first_api_level": 34,
@@ -464,12 +464,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "lynx/lynx_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "lynx/lynx_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "6a3bcceda6b431e4601f315e520e21e0a196568169a95635ecfae721a2429526"
+          "vbmeta_digest": "acafebf81d29a8e7e99c4018f217006a1a646bea06e131dc30ef4b2cc753c609"
         }
       },
       "first_api_level": 33,
@@ -498,12 +498,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "mustang/mustang_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B3",
+          "incremental": "16940461",
+          "latest": "mustang/mustang_16940461.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "d43fb38c4dae225256fd4d6dd81273d76994a136316c8bd2ae72b47b1c25afe3"
+          "vbmeta_digest": "e67d73affa535362005460ca44963950cb4110df710321d6261832e3f6849f9b"
         }
       },
       "first_api_level": 36,
@@ -532,12 +532,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP3A.261005.002.A1",
-          "incremental": "16269273",
-          "latest": "oriole/oriole_16269273.prop",
+          "build": "CP3A.261005.002.A2",
+          "incremental": "16701390",
+          "latest": "oriole/oriole_16701390.prop",
           "security_patch": "2026-10-05",
           "source": "ci",
-          "vbmeta_digest": "a9880cfc8b0dada0b3905679bdbe88b76d93f07174df26d880b5dbfbcc91e6c1"
+          "vbmeta_digest": "502a7043479019440632504b565b66fb21cddda5953f2de2e6264c1984b8eeb8"
         }
       },
       "first_api_level": 31,
@@ -566,12 +566,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "panther/panther_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "panther/panther_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "f8fdcf411de38853252ea6f4a8335504e119b09578a065176bd4c7b684902dee"
+          "vbmeta_digest": "1c73e5c139b064cd019a0a69ef4a14e98c78e37bd90c4f3f909f3d86455872bb"
         }
       },
       "first_api_level": 33,
@@ -600,12 +600,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "rango/rango_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B3",
+          "incremental": "16940461",
+          "latest": "rango/rango_16940461.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "184890fb4e17aeff4e8a8693cdd6bba4c7c2cc4d60eac0ce6da04d72e7e6fd6b"
+          "vbmeta_digest": "07abf90a69408e10ed7868bc6f45709a7c68717cc011a511eff0ae09ab45efa2"
         }
       },
       "first_api_level": 36,
@@ -634,12 +634,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP3A.261005.002.A1",
-          "incremental": "16269273",
-          "latest": "raven/raven_16269273.prop",
+          "build": "CP3A.261005.002.A2",
+          "incremental": "16701390",
+          "latest": "raven/raven_16701390.prop",
           "security_patch": "2026-10-05",
           "source": "ci",
-          "vbmeta_digest": "f93150e0e1eee719047cd3b965cb767995378fafad793dea324b01fa648bb8bf"
+          "vbmeta_digest": "62e771b7aebe22848b7a7c3ab5b816a95dc8fddfec80b5d4307ac85d6ace43a0"
         }
       },
       "first_api_level": 31,
@@ -668,12 +668,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "shiba/shiba_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "shiba/shiba_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "53975160de23c79981028c13c7f765b5fd398fe713999cc13ff917b506098cf7"
+          "vbmeta_digest": "de7ccd0d87aea387e1ddb1c9f7793b1dfbd2120b3cf4b373238adf8836ec00a1"
         }
       },
       "first_api_level": 34,
@@ -702,12 +702,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "stallion/stallion_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B4",
+          "incremental": "16951543",
+          "latest": "stallion/stallion_16951543.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "969edf60b2611ecc4e76a9590dc2ace0da93adf873bc20b453c5382f580c771f"
+          "vbmeta_digest": "7610cf0875209da57bee870c23a13962249b7a82855c081922729db5a3eb372b"
         }
       },
       "first_api_level": 35,
@@ -736,12 +736,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "tangorpro/tangorpro_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "tangorpro/tangorpro_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "bb72715c96e2fa8f6eca3252e8e6cf901bbbb5c134915311a290d71326d36fac"
+          "vbmeta_digest": "77801040062b157c4bdbe38b17be8b29d31883dd92839b4ed793b11f5c7e1506"
         }
       },
       "first_api_level": 33,
@@ -770,12 +770,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "tegu/tegu_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "tegu/tegu_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "57afd45d3246b2d0a6111c8d62501808a2797092d12961d10ffb7cb3a57e6cb4"
+          "vbmeta_digest": "572c81129bd17e5f17797c26b5f83ea99de3d7c21f9a87449b5477c9433d8344"
         }
       },
       "first_api_level": 35,
@@ -804,12 +804,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.A1",
-          "incremental": "16581829",
-          "latest": "tokay/tokay_16581829.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "latest": "tokay/tokay_16937301.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "3e54c4b01ec3bc7aaed6e85b16eee765d225d13b3b3bc830d2a7684ec544c2ca"
+          "vbmeta_digest": "85a520e6dfc06dc4e88eb429b46508db9c497694f549ab692aa625965819c110"
         }
       },
       "first_api_level": 34,
@@ -838,12 +838,12 @@
         },
         "release": {
           "android": "17",
-          "build": "CP4A.261105.040.B2",
-          "incremental": "16745534",
-          "latest": "yogi/yogi_16745534.prop",
-          "security_patch": "2026-11-05",
+          "build": "CP4A.261205.008.A2",
+          "incremental": "16938170",
+          "latest": "yogi/yogi_16938170.prop",
+          "security_patch": "2026-12-05",
           "source": "ci",
-          "vbmeta_digest": "88466f78e2b1aabb5808261332083490643eff17c7b56ecc6155177d56376380"
+          "vbmeta_digest": "a35e93b8fbe043caaa28b1321de98f4a2effa2c0d4862124511cc6f23d98979f"
         }
       },
       "first_api_level": 37,

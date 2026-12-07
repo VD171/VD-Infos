@@ -30,6 +30,10 @@ The 2.x line is a ground-up rewrite; the last public 1.x release was
 [v1.11-beta6](https://github.com/VD171/VD-Infos/releases/tag/v1.11-beta6)
 (2024-12-02). Everything between it and 2.00 is the rewrite described below.
 
+## [2.26] - 2026-12-06
+
+- **Fixed a crash during the scan.** The `selinux:injected_rules` probe read the live policy through the framework `SELinux.checkSELinuxAccess` call, which on some setups aborts the whole process: a native fault (a destroyed-mutex abort inside libselinux's access-vector cache) that no exception handler can catch, hit on devices where that cache has been torn down. The probe now computes the same decision directly from selinuxfs (`security_compute_av`) with no dependency on the libselinux cache, so it cannot abort; a device that blocks the interface returns a non-voting restricted result instead. Same seven forbidden edges, same detection.
+
 ## [2.25] - 2026-11-23
 
 - **New probe: `integrity:mediastore_ghost` (index vs filesystem).** The media index records every file by path in a userspace database, and hiding a folder at the filesystem layer does not scrub that database, so a concealed folder keeps leaking its name through the index while a raw-syscall `stat` reports it gone: listed yet non-existent, a divergence a plain look at the folder cannot show. The probe reads the full file index (it declares All Files Access and, without it, stays a non-voting restricted result), groups the indexed paths by folder, and flags every folder the index points into that the filesystem reports `ENOENT` for. A folder that merely denies access (`EACCES`) is not counted, so ordinary scoped-storage permission is not mistaken for a hidden folder. The detail is summarised per top-level root, and the probe is marked sensitive, so an exported report masks the paths while keeping the verdict.
