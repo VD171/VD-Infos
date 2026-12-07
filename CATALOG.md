@@ -11,6 +11,7 @@
 
    Site           : https://vd171.ru
    Site           : https://vd.priv8.ru
+   Site           : https://vd171.github.io/VD-Modules/
    Source         : https://github.com/VD171/VD-Infos
    GitHub         : @VD171 https://github.com/VD171
    XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
@@ -218,7 +219,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **v2rayNG** | A V2Ray client for Android, supporting the Xray and v2fly cores. | https://github.com/2dust/v2rayNG |
 | **VPN Hotspot** | Share your VPN connection over hotspot or repeater (root required). | https://github.com/Mygod/VPNHotspot |
 | **Ksu WebUI Standalone by KOWX712** | Maintained fork of the standalone KernelSU WebUI implementation. | https://github.com/KOWX712/KsuWebUIStandalone<br>https://t.me/kowchannel |
-| **KsuWebUI-SN** | Active downstream of the standalone KernelSU WebUI; adds live-reload, an in-app editor and a mobile dev console. | https://github.com/dnascorpionofficial/KsuWebUI-SN |
+| **STingerLab-SN** | Active downstream of the standalone KernelSU WebUI; adds live-reload, an in-app editor and a mobile dev console. | https://github.com/dnascorpionofficial/STingerLab-Store |
 | **WebUI X Portable** | The MMRL WebUI X, packaged to run on its own. | https://github.com/MMRLApp/WebUI-X-Portable<br>https://t.me/MMRLApp |
 | **Aurora Store** | An unofficial, FOSS client to Google Play with an elegant design. | https://github.com/whyorean/AuroraStore<br>https://gitlab.com/AuroraOSS/AuroraStore<br>https://t.me/AuroraOfficial<br>https://t.me/AuroraSupport<br>https://t.me/AuroraOSS |
 | **Neo Store** | An F-Droid client with modern UI and an arsenal of extra features. | https://github.com/NeoApplications/Neo-Store<br>https://t.me/neo_applications |
