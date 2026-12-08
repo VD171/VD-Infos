@@ -285,6 +285,26 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **mtproto-store** | O Telegram como armazenamento de objetos ilimitado via MTProto, num único CLI estático. | https://github.com/VictorGabriel7Dev/mtproto-store |
 | **meta-magic_mount (Rust)** | Um meta módulo de Magic Mount (baseado no MKSU) que esconde os mounts dos módulos. | https://github.com/Tools-cx-app/meta-magic_mount-rs |
 | **vdantiroot-susfs** | Um módulo de configuração e helper do SUSFS para ocultação a nível de kernel, do @VD_Priv8. | https://github.com/VD171/vdantiroot-susfs |
+| **meta-magic_mount** | Um meta-módulo de Magic Mount (baseado no MKSU) que esconde os mounts dos módulos. | https://github.com/7a72/meta-magic_mount |
+| **NoMountFS** | Esconde os mounts dos módulos do kernel. | https://github.com/maxsteeel/nomountfs |
+| **map_spoof** | Falsifica /proc/<pid>/maps para dificultar a detecção de injeção. | https://github.com/backslashxx/map_spoof |
+| **SukiSU Nova** | Um fork do KernelSU. | https://github.com/sukisu-nova/sukisu-nova |
+| **PlayIntegrityFix Next** | Um fork do PlayIntegrityFix. | https://github.com/ericinacio01/playintegrityfix-next |
+| **AutoPIF** | Configuração automática de fingerprint do PIF. | https://github.com/vladrevers/autopif |
+| **FakeTraveler** | Falsifica a localização GPS. | https://github.com/mcastillof/FakeTraveler |
+| **MagiskEoP** | Prova de conceito de escalonamento de privilégio (EoP) para o Magisk. | https://github.com/canyie/MagiskEoP |
+| **Beerus** | Um toolkit de bypass de segurança do Android. | https://github.com/hakaioffsec/beerus-android |
+| **KernelNoSU** | Uma variante no-su do KernelSU. | https://github.com/backslashxx/KernelNoSU |
+| **KernelSU (rsuntk)** | Um fork do KernelSU. | https://github.com/rsuntk/KernelSU |
+| **TrickyStore (n-x-t)** | Um fork do Tricky Store. | https://github.com/N-X-T/TrickyStore |
+| **Android GPS Setter** | Um módulo Xposed que define a localização GPS. | https://github.com/jqssun/android-gps-setter |
+| **PixelCarrierSettings** | Configurações de operadora do Pixel. | https://github.com/ikirby/PixelCarrierSettings |
+| **Santand3rp** | Um bypass de detecção de root específico de app. | https://github.com/mwilky/santand3rp |
+| **Bypassing the Play Protection Mechanism** | Notas sobre o bypass do mecanismo do Play Protect. | https://github.com/idyll5988/bypassing-the-play-protection-mechanism |
+| **BypassRootCheckPro** | Um bypass de verificação de root. | https://github.com/gauravssnl/BypassRootCheckPro |
+| **Protectt.ai Bypass** | Um bypass do SDK anti-root Protectt.ai. | https://github.com/sidex15/protecttai-bypass |
+| **KPM Debugger Bypass** | Um bypass de detecção de debugger via KPM. | https://github.com/kahllo/kpm-debugger-bypass |
+| **Systemless Hosts** | Hosts systemless para bloqueio de anúncios. | https://github.com/gloeyisk/systemless-hosts |
 
 ## Detectar o root
 
@@ -314,6 +334,10 @@ Use detectores nativos, como:
 | **Mantle Verify** | https://github.com/get-mantle/Mantle-Verify<br>https://t.me/getmantle |
 | **Fingerprint Device Intelligence demo** | https://github.com/fingerprintjs/fingerprint-device-intelligence-android-demo |
 | **Known Root Detectors** | https://github.com/RiRiRawrZ615/Known-Root-Detectors |
+| **HanAttestationDemo** | https://github.com/pomelohan/HanAttestationDemo |
+| **KeyDetector** | https://github.com/XiaoTong6666/KeyDetector |
+| **BShield Experimentation** | https://github.com/deepinrain/BShieldExperimentation |
+| **Android JNI Helper (reveny)** | https://github.com/reveny/Android-JNI-Helper |
 
 ## Obsoletos
 
