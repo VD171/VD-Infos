@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">공급업체 패치 수준</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 해시 / vbmeta 다이제스트</string>
     <string name="t_verified_boot_key">Verified boot 키</string>
+    <string name="t_vbmeta_key_digest">VBMETA 공개 키 다이제스트 (스톡 = 비어 있음)</string>
     <string name="t_verified_boot_state">Verified boot 상태</string>
     <string name="t_prop_area_tamper">시스템 속성 영역</string>
     <string name="t_supplementary_groups">보조 그룹</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">이 앱의 UID</string>
     <string name="t_self_packagesForUid">이 UID를 공유하는 패키지</string>
     <string name="t_self_nameForUid">UID의 이름</string>
+    <string name="t_self_query_all_packages">이 앱에 QUERY_ALL_PACKAGES 권한 부여됨</string>
     <string name="t_self_packageGids">패키지 GID</string>
     <string name="t_self_packageUid">패키지 UID (PM)</string>
     <string name="t_self_installer">설치 프로그램 패키지</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 대 런타임</string>
     <string name="t_vbmeta_empty_digest">빈 입력 vbmeta 다이제스트</string>
     <string name="t_attest_ext_count">증명 확장 개수</string>
+    <string name="t_attest_unexpected_ext_oids">증명 리프 인증서의 예상치 못한 확장 OID</string>
     <string name="t_oversized_challenge">과대 증명 챌린지</string>
     <string name="t_prov_verdict">RKP verified boot 판정</string>
     <string name="t_settings_stock_baseline">개발자/보안 설정 기준선</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">시스템 경로 가시성</string>
     <string name="t_strongbox_level">StrongBox 기반 인증 수준</string>
     <string name="t_uid_hidden_running">실행 중인 UID와 패키지 목록 비교</string>
+    <string name="t_cgroup_uid_leak">cgroup 잔여 UID와 패키지 목록 비교</string>
+    <string name="t_private_flags">비공개 플래그 일관성 (플랫폼 키 / 권한)</string>
     <string name="t_uid_priority_fake">프로세스 스케줄링 우선순위</string>
     <string name="t_version_cluster">버전 상태 클러스터 일관성(release와 preview)</string>
     <string name="usage_access_body">설치된 패키지 목록에서 숨겨진 패키지를 usage-stats API로 감지하려면 사용 정보 접근 권한이 필요합니다. 시스템 설정에서 이 앱에 부여한 뒤 돌아오세요.</string>

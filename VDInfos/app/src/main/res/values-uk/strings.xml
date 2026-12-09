@@ -311,6 +311,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta проти рантайму</string>
     <string name="t_vbmeta_empty_digest">vbmeta-дайджест порожнього вводу</string>
     <string name="t_attest_ext_count">Кількість розширень атестації</string>
+    <string name="t_attest_unexpected_ext_oids">Неочікувані OID розширень у листовому сертифікаті атестації</string>
     <string name="t_oversized_challenge">Завеликий запит атестації</string>
     <string name="t_prov_fingerprint">RKP fingerprint проти пристрою</string>
     <string name="t_device_id">Ідентичність пристрою з атестації проти Build</string>
@@ -318,6 +319,7 @@
     <string name="t_prov_verdict">Вердикт verified boot з RKP</string>
     <string name="t_attestation_challenge_echo">Відлуння challenge атестації</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
+    <string name="t_vbmeta_key_digest">Дайджест відкритого ключа VBMETA (сток = порожньо)</string>
     <string name="t_attest_synth_paradox">Атестація проти стану рантайму</string>
     <string name="t_verified_boot_state">Стан verified boot</string>
     <string name="t_prop_area_tamper">Область системних властивостей</string>
@@ -413,6 +415,7 @@
     <string name="t_self_uid">UID цього застосунку</string>
     <string name="t_self_packagesForUid">Пакети, що спільно використовують цей UID</string>
     <string name="t_self_nameForUid">Ім\'я для UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES надано цьому застосунку</string>
     <string name="t_self_packageGids">GID пакета</string>
     <string name="t_self_packageUid">UID пакета (PM)</string>
     <string name="t_self_installer">Пакет-установник</string>
@@ -481,6 +484,8 @@
     <string name="t_adb_runtime">Суперечність середовища ADB</string>
     <string name="t_uid_priority_fake">Пріоритет планування процесів</string>
     <string name="t_uid_hidden_running">Запущені UID проти списку пакетів</string>
+    <string name="t_cgroup_uid_leak">Залишкові UID у cgroup проти списку пакетів</string>
+    <string name="t_private_flags">Узгодженість приватних прапорів (ключ платформи / привілейований)</string>
     <string name="t_settings_read_gate">Шлюз читання обмеженого налаштування</string>
     <string name="t_root_backup_tools">Присутні root-інструменти резервного копіювання</string>
     <string name="t_local_tmp_contents">Вміст /data/local/tmp</string>

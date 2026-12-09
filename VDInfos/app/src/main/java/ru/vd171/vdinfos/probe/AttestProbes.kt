@@ -131,6 +131,12 @@ object AttestProbes {
                 Attestation.record?.attestExtCount?.toString()
             },
         ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:unexpected_ext_oids", ctx.getString(R.string.t_attest_unexpected_ext_oids), Category.INTEGRITY, listOf(
+            jm("expected: the attestation leaf carries no X.509 extension outside the standard and Google attestation arcs") { "none" },
+            am("leaf extension OIDs outside 2.5.29.* / 1.3.6.1.4.1.11129.* / AIA (a foreign extension = injected or forged leaf)") {
+                Attestation.record?.unexpectedExtOids
+            },
+        ), solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:oversized_challenge", ctx.getString(R.string.t_oversized_challenge), Category.INTEGRITY, listOf(
             jm("a 4096-byte attestation challenge: accepted or rejected (genuine KeyMint caps it; device-variable, info)", compare = false) {
                 val ks = runCatching { java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) } }.getOrNull()
@@ -227,6 +233,15 @@ object AttestProbes {
                 Attestation.record?.verifiedBootKeyHex?.let {
                     if (it.isNotEmpty() && it.all { ch -> ch == '0' }) "ALL-ZERO (tell)" else "non-zero"
                 }
+            },
+        ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:vbmeta_key_digest", ctx.getString(R.string.t_vbmeta_key_digest), Category.INTEGRITY, listOf(
+            jm("ro.boot.vbmeta.public_key_digest (world-readable boot prop; empty on much stock, a populated value exposes the AVB key digest; whether stock leaves it empty is OEM-dependent, so informational)", compare = false) {
+                val v = SystemProps.get("ro.boot.vbmeta.public_key_digest")?.trim()
+                if (v.isNullOrEmpty()) "empty" else v
+            },
+            am("attestation rootOfTrust.verifiedBootKey (TEE, non-spoofable; a prop that disagrees with this is a spoofed prop)", compare = false) {
+                Attestation.record?.verifiedBootKeyHex
             },
         ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:synth_paradox", ctx.getString(R.string.t_attest_synth_paradox), Category.INTEGRITY, listOf(

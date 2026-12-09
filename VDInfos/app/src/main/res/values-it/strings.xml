@@ -279,6 +279,7 @@
     <string name="t_vendor_patch_level">Livello di patch del vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash del verified boot / digest di vbmeta</string>
     <string name="t_verified_boot_key">Chiave del verified boot</string>
+    <string name="t_vbmeta_key_digest">Digest della chiave pubblica VBMETA (stock = vuoto)</string>
     <string name="t_verified_boot_state">Stato del verified boot</string>
     <string name="t_prop_area_tamper">Area delle proprietà di sistema</string>
     <string name="t_supplementary_groups">Gruppi supplementari</string>
@@ -358,6 +359,7 @@
     <string name="t_self_uid">UID di questa app</string>
     <string name="t_self_packagesForUid">Pacchetti che condividono questo UID</string>
     <string name="t_self_nameForUid">Nome per l\'UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES concesso a questa app</string>
     <string name="t_self_packageGids">GID del pacchetto</string>
     <string name="t_self_packageUid">UID del pacchetto (PM)</string>
     <string name="t_self_installer">Pacchetto installatore</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">vbmeta RKP vs runtime</string>
     <string name="t_vbmeta_empty_digest">Digest vbmeta di input vuoto</string>
     <string name="t_attest_ext_count">Conteggio estensioni di attestazione</string>
+    <string name="t_attest_unexpected_ext_oids">OID di estensione inattesi nel certificato foglia di attestazione</string>
     <string name="t_oversized_challenge">Challenge di attestazione sovradimensionata</string>
     <string name="t_prov_verdict">Verdetto verified boot RKP</string>
     <string name="t_settings_stock_baseline">Baseline impostazioni sviluppatore/sicurezza</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">Visibilità dei percorsi di sistema</string>
     <string name="t_strongbox_level">Livello di attestazione con supporto StrongBox</string>
     <string name="t_uid_hidden_running">UID in esecuzione vs elenco pacchetti</string>
+    <string name="t_cgroup_uid_leak">UID residui del cgroup vs elenco pacchetti</string>
+    <string name="t_private_flags">Coerenza dei flag privati (chiave di piattaforma / privilegiato)</string>
     <string name="t_uid_priority_fake">Priorità di scheduling del processo</string>
     <string name="t_version_cluster">Coerenza del cluster version-state (release vs preview)</string>
     <string name="usage_access_body">Rilevare un pacchetto nascosto dall\'elenco dei pacchetti installati tramite le API usage-stats richiede l\'accesso all\'utilizzo. Concedilo a questa app nelle impostazioni di sistema, poi torna qui.</string>

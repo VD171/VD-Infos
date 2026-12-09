@@ -289,6 +289,7 @@
     <string name="t_vendor_patch_level">Úroveň patche dodavatele</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / otisk vbmeta</string>
     <string name="t_verified_boot_key">Klíč verified boot</string>
+    <string name="t_vbmeta_key_digest">Digest veřejného klíče VBMETA (stock = prázdné)</string>
     <string name="t_verified_boot_state">Stav verified boot</string>
     <string name="t_prop_area_tamper">Oblast systémových vlastností</string>
     <string name="t_supplementary_groups">Doplňkové skupiny</string>
@@ -368,6 +369,7 @@
     <string name="t_self_uid">UID této aplikace</string>
     <string name="t_self_packagesForUid">Balíčky sdílející toto UID</string>
     <string name="t_self_nameForUid">Název pro UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES uděleno této aplikaci</string>
     <string name="t_self_packageGids">GID balíčku</string>
     <string name="t_self_packageUid">UID balíčku (PM)</string>
     <string name="t_self_installer">Balíček instalátoru</string>
@@ -542,6 +544,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs runtime</string>
     <string name="t_vbmeta_empty_digest">Otisk vbmeta prázdného vstupu</string>
     <string name="t_attest_ext_count">Počet rozšíření atestace</string>
+    <string name="t_attest_unexpected_ext_oids">Neočekávané OID rozšíření v listovém certifikátu atestace</string>
     <string name="t_oversized_challenge">Nadměrná výzva atestace</string>
     <string name="t_prov_verdict">RKP verdikt verified boot</string>
     <string name="t_settings_stock_baseline">Baseline nastavení vývojáře/zabezpečení</string>
@@ -594,6 +597,8 @@
     <string name="t_stock_path_hidden">Viditelnost systémové cesty</string>
     <string name="t_strongbox_level">Úroveň atestace podložená StrongBoxem</string>
     <string name="t_uid_hidden_running">Běžící UID vs. seznam balíčků</string>
+    <string name="t_cgroup_uid_leak">Zbytková UID v cgroup vs. seznam balíčků</string>
+    <string name="t_private_flags">Soudržnost soukromých příznaků (klíč platformy / privilegovaný)</string>
     <string name="t_uid_priority_fake">Priorita plánování procesu</string>
     <string name="t_version_cluster">Koherence shluku stavu verze (release vs. preview)</string>
     <string name="usage_access_body">Detekce balíčku skrytého ze seznamu nainstalovaných balíčků přes API usage-stats vyžaduje přístup k údajům o využití. Udělte jej této aplikaci v nastavení systému a pak se vraťte.</string>

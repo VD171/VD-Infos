@@ -271,6 +271,7 @@
     <string name="t_vendor_patch_level">Nível de patch do vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash do verified boot / digest do vbmeta</string>
     <string name="t_verified_boot_key">Chave do verified boot</string>
+    <string name="t_vbmeta_key_digest">Digest da chave pública VBMETA (stock = vazio)</string>
     <string name="t_verified_boot_state">Estado do verified boot</string>
     <string name="t_prop_area_tamper">Área de propriedades do sistema</string>
     <string name="t_supplementary_groups">Grupos suplementares</string>
@@ -351,6 +352,7 @@
     <string name="t_self_uid">UID deste app</string>
     <string name="t_self_packagesForUid">Pacotes que dividem este UID</string>
     <string name="t_self_nameForUid">Nome para o UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES concedida a este app</string>
     <string name="t_self_packageGids">GIDs do pacote</string>
     <string name="t_self_packageUid">UID do pacote (PM)</string>
     <string name="t_self_installer">Pacote instalador</string>
@@ -421,6 +423,8 @@
     <string name="t_adb_runtime">Contradição de runtime do ADB</string>
     <string name="t_uid_priority_fake">Prioridade de escalonamento de processo</string>
     <string name="t_uid_hidden_running">UIDs em execução vs lista de pacotes</string>
+    <string name="t_cgroup_uid_leak">UIDs residuais do cgroup vs lista de pacotes</string>
+    <string name="t_private_flags">Coerência das flags privadas (chave de plataforma / privilegiado)</string>
     <string name="t_settings_read_gate">Barreira de leitura de setting restrita</string>
     <string name="t_root_backup_tools">Ferramentas de backup com root presentes</string>
     <string name="t_local_tmp_contents">Conteúdo de /data/local/tmp</string>
@@ -547,6 +551,7 @@
     <string name="t_prov_vbmeta_reuse">vbmeta RKP vs runtime</string>
     <string name="t_vbmeta_empty_digest">Digest vbmeta de entrada vazia</string>
     <string name="t_attest_ext_count">Contagem de extensões de atestação</string>
+    <string name="t_attest_unexpected_ext_oids">OIDs de extensão inesperados no certificado folha de atestação</string>
     <string name="t_oversized_challenge">Desafio de atestação grande demais</string>
     <string name="t_prov_verdict">Veredito verified boot do RKP</string>
     <string name="t_settings_stock_baseline">Baseline de configurações de desenvolvedor/segurança</string>

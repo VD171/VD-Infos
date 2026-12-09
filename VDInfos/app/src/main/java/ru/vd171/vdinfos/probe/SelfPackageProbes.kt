@@ -68,6 +68,17 @@ object SelfPackageProbes {
             pm(c).getPackagesForUid(Process.myUid())?.joinToString(", ")
         }
         s("nameForUid", R.string.t_self_nameForUid, shell = "pm list packages --uid $meuUid | cut -d: -f2 | cut -d' ' -f1 | head -1", shellSource = "pm list packages --uid $meuUid") { c -> pm(c).getNameForUid(Process.myUid()) }
+
+        add(probe("self:query_all_packages", ctx.getString(R.string.t_self_query_all_packages), Category.INTEGRITY, listOf(
+            jm("expected: QUERY_ALL_PACKAGES is NOT granted (a user-side detector should not hold full package visibility; if granted, this is the alert)") { "not granted" },
+            jm("checkSelfPermission(QUERY_ALL_PACKAGES)") { c ->
+                if (Build.VERSION.SDK_INT < 30) return@jm Sentinels.RESTRICTED
+                if (c.checkSelfPermission("android.permission.QUERY_ALL_PACKAGES") == PackageManager.PERMISSION_GRANTED)
+                    "GRANTED (full package visibility held)" else "not granted"
+            },
+            smr("dumpsys package ${self(ctx)} 2>/dev/null | grep -m1 'QUERY_ALL_PACKAGES' | sed 's/^ *//'",
+                "dumpsys package | QUERY_ALL_PACKAGES", compare = false),
+        )))
         s("packageGids", R.string.t_self_packageGids, shell = "id -G", shellSource = "id -G (grupos do kernel)", compare = false) { c ->
             pm(c).getPackageGids(self(c)).joinToString(", ")
         }

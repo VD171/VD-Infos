@@ -752,10 +752,11 @@ jstring nPropAreaHoles(JNIEnv* env, jobject) {
 
 jboolean nRawExists(JNIEnv* env, jobject, jstring jpath) {
     const char* path = env->GetStringUTFChars(jpath, nullptr);
+    long r = -1, out = 0;
 #if defined(SYS_faccessat)
-    long r = syscall(SYS_faccessat, AT_FDCWD, path, F_OK, 0);
+    if (rawSyscallGuarded(&out, SYS_faccessat, AT_FDCWD, (long) path, F_OK, 0) == 0) r = out;
 #else
-    long r = syscall(SYS_access, path, F_OK);
+    if (rawSyscallGuarded(&out, SYS_access, (long) path, F_OK, 0) == 0) r = out;
 #endif
     env->ReleaseStringUTFChars(jpath, path);
     return r == 0 ? JNI_TRUE : JNI_FALSE;
@@ -1123,7 +1124,8 @@ jstring nDirZeroWidth(JNIEnv* env, jobject, jstring jdir, jintArray jranges) {
     char buf[8192];
     bool found = false;
     for (;;) {
-        long n = syscall(SYS_getdents64, fd, buf, sizeof(buf));
+        long n;
+        if (rawSyscallGuarded(&n, SYS_getdents64, fd, (long) buf, sizeof(buf), 0) != 0) break;
         if (n <= 0) break;
         for (long off = 0; off < n;) {
             auto* d = reinterpret_cast<linux_dirent64*>(buf + off);
@@ -2034,7 +2036,8 @@ jstring nDirList(JNIEnv* env, jobject, jstring jdir) {
     std::string out;
     int n = 0;
     for (;;) {
-        long r = syscall(SYS_getdents64, fd, buf, sizeof(buf));
+        long r;
+        if (rawSyscallGuarded(&r, SYS_getdents64, fd, (long) buf, sizeof(buf), 0) != 0) break;
         if (r <= 0) break;
         for (long off = 0; off < r;) {
             auto* d = reinterpret_cast<linux_dirent64*>(buf + off);
@@ -2045,66 +2048,6 @@ jstring nDirList(JNIEnv* env, jobject, jstring jdir) {
     }
     close(fd);
     return toJstring(env, out.empty() ? "empty" : out);
-}
-
-jstring nUidPriorityScan(JNIEnv* env, jobject, jintArray juids) {
-    jsize n = env->GetArrayLength(juids);
-    jint* uids = env->GetIntArrayElements(juids, nullptr);
-    if (uids == nullptr) return toJstring(env, "clean");
-
-    int pipefd[2];
-    if (pipe(pipefd) != 0) {
-        env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
-        return toJstring(env, "clean");
-    }
-    pid_t pid = fork();
-    if (pid < 0) {
-        close(pipefd[0]); close(pipefd[1]);
-        env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
-        return toJstring(env, "clean");
-    }
-    if (pid == 0) {
-        struct sigaction sa {};
-        sa.sa_handler = onSigsys;
-        sigemptyset(&sa.sa_mask);
-        sigaction(SIGSYS, &sa, nullptr);
-        close(pipefd[0]);
-        for (jsize i = 0; i < n; i++) {
-            long uid = (long) uids[i];
-            errno = 0;
-            int p = getpriority(PRIO_USER, (id_t) uid);
-            int32_t gpEsrch = (p == -1 && errno == ESRCH) ? 1 : 0;
-            errno = 0;
-            long r = syscall(__NR_ioprio_get, IOPRIO_WHO_USER, uid);
-            if (r < 0 && errno == EINVAL) {
-                int32_t rec[2] = { (int32_t) uid, gpEsrch };
-                write(pipefd[1], rec, sizeof(rec));
-            }
-        }
-        close(pipefd[1]);
-        _exit(0);
-    }
-    close(pipefd[1]);
-    std::string raw;
-    char rb[4096];
-    ssize_t got;
-    while ((got = read(pipefd[0], rb, sizeof(rb))) > 0) raw.append(rb, (size_t) got);
-    close(pipefd[0]);
-    int st = 0;
-    waitpid(pid, &st, 0);
-    env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
-
-    if (WIFEXITED(st) && WEXITSTATUS(st) == 2) return toJstring(env, "clean");
-    std::string leak;
-    for (size_t off = 0; off + 8 <= raw.size(); off += 8) {
-        int32_t ruid, rgp;
-        memcpy(&ruid, raw.data() + off, 4);
-        memcpy(&rgp, raw.data() + off + 4, 4);
-        if (!leak.empty()) leak += ",";
-        leak += "uid=" + std::to_string(ruid) + (rgp ? "(getpri=ESRCH)" : "");
-    }
-    if (leak.empty()) return toJstring(env, "clean");
-    return toJstring(env, "UID_FAKE ioprio_get(WHO_USER)=EINVAL " + leak);
 }
 
 static bool liveScanIoprioForked(int start, int end, int sel, std::vector<int>& out) {
@@ -2159,70 +2102,6 @@ static bool liveScanIoprioForked(int start, int end, int sel, std::vector<int>& 
     }
     return true;
 #endif
-}
-
-jintArray nUidLiveScan(JNIEnv* env, jobject, jint start, jint end) {
-    std::vector<int> live;
-    int pfd[2];
-    if (pipe(pfd) != 0) return env->NewIntArray(0);
-    pid_t pid = fork();
-    if (pid < 0) { close(pfd[0]); close(pfd[1]); return env->NewIntArray(0); }
-    if (pid == 0) {
-        struct sigaction sa {};
-        sa.sa_handler = onSigsys;
-        sigemptyset(&sa.sa_mask);
-        sigaction(SIGSYS, &sa, nullptr);
-        close(pfd[0]);
-        uid_t self = getuid();
-        for (int uid = start; uid <= end; uid++) {
-            errno = 0;
-            int p = getpriority(PRIO_USER, (id_t) uid);
-            bool alive = !(p == -1 && errno == ESRCH);
-#ifdef __NR_ioprio_get
-            if (!alive) {
-                errno = 0;
-                long r = syscall(__NR_ioprio_get, IOPRIO_WHO_USER, (long) uid);
-                alive = !(r == -1 && (errno == ESRCH || errno == EINVAL));
-            }
-#endif
-            if (!alive) {
-                if ((uid_t) uid == self) {
-                    alive = true;
-                } else {
-                    errno = 0;
-                    setpriority(PRIO_USER, (id_t) uid, 0);
-                    alive = (errno != ESRCH);
-                }
-            }
-#ifdef __NR_ioprio_set
-            if (!alive && (uid_t) uid != self) {
-                errno = 0;
-                syscall(__NR_ioprio_set, IOPRIO_WHO_USER, (long) uid, (long) ((2 << 13) | 4));
-                alive = !(errno == ESRCH || errno == EINVAL);
-            }
-#endif
-            if (alive) { int u = uid; write(pfd[1], &u, sizeof(u)); }
-        }
-        close(pfd[1]);
-        _exit(0);
-    }
-    close(pfd[1]);
-    std::string acc;
-    char rb[4096];
-    ssize_t got;
-    while ((got = read(pfd[0], rb, sizeof(rb))) > 0) acc.append(rb, (size_t) got);
-    close(pfd[0]);
-    int st = 0;
-    waitpid(pid, &st, 0);
-    if (!(WIFEXITED(st) && WEXITSTATUS(st) == 2))
-        for (size_t i = 0; i + sizeof(int) <= acc.size(); i += sizeof(int)) {
-            int v;
-            memcpy(&v, acc.data() + i, sizeof(int));
-            live.push_back(v);
-        }
-    jintArray arr = env->NewIntArray((jsize) live.size());
-    if (arr && !live.empty()) env->SetIntArrayRegion(arr, 0, (jsize) live.size(), (const jint*) live.data());
-    return arr;
 }
 
 jintArray nUidLiveScanSel(JNIEnv* env, jobject, jint start, jint end, jint sel) {
@@ -2632,6 +2511,36 @@ jstring nSelinuxComputeAv(JNIEnv* env, jclass, jstring jscon, jstring jtcon, jst
     return env->NewStringUTF(out);
 }
 
+jstring nCgroupUidScan(JNIEnv* env, jclass, jstring jbase, jint lo, jint hi) {
+    const char* base = env->GetStringUTFChars(jbase, nullptr);
+    if (!base) return env->NewStringUTF("na");
+    struct stat bs{};
+    bool usable = (stat(base, &bs) == 0 && S_ISDIR(bs.st_mode));
+    if (!usable || hi < lo || (long) hi - (long) lo > 100000) {
+        env->ReleaseStringUTFChars(jbase, base);
+        return env->NewStringUTF("na");
+    }
+    std::string found;
+    int foundCount = 0, eacces = 0;
+    char path[256];
+    for (int uid = lo; uid <= hi; uid++) {
+        snprintf(path, sizeof(path), "%s/uid_%d", base, uid);
+        struct stat st{};
+        if (stat(path, &st) == 0) {
+            foundCount++;
+            if (found.size() < 60000) {
+                if (!found.empty()) found += ' ';
+                found += std::to_string(uid);
+            }
+        } else if (errno == EACCES || errno == EPERM) {
+            eacces++;
+        }
+    }
+    env->ReleaseStringUTFChars(jbase, base);
+    if (foundCount == 0 && eacces > 0) return env->NewStringUTF("na");
+    return env->NewStringUTF(found.c_str());
+}
+
 const JNINativeMethod kMethods[] = {
     {"nSysProp",  "(Ljava/lang/String;)Ljava/lang/String;",  reinterpret_cast<void*>(nSysProp)},
     {"nUname",    "()Ljava/lang/String;",                     reinterpret_cast<void*>(nUname)},
@@ -2675,8 +2584,6 @@ const JNINativeMethod kMethods[] = {
     {"nHiddenRegionXref", "()Ljava/lang/String;",             reinterpret_cast<void*>(nHiddenRegionXref)},
     {"nGapMapped", "()Ljava/lang/String;",                    reinterpret_cast<void*>(nGapMapped)},
     {"nDirList",    "(Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nDirList)},
-    {"nUidPriorityScan", "([I)Ljava/lang/String;",            reinterpret_cast<void*>(nUidPriorityScan)},
-    {"nUidLiveScan", "(II)[I",                                reinterpret_cast<void*>(nUidLiveScan)},
     {"nUidLiveScanSel", "(III)[I",                            reinterpret_cast<void*>(nUidLiveScanSel)},
     {"nUidPriorityScanSel", "([II)Ljava/lang/String;",        reinterpret_cast<void*>(nUidPriorityScanSel)},
     {"nPropList",   "()[B",                                   reinterpret_cast<void*>(nPropList)},
@@ -2690,6 +2597,7 @@ const JNINativeMethod kMethods[] = {
     {"nSmapsDirtySystemCode", "()Ljava/lang/String;",         reinterpret_cast<void*>(nSmapsDirtySystemCode)},
     {"nSelinuxOracle",    "()Ljava/lang/String;",             reinterpret_cast<void*>(nSelinuxOracle)},
     {"nSelinuxComputeAv", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nSelinuxComputeAv)},
+    {"nCgroupUidScan", "(Ljava/lang/String;II)Ljava/lang/String;", reinterpret_cast<void*>(nCgroupUidScan)},
 };
 
 }

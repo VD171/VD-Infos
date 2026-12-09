@@ -279,6 +279,7 @@
     <string name="t_vendor_patch_level">Vendor-Patch-Level</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified-Boot-Hash / vbmeta-Digest</string>
     <string name="t_verified_boot_key">Verified-Boot-Schlüssel</string>
+    <string name="t_vbmeta_key_digest">VBMETA-Public-Key-Digest (Stock = leer)</string>
     <string name="t_verified_boot_state">Verified-Boot-Status</string>
     <string name="t_prop_area_tamper">Systemeigenschaften-Bereich</string>
     <string name="t_supplementary_groups">Zusätzliche Gruppen</string>
@@ -358,6 +359,7 @@
     <string name="t_self_uid">UID dieser App</string>
     <string name="t_self_packagesForUid">Pakete mit dieser UID</string>
     <string name="t_self_nameForUid">Name für UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES dieser App gewährt</string>
     <string name="t_self_packageGids">Paket-GIDs</string>
     <string name="t_self_packageUid">Paket-UID (PM)</string>
     <string name="t_self_installer">Installer-Paket</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP-vbmeta vs. Runtime</string>
     <string name="t_vbmeta_empty_digest">vbmeta-Digest leerer Eingabe</string>
     <string name="t_attest_ext_count">Anzahl Attestierungserweiterungen</string>
+    <string name="t_attest_unexpected_ext_oids">Unerwartete Erweiterungs-OIDs im Attestierungs-Leaf</string>
     <string name="t_oversized_challenge">Überdimensionierte Attest-Challenge</string>
     <string name="t_prov_verdict">RKP-Verified-Boot-Verdikt</string>
     <string name="t_settings_stock_baseline">Entwickler-/Sicherheits-Einstellungs-Baseline</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">Sichtbarkeit des Systempfads</string>
     <string name="t_strongbox_level">StrongBox-gestützte Attestierungsstufe</string>
     <string name="t_uid_hidden_running">Laufende UIDs vs. Paketliste</string>
+    <string name="t_cgroup_uid_leak">Cgroup-UID-Reste vs. Paketliste</string>
+    <string name="t_private_flags">Kohärenz der privaten Flags (Plattformschlüssel / privilegiert)</string>
     <string name="t_uid_priority_fake">Prozess-Scheduling-Priorität</string>
     <string name="t_version_cluster">Kohärenz des Versionszustands-Clusters (Release vs. Preview)</string>
     <string name="usage_access_body">Um ein aus der Liste der installierten Pakete verborgenes Paket über die usage-stats-APIs zu erkennen, wird Nutzungszugriff benötigt. Gewähren Sie ihn dieser App in den Systemeinstellungen und kommen Sie dann zurück.</string>

@@ -287,6 +287,7 @@
     <string name="t_vendor_patch_level">Leverancier-patchniveau</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta-digest</string>
     <string name="t_verified_boot_key">Verified boot-sleutel</string>
+    <string name="t_vbmeta_key_digest">VBMETA-publieke-sleutel-digest (stock = leeg)</string>
     <string name="t_verified_boot_state">Verified boot-status</string>
     <string name="t_prop_area_tamper">Systeemeigenschap-gebied</string>
     <string name="t_supplementary_groups">Aanvullende groepen</string>
@@ -366,6 +367,7 @@
     <string name="t_self_uid">UID van deze app</string>
     <string name="t_self_packagesForUid">Pakketten die deze UID delen</string>
     <string name="t_self_nameForUid">Naam voor UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES verleend aan deze app</string>
     <string name="t_self_packageGids">Pakket-GID\'s</string>
     <string name="t_self_packageUid">Pakket-UID (PM)</string>
     <string name="t_self_installer">Installer-pakket</string>
@@ -540,6 +542,7 @@
     <string name="t_prov_vbmeta_reuse">RKP-vbmeta vs. runtime</string>
     <string name="t_vbmeta_empty_digest">vbmeta-digest van lege invoer</string>
     <string name="t_attest_ext_count">Aantal attestatie-extensies</string>
+    <string name="t_attest_unexpected_ext_oids">Onverwachte extensie-OID\'s in het attestatie-leafcertificaat</string>
     <string name="t_oversized_challenge">Te grote attest-challenge</string>
     <string name="t_prov_verdict">RKP-verified-boot-oordeel</string>
     <string name="t_settings_stock_baseline">Basislijn ontwikkelaars-/beveiligingsinstellingen</string>
@@ -592,6 +595,8 @@
     <string name="t_stock_path_hidden">Zichtbaarheid van systeempad</string>
     <string name="t_strongbox_level">Door StrongBox gedekt attestatieniveau</string>
     <string name="t_uid_hidden_running">Actieve UID\'s versus pakketlijst</string>
+    <string name="t_cgroup_uid_leak">Achtergebleven cgroup-UID\'s versus pakketlijst</string>
+    <string name="t_private_flags">Coherentie van privévlaggen (platformsleutel / bevoorrecht)</string>
     <string name="t_uid_priority_fake">Procesplanningsprioriteit</string>
     <string name="t_version_cluster">Coherentie van versiestatuscluster (release versus preview)</string>
     <string name="usage_access_body">Een pakket dat via de usage-stats-API\'s verborgen is voor de lijst met geïnstalleerde pakketten detecteren, vereist Gebruikstoegang. Verleen die aan deze app in de systeeminstellingen en kom dan terug.</string>

@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">厂商补丁级别</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 哈希 / vbmeta 摘要</string>
     <string name="t_verified_boot_key">Verified boot 密钥</string>
+    <string name="t_vbmeta_key_digest">VBMETA 公钥摘要（原厂 = 空）</string>
     <string name="t_verified_boot_state">Verified boot 状态</string>
     <string name="t_prop_area_tamper">系统属性区域</string>
     <string name="t_supplementary_groups">补充组</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">此应用的 UID</string>
     <string name="t_self_packagesForUid">共享此 UID 的软件包</string>
     <string name="t_self_nameForUid">UID 对应名称</string>
+    <string name="t_self_query_all_packages">本应用已被授予 QUERY_ALL_PACKAGES</string>
     <string name="t_self_packageGids">软件包 GID</string>
     <string name="t_self_packageUid">软件包 UID (PM)</string>
     <string name="t_self_installer">安装程序软件包</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 与运行时</string>
     <string name="t_vbmeta_empty_digest">空输入的 vbmeta 摘要</string>
     <string name="t_attest_ext_count">认证扩展数量</string>
+    <string name="t_attest_unexpected_ext_oids">证明叶证书中意外的扩展 OID</string>
     <string name="t_oversized_challenge">超大认证质询</string>
     <string name="t_prov_verdict">RKP 的 verified boot 判定</string>
     <string name="t_settings_stock_baseline">开发者/安全设置基线</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">系统路径可见性</string>
     <string name="t_strongbox_level">StrongBox 支持的证明等级</string>
     <string name="t_uid_hidden_running">运行中的 UID 对比包列表</string>
+    <string name="t_cgroup_uid_leak">cgroup 残留 UID 对比包列表</string>
+    <string name="t_private_flags">私有标志一致性（平台密钥 / 特权）</string>
     <string name="t_uid_priority_fake">进程调度优先级</string>
     <string name="t_version_cluster">版本状态集群一致性（release 对比 preview）</string>
     <string name="usage_access_body">通过 usage-stats API 检测被排除在已安装包列表之外的包，需要使用情况访问权限（Usage access）。请在系统设置中授予本应用该权限，然后再回来。</string>

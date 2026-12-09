@@ -287,6 +287,7 @@
     <string name="t_vendor_patch_level">Leverantörs-patchnivå</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta-digest</string>
     <string name="t_verified_boot_key">Verified boot-nyckel</string>
+    <string name="t_vbmeta_key_digest">VBMETA-publik-nyckel-digest (stock = tomt)</string>
     <string name="t_verified_boot_state">Verified boot-status</string>
     <string name="t_prop_area_tamper">Systemegenskapsområde</string>
     <string name="t_supplementary_groups">Tilläggsgrupper</string>
@@ -366,6 +367,7 @@
     <string name="t_self_uid">UID för denna app</string>
     <string name="t_self_packagesForUid">Paket som delar detta UID</string>
     <string name="t_self_nameForUid">Namn för UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES beviljat för denna app</string>
     <string name="t_self_packageGids">Paket-GID:er</string>
     <string name="t_self_packageUid">Paket-UID (PM)</string>
     <string name="t_self_installer">Installerarpaket</string>
@@ -540,6 +542,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs. runtime</string>
     <string name="t_vbmeta_empty_digest">vbmeta-digest för tom indata</string>
     <string name="t_attest_ext_count">Antal attesteringstillägg</string>
+    <string name="t_attest_unexpected_ext_oids">Oväntade tillägg-OID i attesteringens lövcertifikat</string>
     <string name="t_oversized_challenge">Överdimensionerad attesteringsutmaning</string>
     <string name="t_prov_verdict">RKP verified boot-utslag</string>
     <string name="t_settings_stock_baseline">Baslinje för utvecklar-/säkerhetsinställningar</string>
@@ -592,6 +595,8 @@
     <string name="t_stock_path_hidden">Synlighet för systemsökväg</string>
     <string name="t_strongbox_level">StrongBox-baserad attesteringsnivå</string>
     <string name="t_uid_hidden_running">Körande UID mot paketlista</string>
+    <string name="t_cgroup_uid_leak">Kvarvarande cgroup-UID mot paketlista</string>
+    <string name="t_private_flags">Koherens för privata flaggor (plattformsnyckel / privilegierad)</string>
     <string name="t_uid_priority_fake">Processernas schemaläggningsprioritet</string>
     <string name="t_version_cluster">Konsistens i versionsklustret (release mot preview)</string>
     <string name="usage_access_body">För att upptäcka ett paket som dolts från listan över installerade paket via usage-stats-API:erna krävs Användningsåtkomst. Bevilja den till den här appen i systeminställningarna och kom sedan tillbaka.</string>

@@ -287,6 +287,7 @@
     <string name="t_vendor_patch_level">Satıcı yama düzeyi</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta özeti</string>
     <string name="t_verified_boot_key">Verified boot anahtarı</string>
+    <string name="t_vbmeta_key_digest">VBMETA genel anahtar özeti (stok = boş)</string>
     <string name="t_verified_boot_state">Verified boot durumu</string>
     <string name="t_prop_area_tamper">Sistem özelliği alanı</string>
     <string name="t_supplementary_groups">Ek gruplar</string>
@@ -366,6 +367,7 @@
     <string name="t_self_uid">Bu uygulamanın UID\'si</string>
     <string name="t_self_packagesForUid">Bu UID\'yi paylaşan paketler</string>
     <string name="t_self_nameForUid">UID için ad</string>
+    <string name="t_self_query_all_packages">Bu uygulamaya QUERY_ALL_PACKAGES verildi</string>
     <string name="t_self_packageGids">Paket GID\'leri</string>
     <string name="t_self_packageUid">Paket UID (PM)</string>
     <string name="t_self_installer">Yükleyici paketi</string>
@@ -540,6 +542,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta ile runtime</string>
     <string name="t_vbmeta_empty_digest">Boş girdi vbmeta özeti</string>
     <string name="t_attest_ext_count">Doğrulama uzantısı sayısı</string>
+    <string name="t_attest_unexpected_ext_oids">Doğrulama yaprak sertifikasında beklenmeyen uzantı OID\'leri</string>
     <string name="t_oversized_challenge">Aşırı büyük doğrulama görevi</string>
     <string name="t_prov_verdict">RKP verified boot kararı</string>
     <string name="t_settings_stock_baseline">Geliştirici/güvenlik ayarları temel çizgisi</string>
@@ -592,6 +595,8 @@
     <string name="t_stock_path_hidden">Sistem yolu görünürlüğü</string>
     <string name="t_strongbox_level">StrongBox destekli doğrulama düzeyi</string>
     <string name="t_uid_hidden_running">Çalışan UID\'ler ile paket listesi karşılaştırması</string>
+    <string name="t_cgroup_uid_leak">cgroup\'ta kalan UID\'ler ile paket listesi karşılaştırması</string>
+    <string name="t_private_flags">Özel bayrak tutarlılığı (platform anahtarı / ayrıcalıklı)</string>
     <string name="t_uid_priority_fake">Süreç zamanlama önceliği</string>
     <string name="t_version_cluster">Sürüm durumu kümesi tutarlılığı (release ile preview)</string>
     <string name="usage_access_body">Kurulu paket listesinden gizlenmiş bir paketi usage-stats API\'leri üzerinden tespit etmek Kullanım erişimi gerektirir. Bunu sistem ayarlarından bu uygulamaya verin, sonra geri dönün.</string>

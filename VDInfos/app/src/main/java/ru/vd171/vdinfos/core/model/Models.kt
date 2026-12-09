@@ -114,9 +114,9 @@ data class ProbeResult(
             if (present.isEmpty()) return if (errored.isNotEmpty()) Verdict.ERROR else Verdict.EMPTY
             val voting = present.filter { it.compare && !isInstrumentFailure(it.value!!) }
             if (voting.isEmpty()) return Verdict.INFO
-            val hasNonShellValue = voting.any { !it.lens.isShell && !isRefusal(it.value!!) }
-            val comparable = if (hasNonShellValue)
-                voting.filterNot { it.lens.isShell && isRefusal(it.value!!) } else voting
+            val hasRealValue = voting.any { !isRefusal(it.value!!) }
+            val comparable = if (hasRealValue)
+                voting.filterNot { isRefusal(it.value!!) } else voting
             if (comparable.size == 1) return Verdict.SINGLE
             val norm = comparable.map { canonRefusal(normalise(it.value!!)) }
             val polarity = norm.map { BOOLEAN_WORDS[it] }
@@ -130,8 +130,6 @@ data class ProbeResult(
             "true" to true, "1" to true, "yes" to true, "on" to true, "enabled" to true,
             "false" to false, "0" to false, "no" to false, "off" to false, "disabled" to false,
         )
-
-        private val Lens.isShell get() = this == Lens.SHELL || this == Lens.SHELL_NATIVE
 
         private fun isRefusal(v: String): Boolean = v.trim().uppercase() in Sentinels.REFUSALS
 

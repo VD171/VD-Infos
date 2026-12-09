@@ -281,6 +281,7 @@
     <string name="t_vendor_patch_level">Уровень патча vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Хеш verified boot / дайджест vbmeta</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
+    <string name="t_vbmeta_key_digest">Дайджест открытого ключа VBMETA (сток = пусто)</string>
     <string name="t_verified_boot_state">Состояние verified boot</string>
     <string name="t_prop_area_tamper">Область системных свойств</string>
     <string name="t_supplementary_groups">Дополнительные группы</string>
@@ -360,6 +361,7 @@
     <string name="t_self_uid">UID этого приложения</string>
     <string name="t_self_packagesForUid">Пакеты с этим же UID</string>
     <string name="t_self_nameForUid">Имя для UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES предоставлено этому приложению</string>
     <string name="t_self_packageGids">GID пакета</string>
     <string name="t_self_packageUid">UID пакета (PM)</string>
     <string name="t_self_installer">Пакет-установщик</string>
@@ -541,6 +543,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta против рантайма</string>
     <string name="t_vbmeta_empty_digest">vbmeta-дайджест пустого ввода</string>
     <string name="t_attest_ext_count">Число расширений аттестации</string>
+    <string name="t_attest_unexpected_ext_oids">Неожиданные OID расширений в листовом сертификате аттестации</string>
     <string name="t_oversized_challenge">Завышенный запрос аттестации</string>
     <string name="t_prov_verdict">Вердикт verified boot из RKP</string>
     <string name="t_settings_stock_baseline">Базовая линия настроек разработчика/безопасности</string>
@@ -593,6 +596,8 @@
     <string name="t_stock_path_hidden">Видимость системных путей</string>
     <string name="t_strongbox_level">Уровень аттестации на базе StrongBox</string>
     <string name="t_uid_hidden_running">Работающие UID против списка пакетов</string>
+    <string name="t_cgroup_uid_leak">Остаточные UID в cgroup против списка пакетов</string>
+    <string name="t_private_flags">Согласованность приватных флагов (ключ платформы / привилегированный)</string>
     <string name="t_uid_priority_fake">Приоритет планирования процесса</string>
     <string name="t_version_cluster">Согласованность кластера состояния версии (release против preview)</string>
     <string name="usage_access_body">Обнаружение пакета, скрытого из списка установленных пакетов, через API usage-stats требует доступа к данным об использовании. Предоставьте его этому приложению в системных настройках, затем вернитесь.</string>

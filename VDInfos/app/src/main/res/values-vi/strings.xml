@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">Mức vá nhà cung cấp</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Khóa verified boot</string>
+    <string name="t_vbmeta_key_digest">Digest khóa công khai VBMETA (gốc = trống)</string>
     <string name="t_verified_boot_state">Trạng thái verified boot</string>
     <string name="t_prop_area_tamper">Vùng thuộc tính hệ thống</string>
     <string name="t_supplementary_groups">Nhóm bổ sung</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">UID của ứng dụng này</string>
     <string name="t_self_packagesForUid">Gói chia sẻ UID này</string>
     <string name="t_self_nameForUid">Tên cho UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES được cấp cho ứng dụng này</string>
     <string name="t_self_packageGids">GID gói</string>
     <string name="t_self_packageUid">UID gói (PM)</string>
     <string name="t_self_installer">Gói trình cài đặt</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta so với runtime</string>
     <string name="t_vbmeta_empty_digest">Digest vbmeta đầu vào rỗng</string>
     <string name="t_attest_ext_count">Số lượng tiện ích mở rộng chứng thực</string>
+    <string name="t_attest_unexpected_ext_oids">OID phần mở rộng không mong đợi trong chứng chỉ lá chứng thực</string>
     <string name="t_oversized_challenge">Thử thách chứng thực quá cỡ</string>
     <string name="t_prov_verdict">Phán quyết verified boot từ RKP</string>
     <string name="t_settings_stock_baseline">Đường cơ sở cài đặt nhà phát triển/bảo mật</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">Khả năng thấy đường dẫn hệ thống</string>
     <string name="t_strongbox_level">Mức chứng thực dựa trên StrongBox</string>
     <string name="t_uid_hidden_running">UID đang chạy đối chiếu danh sách gói</string>
+    <string name="t_cgroup_uid_leak">UID còn sót trong cgroup đối chiếu danh sách gói</string>
+    <string name="t_private_flags">Tính nhất quán của cờ riêng (khóa nền tảng / đặc quyền)</string>
     <string name="t_uid_priority_fake">Độ ưu tiên lập lịch tiến trình</string>
     <string name="t_version_cluster">Tính nhất quán cụm trạng thái phiên bản (release đối chiếu preview)</string>
     <string name="usage_access_body">Phát hiện một gói bị ẩn khỏi danh sách gói đã cài thông qua các API usage-stats cần quyền Truy cập mức sử dụng (Usage access). Hãy cấp quyền đó cho ứng dụng này trong cài đặt hệ thống, rồi quay lại.</string>

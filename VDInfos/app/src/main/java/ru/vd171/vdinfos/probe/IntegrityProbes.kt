@@ -58,8 +58,11 @@ object IntegrityProbes {
             }
         }
         val ghosts = LinkedHashMap<String, Int>()
+        val primary = runCatching { android.os.Environment.getExternalStorageDirectory()?.absolutePath }.getOrNull()
         for ((dir, count) in dirCount) {
-            if (NativeBridge.statPresence(dir, 0) == "absent") ghosts[dir] = count
+            val onPrimary = dir.startsWith("/sdcard") || dir.startsWith("/storage/emulated/") ||
+                (primary != null && dir.startsWith(primary))
+            if (onPrimary && NativeBridge.statPresence(dir, 0) == "absent") ghosts[dir] = count
         }
         return ghosts
     }
@@ -327,12 +330,20 @@ object IntegrityProbes {
         return seen
     }
 
+    private fun dataDirPresent(pkg: String): Boolean {
+        for (base in listOf("/data/data/", "/data/user/0/")) {
+            val r = NativeBridge.statPresence(base + pkg, 0)
+            if (r == "present" || r == "present(denied)") return true
+        }
+        return false
+    }
+
     private fun usageHiddenLeak(c: Context, useEvents: Boolean): String? {
         if (!usageAccessGranted(c)) return null
         val installed = installedPkgSet(c)
         val leaked = usageSeenPkgs(c, useEvents)
             .asSequence()
-            .filter { it != c.packageName && it !in installed }
+            .filter { it != c.packageName && it !in installed && dataDirPresent(it) }
             .sorted().toList()
         return if (leaked.isEmpty()) "clean" else "hidden-from-pm: ${leaked.joinToString(", ")}"
     }
@@ -585,7 +596,6 @@ object IntegrityProbes {
                 val checks = listOf(
                     "android.hardware.wifi" to listOf("/sys/class/net/wlan0"),
                     "android.hardware.bluetooth" to listOf("/sys/class/bluetooth"),
-                    "android.hardware.camera.any" to listOf("/sys/class/video4linux/video0", "/dev/video0"),
                     "android.hardware.nfc" to listOf("/sys/class/nfc"),
                 )
                 val bad = checks.mapNotNull { (feat, nodes) ->

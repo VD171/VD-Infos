@@ -287,6 +287,7 @@
     <string name="t_vendor_patch_level">विक्रेता पैच स्तर</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot हैश / vbmeta डाइजेस्ट</string>
     <string name="t_verified_boot_key">Verified boot कुंजी</string>
+    <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = खाली)</string>
     <string name="t_verified_boot_state">Verified boot स्थिति</string>
     <string name="t_prop_area_tamper">सिस्टम प्रॉपर्टी क्षेत्र</string>
     <string name="t_supplementary_groups">पूरक समूह</string>
@@ -366,6 +367,7 @@
     <string name="t_self_uid">इस ऐप का UID</string>
     <string name="t_self_packagesForUid">इस UID को साझा करने वाले पैकेज</string>
     <string name="t_self_nameForUid">UID के लिए नाम</string>
+    <string name="t_self_query_all_packages">इस ऐप को QUERY_ALL_PACKAGES दी गई</string>
     <string name="t_self_packageGids">पैकेज GID</string>
     <string name="t_self_packageUid">पैकेज UID (PM)</string>
     <string name="t_self_installer">इंस्टॉलर पैकेज</string>
@@ -540,6 +542,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta बनाम runtime</string>
     <string name="t_vbmeta_empty_digest">खाली-इनपुट vbmeta डाइजेस्ट</string>
     <string name="t_attest_ext_count">प्रमाणन एक्सटेंशन गणना</string>
+    <string name="t_attest_unexpected_ext_oids">attestation leaf में अप्रत्याशित extension OIDs</string>
     <string name="t_oversized_challenge">बड़ा प्रमाणन चैलेंज</string>
     <string name="t_prov_verdict">RKP verified boot फ़ैसला</string>
     <string name="t_settings_stock_baseline">डेवलपर/सुरक्षा सेटिंग्स बेसलाइन</string>
@@ -592,6 +595,8 @@
     <string name="t_stock_path_hidden">System path दृश्यता</string>
     <string name="t_strongbox_level">StrongBox-समर्थित attestation स्तर</string>
     <string name="t_uid_hidden_running">चल रहे UIDs बनाम package सूची</string>
+    <string name="t_cgroup_uid_leak">cgroup में बचे UIDs बनाम package सूची</string>
+    <string name="t_private_flags">निजी flags सुसंगति (platform key / privileged)</string>
     <string name="t_uid_priority_fake">Process scheduling प्राथमिकता</string>
     <string name="t_version_cluster">Version-state cluster सुसंगति (release बनाम preview)</string>
     <string name="usage_access_body">installed-package सूची से छिपे किसी पैकेज को usage-stats APIs के ज़रिए पहचानने के लिए Usage access चाहिए। इसे सिस्टम सेटिंग्स में इस ऐप को दें, फिर वापस आएँ।</string>

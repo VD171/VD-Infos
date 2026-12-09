@@ -291,6 +291,7 @@
     <string name="t_vendor_patch_level">مستوى ترقيع المورّد</string>
     <string name="t_verified_boot_hash_vbmeta_digest">تجزئة verified boot / بصمة vbmeta</string>
     <string name="t_verified_boot_key">مفتاح verified boot</string>
+    <string name="t_vbmeta_key_digest">ملخص مفتاح VBMETA العام (المخزون = فارغ)</string>
     <string name="t_verified_boot_state">حالة verified boot</string>
     <string name="t_prop_area_tamper">منطقة خصائص النظام</string>
     <string name="t_supplementary_groups">مجموعات تكميلية</string>
@@ -370,6 +371,7 @@
     <string name="t_self_uid">UID لهذا التطبيق</string>
     <string name="t_self_packagesForUid">الحزم التي تشارك هذا UID</string>
     <string name="t_self_nameForUid">الاسم لـ UID</string>
+    <string name="t_self_query_all_packages">إذن QUERY_ALL_PACKAGES ممنوح لهذا التطبيق</string>
     <string name="t_self_packageGids">GIDs الحزمة</string>
     <string name="t_self_packageUid">UID الحزمة (PM)</string>
     <string name="t_self_installer">حزمة المُثبّت</string>
@@ -544,6 +546,7 @@
     <string name="t_prov_vbmeta_reuse">vbmeta من RKP مقابل وقت التشغيل</string>
     <string name="t_vbmeta_empty_digest">بصمة vbmeta لإدخال فارغ</string>
     <string name="t_attest_ext_count">عدد امتدادات الإثبات</string>
+    <string name="t_attest_unexpected_ext_oids">معرّفات OID غير متوقّعة في امتداد شهادة الإثبات</string>
     <string name="t_oversized_challenge">تحدي إثبات كبير الحجم</string>
     <string name="t_prov_verdict">حكم verified boot من RKP</string>
     <string name="t_settings_stock_baseline">خط أساس إعدادات المطور/الأمان</string>
@@ -596,6 +599,8 @@
     <string name="t_stock_path_hidden">ظهور مسار النظام</string>
     <string name="t_strongbox_level">مستوى التصديق المدعوم بـ StrongBox</string>
     <string name="t_uid_hidden_running">معرّفات UID قيد التشغيل مقابل قائمة الحزم</string>
+    <string name="t_cgroup_uid_leak">UID المتبقية في cgroup مقابل قائمة الحزم</string>
+    <string name="t_private_flags">اتساق العلامات الخاصة (مفتاح النظام / ذو امتياز)</string>
     <string name="t_uid_priority_fake">أولوية جدولة العملية</string>
     <string name="t_version_cluster">اتساق مجموعة حالة الإصدار (إصدار نهائي مقابل معاينة)</string>
     <string name="usage_access_body">يتطلب اكتشاف حزمة مخفية من قائمة الحزم المثبّتة عبر واجهات usage-stats إذنَ الوصول إلى بيانات الاستخدام (Usage access). امنحه لهذا التطبيق في إعدادات النظام ثم عُد.</string>

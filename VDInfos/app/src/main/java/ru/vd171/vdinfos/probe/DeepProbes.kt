@@ -182,17 +182,23 @@ object DeepProbes {
     }
 
     private val STOCK_PATHS = listOf(
-        "/debug_ramdisk", "/dev/__properties__", "/metadata", "/postinstall",
-        "/apex", "/mnt", "/config", "/linkerconfig"
+        "/dev/__properties__" to 0, "/mnt" to 0, "/config" to 0,
+        "/metadata" to 29, "/apex" to 29, "/linkerconfig" to 29, "/debug_ramdisk" to 30
     )
     private fun stockPresent(p: String): Boolean =
         (0..7).any { m -> NativeBridge.statPresence(p, m).let { it == "present" || it == "present(denied)" } }
     private fun stockPathHidden(): String {
-        val hidden = STOCK_PATHS.filterNot { stockPresent(it) }
+        val sdk = android.os.Build.VERSION.SDK_INT
+        val expected = STOCK_PATHS.filter { sdk >= it.second }.map { it.first }
+        val hidden = expected.filterNot { stockPresent(it) }
         return if (hidden.isEmpty()) "present" else "HIDDEN: " + hidden.joinToString(",")
     }
-    private fun stockPathDetail(): String =
-        STOCK_PATHS.joinToString(" ") { it + "=" + if (stockPresent(it)) "present" else "absent" }
+    private fun stockPathDetail(): String {
+        val sdk = android.os.Build.VERSION.SDK_INT
+        return STOCK_PATHS.joinToString(" ") { (p, min) ->
+            p + "=" + if (sdk < min) "n/a(min$min)" else if (stockPresent(p)) "present" else "absent"
+        }
+    }
 
     private val MTK_CHIP = Regex("(?i)\\bMT[0-9]{4}")
     private fun socManufacturer(props: Map<String, String>): String {
@@ -205,7 +211,7 @@ object DeepProbes {
         val brand = (android.os.Build.BRAND + " " + android.os.Build.MANUFACTURER).lowercase()
         val isXiaomi = listOf("xiaomi", "redmi", "poco").any { brand.contains(it) }
         val soc = socManufacturer(props).lowercase()
-        val claimsMtk = soc.contains("mediatek") || soc.contains("mtk")
+        val claimsMtk = soc.contains("mediatek") || soc.contains("mtk") || MTK_CHIP.containsMatchIn(soc)
         val leaks = ArrayList<String>()
         for (pat in AssetData.packages(ctx, "rom_identity_patterns")) {
             val re = runCatching { Regex(pat, RegexOption.IGNORE_CASE) }.getOrNull() ?: continue

@@ -81,9 +81,7 @@ object NativeBridge {
     private external fun nGapMapped(): String?
     private external fun nDirList(dir: String): String?
     private external fun nAttestNative(challenge: ByteArray): ByteArray?
-    private external fun nUidPriorityScan(uids: IntArray): String?
     private external fun nUidPriorityScanSel(uids: IntArray, sel: Int): String?
-    private external fun nUidLiveScan(start: Int, end: Int): IntArray?
     private external fun nUidLiveScanSel(start: Int, end: Int, sel: Int): IntArray?
     private external fun nPtraceSelfAttach(): Int
     private external fun nSeccompMode(): Int
@@ -95,6 +93,7 @@ object NativeBridge {
     private external fun nSmapsDirtySystemCode(): String?
     private external fun nSelinuxOracle(): String?
     private external fun nSelinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String?
+    private external fun nCgroupUidScan(base: String, lo: Int, hi: Int): String?
 
     private inline fun <T> guard(block: () -> T?): T? =
         if (!available) null else runCatching(block).getOrNull()
@@ -135,6 +134,9 @@ object NativeBridge {
     fun selinuxOracle(): String? = guard { nSelinuxOracle() }
     fun selinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String? =
         guard { nSelinuxComputeAv(scon, tcon, tclass, perm) }
+
+    fun cgroupUidScan(base: String, lo: Int, hi: Int): String? =
+        guard { nCgroupUidScan(base, lo, hi) }
     fun seccompProcMode(): Int? = guard { nSeccompProcMode() }
     fun seccompFilters(): Int? = guard { nSeccompFilters() }
 
@@ -162,9 +164,7 @@ object NativeBridge {
 
     fun getGroups(): String? = guard { nGetGroups()?.takeIf { it.isNotEmpty() && it != "err" } }
     fun atexitDrift(): String? = guard { nAtexitDrift()?.takeIf { it.isNotEmpty() } }
-    fun uidPriorityScan(uids: IntArray): String? = guard { nUidPriorityScan(uids)?.takeIf { it.isNotEmpty() } }
     fun uidPriorityScanSel(uids: IntArray, sel: Int): String? = guard { nUidPriorityScanSel(uids, sel) }
-    fun uidLiveScan(start: Int, end: Int): IntArray? = guard { nUidLiveScan(start, end) }
     fun uidLiveScanSel(start: Int, end: Int, sel: Int): IntArray? = guard { nUidLiveScanSel(start, end, sel) }
     fun selfPath(): String? = guard { nSelfPath()?.takeIf { it.isNotEmpty() } }
     fun libcIdentity(): String? = guard { nLibcIdentity()?.takeIf { it.isNotEmpty() && !it.startsWith("n/a") } }

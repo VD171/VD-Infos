@@ -287,6 +287,7 @@
     <string name="t_vendor_patch_level">سطح وصله فروشنده</string>
     <string name="t_verified_boot_hash_vbmeta_digest">هش verified boot / چکیده vbmeta</string>
     <string name="t_verified_boot_key">کلید verified boot</string>
+    <string name="t_vbmeta_key_digest">چکیده کلید عمومی VBMETA (استوک = خالی)</string>
     <string name="t_verified_boot_state">وضعیت verified boot</string>
     <string name="t_prop_area_tamper">ناحیه ویژگی سیستم</string>
     <string name="t_supplementary_groups">گروه‌های تکمیلی</string>
@@ -366,6 +367,7 @@
     <string name="t_self_uid">UID این برنامه</string>
     <string name="t_self_packagesForUid">بسته‌های به‌اشتراک‌گذارنده این UID</string>
     <string name="t_self_nameForUid">نام برای UID</string>
+    <string name="t_self_query_all_packages">مجوز QUERY_ALL_PACKAGES به این برنامه داده شده</string>
     <string name="t_self_packageGids">GIDهای بسته</string>
     <string name="t_self_packageUid">UID بسته (PM)</string>
     <string name="t_self_installer">بسته نصب‌کننده</string>
@@ -540,6 +542,7 @@
     <string name="t_prov_vbmeta_reuse">vbmeta از RKP در برابر runtime</string>
     <string name="t_vbmeta_empty_digest">چکیده vbmeta ورودی خالی</string>
     <string name="t_attest_ext_count">تعداد افزونه‌های گواهی</string>
+    <string name="t_attest_unexpected_ext_oids">شناسه‌های OID غیرمنتظره در افزونه گواهی برگ تأیید</string>
     <string name="t_oversized_challenge">چالش گواهی بیش‌ازحد بزرگ</string>
     <string name="t_prov_verdict">حکم verified boot از RKP</string>
     <string name="t_settings_stock_baseline">خط پایه تنظیمات توسعه‌دهنده/امنیت</string>
@@ -592,6 +595,8 @@
     <string name="t_stock_path_hidden">نمایانی مسیرهای سیستم</string>
     <string name="t_strongbox_level">سطح گواهی پشتیبانی‌شده با StrongBox</string>
     <string name="t_uid_hidden_running">UIDهای در حال اجرا در برابر فهرست بسته‌ها</string>
+    <string name="t_cgroup_uid_leak">UIDهای باقی‌مانده در cgroup در برابر فهرست بسته‌ها</string>
+    <string name="t_private_flags">سازگاری پرچم‌های خصوصی (کلید پلتفرم / ممتاز)</string>
     <string name="t_uid_priority_fake">اولویت زمان‌بندی فرایند</string>
     <string name="t_version_cluster">سازگاری خوشه وضعیت نسخه (release در برابر preview)</string>
     <string name="usage_access_body">تشخیص بسته‌ای که از فهرست بسته‌های نصب‌شده پنهان شده از طریق APIهای usage-stats به دسترسی Usage نیاز دارد. آن را در تنظیمات سیستم به این اپ بدهید و سپس بازگردید.</string>

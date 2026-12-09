@@ -192,45 +192,53 @@ object IntegrityExtraProbes {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             ctx.applicationInfo.targetSdkVersion >= Build.VERSION_CODES.S
 
-    private val pkgNameRegex = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$")
-    private val nonPkgAsset = Regex("prop|setting|cert|selinux|_path|_dir|needle|iface|char_range|feature|env_var|partition|policy|question|keys|mac_")
-
-    private fun knownPackageUids(ctx: Context): Map<Int, String> {
-        val pm = ctx.packageManager
-        val names = LinkedHashSet<String>()
-        val files = runCatching { ctx.assets.list("data") }.getOrNull().orEmpty()
-        for (f in files) {
-            if (!f.endsWith(".txt") || nonPkgAsset.containsMatchIn(f)) continue
-            for (entry in AssetData.packages(ctx, f.removeSuffix(".txt"))) {
-                val tok = entry.substringBefore(' ').trim()
-                if (pkgNameRegex.matches(tok)) names += tok
-            }
-        }
-        val out = HashMap<Int, String>()
-        for (name in names) {
-            val uid = runCatching { pm.getApplicationInfo(name, 0).uid }.getOrNull()
-                ?: runCatching { pm.getPackageInfo(name, 0).applicationInfo?.uid }.getOrNull()
-                ?: runCatching { ctx.createPackageContext(name, 0).applicationInfo?.uid }.getOrNull()
-            if (uid != null) out.putIfAbsent(uid, name)
-        }
-        return out
-    }
 
     private fun userBase(): Int = (android.os.Process.myUid() / 100000) * 100000
 
     private fun hiddenRunningByLens(c: Context, sel: Int): String? {
         val base = userBase()
         val live = NativeBridge.uidLiveScanSel(base + 10000, base + 19999, sel) ?: return null
+        return if (cgroupUnresolved(c, live.toList()).isEmpty()) "clean" else Sentinels.RESTRICTED
+    }
+
+    private fun hiddenRunningData(c: Context, sel: Int): String? {
+        val base = userBase()
+        val live = NativeBridge.uidLiveScanSel(base + 10000, base + 19999, sel) ?: return null
+        val unresolved = cgroupUnresolved(c, live.toList())
+        return "live=${live.size} unresolved-user-side=${unresolved.size}" +
+            (if (unresolved.isNotEmpty()) ": " + unresolved.joinToString(" ") { "uid=$it" } else "")
+    }
+
+    private fun cgroupUnresolved(c: Context, present: List<Int>): List<Int> {
         val pm = c.packageManager
-        val hidden = live.filter { uid ->
+        return present.filter { uid ->
             val pkgs = runCatching { pm.getPackagesForUid(uid) }.getOrNull()
             val name = runCatching { pm.getNameForUid(uid) }.getOrNull()
             (pkgs == null || pkgs.isEmpty()) && name.isNullOrEmpty()
         }
-        if (hidden.isEmpty()) return "clean"
-        val known = knownPackageUids(c)
-        return hidden.joinToString(" ") { uid -> known[uid]?.let { "$it(uid=$uid)" } ?: "uid=$uid" } +
-            "  (${hidden.size} hidden of ${live.size} live)"
+    }
+
+    private fun cgroupUidVerdict(c: Context, base: String): String? {
+        val raw = NativeBridge.cgroupUidScan(base, userBase() + 10000, userBase() + 19999) ?: return null
+        if (raw == "na") return Sentinels.RESTRICTED
+        val present = raw.split(' ').filter { it.isNotEmpty() }.mapNotNull { it.toIntOrNull() }
+        if (present.isEmpty()) return "clean"
+        return if (cgroupUnresolved(c, present).isEmpty()) "clean" else Sentinels.RESTRICTED
+    }
+
+    private fun cgroupUidData(c: Context, base: String): String? {
+        val raw = NativeBridge.cgroupUidScan(base, userBase() + 10000, userBase() + 19999) ?: return null
+        if (raw == "na") return Sentinels.RESTRICTED
+        val present = raw.split(' ').filter { it.isNotEmpty() }.mapNotNull { it.toIntOrNull() }
+        if (present.isEmpty()) return "none present"
+        val unresolved = cgroupUnresolved(c, present)
+        return "present=${present.size} unresolved-user-side=${unresolved.size}" +
+            (if (unresolved.isNotEmpty()) ": " + unresolved.joinToString(" ") { "uid=$it" } else "")
+    }
+
+    private fun pkgDumpLine(self: String, field: String): String? {
+        val out = Exec.run("dumpsys package $self 2>/dev/null", timeoutMs = 8000, cap = 200000) ?: return null
+        return out.lineSequence().map { it.trim() }.firstOrNull { it.startsWith("$field=") }
     }
 
     private fun liveCountRange(classStart: Int, classEnd: Int): String? {
@@ -905,14 +913,42 @@ object IntegrityExtraProbes {
         )))
 
         add(probe("integrity:uid_hidden_running", ctx.getString(R.string.t_uid_hidden_running), Category.INTEGRITY, listOf(
-            jm("expected: no live UID hidden from the package manager") { "clean" },
-            jm("getpriority(PRIO_USER) live UID with no visible package [own user]") { c -> hiddenRunningByLens(c, 0) },
-            jm("setpriority(PRIO_USER) live UID with no visible package [own user]") { c -> hiddenRunningByLens(c, 1) },
-            jm("ioprio_get(IOPRIO_WHO_USER) live UID with no visible package [own user]") { c -> hiddenRunningByLens(c, 2) },
-            jm("ioprio_set(IOPRIO_WHO_USER) live UID with no visible package [own user]") { c -> hiddenRunningByLens(c, 3) },
+            jm("expected: every live UID resolves to a package, or stays non-authoritative user-side (an unresolved live UID is NOT proof of hiding; getPackagesForUid is visibility-limited even with QUERY_ALL_PACKAGES, so the authoritative call is root-side)") { "clean" },
+            jm("getpriority(PRIO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 0) },
+            jm("setpriority(PRIO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 1) },
+            jm("ioprio_get(IOPRIO_WHO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 2) },
+            jm("ioprio_set(IOPRIO_WHO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 3) },
+            jm("INFO: getpriority live UIDs vs user-side-unresolved [own user]", compare = false) { c -> hiddenRunningData(c, 0) },
             jm("INFO: getpriority liveness over SDK-sandbox range (own user)", compare = false) { liveCountRange(20000, 29999) },
             jm("INFO: getpriority liveness over isolated range (own user)", compare = false) { liveCountRange(90000, 99999) },
             jm("INFO: getpriority liveness across other visible user profiles", compare = false) { c -> liveCountOtherProfiles(c) },
+        )))
+
+        add(probe("integrity:cgroup_uid_leak", ctx.getString(R.string.t_cgroup_uid_leak), Category.INTEGRITY, listOf(
+            jm("expected: every cgroup app UID resolves to a package, or stays non-authoritative user-side (an unresolved UID is NOT proof of hiding; getPackagesForUid is visibility-limited even with QUERY_ALL_PACKAGES, so the authoritative call is root-side)") { "clean" },
+            jm("/sys/fs/cgroup/apps/uid_N resolution [own user]") { c -> cgroupUidVerdict(c, "/sys/fs/cgroup/apps") },
+            jm("/sys/fs/cgroup/uid_N resolution [own user]") { c -> cgroupUidVerdict(c, "/sys/fs/cgroup") },
+            jm("INFO: /sys/fs/cgroup/apps UIDs present vs user-side-unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup/apps") },
+            jm("INFO: /sys/fs/cgroup UIDs present vs user-side-unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup") },
+        )))
+
+        add(probe("integrity:private_flags", ctx.getString(R.string.t_private_flags), Category.INTEGRITY, listOf(
+            jm("expected: a platform-key or privileged private flag is coherent only on a system-partition install") { "coherent" },
+            jm("coherence: a platform-key or privileged private flag only on a system-partition install") { c ->
+                val dir = c.applicationInfo.sourceDir ?: return@jm Sentinels.RESTRICTED
+                val systemPart = listOf("/system", "/product", "/vendor", "/system_ext", "/apex", "/odm").any { dir.startsWith(it) }
+                val pf = pkgDumpLine(c.packageName, "privateFlags") ?: return@jm Sentinels.RESTRICTED
+                val privileged = pf.contains("PLATFORM_KEY", ignoreCase = true) || Regex("\\bPRIVILEGED\\b").containsMatchIn(pf)
+                if (privileged && !systemPart) "INCOHERENT: $pf on non-system $dir" else "coherent"
+            },
+            jm("ApplicationInfo system flags (public)", compare = false) { c ->
+                val ai = c.applicationInfo
+                val sys = (ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0
+                val upd = (ai.flags and android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+                "system=$sys updatedSystem=$upd sourceDir=${ai.sourceDir}"
+            },
+            smr("dumpsys package ${ctx.packageName} 2>/dev/null | grep -E 'pkgFlags=|privateFlags=|seinfo|codePath=' | sed 's/^ *//' | head -6",
+                "dumpsys package | flags/seinfo/codePath", compare = false),
         )))
 
         add(probe("integrity:settings_read_gate", ctx.getString(R.string.t_settings_read_gate), Category.INTEGRITY, listOf(
@@ -1041,7 +1077,7 @@ object IntegrityExtraProbes {
             jm("expected: no custom-ROM platform markers present (stock)") { "stock" },
             jm("custom-ROM marker files present (LineageOS/crDroid/PixelExperience platform-res, recovery addon.d)") {
                 val paths = listOf(
-                    "/system/addon.d", "/system/bin/install-recovery.sh",
+                    "/system/addon.d",
                     "/system/framework/org.lineageos.platform-res.apk", "/system/framework/crdroid-res.apk",
                     "/system/framework/org.pixelexperience.platform-res.apk", "/product/overlay/LineageSettingsProvider.apk")
                 val hits = paths.filter {
@@ -1406,9 +1442,17 @@ private fun pkgEnumLeaks(c: Context): LinkedHashMap<String, List<String>>? {
         .getOrNull() ?: return null
     if (base.isEmpty()) return null
     val out = LinkedHashMap<String, List<String>>()
-    fun diff(name: String, got: Set<String>?) {
+    fun dataDirPresent(pkg: String): Boolean {
+        for (bse in listOf("/data/data/", "/data/user/0/")) {
+            val r = NativeBridge.statPresence(bse + pkg, 0)
+            if (r == "present" || r == "present(denied)") return true
+        }
+        return false
+    }
+    fun diff(name: String, got: Set<String>?, corroborate: Boolean = false) {
         if (got == null) return
-        val leak = got.filter { it.isNotEmpty() && it !in base }.distinct().sorted()
+        var leak = got.filter { it.isNotEmpty() && it !in base }.distinct().sorted()
+        if (corroborate) leak = leak.filter { dataDirPresent(it) }
         if (leak.isNotEmpty()) out[name] = leak
     }
     diff("LauncherApps", runCatching {
@@ -1442,7 +1486,7 @@ private fun pkgEnumLeaks(c: Context): LinkedHashMap<String, List<String>>? {
             }
         }
         pkgs
-    }.getOrNull())
+    }.getOrNull(), corroborate = true)
     diff("DefaultApps", runCatching {
         val s = HashSet<String>()
         runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(c)?.let { s.add(it) } }

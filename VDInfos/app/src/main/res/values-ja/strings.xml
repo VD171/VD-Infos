@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">ベンダーパッチレベル</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot ハッシュ / vbmeta ダイジェスト</string>
     <string name="t_verified_boot_key">Verified boot キー</string>
+    <string name="t_vbmeta_key_digest">VBMETA 公開鍵ダイジェスト (stock = 空)</string>
     <string name="t_verified_boot_state">Verified boot 状態</string>
     <string name="t_prop_area_tamper">システムプロパティ領域</string>
     <string name="t_supplementary_groups">補助グループ</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">このアプリの UID</string>
     <string name="t_self_packagesForUid">この UID を共有するパッケージ</string>
     <string name="t_self_nameForUid">UID の名前</string>
+    <string name="t_self_query_all_packages">このアプリに QUERY_ALL_PACKAGES が付与されている</string>
     <string name="t_self_packageGids">パッケージ GID</string>
     <string name="t_self_packageUid">パッケージ UID (PM)</string>
     <string name="t_self_installer">インストーラーパッケージ</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 対 ランタイム</string>
     <string name="t_vbmeta_empty_digest">空入力のvbmetaダイジェスト</string>
     <string name="t_attest_ext_count">認証拡張の数</string>
+    <string name="t_attest_unexpected_ext_oids">認証リーフ証明書の予期しない拡張 OID</string>
     <string name="t_oversized_challenge">過大な認証チャレンジ</string>
     <string name="t_prov_verdict">RKP の verified boot 判定</string>
     <string name="t_settings_stock_baseline">開発者/セキュリティ設定のベースライン</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">システムパスの可視性</string>
     <string name="t_strongbox_level">StrongBox によるアテステーションのレベル</string>
     <string name="t_uid_hidden_running">実行中の UID とパッケージ一覧の比較</string>
+    <string name="t_cgroup_uid_leak">cgroup に残存する UID とパッケージ一覧の比較</string>
+    <string name="t_private_flags">プライベートフラグの整合性 (プラットフォームキー / 特権)</string>
     <string name="t_uid_priority_fake">プロセスのスケジューリング優先度</string>
     <string name="t_version_cluster">バージョン状態クラスタの整合性（release と preview）</string>
     <string name="usage_access_body">インストール済みパッケージ一覧から隠されたパッケージを usage-stats API で検出するには、使用状況へのアクセスが必要です。システム設定でこのアプリに付与してから戻ってきてください。</string>

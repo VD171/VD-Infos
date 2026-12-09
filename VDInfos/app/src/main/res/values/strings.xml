@@ -313,6 +313,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs runtime</string>
     <string name="t_vbmeta_empty_digest">Empty-input vbmeta digest</string>
     <string name="t_attest_ext_count">Attestation extension count</string>
+    <string name="t_attest_unexpected_ext_oids">Unexpected attestation leaf extension OIDs</string>
     <string name="t_oversized_challenge">Oversized attest challenge</string>
     <string name="t_prov_fingerprint">RKP fingerprint vs device</string>
     <string name="t_device_id">Attestation device identity vs Build</string>
@@ -320,6 +321,7 @@
     <string name="t_prov_verdict">RKP verified boot verdict</string>
     <string name="t_attestation_challenge_echo">Attestation challenge echo</string>
     <string name="t_verified_boot_key">Verified boot key</string>
+    <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = empty)</string>
     <string name="t_attest_synth_paradox">Attestation vs runtime state</string>
     <string name="t_verified_boot_state">Verified boot state</string>
     <string name="t_prop_area_tamper">System property area</string>
@@ -415,6 +417,7 @@
     <string name="t_self_uid">This app UID</string>
     <string name="t_self_packagesForUid">Packages sharing this UID</string>
     <string name="t_self_nameForUid">Name for UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES granted to this app</string>
     <string name="t_self_packageGids">Package GIDs</string>
     <string name="t_self_packageUid">Package UID (PM)</string>
     <string name="t_self_installer">Installer package</string>
@@ -483,6 +486,8 @@
     <string name="t_adb_runtime">ADB runtime contradiction</string>
     <string name="t_uid_priority_fake">Process scheduling priority</string>
     <string name="t_uid_hidden_running">Running UIDs vs package list</string>
+    <string name="t_cgroup_uid_leak">Cgroup UID residue vs package list</string>
+    <string name="t_private_flags">Private flags coherence (platform key / privileged)</string>
     <string name="t_settings_read_gate">Restricted setting read gate</string>
     <string name="t_root_backup_tools">Root backup tools present</string>
     <string name="t_local_tmp_contents">/data/local/tmp contents</string>

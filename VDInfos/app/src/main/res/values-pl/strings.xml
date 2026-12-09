@@ -289,6 +289,7 @@
     <string name="t_vendor_patch_level">Poziom łatki dostawcy</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / skrót vbmeta</string>
     <string name="t_verified_boot_key">Klucz verified boot</string>
+    <string name="t_vbmeta_key_digest">Skrót klucza publicznego VBMETA (stock = pusty)</string>
     <string name="t_verified_boot_state">Stan verified boot</string>
     <string name="t_prop_area_tamper">Obszar właściwości systemu</string>
     <string name="t_supplementary_groups">Grupy dodatkowe</string>
@@ -368,6 +369,7 @@
     <string name="t_self_uid">UID tej aplikacji</string>
     <string name="t_self_packagesForUid">Pakiety współdzielące ten UID</string>
     <string name="t_self_nameForUid">Nazwa dla UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES przyznane tej aplikacji</string>
     <string name="t_self_packageGids">GID-y pakietu</string>
     <string name="t_self_packageUid">UID pakietu (PM)</string>
     <string name="t_self_installer">Pakiet instalatora</string>
@@ -542,6 +544,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta vs runtime</string>
     <string name="t_vbmeta_empty_digest">Skrót vbmeta pustego wejścia</string>
     <string name="t_attest_ext_count">Liczba rozszerzeń atestacji</string>
+    <string name="t_attest_unexpected_ext_oids">Nieoczekiwane OID rozszerzeń w certyfikacie liścia atestacji</string>
     <string name="t_oversized_challenge">Zbyt duże wyzwanie atestacji</string>
     <string name="t_prov_verdict">Werdykt verified boot RKP</string>
     <string name="t_settings_stock_baseline">Baza ustawień dewelopera/bezpieczeństwa</string>
@@ -594,6 +597,8 @@
     <string name="t_stock_path_hidden">Widoczność ścieżek systemowych</string>
     <string name="t_strongbox_level">Poziom atestacji opartej na StrongBox</string>
     <string name="t_uid_hidden_running">Działające UID vs lista pakietów</string>
+    <string name="t_cgroup_uid_leak">Zaległe UID w cgroup vs lista pakietów</string>
+    <string name="t_private_flags">Spójność flag prywatnych (klucz platformy / uprzywilejowany)</string>
     <string name="t_uid_priority_fake">Priorytet szeregowania procesu</string>
     <string name="t_version_cluster">Spójność klastra stanu wersji (release vs preview)</string>
     <string name="usage_access_body">Wykrycie pakietu ukrytego z listy zainstalowanych pakietów przez API usage-stats wymaga dostępu do użycia. Przyznaj go tej aplikacji w ustawieniach systemu, a potem wróć.</string>

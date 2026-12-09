@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">Level patch vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Kunci verified boot</string>
+    <string name="t_vbmeta_key_digest">Digest kunci publik VBMETA (stok = kosong)</string>
     <string name="t_verified_boot_state">Status verified boot</string>
     <string name="t_prop_area_tamper">Area properti sistem</string>
     <string name="t_supplementary_groups">Grup tambahan</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">UID aplikasi ini</string>
     <string name="t_self_packagesForUid">Paket yang berbagi UID ini</string>
     <string name="t_self_nameForUid">Nama untuk UID</string>
+    <string name="t_self_query_all_packages">QUERY_ALL_PACKAGES diberikan ke aplikasi ini</string>
     <string name="t_self_packageGids">GID paket</string>
     <string name="t_self_packageUid">UID paket (PM)</string>
     <string name="t_self_installer">Paket pemasang</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">vbmeta RKP vs runtime</string>
     <string name="t_vbmeta_empty_digest">Digest vbmeta input kosong</string>
     <string name="t_attest_ext_count">Jumlah ekstensi atestasi</string>
+    <string name="t_attest_unexpected_ext_oids">OID ekstensi tak terduga pada sertifikat daun atestasi</string>
     <string name="t_oversized_challenge">Tantangan atestasi kelebihan ukuran</string>
     <string name="t_prov_verdict">Putusan verified boot RKP</string>
     <string name="t_settings_stock_baseline">Baseline setelan developer/keamanan</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">Visibilitas path sistem</string>
     <string name="t_strongbox_level">Level atestasi dukungan StrongBox</string>
     <string name="t_uid_hidden_running">UID berjalan vs daftar paket</string>
+    <string name="t_cgroup_uid_leak">UID sisa cgroup vs daftar paket</string>
+    <string name="t_private_flags">Koherensi flag privat (kunci platform / privileged)</string>
     <string name="t_uid_priority_fake">Prioritas penjadwalan proses</string>
     <string name="t_version_cluster">Koherensi cluster version-state (release vs preview)</string>
     <string name="usage_access_body">Mendeteksi paket yang disembunyikan dari daftar paket terpasang melalui API usage-stats memerlukan akses Penggunaan. Berikan ke aplikasi ini di setelan sistem, lalu kembali.</string>

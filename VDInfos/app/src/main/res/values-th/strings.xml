@@ -286,6 +286,7 @@
     <string name="t_vendor_patch_level">ระดับแพตช์ผู้จำหน่าย</string>
     <string name="t_verified_boot_hash_vbmeta_digest">แฮช verified boot / ไดเจสต์ vbmeta</string>
     <string name="t_verified_boot_key">คีย์ verified boot</string>
+    <string name="t_vbmeta_key_digest">ไดเจสต์คีย์สาธารณะ VBMETA (สต็อก = ว่าง)</string>
     <string name="t_verified_boot_state">สถานะ verified boot</string>
     <string name="t_prop_area_tamper">พื้นที่คุณสมบัติระบบ</string>
     <string name="t_supplementary_groups">กลุ่มเสริม</string>
@@ -365,6 +366,7 @@
     <string name="t_self_uid">UID ของแอปนี้</string>
     <string name="t_self_packagesForUid">แพ็กเกจที่ใช้ UID นี้ร่วมกัน</string>
     <string name="t_self_nameForUid">ชื่อสำหรับ UID</string>
+    <string name="t_self_query_all_packages">แอปนี้ได้รับสิทธิ์ QUERY_ALL_PACKAGES</string>
     <string name="t_self_packageGids">GID แพ็กเกจ</string>
     <string name="t_self_packageUid">UID แพ็กเกจ (PM)</string>
     <string name="t_self_installer">แพ็กเกจตัวติดตั้ง</string>
@@ -539,6 +541,7 @@
     <string name="t_prov_vbmeta_reuse">RKP vbmeta เทียบกับ runtime</string>
     <string name="t_vbmeta_empty_digest">ไดเจสต์ vbmeta ของอินพุตว่าง</string>
     <string name="t_attest_ext_count">จำนวนส่วนขยายการรับรอง</string>
+    <string name="t_attest_unexpected_ext_oids">OID ส่วนขยายที่ไม่คาดคิดในใบรับรองใบของการรับรอง</string>
     <string name="t_oversized_challenge">ความท้าทายการรับรองขนาดใหญ่เกิน</string>
     <string name="t_prov_verdict">คำตัดสิน verified boot จาก RKP</string>
     <string name="t_settings_stock_baseline">เส้นฐานการตั้งค่านักพัฒนา/ความปลอดภัย</string>
@@ -591,6 +594,8 @@
     <string name="t_stock_path_hidden">การมองเห็นเส้นทางระบบ</string>
     <string name="t_strongbox_level">ระดับการรับรองที่ใช้ StrongBox</string>
     <string name="t_uid_hidden_running">UID ที่กำลังทำงานเทียบกับรายการแพ็กเกจ</string>
+    <string name="t_cgroup_uid_leak">UID ที่ตกค้างใน cgroup เทียบกับรายการแพ็กเกจ</string>
+    <string name="t_private_flags">ความสอดคล้องของแฟล็กส่วนตัว (คีย์แพลตฟอร์ม / สิทธิพิเศษ)</string>
     <string name="t_uid_priority_fake">ลำดับความสำคัญในการจัดคิวของโปรเซส</string>
     <string name="t_version_cluster">ความสอดคล้องของคลัสเตอร์สถานะเวอร์ชัน (release เทียบกับ preview)</string>
     <string name="usage_access_body">การตรวจจับแพ็กเกจที่ถูกซ่อนจากรายการแพ็กเกจที่ติดตั้งผ่าน usage-stats API ต้องใช้สิทธิ์เข้าถึงการใช้งาน ให้มอบสิทธิ์นี้แก่แอปนี้ในการตั้งค่าระบบ แล้วกลับมา</string>

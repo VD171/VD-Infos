@@ -100,7 +100,11 @@ object Attestation {
         val purposeLevel: String? = null,
         val sbIntermediateOrgMarker: Boolean? = null,
         val attestExtCount: Int? = null,
+        val unexpectedExtOids: String? = null,
     )
+
+    private fun isExpectedLeafOid(oid: String): Boolean =
+        oid.startsWith("2.5.29.") || oid.startsWith("1.3.6.1.4.1.11129.") || oid == "1.3.6.1.5.5.7.1.1"
 
     val record: Record? by lazy { runCatching { build(ALIAS, PRIMARY) }.getOrNull() }
     val error: String? by lazy { runCatching { build(ALIAS, PRIMARY); null }.exceptionOrNull()?.toString() }
@@ -370,6 +374,10 @@ object Attestation {
             }
         } else null
         val attestExtCount = x509.count { it.getExtensionValue(EXT_OID) != null }
+        val unexpectedExtOids = leaf.let { l ->
+            ((l.criticalExtensionOIDs ?: emptySet()) + (l.nonCriticalExtensionOIDs ?: emptySet()))
+                .filterNot { isExpectedLeafOid(it) }.sorted().joinToString(", ").ifEmpty { "none" }
+        }
         var provVbmeta: String? = null; var provFp: String? = null; var provBootVerdict: String? = null; var provManuf: String? = null
         val provisioningInfo = x509.asReversed().firstNotNullOfOrNull { c ->
             c.getExtensionValue(PROV_OID)?.let { raw ->
@@ -409,6 +417,7 @@ object Attestation {
             rotLevel = rotLevel, originLevel = originLevel, purposeLevel = purposeLevel,
             sbIntermediateOrgMarker = sbOrgMarker,
             attestExtCount = attestExtCount,
+            unexpectedExtOids = unexpectedExtOids,
         )
     }
 

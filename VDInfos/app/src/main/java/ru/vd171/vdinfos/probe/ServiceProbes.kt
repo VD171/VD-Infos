@@ -48,8 +48,6 @@ import java.net.NetworkInterface
 @SuppressLint("MissingPermission")
 object ServiceProbes {
 
-    private const val VPN_IFACES = "tun0 tun1 ppp0 pptp0 tap0"
-
     private val OPS = listOf(
         AppOpsManager.OPSTR_MOCK_LOCATION,
         AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW,

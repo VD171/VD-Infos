@@ -70,9 +70,12 @@ class ProbeEngine(private val appContext: Context) {
                             ?: listOf(LensValue(Lens.SHELL, "timeout", null,
                                 appContext.getString(ru.vd171.vdinfos.R.string.err_probe_timeout)))
                         var verdict = ProbeResult.verdictOf(values)
+                        var detail: String? = null
                         if (verdict == Verdict.MISMATCH) {
                             val confirm = withTimeoutOrNull(TASK_TIMEOUT_MS) { task.run(appContext) }
                             if (confirm != null && ProbeResult.verdictOf(confirm) != Verdict.MISMATCH) {
+                                detail = "confirm-downgrade: first run was MISMATCH, immediate re-run was " +
+                                    "${ProbeResult.verdictOf(confirm)} (not reproduced, treated as flake)"
                                 values = confirm
                                 verdict = ProbeResult.verdictOf(confirm)
                             }
@@ -80,7 +83,7 @@ class ProbeEngine(private val appContext: Context) {
                         if (verdict == Verdict.SINGLE && task.spec.category == Category.INTEGRITY) {
                             verdict = Verdict.INFO
                         }
-                        send(ProbeResult(task.spec, values, verdict))
+                        send(ProbeResult(task.spec, values, verdict, detail))
                     }
                 }
             }

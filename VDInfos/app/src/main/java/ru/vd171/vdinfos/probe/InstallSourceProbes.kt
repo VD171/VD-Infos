@@ -40,7 +40,6 @@ import java.security.MessageDigest
 @SuppressLint("QueryPermissionsNeeded")
 object InstallSourceProbes {
 
-    private const val PLAY = "com.android.vending"
     private const val SHELL = "com.android.shell"
 
     private fun sha256(bytes: ByteArray) =
