@@ -71,7 +71,7 @@ Android ist ein enorm leistungsfähiges und vielseitiges Betriebssystem, was dir
 
 Jeder Punkt wird über jede Methode gelesen, die ihn lesen kann (Java-SDK / nativ / Shell), nebeneinander verglichen:
 
-* **~488 Systemeigenschaften** über mehrere unabhängige Wege gelesen: die Java-API, die native Property-Schnittstelle und der auf unterschiedliche Weise erreichte `getprop`-Shell-Befehl, dann nebeneinander gestellt und verglichen. Da diese Wege nicht alle durch dieselbe Schicht verlaufen, zeigt sich ein Wert, der auf einem, aber nicht auf einem anderen umgeschrieben wurde, als Widerspruch.
+* **~530 Systemeigenschaften** über mehrere unabhängige Wege gelesen: die Java-API, die native Property-Schnittstelle und der auf unterschiedliche Weise erreichte `getprop`-Shell-Befehl, dann nebeneinander gestellt und verglichen. Da diese Wege nicht alle durch dieselbe Schicht verlaufen, zeigt sich ein Wert, der auf einem, aber nicht auf einem anderen umgeschrieben wurde, als Widerspruch.
 * **Geräteidentität**: Modell, Hersteller, Marke, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, jedes `Build.*`-Feld gegen alle seine `ro.product.*`-Varianten (system/vendor/odm), nativ und Shell.
 * **Kennungen**: serial (viele Getter), Android ID (settings und provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefonie**: die TelephonyManager-Oberfläche (Betreiber, SIM, Netz, Roaming...), SubscriptionManager (Multi-SIM), cell info.

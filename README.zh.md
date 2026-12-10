@@ -71,7 +71,7 @@ Android 是一个极其强大且灵活的操作系统；没有人告诉你的是
 
 每一项都通过所有能读取它的方法读取（Java SDK / 原生 / shell），并排比较：
 
-* **约 488 个系统属性**，通过若干条相互独立的路径读取：Java API、原生属性接口，以及以不同方式触及的 `getprop` shell 命令，然后并排列出并比较。由于这些路径并非都经过同一层，某个值若在一条路径上被改写而在另一条上没有，就会表现为不一致。
+* **约 530 个系统属性**，通过若干条相互独立的路径读取：Java API、原生属性接口，以及以不同方式触及的 `getprop` shell 命令，然后并排列出并比较。由于这些路径并非都经过同一层，某个值若在一条路径上被改写而在另一条上没有，就会表现为不一致。
 * **设备身份**：型号、制造商、品牌、device、product、board、hardware、fingerprint、bootloader、build id/tags/type，每个 `Build.*` 字段对照它所有的 `ro.product.*`（system/vendor/odm）变体、原生与 shell。
 * **标识符**：serial（多个 getter）、Android ID（settings 与 provider）、GSF ID、advertising ID、IMEI/primary IMEI/MEID/IMSI/ICCID、user serial。
 * **电话**：TelephonyManager 表面（运营商、SIM、网络、漫游……）、SubscriptionManager（多 SIM）、cell info。

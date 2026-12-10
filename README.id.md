@@ -71,7 +71,7 @@ Android adalah sistem operasi yang sangat kuat dan serbaguna, yang tidak diberit
 
 Setiap item dibaca lewat setiap metode yang mampu membacanya (Java SDK / native / shell), dibandingkan berdampingan:
 
-* **~488 properti sistem** dibaca lewat beberapa jalur independen: API Java, antarmuka properti native, dan perintah shell `getprop` yang dicapai dengan cara berbeda, lalu dijajarkan dan dibandingkan. Karena jalur-jalur ini tidak semuanya melewati lapisan yang sama, nilai yang ditulis ulang pada satu jalur tetapi tidak pada yang lain akan tampak sebagai perbedaan.
+* **~530 properti sistem** dibaca lewat beberapa jalur independen: API Java, antarmuka properti native, dan perintah shell `getprop` yang dicapai dengan cara berbeda, lalu dijajarkan dan dibandingkan. Karena jalur-jalur ini tidak semuanya melewati lapisan yang sama, nilai yang ditulis ulang pada satu jalur tetapi tidak pada yang lain akan tampak sebagai perbedaan.
 * **Identitas perangkat**: model, pabrikan, merek, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, setiap field `Build.*` terhadap semua varian `ro.product.*` (system/vendor/odm), native, dan shell.
 * **Pengenal**: serial (banyak getter), Android ID (settings dan provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telepon**: permukaan TelephonyManager (operator, SIM, jaringan, roaming...), SubscriptionManager (multi-SIM), cell info.

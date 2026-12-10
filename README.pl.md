@@ -71,7 +71,7 @@ Android to niezwykle potężny i wszechstronny system operacyjny, nikt ci nie m�
 
 Każdy element jest odczytywany przez każdą metodę zdolną go odczytać (Java SDK / natywnie / shell) i porównywany obok siebie:
 
-* **~488 właściwości systemowych** odczytywanych kilkoma niezależnymi ścieżkami: API Javy, natywny interfejs właściwości oraz polecenie shell `getprop` uruchamiane na różne sposoby, a następnie zestawianych i porównywanych. Ponieważ te ścieżki nie przechodzą wszystkie przez tę samą warstwę, wartość przepisana na jednej, ale nie na innej, ujawnia się jako rozbieżność.
+* **~530 właściwości systemowych** odczytywanych kilkoma niezależnymi ścieżkami: API Javy, natywny interfejs właściwości oraz polecenie shell `getprop` uruchamiane na różne sposoby, a następnie zestawianych i porównywanych. Ponieważ te ścieżki nie przechodzą wszystkie przez tę samą warstwę, wartość przepisana na jednej, ale nie na innej, ujawnia się jako rozbieżność.
 * **Tożsamość urządzenia**: model, producent, marka, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, każde pole `Build.*` względem wszystkich jego wariantów `ro.product.*` (system/vendor/odm), natywnie i przez shell.
 * **Identyfikatory**: serial (wiele getterów), Android ID (settings i provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefonia**: powierzchnia TelephonyManager (operator, SIM, sieć, roaming...), SubscriptionManager (multi-SIM), cell info.

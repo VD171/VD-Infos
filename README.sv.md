@@ -71,7 +71,7 @@ Android är ett oerhört kraftfullt och mångsidigt operativsystem, vad ingen be
 
 Varje post läses via varje metod som kan läsa den (Java-SDK / nativ / shell), jämförda sida vid sida:
 
-* **~488 systemegenskaper** lästa via flera oberoende vägar: Java-API:et, det nativa egenskapsgränssnittet och shell-kommandot `getprop` nått på olika sätt, sedan uppradade och jämförda. Eftersom dessa vägar inte alla går genom samma lager visar sig ett värde som skrivits om på en väg men inte en annan som en avvikelse.
+* **~530 systemegenskaper** lästa via flera oberoende vägar: Java-API:et, det nativa egenskapsgränssnittet och shell-kommandot `getprop` nått på olika sätt, sedan uppradade och jämförda. Eftersom dessa vägar inte alla går genom samma lager visar sig ett värde som skrivits om på en väg men inte en annan som en avvikelse.
 * **Enhetsidentitet**: modell, tillverkare, märke, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, varje `Build.*`-fält mot alla dess `ro.product.*`-varianter (system/vendor/odm), nativt och shell.
 * **Identifierare**: serial (många getters), Android ID (settings och provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefoni**: TelephonyManager-ytan (operatör, SIM, nätverk, roaming...), SubscriptionManager (multi-SIM), cell info.

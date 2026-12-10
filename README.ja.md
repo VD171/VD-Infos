@@ -71,7 +71,7 @@ Android は非常に強力で多機能なオペレーティングシステムで
 
 各項目は、それを読み取れるあらゆる方法（Java SDK / ネイティブ / shell）で読み取られ、並べて比較されます:
 
-* **約 488 のシステムプロパティ**を複数の独立した経路で読み取り: Java API、ネイティブのプロパティインターフェース、そして異なる方法で到達する `getprop` shell コマンド。そしてそれらを並べて比較します。これらの経路はすべてが同じ層を通るわけではないため、ある経路では書き換えられ別の経路では書き換えられていない値は、食い違いとして現れます。
+* **約 530 のシステムプロパティ**を複数の独立した経路で読み取り: Java API、ネイティブのプロパティインターフェース、そして異なる方法で到達する `getprop` shell コマンド。そしてそれらを並べて比較します。これらの経路はすべてが同じ層を通るわけではないため、ある経路では書き換えられ別の経路では書き換えられていない値は、食い違いとして現れます。
 * **端末の識別情報**: モデル、メーカー、ブランド、device、product、board、hardware、fingerprint、bootloader、build id/tags/type、各 `Build.*` フィールドをそのすべての `ro.product.*`（system/vendor/odm）バリアント、ネイティブ、shell と照合。
 * **識別子**: serial（多数のゲッター）、Android ID（settings と provider）、GSF ID、advertising ID、IMEI/primary IMEI/MEID/IMSI/ICCID、user serial。
 * **テレフォニー**: TelephonyManager の表面（通信事業者、SIM、ネットワーク、ローミング…）、SubscriptionManager（マルチ SIM）、cell info。

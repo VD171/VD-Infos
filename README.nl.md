@@ -71,7 +71,7 @@ Android is een enorm krachtig en veelzijdig besturingssysteem, wat niemand je ve
 
 Elk item wordt gelezen via elke methode die het kan lezen (Java-SDK / native / shell), naast elkaar vergeleken:
 
-* **~488 systeemeigenschappen** gelezen via meerdere onafhankelijke paden: de Java-API, de native eigenschappen-interface en het `getprop` shell-commando dat op verschillende manieren wordt bereikt, vervolgens naast elkaar gezet en vergeleken. Omdat deze paden niet allemaal door dezelfde laag lopen, verschijnt een waarde die op het ene pad wel maar op het andere niet is herschreven als een afwijking.
+* **~530 systeemeigenschappen** gelezen via meerdere onafhankelijke paden: de Java-API, de native eigenschappen-interface en het `getprop` shell-commando dat op verschillende manieren wordt bereikt, vervolgens naast elkaar gezet en vergeleken. Omdat deze paden niet allemaal door dezelfde laag lopen, verschijnt een waarde die op het ene pad wel maar op het andere niet is herschreven als een afwijking.
 * **Toestelidentiteit**: model, fabrikant, merk, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, elk `Build.*`-veld tegen al zijn `ro.product.*`-varianten (system/vendor/odm), native en shell.
 * **Identifiers**: serial (veel getters), Android ID (settings en provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefonie**: het TelephonyManager-oppervlak (operator, SIM, netwerk, roaming...), SubscriptionManager (multi-SIM), cell info.

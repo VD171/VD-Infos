@@ -71,7 +71,7 @@ Android son derece güçlü ve çok yönlü bir işletim sistemidir, kimsenin s�
 
 Her öğe onu okuyabilen her yöntemle okunur (Java SDK / native / shell) ve yan yana karşılaştırılır:
 
-* **~488 sistem özelliği** birbirinden bağımsız birkaç yolla okunur: Java API'si, native özellik arayüzü ve farklı şekillerde erişilen `getprop` shell komutu, ardından yan yana dizilip karşılaştırılır. Bu yolların tümü aynı katmandan geçmediği için, birinde yeniden yazılıp diğerinde yazılmayan bir değer bir uyuşmazlık olarak ortaya çıkar.
+* **~530 sistem özelliği** birbirinden bağımsız birkaç yolla okunur: Java API'si, native özellik arayüzü ve farklı şekillerde erişilen `getprop` shell komutu, ardından yan yana dizilip karşılaştırılır. Bu yolların tümü aynı katmandan geçmediği için, birinde yeniden yazılıp diğerinde yazılmayan bir değer bir uyuşmazlık olarak ortaya çıkar.
 * **Cihaz kimliği**: model, üretici, marka, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, her `Build.*` alanı tüm `ro.product.*` (system/vendor/odm) varyantlarına, native ve shell'e karşı.
 * **Tanımlayıcılar**: serial (birçok getter), Android ID (settings ve provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefon**: TelephonyManager yüzeyi (operatör, SIM, ağ, roaming...), SubscriptionManager (çoklu SIM), cell info.

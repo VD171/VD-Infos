@@ -39,7 +39,7 @@ VD Infos जो रिपोर्ट एक्सपोर्ट करता �
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

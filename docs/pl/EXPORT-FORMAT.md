@@ -39,7 +39,7 @@ ani nie interpretuje za ciebie żadnego odczytu.
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

@@ -85,7 +85,7 @@ block internet access with a firewall or just turn it off.
 Each item is read through every method that can read it (Java SDK / native / shell),
 compared side by side:
 
-* **~488 system properties** read through several independent paths: the Java API,
+* **~530 system properties** read through several independent paths: the Java API,
   the native property interface, and the `getprop` shell command reached different
   ways, then lined up and compared. Because these paths do not all pass through the
   same layer, a value rewritten on one but not another shows up as a disagreement.

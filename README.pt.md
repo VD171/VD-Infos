@@ -86,7 +86,7 @@ internet com um firewall ou simplesmente desligue a internet.
 Cada item é lido por todos os métodos que conseguem lê-lo (SDK Java / nativo /
 shell), comparados lado a lado:
 
-* **~488 propriedades do sistema** lidas por várias vias independentes: a API Java,
+* **~530 propriedades do sistema** lidas por várias vias independentes: a API Java,
   a interface nativa de propriedades e o comando de shell `getprop` alcançado de
   formas diferentes, depois alinhadas e comparadas. Como essas vias não passam
   todas pela mesma camada, um valor reescrito em uma mas não em outra aparece como

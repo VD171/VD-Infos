@@ -38,7 +38,7 @@ için yapıyı tanımlar, tek tek probları listelemez veya sizin için herhangi
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

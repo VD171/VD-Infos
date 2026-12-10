@@ -39,7 +39,7 @@ att ett verktyg kan tolka den, den listar inte de enskilda sonderna och tolkar i
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

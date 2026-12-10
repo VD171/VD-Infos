@@ -71,7 +71,7 @@ Android è un sistema operativo potentissimo e versatile, ciò che nessuno ti di
 
 Ogni elemento è letto con ogni metodo in grado di leggerlo (SDK Java / nativo / shell), confrontati fianco a fianco:
 
-* **~488 proprietà di sistema** lette attraverso diversi percorsi indipendenti: l'API Java, l'interfaccia nativa delle proprietà e il comando di shell `getprop` raggiunto in modi diversi, poi allineate e confrontate. Poiché questi percorsi non passano tutti attraverso lo stesso livello, un valore riscritto su uno ma non su un altro emerge come un disaccordo.
+* **~530 proprietà di sistema** lette attraverso diversi percorsi indipendenti: l'API Java, l'interfaccia nativa delle proprietà e il comando di shell `getprop` raggiunto in modi diversi, poi allineate e confrontate. Poiché questi percorsi non passano tutti attraverso lo stesso livello, un valore riscritto su uno ma non su un altro emerge come un disaccordo.
 * **Identità del dispositivo**: modello, produttore, marca, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, ogni campo `Build.*` contro tutte le sue varianti `ro.product.*` (system/vendor/odm), nativo e shell.
 * **Identificatori**: serial (vari getter), Android ID (settings e provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefonia**: la superficie di TelephonyManager (operatore, SIM, rete, roaming...), SubscriptionManager (multi-SIM), cell info.

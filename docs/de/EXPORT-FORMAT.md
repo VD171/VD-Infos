@@ -39,7 +39,7 @@ listet nicht die einzelnen Sonden auf und deutet keinen Messwert für Sie.
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

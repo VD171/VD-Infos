@@ -38,7 +38,7 @@ VD Infos 导出的报告, 以及它在每次扫描后写入的 `last_snapshot.js
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

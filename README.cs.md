@@ -71,7 +71,7 @@ Android je nesmírně výkonný a všestranný operační systém, co vám nikdo
 
 Každá položka se čte každou metodou, která ji dokáže přečíst (Java SDK / nativně / shell), a porovnává vedle sebe:
 
-* **~488 systémových vlastností** čtených několika nezávislými cestami: přes Java API, nativní rozhraní vlastností a shellový příkaz `getprop` dosažený různými způsoby, pak seřazených vedle sebe a porovnaných. Protože tyto cesty neprocházejí všechny stejnou vrstvou, hodnota přepsaná na jedné, ale ne na jiné se projeví jako rozpor.
+* **~530 systémových vlastností** čtených několika nezávislými cestami: přes Java API, nativní rozhraní vlastností a shellový příkaz `getprop` dosažený různými způsoby, pak seřazených vedle sebe a porovnaných. Protože tyto cesty neprocházejí všechny stejnou vrstvou, hodnota přepsaná na jedné, ale ne na jiné se projeví jako rozpor.
 * **Identita zařízení**: model, výrobce, značka, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, každé pole `Build.*` proti všem jeho variantám `ro.product.*` (system/vendor/odm), nativně a přes shell.
 * **Identifikátory**: serial (mnoho getterů), Android ID (settings a provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Telefonie**: plocha TelephonyManageru (operátor, SIM, síť, roaming...), SubscriptionManager (multi-SIM), cell info.

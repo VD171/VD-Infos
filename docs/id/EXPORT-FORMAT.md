@@ -39,7 +39,7 @@ maupun menafsirkan pembacaan apa pun untuk Anda.
 ```json
 {
   "takenAt": 1730000000000,
-  "appVersion": "2.23",
+  "appVersion": "2.27",
   "results": [ /* ProbeResult objects */ ]
 }
 ```

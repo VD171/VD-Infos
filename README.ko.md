@@ -71,7 +71,7 @@ Android는 매우 강력하고 다재다능한 운영체제이지만, 아무도 
 
 각 항목은 그것을 읽을 수 있는 모든 방법(Java SDK / 네이티브 / shell)으로 읽혀 나란히 비교됩니다:
 
-* **약 488개의 시스템 속성**을 여러 독립적인 경로로 읽습니다: Java API, 네이티브 속성 인터페이스, 그리고 서로 다른 방식으로 도달하는 `getprop` shell 명령. 그런 다음 나란히 정렬하여 비교합니다. 이 경로들이 모두 같은 계층을 거치지는 않으므로, 한 경로에서는 다시 쓰였지만 다른 경로에서는 그렇지 않은 값은 불일치로 드러납니다.
+* **약 530개의 시스템 속성**을 여러 독립적인 경로로 읽습니다: Java API, 네이티브 속성 인터페이스, 그리고 서로 다른 방식으로 도달하는 `getprop` shell 명령. 그런 다음 나란히 정렬하여 비교합니다. 이 경로들이 모두 같은 계층을 거치지는 않으므로, 한 경로에서는 다시 쓰였지만 다른 경로에서는 그렇지 않은 값은 불일치로 드러납니다.
 * **기기 신원**: 모델, 제조사, 브랜드, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, 각 `Build.*` 필드를 그 모든 `ro.product.*`(system/vendor/odm) 변형, 네이티브, shell과 대조.
 * **식별자**: serial(여러 게터), Android ID(settings와 provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **전화**: TelephonyManager 표면(통신사, SIM, 네트워크, 로밍…), SubscriptionManager(멀티 SIM), cell info.

@@ -71,7 +71,7 @@ Android là một hệ điều hành cực kỳ mạnh mẽ và linh hoạt, đi
 
 Mỗi mục được đọc qua mọi phương thức có thể đọc được nó (Java SDK / native / shell), so sánh cạnh nhau:
 
-* **~488 thuộc tính hệ thống** được đọc qua nhiều đường độc lập: Java API, giao diện thuộc tính native, và lệnh shell `getprop` tiếp cận theo những cách khác nhau, rồi xếp cạnh nhau và so sánh. Vì các đường này không cùng đi qua một lớp, một giá trị bị viết lại trên đường này mà không trên đường kia sẽ lộ ra dưới dạng sự khác biệt.
+* **~530 thuộc tính hệ thống** được đọc qua nhiều đường độc lập: Java API, giao diện thuộc tính native, và lệnh shell `getprop` tiếp cận theo những cách khác nhau, rồi xếp cạnh nhau và so sánh. Vì các đường này không cùng đi qua một lớp, một giá trị bị viết lại trên đường này mà không trên đường kia sẽ lộ ra dưới dạng sự khác biệt.
 * **Danh tính thiết bị**: model, nhà sản xuất, thương hiệu, device, product, board, hardware, fingerprint, bootloader, build id/tags/type, mỗi trường `Build.*` đối chiếu với tất cả biến thể `ro.product.*` (system/vendor/odm), native và shell.
 * **Định danh**: serial (nhiều getter), Android ID (settings và provider), GSF ID, advertising ID, IMEI/primary IMEI/MEID/IMSI/ICCID, user serial.
 * **Điện thoại**: bề mặt TelephonyManager (nhà mạng, SIM, mạng, roaming...), SubscriptionManager (đa SIM), cell info.
