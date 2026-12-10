@@ -99,6 +99,15 @@
     <string name="crash_body">The app hit an error it did not expect. Nothing was sent anywhere. You can copy the details below and send them to the developer.</string>
     <string name="about_project">Project</string>
     <string name="about_see_also">See also</string>
+    <string name="about_sa_copgvd">Global device fingerprint and Play Integrity spoofing, whole-device with per-app scope and a WebUI.</string>
+    <string name="about_sa_vdbackup">Full app and data backup and restore as root, driven entirely from a WebUI.</string>
+    <string name="about_sa_vddropbear">A standalone rooted SSH daemon (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Your Google services (RCS, Wallet, Play Integrity attestations), read on your device with no internet.</string>
+    <string name="about_sa_vdinstaller">A frictionless root sideload installer for single, batch and split APKs, with a Play Protect verifier toggle and install-source spoofing.</string>
+    <string name="about_sa_vdliveupdate">A flashless, incremental self-update engine embedded into KernelSU, APatch and Magisk modules.</string>
+    <string name="about_sa_vdmodules">The home and catalog of VD171\'s Android ecosystem.</string>
+    <string name="about_sa_buildprop">A dataset of Pixel build.prop fingerprints (fork of @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Use Telegram as an object store from a tiny Go CLI.</string>
     <string name="about_support">Download and support</string>
     <string name="about_trademarks">VD Infos is an independent, unofficial research and diagnostics tool. It is not affiliated with, endorsed by, or sponsored by any of the vendors whose software, services or marks it reads, detects or names (including Google LLC and the Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" and all other product names, logos and trademarks are the property of their respective owners. VD Infos only reads what is already on your device and sends nothing anywhere.</string>
     <string name="action_clear">Clear search</string>

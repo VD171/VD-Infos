@@ -232,11 +232,15 @@ fun AboutDialog(onDismiss: () -> Unit) {
 
                 AboutSectionLabel(stringResource(R.string.about_see_also))
                 AboutCard {
-                    AboutRow(Icons.Outlined.OpenInNew, "COPG-VD", "github.com/VD171/COPG-VD", "https://github.com/VD171/COPG-VD")
-                    AboutRow(Icons.Outlined.OpenInNew, "VD Google", "github.com/VD171/VD-Google", "https://github.com/VD171/VD-Google")
-                    AboutRow(Icons.Outlined.OpenInNew, "VD Backup", "github.com/VD171/VD-Backup", "https://github.com/VD171/VD-Backup")
-                    AboutRow(Icons.Outlined.OpenInNew, "VD-dropbear", "github.com/VD171/VD-dropbear", "https://github.com/VD171/VD-dropbear")
-                    AboutRow(Icons.Outlined.OpenInNew, "build.prop (fork of @T3SL4)", "github.com/VictorGabriel7Dev/build.prop", "https://github.com/VictorGabriel7Dev/build.prop")
+                    AboutRow(Icons.Outlined.OpenInNew, "COPG-VD", stringResource(R.string.about_sa_copgvd), "https://github.com/VD171/COPG-VD")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDBackup", stringResource(R.string.about_sa_vdbackup), "https://github.com/VD171/VD-Backup")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDdropbear", stringResource(R.string.about_sa_vddropbear), "https://github.com/VD171/VD-dropbear")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDGoogle", stringResource(R.string.about_sa_vdgoogle), "https://github.com/VD171/VD-Google")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDInstaller", stringResource(R.string.about_sa_vdinstaller), "https://github.com/VD171/VD-Installer")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDLiveUpdate", stringResource(R.string.about_sa_vdliveupdate), "https://github.com/VD171/VDLiveUpdate")
+                    AboutRow(Icons.Outlined.OpenInNew, "VDModules", stringResource(R.string.about_sa_vdmodules), "https://github.com/VD171/VD-Modules")
+                    AboutRow(Icons.Outlined.OpenInNew, "@VictorGabriel7Dev/build.prop", stringResource(R.string.about_sa_buildprop), "https://github.com/VictorGabriel7Dev/build.prop")
+                    AboutRow(Icons.Outlined.OpenInNew, "@VictorGabriel7Dev/mtproto-store", stringResource(R.string.about_sa_mtprotostore), "https://github.com/VictorGabriel7Dev/mtproto-store")
                 }
 
                 Row(

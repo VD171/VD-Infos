@@ -97,6 +97,15 @@
     <string name="crash_body">O app encontrou um erro que não esperava. Nada foi enviado a lugar nenhum. Você pode copiar os detalhes abaixo e mandar para o desenvolvedor.</string>
     <string name="about_project">Projeto</string>
     <string name="about_see_also">Veja também</string>
+    <string name="about_sa_copgvd">Spoofing global de fingerprint e Play Integrity do aparelho, por aparelho inteiro com escopo por app e uma WebUI.</string>
+    <string name="about_sa_vdbackup">Backup e restauração completos de apps e dados como root, tudo por uma WebUI.</string>
+    <string name="about_sa_vddropbear">Um daemon SSH independente com root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Seus serviços Google (RCS, Wallet, atestações do Play Integrity), lidos no seu aparelho sem internet.</string>
+    <string name="about_sa_vdinstaller">Um instalador root de sideload sem fricção para APKs únicos, em lote e split, com interruptor do verificador do Play Protect e spoofing da fonte de instalação.</string>
+    <string name="about_sa_vdliveupdate">Um motor de autoatualização sem flash e incremental embarcado em módulos KernelSU, APatch e Magisk.</string>
+    <string name="about_sa_vdmodules">O lar e catálogo do ecossistema Android do VD171.</string>
+    <string name="about_sa_buildprop">Um conjunto de dados de fingerprints de build.prop de Pixel (fork de @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Use o Telegram como object store a partir de um CLI Go pequeno.</string>
     <string name="about_support">Download e suporte</string>
     <string name="action_clear">Limpar busca</string>
     <string name="lang_dialog_title">Idioma</string>
