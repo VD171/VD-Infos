@@ -263,7 +263,7 @@
     <string name="t_total_ram_bytes">RAM total (bytes)</string>
     <string name="t_touch_exploration_enabled">Exploração por toque ativada</string>
     <string name="t_touch_exploration_granted_services">Serviços com exploração por toque</string>
-    <string name="t_tracerpid_debugger">TracerPid (debugger)</string>
+    <string name="t_tracerpid_debugger">TracerPid (depurador)</string>
     <string name="t_ufs_model">Modelo do UFS</string>
     <string name="t_ufs_revision">Revisão do UFS</string>
     <string name="t_ufs_vendor">Fabricante do UFS</string>
@@ -454,7 +454,7 @@
     <string name="t_isrc_self_originating">Fonte de instalação (self): originating</string>
     <string name="t_isrc_self_pkgsource">Fonte de instalação (self): packageSource</string>
     <string name="t_isrc_self_initiator_sig">Fonte de instalação (self): cert do initiator vs instalado</string>
-    <string name="t_isrc_gap_jvm_store_pm_denies">Installer: JVM vs pm</string>
+    <string name="t_isrc_gap_jvm_store_pm_denies">Instalador: JVM vs pm</string>
     <string name="t_isrc_gap_jvm_pm_other">Falha: installer JVM ≠ installer pm (visibilidade)</string>
     <string name="t_isrc_gap_installer_ne_initiating">Falha: installer ≠ initiating</string>
     <string name="t_isrc_gap_store_installer_sideload">Falha: installer de loja, initiating sideload</string>
