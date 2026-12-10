@@ -161,11 +161,11 @@ Ses liens, ses canaux et comment le soutenir : [HMA-OSS.md](HMA-OSS.md).
 
 - **[COPG-VD](https://github.com/VD171/COPG-VD)** : usurpation du fingerprint global de l'appareil / Play Integrity, sur tout l'appareil avec une portée par application et une WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)** : sauvegarde et restauration complètes des applications et des données en root, pilotées entièrement depuis une WebUI.
-- **[VD-dropbear](https://github.com/VD171/VD-dropbear)** : un démon SSH autonome en root (Dropbear).
+- **[VDdropbear](https://github.com/VD171/VD-dropbear)** : un démon SSH autonome en root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)** : vos services Google (RCS, Wallet, attestations Play Integrity), lus sur votre appareil sans internet.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)** : un installateur sideload en root et sans friction pour les APK uniques, par lots et splittés, avec un interrupteur pour le vérificateur Play Protect et l'usurpation de la source d'installation.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)** : un moteur d'auto-mise à jour incrémentale et sans flashage, intégré aux modules KernelSU/APatch/Magisk.
-- **[VD-Modules](https://github.com/VD171/VD-Modules)** : le foyer et le catalogue de l'écosystème Android de VD171.
+- **[VDModules](https://github.com/VD171/VD-Modules)** : le foyer et le catalogue de l'écosystème Android de VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)** : un jeu de données de fingerprints `build.prop` de Pixel (fork de [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)** : utilisez Telegram comme stockage d'objets depuis une petite CLI en Go.
 
