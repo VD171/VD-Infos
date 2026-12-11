@@ -1068,9 +1068,11 @@ object IntegrityExtraProbes {
             },
         ), solution = ctx.getString(R.string.sol_root_detector)))
         add(probe("integrity:smaps_dirty_code", ctx.getString(R.string.t_smaps_dirty_code), Category.INTEGRITY, listOf(
-            jm("expected: system/vendor/apex executable pages are clean (file-backed, not patched)") { "clean" },
-            nm("dirty (copy-on-write) pages on an executable system mapping = in-place patched system code") {
-                NativeBridge.smapsDirtySystemCode()?.let { if (it == "n/a") Sentinels.RESTRICTED else it }
+            jm("expected: system/vendor/apex executable pages are clean (file-backed, not patched), read from a minimal isolated process so the host app's own ART JIT does not confound the measurement") { "clean" },
+            jm("dirty (copy-on-write) pages on an executable system mapping, measured in an isolated app-zygote child (minimal ART baseline, so dirt is a real on-disk patch, not the host app's JIT)") { c ->
+                ru.vd171.vdinfos.iso.IsoChecks.parse(
+                    ru.vd171.vdinfos.iso.IsoMapsClient.scan(c, ru.vd171.vdinfos.iso.IsoMapsService::class.java)?.extra
+                )["smapsdirty"]?.let { if (it == "n/a" || it == "na") Sentinels.RESTRICTED else it }
             },
         ), solution = ctx.getString(R.string.sol_root_detector)))
         add(probe("integrity:custom_rom_paths", ctx.getString(R.string.t_custom_rom_paths), Category.INTEGRITY, listOf(

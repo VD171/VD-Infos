@@ -136,10 +136,13 @@ object IsoChecks {
 
     fun selinuxOracle(): String = runCatching { NativeBridge.selinuxOracle() }.getOrNull() ?: "na"
 
+    fun smapsDirtySys(): String = runCatching { NativeBridge.smapsDirtySystemCode() }.getOrNull() ?: "na"
+
     fun extras(suPaths: List<String>, propKeys: List<String>): String =
         "tracerpid=${tracerPid()}|fd=${fdScan()}|seenforce=${seLinuxEnforce()}|sectx=${seLinuxContext()}" +
             "|sectxbad=${seLinuxContextBad()}|su=${suScan(suPaths)}|smaprwx=${smapsRwx()}|propnj=${propDual(propKeys)}" +
-            "|mnt=${mountMarkers()}|anonelf=${anonElf()}|mapsexec=${mapsExec()}|seoracle=${selinuxOracle()}"
+            "|mnt=${mountMarkers()}|anonelf=${anonElf()}|mapsexec=${mapsExec()}|seoracle=${selinuxOracle()}" +
+            "|smapsdirty=${smapsDirtySys()}"
 
     fun parse(blob: String?): Map<String, String> =
         blob?.split('|')?.mapNotNull {

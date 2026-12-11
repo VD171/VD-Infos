@@ -235,12 +235,34 @@ object AttestProbes {
                 }
             },
         ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))
-        add(probe("attest:vbmeta_key_digest", ctx.getString(R.string.t_vbmeta_key_digest), Category.INTEGRITY, listOf(
-            jm("ro.boot.vbmeta.public_key_digest (world-readable boot prop; empty on much stock, a populated value exposes the AVB key digest; whether stock leaves it empty is OEM-dependent, so informational)", compare = false) {
-                val v = SystemProps.get("ro.boot.vbmeta.public_key_digest")?.trim()
-                if (v.isNullOrEmpty()) "empty" else v
+        add(probe("attest:verified_boot_key_coherence", ctx.getString(R.string.t_vbkey_coherence), Category.INTEGRITY, listOf(
+            jm("expected: a locked device reports a non-zero OEM rootOfTrust key; all-zero is AOSP/unlocked, so locked with an all-zero key is a forged keybox") { "coherent" },
+            jm("deviceLocked vs rootOfTrust.verifiedBootKey (locked + all-zero = forged keybox, since the non-spoofable TEE key of a real locked device is the OEM key, never zero)") {
+                val rec = Attestation.record
+                val lockedStr = rec?.deviceLocked
+                val key = rec?.verifiedBootKeyHex
+                if (rec == null || lockedStr == null || key.isNullOrEmpty()) return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val locked = lockedStr.lowercase() in listOf("yes", "true", "locked")
+                if (locked && key.all { it == '0' }) "FORGED: device reports locked but the rootOfTrust verifiedBootKey is all-zero (keybox forgery)"
+                else "coherent"
             },
-            am("attestation rootOfTrust.verifiedBootKey (TEE, non-spoofable; a prop that disagrees with this is a spoofed prop)", compare = false) {
+            am("INFO: attestation deviceLocked", compare = false) { Attestation.record?.deviceLocked },
+            am("INFO: attestation rootOfTrust.verifiedBootKey (TEE, non-spoofable)", compare = false) { Attestation.record?.verifiedBootKeyHex },
+        ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:vbmeta_key_digest", ctx.getString(R.string.t_vbmeta_key_digest), Category.INTEGRITY, listOf(
+            jm("expected: the vbmeta public-key-digest prop agrees with the hardware-backed attestation key, or the prop is absent") { "coherent" },
+            jm("ro.boot.vbmeta.public_key_digest vs attestation verifiedBootKey (a populated prop that disagrees with the non-spoofable TEE key is a spoofed prop)") {
+                fun norm(s: String?) = s?.lowercase()?.replace(":", "")?.replace(" ", "")?.removePrefix("0x")
+                val prop = norm(SystemProps.get("ro.boot.vbmeta.public_key_digest"))
+                if (prop.isNullOrEmpty()) return@jm "coherent"
+                val tee = norm(Attestation.record?.verifiedBootKeyHex)
+                if (tee.isNullOrEmpty() || tee.all { it == '0' }) return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                if (prop == tee) "coherent" else "SPOOFED: vbmeta key-digest prop does not match the attestation verifiedBootKey"
+            },
+            am("INFO: ro.boot.vbmeta.public_key_digest", compare = false) {
+                SystemProps.get("ro.boot.vbmeta.public_key_digest")?.trim()?.ifEmpty { "empty" } ?: "empty"
+            },
+            am("INFO: attestation rootOfTrust.verifiedBootKey (TEE, non-spoofable)", compare = false) {
                 Attestation.record?.verifiedBootKeyHex
             },
         ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))

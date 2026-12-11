@@ -139,6 +139,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **APKEditor** | Powerful android apk editor, aapt/aapt2 independent. | https://github.com/REAndroid/APKEditor |
 | **APK-Explorer-Editor** | An open-source tool to explore the contents of an installed APK! | https://github.com/apk-editor/APK-Explorer-Editor |
 | **awesome-android-root** | A curated index of root apps, Magisk/KernelSU/LSPosed modules and rooting guides. | https://github.com/awesome-android-root/awesome-android-root |
+| **OWASP MASTG** | The Mobile Application Security Testing Guide: the canonical methodology and test cases for mobile app security. | https://github.com/OWASP/mastg |
 | **RiRi Root Realm** | Channel, chat and archive about root, hiding and the detections in play. | https://t.me/RiRiRootRealm<br>https://t.me/RiRiRRC |
 | **Hiding Root Methods** | Channels dedicated to root hiding methods and to which detections are currently in play. | https://t.me/HidingRootMethods<br>https://t.me/HidingRootDetections<br>https://t.me/disclosureofroot |
 | **ReSukiSU** | A fork of SukiSU Ultra. | https://github.com/ReSukiSU/ReSukiSU<br>https://t.me/ReSukiSU |
@@ -196,6 +197,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **Simple Flag Secure** | A Magisk module to disable FLAG_SECURE and allow screenshots and screen recording in apps that block it. | https://github.com/ShivamXD6/Simple-Flag-Secure |
 | **RevancedXposed** | ReVanced patches applied as an LSPosed module, without repackaging the app. | https://github.com/NexAlloy/NexAlloy<br>https://t.me/revancedxposed<br>https://t.me/chsbuffer_channel |
 | **ReVanced Magisk Module** | Extensive ReVanced builder: builds both Magisk modules and standalone APKs, updated daily. | https://github.com/j-hc/revanced-magisk-module<br>https://github.com/cvnertnc/rvx-app<br>https://t.me/rvc_magisk<br>https://t.me/rvx_lite |
+| **ReVanced Manager** | The official ReVanced app to patch and install apps with ReVanced patches. | https://github.com/ReVanced/revanced-manager |
 | **TelephonySpoofer** | An LSPosed module to spoof everything networking, including eSIM compatibility. | https://github.com/BrianWalczak/TelephonySpoofer |
 | **DeviceSpoofLab** | LSPosed and Magisk modules for spoofing device fingerprints and identifiers. | https://github.com/yubunus/DeviceSpoofLab-Hooks<br>https://github.com/yubunus/DeviceSpoofLab-Magisk |
 | **Device ID Changer** | Change the SSAID / Device ID on rooted devices, from a WebUI module or an app. | https://github.com/sidex15/deviceidchanger<br>https://github.com/sdex/AndroidIDeditorV2 |
@@ -229,6 +231,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **Payload Dumper** | Extract boot.img and any other partition from an OTA zip or payload.bin, CLI, GUI and on-device flavours. | https://github.com/ssut/payload-dumper-go<br>https://github.com/rhythmcache/payload-dumper-rust<br>https://github.com/rajmani7584/Payload-Dumper-Android<br>https://github.com/5ec1cff/payload-dumper |
 | **Kernel Flasher** | An Android app to flash, backup and restore kernels. | https://github.com/fatalcoder524/KernelFlasher |
 | **avbroot** | Tool for manipulating and re-signing Android A/B OTAs, how you keep a locked bootloader with your own keys. | https://github.com/chenxiaolong/avbroot |
+| **Android boot image editor** | Unpack, edit and repack boot.img/vbmeta and other Android boot images. | https://github.com/cfig/Android_boot_image_editor |
 | **MiTool / MiTools** | Unlock the bootloader, flash ROMs and run Xiaomi's PC tools from another phone, without a PC. | https://github.com/MiForge/MiTool<br>https://github.com/MiForge/MiTools<br>https://t.me/Offici5l_Channel<br>https://t.me/Offici5l_Group |
 | **mtkclient** | MediaTek flash and repair utility, plus the bypass utility for the BROM exploit. | https://github.com/bkerler/mtkclient<br>https://github.com/MTK-bypass/bypass_utility<br>https://t.me/ocmt6768 |
 | **fenrir** | Control MediaTek's bootchain. | https://github.com/R0rt1z2/fenrir |
@@ -238,6 +241,8 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **Termux Root Mods** | A module that enhances the Termux experience on rooted devices. | https://github.com/rompelhd/TermuxRootMods<br>https://t.me/Termux_For_Android |
 | **jadx** | Dex to Java decompiler. | https://github.com/skylot/jadx |
 | **molt-dex** | An Android reverse-engineering and modding skill built around resolving obfuscated code by shape, not name, apktool, adb, scrcpy, DexKit and the Xposed API. | https://github.com/ReSo7200/molt-dex |
+| **androguard** | Python framework to decompile, analyse and manipulate APK and DEX. | https://github.com/androguard/androguard |
+| **simplify** | Generic Android deobfuscator that virtually executes an app to undo obfuscation. | https://github.com/CalebFenton/simplify |
 | **Apktool** | A tool for reverse engineering Android apk files, with a GUI front-end. | https://github.com/iBotPeaches/Apktool<br>https://github.com/AndnixSH/APKToolGUI |
 | **APK Studio / APKLab** | Desktop IDEs for reverse-engineering Android application packages, Qt6 standalone and VS Code extension. | https://github.com/vaibhavpandeyvpz/apkstudio<br>https://github.com/APKLab/APKLab |
 | **Bytecode Viewer** | A Java 8+ jar and Android APK reverse engineering suite (decompiler, editor, debugger and more). | https://github.com/Konloch/bytecode-viewer |
@@ -248,6 +253,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **ZygiskFrida** | Injects the frida gadget through Zygisk, to bypass anti-tamper checks. | https://github.com/lico-n/ZygiskFrida |
 | **undetected-frida** | Symptomatic patches that make frida-server less detectable. | https://github.com/zer0def/undetected-frida |
 | **frida-interception-and-unpinning** | Frida scripts to rewrite mobile applications at runtime and MitM all their HTTPS traffic. | https://github.com/httptoolkit/frida-interception-and-unpinning |
+| **frida** | The dynamic instrumentation toolkit the others build on: inject scripts into running apps to inspect and modify them. | https://github.com/frida/frida |
 | **android-unpinner** | Remove certificate pinning from APKs. | https://github.com/mitmproxy/android-unpinner |
 | **scrcpy** | Display and control your Android device from the computer, over USB or network, without root. | https://github.com/Genymobile/scrcpy |
 | **aya** | Android ADB desktop app. | https://github.com/liriliri/aya |

@@ -280,6 +280,7 @@
     <string name="t_vendor_patch_level">Nível de patch do vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash do verified boot / digest do vbmeta</string>
     <string name="t_verified_boot_key">Chave do verified boot</string>
+    <string name="t_vbkey_coherence">Coerência da chave de verified boot (locked + tudo-zero = keybox forjado)</string>
     <string name="t_vbmeta_key_digest">Digest da chave pública VBMETA (stock = vazio)</string>
     <string name="t_verified_boot_state">Estado do verified boot</string>
     <string name="t_prop_area_tamper">Área de propriedades do sistema</string>

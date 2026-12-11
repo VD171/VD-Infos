@@ -330,6 +330,7 @@
     <string name="t_prov_verdict">RKP verified boot verdict</string>
     <string name="t_attestation_challenge_echo">Attestation challenge echo</string>
     <string name="t_verified_boot_key">Verified boot key</string>
+    <string name="t_vbkey_coherence">Verified boot key coherence (locked + all-zero = forged keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = empty)</string>
     <string name="t_attest_synth_paradox">Attestation vs runtime state</string>
     <string name="t_verified_boot_state">Verified boot state</string>

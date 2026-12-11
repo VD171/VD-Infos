@@ -54,10 +54,19 @@ object InstallSourceProbes {
         return out
     }
 
+    private fun apksigCerts(apkPath: String?): Set<String> {
+        if (apkPath.isNullOrEmpty()) return emptySet()
+        return runCatching {
+            com.android.apksig.ApkVerifier.Builder(java.io.File(apkPath)).build().verify()
+                .signerCertificates.map { sha256(it.encoded) }.toSet()
+        }.getOrDefault(emptySet())
+    }
+
     private fun certSetOf(pi: PackageInfo?): Set<String> {
         if (pi == null) return emptySet()
-        return if (Build.VERSION.SDK_INT >= 28) signingCertSet(pi.signingInfo)
+        val pm = if (Build.VERSION.SDK_INT >= 28) signingCertSet(pi.signingInfo)
         else @Suppress("DEPRECATION") pi.signatures?.map { sha256(it.toByteArray()) }?.toSet() ?: emptySet()
+        return pm.ifEmpty { apksigCerts(pi.applicationInfo?.sourceDir) }
     }
 
     private fun dumpsysField(self: String, field: String) =

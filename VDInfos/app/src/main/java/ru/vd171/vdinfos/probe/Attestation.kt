@@ -185,7 +185,13 @@ object Attestation {
         }.getOrNull()
 
     private const val PROV_OID = "1.3.6.1.4.1.11129.2.1.30"
-    private val PROV_NAMES = mapOf(1L to "certs_issued", 3L to "manufacturer", 4L to "attested_entity", 6L to "lost_device")
+    private val PROV_NAMES = mapOf(
+        1L to "certs_issued", 3L to "manufacturer", 4L to "validated_attested_entity",
+        6L to "is_lost_device", 7L to "system_patch_level", 8L to "vb_state",
+    )
+    private val PROV_SEC_NAMES = mapOf(
+        1L to "verified_boot", 2L to "vbmeta_digest", 3L to "boot_state", 4L to "fingerprint", 6L to "form_factor",
+    )
 
     private const val EAT_OID = "1.3.6.1.4.1.11129.2.1.25"
     private const val EAT_NONCE = -75008L
@@ -390,7 +396,12 @@ object Attestation {
                             val nested = v.entries.firstOrNull { (it.key as? Long) == 5L }?.value as? Map<*, *>
                             fun sec(k: Long) = nested?.entries?.firstOrNull { (it.key as? Long) == k }?.value?.toString()
                             provManuf = top(3L); provVbmeta = sec(2L)?.lowercase(); provFp = sec(4L); provBootVerdict = sec(1L)
-                            v.entries.joinToString(", ") { (k, x) -> "${PROV_NAMES[k] ?: k}=$x" }
+                            v.entries.joinToString(", ") { (k, x) ->
+                                val name = PROV_NAMES[k] ?: k
+                                if ((k as? Long) == 5L && x is Map<*, *>)
+                                    "$name={" + x.entries.joinToString(", ") { (sk, sx) -> "${PROV_SEC_NAMES[sk as? Long] ?: sk}=$sx" } + "}"
+                                else "$name=$x"
+                            }
                         } else v.toString()
                     }
                 }.getOrElse { "unparsable: $it | raw[${raw.size}]=" + raw.take(28).joinToString("") { b -> "%02x".format(b) } }

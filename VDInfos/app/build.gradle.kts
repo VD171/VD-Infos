@@ -46,8 +46,8 @@ android {
         applicationId = "ru.vd171.vdinfos"
         minSdk = 26
         targetSdk = 35
-        versionCode = 202700
-        versionName = "2.27"
+        versionCode = 202800
+        versionName = "2.28"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -170,6 +170,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.bouncycastle.bcprov)
+    implementation(libs.apksig)
     testImplementation("junit:junit:4.13.2")
 }
 

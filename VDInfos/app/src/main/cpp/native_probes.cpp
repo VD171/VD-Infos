@@ -2410,7 +2410,7 @@ jstring nSmapsDirtySystemCode(JNIEnv* env, jclass) {
     bool inSys = false; long curDirty = 0; std::string curPath;
     std::string worst; long worstKb = 0;
     auto flush = [&]() {
-        if (inSys && curDirty >= 8 && curDirty > worstKb) { worstKb = curDirty; worst = curPath; }
+        if (inSys && curDirty >= 16 && curDirty > worstKb) { worstKb = curDirty; worst = curPath; }
     };
     while (std::getline(ls, line)) {
         unsigned long a = 0, b = 0; char perms[5] = {0}; int n = 0;
@@ -2429,7 +2429,7 @@ jstring nSmapsDirtySystemCode(JNIEnv* env, jclass) {
         }
     }
     flush();
-    if (worstKb >= 8) {
+    if (worstKb >= 16) {
         std::string base = worst.substr(worst.find_last_of('/') + 1);
         return env->NewStringUTF((base + " dirty=" + std::to_string(worstKb) + "kB").c_str());
     }
