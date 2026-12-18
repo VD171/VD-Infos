@@ -93,6 +93,15 @@
     <string name="crash_body">Uygulama beklenmeyen bir hatayla karşılaştı. Hiçbir yere hiçbir şey gönderilmedi. Aşağıdaki ayrıntıları kopyalayıp geliştiriciye gönderebilirsiniz.</string>
     <string name="about_project">Proje</string>
     <string name="about_see_also">Ayrıca bakınız</string>
+    <string name="about_sa_copgvd">Cihaz fingerprint ve Play Integrity için genel sahtecilik; uygulama başına kapsamla tüm cihazda ve bir WebUI ile.</string>
+    <string name="about_sa_vdbackup">Root olarak uygulamaların ve verilerin tam yedeklenmesi ve geri yüklenmesi, tamamen bir WebUI\'den yönetilir.</string>
+    <string name="about_sa_vddropbear">Bağımsız, root\'lu bir SSH arka plan hizmeti (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Google hizmetleriniz (RCS, Wallet, Play Integrity doğrulamaları), cihazınızda internetsiz okunur.</string>
+    <string name="about_sa_vdinstaller">Tek, toplu ve split APK\'lar için sorunsuz bir root sideload yükleyici; Play Protect doğrulayıcı anahtarı ve kurulum kaynağı sahteciliği ile.</string>
+    <string name="about_sa_vdliveupdate">KernelSU, APatch ve Magisk modüllerine gömülü, flashsız ve artımlı bir kendini güncelleme motoru.</string>
+    <string name="about_sa_vdmodules">VD171\'in Android ekosisteminin evi ve kataloğu.</string>
+    <string name="about_sa_buildprop">Pixel build.prop fingerprint\'lerinden oluşan bir veri kümesi (@T3SL4 fork\'u).</string>
+    <string name="about_sa_mtprotostore">Telegram\'ı küçük bir Go CLI\'sinden object store olarak kullanın.</string>
     <string name="about_support">İndirme ve destek</string>
     <string name="action_clear">Aramayı temizle</string>
     <string name="lang_dialog_title">Dil</string>
@@ -108,6 +117,11 @@
     <string name="sol_patch_prop">Framework ve property farklı patch tarihleri gösterir. Onları resetprop ile hizala; keybox araçları yalnızca doğrulamayı değiştirir, properties\'i değil.</string>
 
     <string name="t_attestation_app_id">Doğrulama uygulama kimliği (paket + imza)</string>
+    <string name="t_km_os_coherence">Doğrulama HAL dönemi vs doğrulanan OS sürümü</string>
+    <string name="t_patch_vs_build">Doğrulama yama düzeyi vs iddia edilen build yaması</string>
+    <string name="t_vendor_patch_vs_build">Doğrulama vendor yama düzeyi vs vendor prop</string>
+    <string name="t_challenge_echo">Attestation challenge yankısı (tazelik)</string>
+    <string name="t_signer_validity">Doğrulama imzalayan sertifikası geçerlilik penceresi</string>
     <string name="t_dev_ptmx_present">/dev/ptmx var</string>
     <string name="t_documents_providers">Kayıtlı DocumentsProviders</string>
     <string name="t_kernel_modules">Yüklü çekirdek modülleri (KernelSU/SuSFS)</string>
@@ -287,6 +301,7 @@
     <string name="t_vendor_patch_level">Satıcı yama düzeyi</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta özeti</string>
     <string name="t_verified_boot_key">Verified boot anahtarı</string>
+    <string name="t_vbkey_coherence">Verified boot anahtarı tutarlılığı (locked + tümü sıfır = sahte keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA genel anahtar özeti (stok = boş)</string>
     <string name="t_verified_boot_state">Verified boot durumu</string>
     <string name="t_prop_area_tamper">Sistem özelliği alanı</string>
@@ -465,6 +480,10 @@
     <string name="t_proc_cgroup_format">cgroup yol biçimi</string>
     <string name="t_gpu_vendor">GPU üreticisi</string>
     <string name="t_gpu_renderer">GPU oluşturucusu</string>
+    <string name="t_gpu_renderer_class">GPU işleyici ailesi (donanım vs emülatör)</string>
+    <string name="t_selinux_cross_surface">Çekirdek yüzeyleri arasında SELinux bağlam tutarlılığı</string>
+    <string name="t_hook_thread_names">Enstrümantasyon çalışma zamanı iş parçacığı adları</string>
+    <string name="t_native_bridge">Native-bridge / ARM-x86 üzerinde çeviri</string>
     <string name="t_gpu_version">GPU sürümü</string>
     <string name="t_gpu_glsl">GPU GLSL sürümü</string>
     <string name="t_tel_typeAllocationCode">Tip tahsis kodu (TAC)</string>

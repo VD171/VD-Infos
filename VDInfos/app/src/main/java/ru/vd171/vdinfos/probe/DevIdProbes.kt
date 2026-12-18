@@ -89,7 +89,7 @@ object DevIdProbes {
         ), sensitive = true))
 
         add(jprobe("id:user_serial", ctx.getString(R.string.t_user_serial_number), Category.IDENTITY,
-            source = "UserManager.getSerialNumberForUser(myUserHandle)") { c ->
+            sensitive = true, source = "UserManager.getSerialNumberForUser(myUserHandle)") { c ->
             (c.getSystemService(Context.USER_SERVICE) as? UserManager)
                 ?.getSerialNumberForUser(Process.myUserHandle())?.toString()
         })
@@ -184,7 +184,7 @@ object DevIdProbes {
         add(msaProbe("udid", ctx.getString(R.string.t_udid), "getUDID", "uuid"))
 
         add(jprobe("id:user_creation_time", ctx.getString(R.string.t_user_creation_time), Category.IDENTITY,
-            source = "UserManager.getUserCreationTime(myUserHandle)") { c ->
+            sensitive = true, source = "UserManager.getUserCreationTime(myUserHandle)") { c ->
             (c.getSystemService(Context.USER_SERVICE) as? UserManager)
                 ?.getUserCreationTime(Process.myUserHandle())?.toString()
         })

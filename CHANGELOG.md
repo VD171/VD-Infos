@@ -31,6 +31,16 @@ The 2.x line is a ground-up rewrite, the last public 1.x release was
 [v1.11-beta6](https://github.com/VD171/VD-Infos/releases/tag/v1.11-beta6)
 (2024-12-02). Everything between it and 2.00 is the rewrite described below.
 
+## [2.29] - 2026-12-18
+
+- **New probe: `integrity:selinux_cross_surface`.** It reads this process's own SELinux context from independent kernel surfaces (`/proc/self/attr/current`, the `SO_PEERSEC` of a socket paired to itself, `/proc/self/attr/prev`, and the data-directory file context) and compares them. A clean device answers the same context on every surface; a hider that blinds one interface while leaving another is the tell. A legitimately restricted surface is reported restricted, never as a failure.
+- **New probe: `integrity:hook_thread_names`.** It scans `/proc/self/task/*/comm` for the worker-thread names a hooking runtime leaves behind (a Frida/Gum loop or pool), which persist even when the agent opened no port and the library name was morphed in the maps. Only the high-confidence names vote; glib-style names are reported as benign corroboration.
+- **New probe: `integrity:native_bridge`.** It flags an ARM-on-x86 translation layer (a native-bridge property, an x86 ABI, or a translation library mapped) as an emulator or cloud-phone class signal, distinct from root.
+- **New reading: `gpu:renderer_class` (informational).** It classifies the GL renderer family (hardware versus a software or emulator renderer such as SwiftShader or llvmpipe); informational, since some cloud devices use a virtual GPU legitimately.
+- **Detection made honest.** `integrity:verifier_adb_installs` now flags only the disabled state, not the secure default; `integrity:kernel_syscall_age` keys on a syscall missing from the version it claims (a downgrade a backport cannot hide) rather than one present that a GKI backport explains; `integrity:stock_path_hidden` no longer expects the boot-mode-dependent `/debug_ramdisk`, whose own content keeps its dedicated probe.
+- **Robustness.** The isolated-process scan is pre-warmed above the per-probe timeout, so a heavy probe gets a cached read instead of racing a fresh one on a slow device.
+- **Privacy.** The hide/show toggle now governs every on-demand reveal. With items hidden, the attestation keybox signer serials (the StrongBox and TEE chains, and the batch EC/RSA chain) can no longer be expanded to their raw value and their fingerprint is masked, instead of the raw serial staying one tap away regardless of the toggle. The secondary-user serial, the user-creation timestamp, and the EC-versus-RSA root-of-trust reading are now marked sensitive, so the same toggle hides them like every other identity field.
+
 ## [2.28] - 2026-12-11
 
 - **New probe: `attest:verified_boot_key_coherence`.** On a locked device the attested `verifiedBootKey` (hardware-backed, not spoofable) is the OEM key digest and is never all-zero; all-zero is the unlocked value. A device that attests locked while its `verifiedBootKey` is all-zero is therefore running a forged keybox. The all-zero value was previously only a non-voting note; it is now a voting coherence check gated on the attested lock state, aligning this app with its sibling checkers.

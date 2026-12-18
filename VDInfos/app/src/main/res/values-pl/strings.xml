@@ -95,6 +95,15 @@
     <string name="crash_body">Aplikacja napotkała nieoczekiwany błąd. Nic nigdzie nie wysłano. Możesz skopiować poniższe szczegóły i wysłać je do dewelopera.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Zobacz także</string>
+    <string name="about_sa_copgvd">Globalne fałszowanie fingerprintu urządzenia i Play Integrity, dla całego urządzenia z zakresem per aplikacja i WebUI.</string>
+    <string name="about_sa_vdbackup">Pełna kopia zapasowa i przywracanie aplikacji oraz danych jako root, w całości sterowane z WebUI.</string>
+    <string name="about_sa_vddropbear">Samodzielny demon SSH z rootem (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Twoje usługi Google (RCS, Wallet, atestacje Play Integrity), odczytywane na urządzeniu bez internetu.</string>
+    <string name="about_sa_vdinstaller">Bezproblemowy instalator root do sideloadu dla pojedynczych, wsadowych i dzielonych APK, z przełącznikiem weryfikatora Play Protect i fałszowaniem źródła instalacji.</string>
+    <string name="about_sa_vdliveupdate">Przyrostowy silnik samoaktualizacji bez flashowania, wbudowany w moduły KernelSU, APatch i Magisk.</string>
+    <string name="about_sa_vdmodules">Dom i katalog ekosystemu Android VD171.</string>
+    <string name="about_sa_buildprop">Zbiór danych fingerprintów build.prop z Pixela (fork @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Używaj Telegrama jako magazynu obiektów z małego CLI w Go.</string>
     <string name="about_support">Pobieranie i wsparcie</string>
     <string name="action_clear">Wyczyść wyszukiwanie</string>
     <string name="lang_dialog_title">Język</string>
@@ -110,6 +119,11 @@
     <string name="sol_patch_prop">Framework i property pokazują różne daty patcha. Zrównaj je przez resetprop; narzędzia keybox zmieniają tylko atestację, nie properties.</string>
 
     <string name="t_attestation_app_id">Identyfikator aplikacji w atestacji (pakiet + podpis)</string>
+    <string name="t_km_os_coherence">Era HAL atestacji vs atestowana wersja systemu</string>
+    <string name="t_patch_vs_build">Poziom poprawki atestacji vs deklarowana poprawka kompilacji</string>
+    <string name="t_vendor_patch_vs_build">Poziom poprawki dostawcy w atestacji vs prop dostawcy</string>
+    <string name="t_challenge_echo">Echo challenge atestacji (świeżość)</string>
+    <string name="t_signer_validity">Okno ważności certyfikatu podpisującego w atestacji</string>
     <string name="t_dev_ptmx_present">/dev/ptmx obecny</string>
     <string name="t_documents_providers">Zarejestrowane DocumentsProviders</string>
     <string name="t_kernel_modules">Załadowane moduły jądra (KernelSU/SuSFS)</string>
@@ -289,6 +303,7 @@
     <string name="t_vendor_patch_level">Poziom łatki dostawcy</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / skrót vbmeta</string>
     <string name="t_verified_boot_key">Klucz verified boot</string>
+    <string name="t_vbkey_coherence">Spójność klucza verified boot (locked + same zera = sfałszowany keybox)</string>
     <string name="t_vbmeta_key_digest">Skrót klucza publicznego VBMETA (stock = pusty)</string>
     <string name="t_verified_boot_state">Stan verified boot</string>
     <string name="t_prop_area_tamper">Obszar właściwości systemu</string>
@@ -467,6 +482,10 @@
     <string name="t_proc_cgroup_format">Format ścieżki cgroup</string>
     <string name="t_gpu_vendor">Producent GPU</string>
     <string name="t_gpu_renderer">Renderer GPU</string>
+    <string name="t_gpu_renderer_class">Rodzina renderera GPU (sprzęt vs emulator)</string>
+    <string name="t_selinux_cross_surface">Spójność kontekstu SELinux między powierzchniami jądra</string>
+    <string name="t_hook_thread_names">Nazwy wątków środowiska instrumentacji</string>
+    <string name="t_native_bridge">Native-bridge / tłumaczenie ARM-na-x86</string>
     <string name="t_gpu_version">Wersja GPU</string>
     <string name="t_gpu_glsl">Wersja GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Kod przydziału typu (TAC)</string>

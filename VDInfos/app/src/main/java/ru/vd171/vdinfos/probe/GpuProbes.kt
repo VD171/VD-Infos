@@ -107,5 +107,16 @@ object GpuProbes {
             ),
         )
         add(gpuItem("glsl", ctx.getString(R.string.t_gpu_glsl), 3))
+        add(probe("gpu:renderer_class", ctx.getString(R.string.t_gpu_renderer_class), Category.HARDWARE, listOf(
+            jm("renderer family: hardware vs software/emulator (informational, some cloud devices use virtio)", compare = false) { rendererClass() },
+        )))
+    }
+
+    private fun rendererClass(): String {
+        val r = (GpuJvm.get()?.getOrNull(1) ?: NativeBridge.gpuInfo()?.getOrNull(1) ?: "").lowercase()
+        if (r.isEmpty()) return "unavailable"
+        val emu = listOf("swiftshader", "llvmpipe", "virgl", "vgem", "vmware", "android emulator", "softpipe", "mesa offscreen")
+        val hit = emu.firstOrNull { r.contains(it) }
+        return if (hit != null) "emulator-class renderer: $hit" else "hardware"
     }
 }

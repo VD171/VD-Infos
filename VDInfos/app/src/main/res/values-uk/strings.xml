@@ -100,6 +100,15 @@
     <string name="crash_body">Застосунок натрапив на помилку, якої не очікував. Нічого нікуди не надіслано. Ви можете скопіювати подробиці нижче та надіслати їх розробнику.</string>
     <string name="about_project">Проєкт</string>
     <string name="about_see_also">Дивіться також</string>
+    <string name="about_sa_copgvd">Глобальна підміна відбитка пристрою та Play Integrity, для всього пристрою з областю за застосунком і WebUI.</string>
+    <string name="about_sa_vdbackup">Повне резервне копіювання та відновлення застосунків і даних з root, повністю кероване з WebUI.</string>
+    <string name="about_sa_vddropbear">Автономний демон SSH з root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Ваші сервіси Google (RCS, Wallet, атестації Play Integrity), читаються на пристрої без інтернету.</string>
+    <string name="about_sa_vdinstaller">Безпроблемний root-встановлювач сайдлоаду для одиночних, пакетних і split APK, з перемикачем верифікатора Play Protect і підміною джерела встановлення.</string>
+    <string name="about_sa_vdliveupdate">Інкрементний рушій самооновлення без прошивки, вбудований у модулі KernelSU, APatch і Magisk.</string>
+    <string name="about_sa_vdmodules">Дім і каталог екосистеми Android від VD171.</string>
+    <string name="about_sa_buildprop">Набір даних відбитків build.prop від Pixel (форк @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Використовуйте Telegram як об\'єктне сховище з крихітного CLI на Go.</string>
     <string name="about_support">Завантаження та підтримка</string>
     <string name="action_clear">Очистити пошук</string>
     <string name="lang_dialog_title">Мова</string>
@@ -319,6 +328,7 @@
     <string name="t_prov_verdict">Вердикт verified boot з RKP</string>
     <string name="t_attestation_challenge_echo">Відлуння challenge атестації</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
+    <string name="t_vbkey_coherence">Узгодженість ключа verified boot (locked + усі нулі = підроблений keybox)</string>
     <string name="t_vbmeta_key_digest">Дайджест відкритого ключа VBMETA (сток = порожньо)</string>
     <string name="t_attest_synth_paradox">Атестація проти стану рантайму</string>
     <string name="t_verified_boot_state">Стан verified boot</string>
@@ -498,6 +508,11 @@
     <string name="t_batch_key_ec_vs_rsa">Ключ атестації: ланцюг EC проти ланцюга RSA</string>
     <string name="t_native_vs_jvm">Атестація: нативний keystore2 проти JVM</string>
     <string name="t_attestation_app_id">Ідентифікатор застосунку в атестації (пакет + підпис)</string>
+    <string name="t_km_os_coherence">Епоха HAL атестації vs атестована версія ОС</string>
+    <string name="t_patch_vs_build">Рівень патча атестації vs заявлений патч збірки</string>
+    <string name="t_vendor_patch_vs_build">Рівень патча вендора в атестації vs prop вендора</string>
+    <string name="t_challenge_echo">Відлуння challenge атестації (свіжість)</string>
+    <string name="t_signer_validity">Вікно дії сертифіката signer в атестації</string>
     <string name="t_play_store_version">Версія Play Store / GMS</string>
     <string name="t_own_debuggable">Цей застосунок: debuggable / налагоджувальна збірка</string>
     <string name="err_probe_timeout">час очікування проби вичерпано</string>
@@ -537,6 +552,10 @@
     <string name="t_proc_cgroup_format">Формат шляху cgroup</string>
 <string name="t_gpu_vendor">Виробник GPU</string>
     <string name="t_gpu_renderer">Рендерер GPU</string>
+    <string name="t_gpu_renderer_class">Сімейство рендерера GPU (апаратний vs емулятор)</string>
+    <string name="t_selinux_cross_surface">Узгодженість контексту SELinux між поверхнями ядра</string>
+    <string name="t_hook_thread_names">Імена потоків середовища виконання інструментування</string>
+    <string name="t_native_bridge">Native-bridge / трансляція ARM-на-x86</string>
     <string name="t_gpu_version">Версія GPU</string>
     <string name="t_gpu_glsl">Версія GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Код розподілу типу (TAC)</string>

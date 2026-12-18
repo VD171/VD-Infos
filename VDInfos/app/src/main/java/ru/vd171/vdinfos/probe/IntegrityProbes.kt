@@ -259,7 +259,7 @@ object IntegrityProbes {
     private fun verifierAdbTell(c: Context): String {
         val k = "verifier_verify_adb_installs"
         val v = settingViaCall(c, k) ?: settingViaProvider(c, k) ?: settingViaBulk(c, k)
-        return if (!v.isNullOrEmpty()) "$k=$v" else "clean"
+        return if (v == "0") "$k=0 (adb-install verification disabled)" else "clean"
     }
 
     private fun rootPresenceScan(test: (String) -> String): String {

@@ -97,6 +97,15 @@
     <string name="crash_body">واجه التطبيق خطأً غير متوقع. لم يُرسَل أي شيء إلى أي مكان. يمكنك نسخ التفاصيل أدناه وإرسالها إلى المطوّر.</string>
     <string name="about_project">المشروع</string>
     <string name="about_see_also">انظر أيضًا</string>
+    <string name="about_sa_copgvd">تزييف شامل لبصمة الجهاز و Play Integrity، لكامل الجهاز مع نطاق لكل تطبيق وواجهة WebUI.</string>
+    <string name="about_sa_vdbackup">نسخ احتياطي واستعادة كاملان للتطبيقات والبيانات بصلاحية root، يُداران بالكامل من واجهة WebUI.</string>
+    <string name="about_sa_vddropbear">خادم SSH مستقل بصلاحية root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">خدمات Google الخاصة بك (RCS وWallet وشهادات Play Integrity)، تُقرأ على جهازك دون إنترنت.</string>
+    <string name="about_sa_vdinstaller">مُثبِّت sideload بصلاحية root وبلا احتكاك لملفات APK المفردة والدفعية وsplit، مع مفتاح لمدقق Play Protect وتزييف مصدر التثبيت.</string>
+    <string name="about_sa_vdliveupdate">محرك تحديث ذاتي تزايدي دون فلاشة، مدمج في وحدات KernelSU وAPatch وMagisk.</string>
+    <string name="about_sa_vdmodules">موطن وكتالوج نظام VD171 البيئي لأندرويد.</string>
+    <string name="about_sa_buildprop">مجموعة بيانات لبصمات build.prop من Pixel (fork من @T3SL4).</string>
+    <string name="about_sa_mtprotostore">استخدم Telegram كمخزن كائنات من خلال أداة Go CLI صغيرة.</string>
     <string name="about_support">التنزيل والدعم</string>
     <string name="action_clear">مسح البحث</string>
     <string name="lang_dialog_title">اللغة</string>
@@ -112,6 +121,11 @@
     <string name="sol_patch_prop">يُظهر framework وproperty تواريخ رقع مختلفة. وائم بينها بـ resetprop؛ أدوات keybox تغيّر التصديق فقط، لا properties.</string>
 
     <string name="t_attestation_app_id">معرّف تطبيق التصديق (الحزمة + التوقيع)</string>
+    <string name="t_km_os_coherence">حقبة HAL للتصديق مقابل إصدار نظام التشغيل المُصدَّق</string>
+    <string name="t_patch_vs_build">مستوى ترقيع التصديق مقابل ترقيع البناء المُعلن</string>
+    <string name="t_vendor_patch_vs_build">مستوى ترقيع المورّد في التصديق مقابل prop المورّد</string>
+    <string name="t_challenge_echo">صدى تحدي الإثبات (حداثة)</string>
+    <string name="t_signer_validity">نافذة صلاحية شهادة المُوقّع في التصديق</string>
     <string name="t_dev_ptmx_present">‏/dev/ptmx موجود</string>
     <string name="t_documents_providers">DocumentsProviders المسجّلة</string>
     <string name="t_kernel_modules">وحدات النواة المُحمّلة (KernelSU/SuSFS)</string>
@@ -291,6 +305,7 @@
     <string name="t_vendor_patch_level">مستوى ترقيع المورّد</string>
     <string name="t_verified_boot_hash_vbmeta_digest">تجزئة verified boot / بصمة vbmeta</string>
     <string name="t_verified_boot_key">مفتاح verified boot</string>
+    <string name="t_vbkey_coherence">تماسك مفتاح verified boot (locked + كله أصفار = keybox مزيف)</string>
     <string name="t_vbmeta_key_digest">ملخص مفتاح VBMETA العام (المخزون = فارغ)</string>
     <string name="t_verified_boot_state">حالة verified boot</string>
     <string name="t_prop_area_tamper">منطقة خصائص النظام</string>
@@ -469,6 +484,10 @@
     <string name="t_proc_cgroup_format">تنسيق مسار cgroup</string>
     <string name="t_gpu_vendor">مُصنّع GPU</string>
     <string name="t_gpu_renderer">مُصيّر GPU</string>
+    <string name="t_gpu_renderer_class">عائلة مُصيِّر GPU (عتاد مقابل محاكٍ)</string>
+    <string name="t_selinux_cross_surface">تماسك سياق SELinux عبر أسطح النواة</string>
+    <string name="t_hook_thread_names">أسماء مسارات زمن تشغيل الأدوات (instrumentation)</string>
+    <string name="t_native_bridge">Native-bridge / ترجمة ARM على x86</string>
     <string name="t_gpu_version">إصدار GPU</string>
     <string name="t_gpu_glsl">إصدار GLSL لـ GPU</string>
     <string name="t_tel_typeAllocationCode">رمز تخصيص النوع (TAC)</string>

@@ -92,6 +92,15 @@
     <string name="crash_body">Aplikasi mengalami galat yang tidak diduga. Tidak ada yang dikirim ke mana pun. Anda dapat menyalin detail di bawah dan mengirimkannya ke pengembang.</string>
     <string name="about_project">Proyek</string>
     <string name="about_see_also">Lihat juga</string>
+    <string name="about_sa_copgvd">Spoofing global fingerprint perangkat dan Play Integrity, untuk seluruh perangkat dengan cakupan per aplikasi dan WebUI.</string>
+    <string name="about_sa_vdbackup">Cadangkan dan pulihkan aplikasi serta data secara penuh sebagai root, sepenuhnya dikendalikan dari WebUI.</string>
+    <string name="about_sa_vddropbear">Daemon SSH mandiri dengan root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Layanan Google Anda (RCS, Wallet, atestasi Play Integrity), dibaca di perangkat Anda tanpa internet.</string>
+    <string name="about_sa_vdinstaller">Penginstal root sideload tanpa hambatan untuk APK tunggal, batch, dan split, dengan sakelar verifier Play Protect dan spoofing sumber instalasi.</string>
+    <string name="about_sa_vdliveupdate">Mesin pembaruan mandiri inkremental tanpa flash, tertanam dalam modul KernelSU, APatch, dan Magisk.</string>
+    <string name="about_sa_vdmodules">Rumah dan katalog ekosistem Android VD171.</string>
+    <string name="about_sa_buildprop">Kumpulan data fingerprint build.prop Pixel (fork dari @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Gunakan Telegram sebagai object store dari CLI Go yang mungil.</string>
     <string name="about_support">Unduh dan dukungan</string>
     <string name="action_clear">Hapus pencarian</string>
     <string name="lang_dialog_title">Bahasa</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">Framework dan property menampilkan tanggal patch berbeda. Selaraskan dengan resetprop; alat keybox hanya mengubah atestasi, bukan properties.</string>
 
     <string name="t_attestation_app_id">Id aplikasi atestasi (paket + tanda tangan)</string>
+    <string name="t_km_os_coherence">Era HAL atestasi vs versi OS yang diatestasi</string>
+    <string name="t_patch_vs_build">Level patch atestasi vs patch build yang diklaim</string>
+    <string name="t_vendor_patch_vs_build">Level patch vendor atestasi vs prop vendor</string>
+    <string name="t_challenge_echo">Echo challenge attestation (kesegaran)</string>
+    <string name="t_signer_validity">Jendela validitas sertifikat signer atestasi</string>
     <string name="t_dev_ptmx_present">/dev/ptmx ada</string>
     <string name="t_documents_providers">DocumentsProviders terdaftar</string>
     <string name="t_kernel_modules">Modul kernel yang dimuat (KernelSU/SuSFS)</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">Level patch vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Kunci verified boot</string>
+    <string name="t_vbkey_coherence">Koherensi kunci verified boot (locked + semua nol = keybox palsu)</string>
     <string name="t_vbmeta_key_digest">Digest kunci publik VBMETA (stok = kosong)</string>
     <string name="t_verified_boot_state">Status verified boot</string>
     <string name="t_prop_area_tamper">Area properti sistem</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">Format jalur cgroup</string>
     <string name="t_gpu_vendor">Pabrikan GPU</string>
     <string name="t_gpu_renderer">Perender GPU</string>
+    <string name="t_gpu_renderer_class">Keluarga perender GPU (perangkat keras vs emulator)</string>
+    <string name="t_selinux_cross_surface">Koherensi konteks SELinux di seluruh permukaan kernel</string>
+    <string name="t_hook_thread_names">Nama thread runtime instrumentasi</string>
+    <string name="t_native_bridge">Native-bridge / terjemahan ARM-di-x86</string>
     <string name="t_gpu_version">Versi GPU</string>
     <string name="t_gpu_glsl">Versi GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Kode alokasi tipe (TAC)</string>

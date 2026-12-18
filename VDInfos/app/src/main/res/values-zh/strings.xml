@@ -92,6 +92,15 @@
     <string name="crash_body">应用遇到意外错误。没有向任何地方发送任何内容。您可以复制下方详情并发送给开发者。</string>
     <string name="about_project">项目</string>
     <string name="about_see_also">另请参阅</string>
+    <string name="about_sa_copgvd">设备指纹和 Play Integrity 的全局伪装，覆盖整个设备，支持按应用的范围和 WebUI。</string>
+    <string name="about_sa_vdbackup">以 root 完整备份和恢复应用及数据，全程通过 WebUI 操作。</string>
+    <string name="about_sa_vddropbear">独立的 root SSH 守护进程（Dropbear）。</string>
+    <string name="about_sa_vdgoogle">在你的设备上离线读取你的 Google 服务（RCS、Wallet、Play Integrity 认证）。</string>
+    <string name="about_sa_vdinstaller">面向单个、批量和 split APK 的无摩擦 root 旁加载安装器，带 Play Protect 验证器开关和安装来源伪装。</string>
+    <string name="about_sa_vdliveupdate">嵌入 KernelSU、APatch 和 Magisk 模块的免刷机增量自更新引擎。</string>
+    <string name="about_sa_vdmodules">VD171 的 Android 生态系统的家园和目录。</string>
+    <string name="about_sa_buildprop">Pixel build.prop 指纹数据集（@T3SL4 的 fork）。</string>
+    <string name="about_sa_mtprotostore">通过一个小巧的 Go CLI 把 Telegram 用作对象存储。</string>
     <string name="about_support">下载与支持</string>
     <string name="action_clear">清除搜索</string>
     <string name="lang_dialog_title">语言</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">framework 与 property 显示不同的补丁日期。用 resetprop 对齐；keybox 工具只改证明，不改 properties。</string>
 
     <string name="t_attestation_app_id">证明应用 ID（包名 + 签名）</string>
+    <string name="t_km_os_coherence">认证 HAL 时代 vs 已认证的 OS 版本</string>
+    <string name="t_patch_vs_build">认证补丁级别 vs 声称的 build 补丁</string>
+    <string name="t_vendor_patch_vs_build">认证供应商补丁级别 vs 供应商 prop</string>
+    <string name="t_challenge_echo">认证 challenge 回显（新鲜度）</string>
+    <string name="t_signer_validity">认证签名者证书有效期窗口</string>
     <string name="t_dev_ptmx_present">存在 /dev/ptmx</string>
     <string name="t_documents_providers">已注册的 DocumentsProviders</string>
     <string name="t_kernel_modules">已加载的内核模块（KernelSU/SuSFS）</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">厂商补丁级别</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 哈希 / vbmeta 摘要</string>
     <string name="t_verified_boot_key">Verified boot 密钥</string>
+    <string name="t_vbkey_coherence">Verified boot 密钥一致性（locked + 全零 = 伪造的 keybox）</string>
     <string name="t_vbmeta_key_digest">VBMETA 公钥摘要（原厂 = 空）</string>
     <string name="t_verified_boot_state">Verified boot 状态</string>
     <string name="t_prop_area_tamper">系统属性区域</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">cgroup 路径格式</string>
     <string name="t_gpu_vendor">GPU 制造商</string>
     <string name="t_gpu_renderer">GPU 渲染器</string>
+    <string name="t_gpu_renderer_class">GPU 渲染器系列（硬件 vs 模拟器）</string>
+    <string name="t_selinux_cross_surface">跨内核面的 SELinux 上下文一致性</string>
+    <string name="t_hook_thread_names">插桩运行时线程名称</string>
+    <string name="t_native_bridge">Native-bridge / ARM-on-x86 转译</string>
     <string name="t_gpu_version">GPU 版本</string>
     <string name="t_gpu_glsl">GPU GLSL 版本</string>
     <string name="t_tel_typeAllocationCode">型号分配码 (TAC)</string>

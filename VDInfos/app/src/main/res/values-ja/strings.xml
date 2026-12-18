@@ -92,6 +92,15 @@
     <string name="crash_body">アプリで予期しないエラーが発生しました。どこにも何も送信されていません。以下の詳細をコピーして開発者に送信できます。</string>
     <string name="about_project">プロジェクト</string>
     <string name="about_see_also">関連アプリ</string>
+    <string name="about_sa_copgvd">デバイスのフィンガープリントと Play Integrity のグローバルな偽装。アプリごとのスコープと WebUI を備え、デバイス全体に適用。</string>
+    <string name="about_sa_vdbackup">root によるアプリとデータの完全なバックアップと復元。すべて WebUI から操作。</string>
+    <string name="about_sa_vddropbear">スタンドアロンの root 権限 SSH デーモン（Dropbear）。</string>
+    <string name="about_sa_vdgoogle">あなたの Google サービス（RCS、Wallet、Play Integrity の構成証明）を、インターネットなしでデバイス上で読み取り。</string>
+    <string name="about_sa_vdinstaller">単体・バッチ・split APK に対応した摩擦のない root サイドロードインストーラー。Play Protect ベリファイアの切り替えとインストール元の偽装付き。</string>
+    <string name="about_sa_vdliveupdate">KernelSU、APatch、Magisk モジュールに組み込まれた、フラッシュ不要の増分自己更新エンジン。</string>
+    <string name="about_sa_vdmodules">VD171 の Android エコシステムの拠点とカタログ。</string>
+    <string name="about_sa_buildprop">Pixel の build.prop フィンガープリントのデータセット（@T3SL4 のフォーク）。</string>
+    <string name="about_sa_mtprotostore">小さな Go CLI から Telegram をオブジェクトストアとして使用。</string>
     <string name="about_support">ダウンロードとサポート</string>
     <string name="action_clear">検索をクリア</string>
     <string name="lang_dialog_title">言語</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">framework と property が異なるパッチ日付を示す。resetprop で揃える；keybox ツールは認証のみを変え、properties は変えない。</string>
 
     <string name="t_attestation_app_id">アテステーションのアプリ ID（パッケージ + 署名）</string>
+    <string name="t_km_os_coherence">構成証明の HAL 世代 vs 構成証明された OS バージョン</string>
+    <string name="t_patch_vs_build">構成証明のパッチレベル vs 申告された build パッチ</string>
+    <string name="t_vendor_patch_vs_build">構成証明のベンダーパッチレベル vs ベンダー prop</string>
+    <string name="t_challenge_echo">Attestation チャレンジのエコー（鮮度）</string>
+    <string name="t_signer_validity">構成証明の署名者証明書の有効期間</string>
     <string name="t_dev_ptmx_present">/dev/ptmx あり</string>
     <string name="t_documents_providers">登録済みの DocumentsProviders</string>
     <string name="t_kernel_modules">読み込まれたカーネルモジュール（KernelSU/SuSFS）</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">ベンダーパッチレベル</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot ハッシュ / vbmeta ダイジェスト</string>
     <string name="t_verified_boot_key">Verified boot キー</string>
+    <string name="t_vbkey_coherence">Verified boot キーの整合性（locked + すべてゼロ = 偽造された keybox）</string>
     <string name="t_vbmeta_key_digest">VBMETA 公開鍵ダイジェスト (stock = 空)</string>
     <string name="t_verified_boot_state">Verified boot 状態</string>
     <string name="t_prop_area_tamper">システムプロパティ領域</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">cgroup パス形式</string>
     <string name="t_gpu_vendor">GPU メーカー</string>
     <string name="t_gpu_renderer">GPU レンダラー</string>
+    <string name="t_gpu_renderer_class">GPU レンダラーのファミリー（ハードウェア vs エミュレーター）</string>
+    <string name="t_selinux_cross_surface">カーネル面をまたいだ SELinux コンテキストの整合性</string>
+    <string name="t_hook_thread_names">インストルメンテーションランタイムのスレッド名</string>
+    <string name="t_native_bridge">Native-bridge / ARM-on-x86 変換</string>
     <string name="t_gpu_version">GPU バージョン</string>
     <string name="t_gpu_glsl">GPU GLSL バージョン</string>
     <string name="t_tel_typeAllocationCode">型式割当コード (TAC)</string>

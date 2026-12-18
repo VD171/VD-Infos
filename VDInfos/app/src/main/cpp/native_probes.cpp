@@ -59,6 +59,7 @@
 #include <arpa/inet.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <sys/xattr.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <linux/netlink.h>
@@ -839,17 +840,20 @@ jstring nKernelSpoof(JNIEnv* env, jobject) {
     for (const auto& p : probes) {
         int present = syscallPresent(p.nr);
         if (present < 0) { refused++; continue; }
-        if (present == 0) continue;
-        bool older = (maj >= 0) && (maj < p.major || (maj == p.major && min < p.minor));
-        if (older) {
+        if (present == 1) continue;  // present: benign - GKI/ACK backport these to older kernels, so a
+                                     // syscall newer than the claimed version is NOT a spoof (false alarm).
+        // present == 0: a kernel claiming >= the introduction version must expose this syscall; its
+        // absence means the uname version string is a downgrade lie (a backport cannot un-expose it).
+        bool claimedHasIt = (maj >= 0) && (maj > p.major || (maj == p.major && min >= p.minor));
+        if (claimedHasIt) {
             if (!contradict.empty()) contradict += ",";
-            contradict += std::string(p.name) + "(>=" + std::to_string(p.major) + "." +
+            contradict += std::string(p.name) + "(missing,claimed>=" + std::to_string(p.major) + "." +
                           std::to_string(p.minor) + ")";
         }
     }
     const int total = (int) (sizeof(probes) / sizeof(probes[0]));
     std::string verdict;
-    if (!contradict.empty()) verdict = "SPOOF present_too_new=" + contradict;
+    if (!contradict.empty()) verdict = "SPOOF version_downgrade=" + contradict;
     else if (refused == total) verdict = "no_answer";
     else verdict = "coherent";
     if (refused > 0 && refused < total) verdict += " refused=" + std::to_string(refused);
@@ -2010,7 +2014,7 @@ jstring nAnonHoles(JNIEnv* env, jobject) {
     ceils.push_back("/storage/emulated/0"); ceils.push_back("/storage/emulated");
     int ceil = -1;
     for (auto& cp : ceils) { int m; if (statAnonMinor(cp.c_str(), m)) { ceil = m; break; } }
-    if (flr < 0 || ceil <= flr) return toJstring(env, "0\tNENHUM(ok)\t0\t0\t0\t0");
+    if (flr < 0 || ceil <= flr) return toJstring(env, "0\tNONE(ok)\t0\t0\t0\t0");
     int churnRuns = 0, churnMin = 0, churnRuns2 = 0, churnMin2 = 0;
     std::set<int> firstHoles = anonShortHoles(anonPresentSet(pkg), flr, ceil, churnRuns, churnMin);
     usleep(25000);
@@ -2019,7 +2023,7 @@ jstring nAnonHoles(JNIEnv* env, jobject) {
     for (int k : firstHoles) if (secondHoles.find(k) != secondHoles.end()) {
         if (!holes.empty()) holes += ","; holes += std::to_string(k); stable++;
     }
-    std::string out = std::to_string(stable) + "\t" + (holes.empty() ? "NENHUM(ok)" : holes) + "\t" +
+    std::string out = std::to_string(stable) + "\t" + (holes.empty() ? "NONE(ok)" : holes) + "\t" +
                       std::to_string(churnRuns) + "\t" + std::to_string(churnMin) + "\t" +
                       std::to_string(ceil - flr - 1) + "\t" + std::to_string(static_cast<int>(firstHoles.size()));
     return toJstring(env, out);
@@ -2541,6 +2545,50 @@ jstring nCgroupUidScan(JNIEnv* env, jclass, jstring jbase, jint lo, jint hi) {
     return env->NewStringUTF(found.c_str());
 }
 
+static std::string seReadAttrFile(const char* path) {
+    char buf[512] = {0};
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return std::string();
+    ssize_t n = read(fd, buf, sizeof(buf) - 1);
+    close(fd);
+    if (n <= 0) return std::string();
+    buf[n] = 0;
+    for (ssize_t i = 0; i < n; i++) if (buf[i] == '\n' || buf[i] == 0) { buf[i] = 0; break; }
+    return std::string(buf);
+}
+
+// Reads this process's own SELinux context from independent kernel surfaces, plus the data-dir file
+// context, so a hider that rewrites one surface (attr/current) but not another (SO_PEERSEC) is caught.
+jstring nSelinuxCrossSurface(JNIEnv* env, jobject, jstring jdir) {
+    std::string current = seReadAttrFile("/proc/self/attr/current");
+    std::string prev = seReadAttrFile("/proc/self/attr/prev");
+    std::string peersec;
+    int sv[2];
+    if (socketpair(AF_UNIX, SOCK_STREAM, 0, sv) == 0) {
+        char pbuf[512];
+        socklen_t plen = sizeof(pbuf);
+        if (getsockopt(sv[0], SOL_SOCKET, SO_PEERSEC, pbuf, &plen) == 0 && plen > 0) {
+            peersec.assign(pbuf, strnlen(pbuf, plen));
+        }
+        close(sv[0]);
+        close(sv[1]);
+    }
+    std::string fcon;
+    if (jdir) {
+        const char* dir = env->GetStringUTFChars(jdir, nullptr);
+        if (dir) {
+            char xbuf[512];
+            ssize_t xn = lgetxattr(dir, "security.selinux", xbuf, sizeof(xbuf) - 1);
+            if (xn > 0) { xbuf[xn] = 0; fcon.assign(xbuf, strnlen(xbuf, static_cast<size_t>(xn))); }
+            env->ReleaseStringUTFChars(jdir, dir);
+        }
+    }
+    bool selinuxfs = (access("/sys/fs/selinux", F_OK) == 0);
+    std::string out = "current=" + current + "\tprev=" + prev + "\tpeersec=" + peersec +
+                      "\tfcon=" + fcon + "\tselinuxfs=" + (selinuxfs ? "1" : "0");
+    return toJstring(env, out);
+}
+
 const JNINativeMethod kMethods[] = {
     {"nSysProp",  "(Ljava/lang/String;)Ljava/lang/String;",  reinterpret_cast<void*>(nSysProp)},
     {"nUname",    "()Ljava/lang/String;",                     reinterpret_cast<void*>(nUname)},
@@ -2597,6 +2645,7 @@ const JNINativeMethod kMethods[] = {
     {"nSmapsDirtySystemCode", "()Ljava/lang/String;",         reinterpret_cast<void*>(nSmapsDirtySystemCode)},
     {"nSelinuxOracle",    "()Ljava/lang/String;",             reinterpret_cast<void*>(nSelinuxOracle)},
     {"nSelinuxComputeAv", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nSelinuxComputeAv)},
+    {"nSelinuxCrossSurface", "(Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nSelinuxCrossSurface)},
     {"nCgroupUidScan", "(Ljava/lang/String;II)Ljava/lang/String;", reinterpret_cast<void*>(nCgroupUidScan)},
 };
 

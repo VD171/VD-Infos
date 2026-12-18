@@ -93,6 +93,15 @@
     <string name="crash_body">برنامه با خطای غیرمنتظره‌ای مواجه شد. چیزی به هیچ جایی ارسال نشد. می‌توانید جزئیات زیر را کپی کرده و برای توسعه‌دهنده ارسال کنید.</string>
     <string name="about_project">پروژه</string>
     <string name="about_see_also">همچنین ببینید</string>
+    <string name="about_sa_copgvd">جعل سراسری اثر انگشت دستگاه و Play Integrity، برای کل دستگاه با دامنه‌ی هر برنامه و یک WebUI.</string>
+    <string name="about_sa_vdbackup">پشتیبان‌گیری و بازیابی کامل برنامه‌ها و داده‌ها با دسترسی root، کاملاً از طریق یک WebUI.</string>
+    <string name="about_sa_vddropbear">یک دیمن SSH مستقل با دسترسی root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">سرویس‌های Google شما (RCS، Wallet، گواهی‌های Play Integrity)، روی دستگاه شما بدون اینترنت خوانده می‌شوند.</string>
+    <string name="about_sa_vdinstaller">یک نصب‌کننده‌ی sideload با دسترسی root و بدون دردسر برای APKهای تکی، دسته‌ای و split، با کلید تأییدکننده‌ی Play Protect و جعل منبع نصب.</string>
+    <string name="about_sa_vdliveupdate">یک موتور به‌روزرسانی خودکار افزایشی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.</string>
+    <string name="about_sa_vdmodules">خانه و کاتالوگ اکوسیستم اندروید VD171.</string>
+    <string name="about_sa_buildprop">مجموعه‌داده‌ای از اثر انگشت‌های build.prop پیکسل (fork از @T3SL4).</string>
+    <string name="about_sa_mtprotostore">از Telegram به‌عنوان یک object store از طریق یک Go CLI کوچک استفاده کنید.</string>
     <string name="about_support">دانلود و پشتیبانی</string>
     <string name="action_clear">پاک کردن جستجو</string>
     <string name="lang_dialog_title">زبان</string>
@@ -108,6 +117,11 @@
     <string name="sol_patch_prop">framework و property تاریخ‌های وصلهٔ متفاوت نشان می‌دهند. آن‌ها را با resetprop هم‌تراز کن؛ ابزارهای keybox تنها گواهی را تغییر می‌دهند، نه properties را.</string>
 
     <string name="t_attestation_app_id">شناسه برنامه در گواهی‌سنجی (بسته + امضا)</string>
+    <string name="t_km_os_coherence">دوره‌ی HAL گواهی در برابر نسخه‌ی OS گواهی‌شده</string>
+    <string name="t_patch_vs_build">سطح وصله‌ی گواهی در برابر وصله‌ی build اعلام‌شده</string>
+    <string name="t_vendor_patch_vs_build">سطح وصله‌ی vendor گواهی در برابر prop vendor</string>
+    <string name="t_challenge_echo">اکوی چالش attestation (تازگی)</string>
+    <string name="t_signer_validity">پنجره‌ی اعتبار گواهی‌نامه‌ی امضاکننده در گواهی</string>
     <string name="t_dev_ptmx_present">/dev/ptmx موجود است</string>
     <string name="t_documents_providers">DocumentsProviders ثبت‌شده</string>
     <string name="t_kernel_modules">ماژول‌های بارگذاری‌شده هسته (KernelSU/SuSFS)</string>
@@ -287,6 +301,7 @@
     <string name="t_vendor_patch_level">سطح وصله فروشنده</string>
     <string name="t_verified_boot_hash_vbmeta_digest">هش verified boot / چکیده vbmeta</string>
     <string name="t_verified_boot_key">کلید verified boot</string>
+    <string name="t_vbkey_coherence">انسجام کلید verified boot (locked + همه صفر = keybox جعلی)</string>
     <string name="t_vbmeta_key_digest">چکیده کلید عمومی VBMETA (استوک = خالی)</string>
     <string name="t_verified_boot_state">وضعیت verified boot</string>
     <string name="t_prop_area_tamper">ناحیه ویژگی سیستم</string>
@@ -465,6 +480,10 @@
     <string name="t_proc_cgroup_format">قالب مسیر cgroup</string>
     <string name="t_gpu_vendor">سازنده GPU</string>
     <string name="t_gpu_renderer">رندرگر GPU</string>
+    <string name="t_gpu_renderer_class">خانواده‌ی رندرکننده‌ی GPU (سخت‌افزار در برابر شبیه‌ساز)</string>
+    <string name="t_selinux_cross_surface">انسجام زمینه‌ی SELinux در سطوح کرنل</string>
+    <string name="t_hook_thread_names">نام‌های نخ زمان اجرای instrumentation</string>
+    <string name="t_native_bridge">Native-bridge / ترجمه‌ی ARM روی x86</string>
     <string name="t_gpu_version">نسخه GPU</string>
     <string name="t_gpu_glsl">نسخه GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">کد تخصیص نوع (TAC)</string>

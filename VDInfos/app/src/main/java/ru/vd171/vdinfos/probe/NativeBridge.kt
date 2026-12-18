@@ -93,6 +93,7 @@ object NativeBridge {
     private external fun nSmapsDirtySystemCode(): String?
     private external fun nSelinuxOracle(): String?
     private external fun nSelinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String?
+    private external fun nSelinuxCrossSurface(dataDir: String): String?
     private external fun nCgroupUidScan(base: String, lo: Int, hi: Int): String?
 
     private inline fun <T> guard(block: () -> T?): T? =
@@ -134,6 +135,7 @@ object NativeBridge {
     fun selinuxOracle(): String? = guard { nSelinuxOracle() }
     fun selinuxComputeAv(scon: String, tcon: String, tclass: String, perm: String): String? =
         guard { nSelinuxComputeAv(scon, tcon, tclass, perm) }
+    fun selinuxCrossSurface(dataDir: String): String? = guard { nSelinuxCrossSurface(dataDir) }
 
     fun cgroupUidScan(base: String, lo: Int, hi: Int): String? =
         guard { nCgroupUidScan(base, lo, hi) }

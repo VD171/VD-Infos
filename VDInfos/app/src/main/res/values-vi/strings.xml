@@ -92,6 +92,15 @@
     <string name="crash_body">Ứng dụng gặp phải lỗi không mong đợi. Không có gì được gửi đi đâu cả. Bạn có thể sao chép chi tiết bên dưới và gửi cho nhà phát triển.</string>
     <string name="about_project">Dự án</string>
     <string name="about_see_also">Xem thêm</string>
+    <string name="about_sa_copgvd">Giả mạo toàn cục fingerprint của thiết bị và Play Integrity, cho toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.</string>
+    <string name="about_sa_vdbackup">Sao lưu và khôi phục đầy đủ ứng dụng và dữ liệu với quyền root, điều khiển hoàn toàn từ một WebUI.</string>
+    <string name="about_sa_vddropbear">Một daemon SSH độc lập có quyền root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Các dịch vụ Google của bạn (RCS, Wallet, chứng thực Play Integrity), được đọc trên thiết bị của bạn mà không cần internet.</string>
+    <string name="about_sa_vdinstaller">Trình cài đặt sideload quyền root mượt mà cho APK đơn, hàng loạt và split, có công tắc trình xác minh Play Protect và giả mạo nguồn cài đặt.</string>
+    <string name="about_sa_vdliveupdate">Một engine tự cập nhật gia tăng không cần flash, nhúng vào các mô-đun KernelSU, APatch và Magisk.</string>
+    <string name="about_sa_vdmodules">Ngôi nhà và danh mục của hệ sinh thái Android của VD171.</string>
+    <string name="about_sa_buildprop">Một tập dữ liệu fingerprint build.prop của Pixel (fork của @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Dùng Telegram làm object store từ một Go CLI nhỏ gọn.</string>
     <string name="about_support">Tải xuống và hỗ trợ</string>
     <string name="action_clear">Xóa tìm kiếm</string>
     <string name="lang_dialog_title">Ngôn ngữ</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">Framework và property cho thấy ngày patch khác nhau. Căn chúng bằng resetprop; công cụ keybox chỉ đổi chứng thực, không đổi properties.</string>
 
     <string name="t_attestation_app_id">Id ứng dụng trong chứng thực (gói + chữ ký)</string>
+    <string name="t_km_os_coherence">Thời kỳ HAL chứng thực vs phiên bản OS được chứng thực</string>
+    <string name="t_patch_vs_build">Mức bản vá chứng thực vs bản vá build được khai báo</string>
+    <string name="t_vendor_patch_vs_build">Mức bản vá vendor chứng thực vs prop vendor</string>
+    <string name="t_challenge_echo">Tiếng vọng challenge attestation (độ mới)</string>
+    <string name="t_signer_validity">Cửa sổ hiệu lực chứng chỉ người ký chứng thực</string>
     <string name="t_dev_ptmx_present">/dev/ptmx tồn tại</string>
     <string name="t_documents_providers">DocumentsProviders đã đăng ký</string>
     <string name="t_kernel_modules">Mô-đun nhân đã nạp (KernelSU/SuSFS)</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">Mức vá nhà cung cấp</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Khóa verified boot</string>
+    <string name="t_vbkey_coherence">Tính nhất quán của khóa verified boot (locked + toàn số 0 = keybox giả mạo)</string>
     <string name="t_vbmeta_key_digest">Digest khóa công khai VBMETA (gốc = trống)</string>
     <string name="t_verified_boot_state">Trạng thái verified boot</string>
     <string name="t_prop_area_tamper">Vùng thuộc tính hệ thống</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">Định dạng đường dẫn cgroup</string>
     <string name="t_gpu_vendor">Nhà sản xuất GPU</string>
     <string name="t_gpu_renderer">Trình kết xuất GPU</string>
+    <string name="t_gpu_renderer_class">Họ trình kết xuất GPU (phần cứng vs trình giả lập)</string>
+    <string name="t_selinux_cross_surface">Tính nhất quán ngữ cảnh SELinux trên các bề mặt kernel</string>
+    <string name="t_hook_thread_names">Tên luồng của runtime đo đạc (instrumentation)</string>
+    <string name="t_native_bridge">Native-bridge / dịch ARM-trên-x86</string>
     <string name="t_gpu_version">Phiên bản GPU</string>
     <string name="t_gpu_glsl">Phiên bản GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Mã phân bổ loại (TAC)</string>

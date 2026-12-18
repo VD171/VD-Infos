@@ -95,6 +95,15 @@
     <string name="crash_body">Приложение столкнулось с ошибкой, которой не ожидало. Никуда ничего не отправлено. Вы можете скопировать подробности ниже и отправить их разработчику.</string>
     <string name="about_project">Проект</string>
     <string name="about_see_also">Смотрите также</string>
+    <string name="about_sa_copgvd">Глобальная подмена отпечатка устройства и Play Integrity, для всего устройства с областью по приложению и WebUI.</string>
+    <string name="about_sa_vdbackup">Полное резервное копирование и восстановление приложений и данных с root, полностью управляемое из WebUI.</string>
+    <string name="about_sa_vddropbear">Автономный демон SSH с root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Ваши сервисы Google (RCS, Wallet, аттестации Play Integrity), читаются на устройстве без интернета.</string>
+    <string name="about_sa_vdinstaller">Беспроблемный root-установщик сайдлоада для одиночных, пакетных и split APK, с переключателем верификатора Play Protect и подменой источника установки.</string>
+    <string name="about_sa_vdliveupdate">Инкрементный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.</string>
+    <string name="about_sa_vdmodules">Дом и каталог экосистемы Android от VD171.</string>
+    <string name="about_sa_buildprop">Набор данных отпечатков build.prop от Pixel (форк @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Используйте Telegram как объектное хранилище из крошечного CLI на Go.</string>
     <string name="about_support">Скачать и поддержка</string>
     <string name="action_clear">Очистить поиск</string>
     <string name="lang_dialog_title">Язык</string>
@@ -102,6 +111,11 @@
     <string name="lang_system_default">Системный по умолчанию</string>
     <string name="lang_apply">Применить</string>
     <string name="t_attestation_app_id">Идентификатор приложения в аттестации (пакет + подпись)</string>
+    <string name="t_km_os_coherence">Эпоха HAL аттестации vs аттестованная версия ОС</string>
+    <string name="t_patch_vs_build">Уровень патча аттестации vs заявленный патч сборки</string>
+    <string name="t_vendor_patch_vs_build">Уровень патча вендора в аттестации vs prop вендора</string>
+    <string name="t_challenge_echo">Эхо challenge аттестации (свежесть)</string>
+    <string name="t_signer_validity">Окно действия сертификата signer в аттестации</string>
     <string name="t_dev_ptmx_present">/dev/ptmx присутствует</string>
     <string name="t_documents_providers">Зарегистрированные DocumentsProviders</string>
     <string name="t_kernel_modules">Загруженные модули ядра (KernelSU/SuSFS)</string>
@@ -281,6 +295,7 @@
     <string name="t_vendor_patch_level">Уровень патча vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Хеш verified boot / дайджест vbmeta</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
+    <string name="t_vbkey_coherence">Согласованность ключа verified boot (locked + все нули = поддельный keybox)</string>
     <string name="t_vbmeta_key_digest">Дайджест открытого ключа VBMETA (сток = пусто)</string>
     <string name="t_verified_boot_state">Состояние verified boot</string>
     <string name="t_prop_area_tamper">Область системных свойств</string>
@@ -466,6 +481,10 @@
     <string name="t_proc_cgroup_format">Формат пути cgroup</string>
     <string name="t_gpu_vendor">Производитель GPU</string>
     <string name="t_gpu_renderer">Рендерер GPU</string>
+    <string name="t_gpu_renderer_class">Семейство рендерера GPU (аппаратный vs эмулятор)</string>
+    <string name="t_selinux_cross_surface">Согласованность контекста SELinux между поверхностями ядра</string>
+    <string name="t_hook_thread_names">Имена потоков среды выполнения инструментирования</string>
+    <string name="t_native_bridge">Native-bridge / трансляция ARM-на-x86</string>
     <string name="t_gpu_version">Версия GPU</string>
     <string name="t_gpu_glsl">Версия GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Код распределения типа (TAC)</string>

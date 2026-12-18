@@ -510,6 +510,11 @@
     <string name="t_batch_key_ec_vs_rsa">Attestation key: EC chain vs RSA chain</string>
     <string name="t_native_vs_jvm">Attestation: native keystore2 vs JVM</string>
     <string name="t_attestation_app_id">Attestation application id (package + signature)</string>
+    <string name="t_km_os_coherence">Attestation HAL era vs attested OS version</string>
+    <string name="t_patch_vs_build">Attestation patch level vs claimed build patch</string>
+    <string name="t_vendor_patch_vs_build">Attestation vendor patch level vs vendor prop</string>
+    <string name="t_challenge_echo">Attestation challenge echo (freshness)</string>
+    <string name="t_signer_validity">Attestation signer certificate validity window</string>
     <string name="t_play_store_version">Play Store / GMS version</string>
     <string name="t_own_debuggable">This app: debuggable / debug build</string>
     <string name="err_probe_timeout">probe timed out</string>
@@ -549,6 +554,10 @@
     <string name="t_proc_cgroup_format">Cgroup path format</string>
 <string name="t_gpu_vendor">GPU vendor</string>
     <string name="t_gpu_renderer">GPU renderer</string>
+    <string name="t_gpu_renderer_class">GPU renderer family (hardware vs emulator)</string>
+    <string name="t_selinux_cross_surface">SELinux context coherence across kernel surfaces</string>
+    <string name="t_hook_thread_names">Instrumentation-runtime thread names</string>
+    <string name="t_native_bridge">Native-bridge / ARM-on-x86 translation</string>
     <string name="t_gpu_version">GPU version</string>
     <string name="t_gpu_glsl">GPU GLSL version</string>
     <string name="t_tel_typeAllocationCode">Type allocation code (TAC)</string>

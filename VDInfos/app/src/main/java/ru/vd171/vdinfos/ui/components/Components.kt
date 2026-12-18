@@ -126,7 +126,7 @@ private fun LensRow(v: LensValue, sensitive: Boolean, reveal: Boolean) {
         val shown = when {
             v.error != null -> "! ${v.error}"
             v.value == null -> stringResource(R.string.reading_empty)
-            sensitive && !reveal -> mask(v.value)
+            (sensitive || v.reveal != null) && !reveal -> mask(v.value)
             else -> v.value
         }
         var showReveal by remember { mutableStateOf(false) }
@@ -139,7 +139,7 @@ private fun LensRow(v: LensValue, sensitive: Boolean, reveal: Boolean) {
                 else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(start = 4.dp, top = 1.dp).weight(1f, fill = false),
             )
-            if (v.reveal != null) {
+            if (v.reveal != null && reveal) {
                 Icon(
                     Icons.Outlined.Visibility,
                     contentDescription = stringResource(R.string.reveal_original),
@@ -149,7 +149,7 @@ private fun LensRow(v: LensValue, sensitive: Boolean, reveal: Boolean) {
                 )
             }
         }
-        if (showReveal && v.reveal != null) {
+        if (showReveal && v.reveal != null && reveal) {
             AlertDialog(
                 onDismissRequest = { showReveal = false },
                 confirmButton = {

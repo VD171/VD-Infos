@@ -298,7 +298,7 @@ object AttestExtraProbes {
             am("RSA chain (sec/boot/locked/rot/root)", compare = false) { fmtAttest(Attestation.recordRsa) },
             am("root of trust via EC request") { rotTuple(Attestation.record) },
             am("root of trust via RSA request") { rotTuple(Attestation.recordRsa) },
-        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+        ), sensitive = true, solution = ctx.getString(R.string.sol_attest_consistency)))
 
         add(probe("attest:leaf_sig_alg", ctx.getString(R.string.t_leaf_sig_alg), Category.INTEGRITY, listOf(
             am("expected RSA-leaf signer (RSA on batch keybox, EC under RKP)") { rsaLeafExpected() },
@@ -410,5 +410,76 @@ object AttestExtraProbes {
                 if (pkgOk && sigOk) "MATCH" else "MISMATCH (pkg=$pkgOk sig=$sigOk)"
             },
         ), solution = ctx.getString(R.string.sol_boot)))
+
+        add(probe("attest:km_os_coherence", ctx.getString(R.string.t_km_os_coherence), Category.INTEGRITY, listOf(
+            am("attestation version / keymaster version / attested osVersion", compare = false) {
+                val r = Attestation.record ?: return@am null
+                "att=${r.attestationVersion} km=${r.keymasterVersion} os=${r.osVersion ?: "-"}"
+            },
+            am("expected: KeyMint-era attestation on an A12+ attested OS") {
+                if (Attestation.record != null) OK else null
+            },
+            am("attestation HAL era vs attested OS era") {
+                val r = Attestation.record ?: return@am null
+                val os = r.osVersion?.filter { it.isDigit() }?.toIntOrNull()?.takeIf { it > 0 } ?: return@am OK
+                val keyMint = r.attestationVersion >= 100 || r.keymasterVersion >= 100
+                if (os >= 120000 && !keyMint)
+                    "legacy KeyMaster (att=${r.attestationVersion} km=${r.keymasterVersion}) under A12+ attested OS ($os)"
+                else OK
+            },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+
+        add(probe("attest:patch_vs_build", ctx.getString(R.string.t_patch_vs_build), Category.INTEGRITY, listOf(
+            jm("system-claimed security patch (Build.VERSION)", compare = false) { Build.VERSION.SECURITY_PATCH },
+            am("attestation osPatchLevel (TEE-reported)", compare = false) { Attestation.record?.osPatchLevel },
+            am("expected: attested patch not older than the claimed build patch") {
+                if (Attestation.record?.osPatchLevel != null) OK else null
+            },
+            am("attested patch vs claimed build patch") {
+                val r = Attestation.record ?: return@am null
+                val raw = r.osPatchLevel ?: return@am null
+                val att = raw.filter { it.isDigit() }.take(6).toIntOrNull()?.takeIf { it >= 100000 } ?: return@am OK
+                val claimed = Build.VERSION.SECURITY_PATCH?.filter { it.isDigit() }?.take(6)
+                    ?.toIntOrNull()?.takeIf { it >= 100000 } ?: return@am OK
+                if (att < claimed) "attested patch $att older than claimed $claimed (build patch likely spoofed)"
+                else OK
+            },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+
+        add(probe("attest:vendor_patch_vs_build", ctx.getString(R.string.t_vendor_patch_vs_build), Category.INTEGRITY, listOf(
+            jm("system vendor security patch (prop)", compare = false) { NativeBridge.sysprop("ro.vendor.build.security_patch") },
+            am("attestation vendorPatchLevel (TEE-reported)", compare = false) { Attestation.record?.vendorPatchLevel },
+            am("expected: attested vendor patch not older than the vendor prop") {
+                Attestation.record?.vendorPatchLevel?.filter { it.isDigit() }?.take(6)?.toIntOrNull()?.takeIf { it >= 100000 } ?: return@am null
+                NativeBridge.sysprop("ro.vendor.build.security_patch")?.filter { it.isDigit() }?.take(6)?.toIntOrNull()?.takeIf { it >= 100000 } ?: return@am null
+                OK
+            },
+            am("attested vendor patch vs vendor prop") {
+                val att = Attestation.record?.vendorPatchLevel?.filter { it.isDigit() }?.take(6)?.toIntOrNull()?.takeIf { it >= 100000 } ?: return@am null
+                val prop = NativeBridge.sysprop("ro.vendor.build.security_patch")?.filter { it.isDigit() }?.take(6)?.toIntOrNull()?.takeIf { it >= 100000 } ?: return@am null
+                if (att < prop) "attested vendor patch $att older than vendor prop $prop (prop likely spoofed)" else OK
+            },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+
+        add(probe("attest:challenge_echo", ctx.getString(R.string.t_challenge_echo), Category.INTEGRITY, listOf(
+            am("expected: each attestation echoes the exact challenge requested") {
+                if (Attestation.record != null) OK else null
+            },
+            am("EC challenge echo") {
+                val echo = (Attestation.record ?: return@am null).challengeHex ?: return@am OK
+                if (echo == Attestation.CHALLENGE_HEX) OK else "echo != request (cached or replayed attestation)"
+            },
+            am("alt-challenge echo", tag = "ALT") {
+                val echo = (Attestation.recordAltChallenge ?: return@am OK).challengeHex ?: return@am OK
+                if (echo == Attestation.CHALLENGE_ALT_HEX) OK else "echo != request (cached or replayed attestation)"
+            },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+
+        add(probe("attest:signer_validity", ctx.getString(R.string.t_signer_validity), Category.INTEGRITY, listOf(
+            am("attestation signer certificate validity window", compare = false) {
+                val r = Attestation.record ?: return@am null
+                "${r.signerValidityDays ?: "-"} days (provisioning=${r.provisioning ?: "-"})"
+            },
+        )))
     }
 }

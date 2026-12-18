@@ -93,6 +93,15 @@
     <string name="crash_body">Appen stötte på ett oväntat fel. Ingenting har skickats någonstans. Du kan kopiera detaljerna nedan och skicka dem till utvecklaren.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Se även</string>
+    <string name="about_sa_copgvd">Global spoofing av enhetens fingerprint och Play Integrity, för hela enheten med omfattning per app och ett WebUI.</string>
+    <string name="about_sa_vdbackup">Fullständig säkerhetskopiering och återställning av appar och data som root, helt styrt från ett WebUI.</string>
+    <string name="about_sa_vddropbear">En fristående SSH-daemon med root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Dina Google-tjänster (RCS, Wallet, Play Integrity-attesteringar), lästa på din enhet utan internet.</string>
+    <string name="about_sa_vdinstaller">En friktionsfri root-sideload-installerare för enstaka, batch- och split-APK:er, med en växel för Play Protect-verifieraren och spoofing av installationskällan.</string>
+    <string name="about_sa_vdliveupdate">En flashfri, inkrementell självuppdateringsmotor inbäddad i KernelSU-, APatch- och Magisk-moduler.</string>
+    <string name="about_sa_vdmodules">Hemmet och katalogen för VD171:s Android-ekosystem.</string>
+    <string name="about_sa_buildprop">En datamängd med Pixel-build.prop-fingerprints (fork av @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Använd Telegram som object store från ett litet Go-CLI.</string>
     <string name="about_support">Nedladdning och support</string>
     <string name="action_clear">Rensa sökning</string>
     <string name="lang_dialog_title">Språk</string>
@@ -108,6 +117,11 @@
     <string name="sol_patch_prop">Framework och property visar olika patch-datum. Jämka dem med resetprop; keybox-verktyg ändrar bara attesteringen, inte properties.</string>
 
     <string name="t_attestation_app_id">Attesteringens app-id (paket + signatur)</string>
+    <string name="t_km_os_coherence">Attesterings-HAL-era vs attesterad OS-version</string>
+    <string name="t_patch_vs_build">Attesterings-patchnivå vs angiven build-patch</string>
+    <string name="t_vendor_patch_vs_build">Attesterings-vendor-patchnivå vs vendor-prop</string>
+    <string name="t_challenge_echo">Attestation-challenge-eko (färskhet)</string>
+    <string name="t_signer_validity">Attesterings-signerarcertifikat-giltighetsfönster</string>
     <string name="t_dev_ptmx_present">/dev/ptmx finns</string>
     <string name="t_documents_providers">Registrerade DocumentsProviders</string>
     <string name="t_kernel_modules">Laddade kärnmoduler (KernelSU/SuSFS)</string>
@@ -287,6 +301,7 @@
     <string name="t_vendor_patch_level">Leverantörs-patchnivå</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta-digest</string>
     <string name="t_verified_boot_key">Verified boot-nyckel</string>
+    <string name="t_vbkey_coherence">Koherens för verified boot-nyckeln (locked + allt noll = förfalskad keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA-publik-nyckel-digest (stock = tomt)</string>
     <string name="t_verified_boot_state">Verified boot-status</string>
     <string name="t_prop_area_tamper">Systemegenskapsområde</string>
@@ -465,6 +480,10 @@
     <string name="t_proc_cgroup_format">cgroup-sökvägsformat</string>
     <string name="t_gpu_vendor">GPU-tillverkare</string>
     <string name="t_gpu_renderer">GPU-renderare</string>
+    <string name="t_gpu_renderer_class">GPU-renderarfamilj (hårdvara vs emulator)</string>
+    <string name="t_selinux_cross_surface">SELinux-kontextkoherens över kernel-ytor</string>
+    <string name="t_hook_thread_names">Trådnamn för instrumenterings-runtime</string>
+    <string name="t_native_bridge">Native-bridge / ARM-på-x86-översättning</string>
     <string name="t_gpu_version">GPU-version</string>
     <string name="t_gpu_glsl">GPU GLSL-version</string>
     <string name="t_tel_typeAllocationCode">Typtilldelningskod (TAC)</string>

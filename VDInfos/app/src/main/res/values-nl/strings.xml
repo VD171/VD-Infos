@@ -93,6 +93,15 @@
     <string name="crash_body">De app kwam een onverwachte fout tegen. Er is niets ergens naartoe verzonden. U kunt de onderstaande details kopiëren en naar de ontwikkelaar sturen.</string>
     <string name="about_project">Project</string>
     <string name="about_see_also">Zie ook</string>
+    <string name="about_sa_copgvd">Globale device-fingerprint- en Play Integrity-spoofing, voor het hele apparaat met bereik per app en een WebUI.</string>
+    <string name="about_sa_vdbackup">Volledige back-up en herstel van apps en data als root, volledig aangestuurd vanuit een WebUI.</string>
+    <string name="about_sa_vddropbear">Een zelfstandige SSH-daemon met root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Je Google-diensten (RCS, Wallet, Play Integrity-attestaties), op je apparaat gelezen zonder internet.</string>
+    <string name="about_sa_vdinstaller">Een wrijvingsloze root-sideload-installer voor losse, batch- en split-APK\'s, met een schakelaar voor de Play Protect-verifier en spoofing van de installatiebron.</string>
+    <string name="about_sa_vdliveupdate">Een flashloze, incrementele zelfupdate-engine ingebed in KernelSU-, APatch- en Magisk-modules.</string>
+    <string name="about_sa_vdmodules">Het thuis en de catalogus van VD171\'s Android-ecosysteem.</string>
+    <string name="about_sa_buildprop">Een dataset van Pixel-build.prop-fingerprints (fork van @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Gebruik Telegram als object store vanuit een kleine Go-CLI.</string>
     <string name="about_support">Downloaden en ondersteuning</string>
     <string name="action_clear">Zoekopdracht wissen</string>
     <string name="lang_dialog_title">Taal</string>
@@ -108,6 +117,11 @@
     <string name="sol_patch_prop">Het framework en de property tonen verschillende patch-datums. Lijn ze uit met resetprop; keybox-tools wijzigen alleen de attestatie, niet de properties.</string>
 
     <string name="t_attestation_app_id">Attestatie-app-id (pakket + handtekening)</string>
+    <string name="t_km_os_coherence">Attestatie-HAL-tijdperk vs geattesteerde OS-versie</string>
+    <string name="t_patch_vs_build">Attestatie-patchniveau vs geclaimde build-patch</string>
+    <string name="t_vendor_patch_vs_build">Attestatie-vendor-patchniveau vs vendor-prop</string>
+    <string name="t_challenge_echo">Attestation-challenge-echo (versheid)</string>
+    <string name="t_signer_validity">Attestatie-ondertekenaarcertificaat-geldigheidsvenster</string>
     <string name="t_dev_ptmx_present">/dev/ptmx aanwezig</string>
     <string name="t_documents_providers">Geregistreerde DocumentsProviders</string>
     <string name="t_kernel_modules">Geladen kernelmodules (KernelSU/SuSFS)</string>
@@ -287,6 +301,7 @@
     <string name="t_vendor_patch_level">Leverancier-patchniveau</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta-digest</string>
     <string name="t_verified_boot_key">Verified boot-sleutel</string>
+    <string name="t_vbkey_coherence">Coherentie van de verified boot-sleutel (locked + alles nul = vervalste keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA-publieke-sleutel-digest (stock = leeg)</string>
     <string name="t_verified_boot_state">Verified boot-status</string>
     <string name="t_prop_area_tamper">Systeemeigenschap-gebied</string>
@@ -465,6 +480,10 @@
     <string name="t_proc_cgroup_format">cgroup-padformaat</string>
     <string name="t_gpu_vendor">GPU-fabrikant</string>
     <string name="t_gpu_renderer">GPU-renderer</string>
+    <string name="t_gpu_renderer_class">GPU-renderer-familie (hardware vs emulator)</string>
+    <string name="t_selinux_cross_surface">SELinux-contextcoherentie over kernel-oppervlakken</string>
+    <string name="t_hook_thread_names">Threadnamen van de instrumentatie-runtime</string>
+    <string name="t_native_bridge">Native-bridge / ARM-op-x86-vertaling</string>
     <string name="t_gpu_version">GPU-versie</string>
     <string name="t_gpu_glsl">GPU-GLSL-versie</string>
     <string name="t_tel_typeAllocationCode">Typetoewijzingscode (TAC)</string>

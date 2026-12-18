@@ -25,6 +25,7 @@
 package ru.vd171.vdinfos.probe
 
 import android.content.Context
+import android.os.Build
 import ru.vd171.vdinfos.R
 import ru.vd171.vdinfos.core.model.Category
 import ru.vd171.vdinfos.core.model.Sentinels
@@ -150,6 +151,23 @@ object FrontierProbes {
         add(probe("proc:cgroup_format", ctx.getString(R.string.t_proc_cgroup_format), Category.INTEGRITY, listOf(
             jm("validate /proc/self/cgroup") { cgroupFormat(runCatching { File("/proc/self/cgroup").readText() }.getOrNull()) },
         )))
+
+        add(probe("integrity:native_bridge", ctx.getString(R.string.t_native_bridge), Category.INTEGRITY, listOf(
+            jm("expected: a native ARM device with no ARM-on-x86 translation layer") { "native-arm" },
+            jm("native-bridge prop set, x86 ABI, or a translation library mapped (houdini/ndk_translation) = emulator/cloud-phone class") { nativeBridgeVerdict() },
+        )))
+    }
+
+    private fun nativeBridgeVerdict(): String {
+        val bridge = NativeBridge.sysprop("ro.dalvik.vm.native.bridge").orEmpty()
+        val abis = Build.SUPPORTED_ABIS?.joinToString(",").orEmpty()
+        val maps = runCatching { File("/proc/self/maps").readText() }.getOrNull().orEmpty()
+        val transLib = listOf("libhoudini", "libndk_translation", "libnb.so").firstOrNull { maps.contains(it, true) }
+        val signals = mutableListOf<String>()
+        if (bridge.isNotEmpty() && bridge != "0") signals.add("native.bridge=$bridge")
+        if (transLib != null) signals.add("translation_lib=$transLib")
+        if (Build.SUPPORTED_ABIS?.any { it.contains("x86", true) } == true) signals.add("x86_abi=$abis")
+        return if (signals.isEmpty()) "native-arm" else "EMULATOR-class: " + signals.joinToString(" ")
     }
 
     private fun gid3009(status: String?): String? {

@@ -93,6 +93,15 @@
     <string name="crash_body">L\'app ha incontrato un errore che non si aspettava. Non è stato inviato nulla da nessuna parte. Puoi copiare i dettagli qui sotto e inviarli allo sviluppatore.</string>
     <string name="about_project">Progetto</string>
     <string name="about_see_also">Vedi anche</string>
+    <string name="about_sa_copgvd">Spoofing globale del fingerprint del dispositivo e di Play Integrity, sull\'intero dispositivo con ambito per app e una WebUI.</string>
+    <string name="about_sa_vdbackup">Backup e ripristino completi di app e dati come root, gestiti interamente da una WebUI.</string>
+    <string name="about_sa_vddropbear">Un daemon SSH autonomo con root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">I tuoi servizi Google (RCS, Wallet, attestazioni Play Integrity), letti sul tuo dispositivo senza internet.</string>
+    <string name="about_sa_vdinstaller">Un installer root di sideload senza attriti per APK singoli, in batch e split, con un interruttore del verificatore Play Protect e lo spoofing della sorgente di installazione.</string>
+    <string name="about_sa_vdliveupdate">Un motore di autoaggiornamento incrementale e senza flash, integrato nei moduli KernelSU, APatch e Magisk.</string>
+    <string name="about_sa_vdmodules">La casa e il catalogo dell\'ecosistema Android di VD171.</string>
+    <string name="about_sa_buildprop">Un dataset di fingerprint build.prop di Pixel (fork di @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Usa Telegram come object store da una piccola CLI Go.</string>
     <string name="about_support">Download e supporto</string>
     <string name="action_clear">Cancella ricerca</string>
     <string name="lang_dialog_title">Lingua</string>
@@ -100,6 +109,11 @@
     <string name="lang_system_default">Predefinita di sistema</string>
     <string name="lang_apply">Applica</string>
     <string name="t_attestation_app_id">Id applicazione dell\'attestazione (pacchetto + firma)</string>
+    <string name="t_km_os_coherence">Era dell\'HAL di attestazione vs versione OS attestata</string>
+    <string name="t_patch_vs_build">Livello di patch di attestazione vs patch di build dichiarata</string>
+    <string name="t_vendor_patch_vs_build">Livello di patch vendor di attestazione vs prop vendor</string>
+    <string name="t_challenge_echo">Eco del challenge di attestation (freschezza)</string>
+    <string name="t_signer_validity">Finestra di validità del certificato del signer di attestazione</string>
     <string name="t_dev_ptmx_present">/dev/ptmx presente</string>
     <string name="t_documents_providers">DocumentsProviders registrati</string>
     <string name="t_kernel_modules">Moduli del kernel caricati (KernelSU/SuSFS)</string>
@@ -279,6 +293,7 @@
     <string name="t_vendor_patch_level">Livello di patch del vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash del verified boot / digest di vbmeta</string>
     <string name="t_verified_boot_key">Chiave del verified boot</string>
+    <string name="t_vbkey_coherence">Coerenza della chiave di verified boot (locked + tutto a zero = keybox falsificata)</string>
     <string name="t_vbmeta_key_digest">Digest della chiave pubblica VBMETA (stock = vuoto)</string>
     <string name="t_verified_boot_state">Stato del verified boot</string>
     <string name="t_prop_area_tamper">Area delle proprietà di sistema</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">Formato del percorso cgroup</string>
     <string name="t_gpu_vendor">Produttore GPU</string>
     <string name="t_gpu_renderer">Renderizzatore GPU</string>
+    <string name="t_gpu_renderer_class">Famiglia del renderer GPU (hardware vs emulatore)</string>
+    <string name="t_selinux_cross_surface">Coerenza del contesto SELinux tra le superfici del kernel</string>
+    <string name="t_hook_thread_names">Nomi dei thread del runtime di strumentazione</string>
+    <string name="t_native_bridge">Native-bridge / traduzione ARM-su-x86</string>
     <string name="t_gpu_version">Versione GPU</string>
     <string name="t_gpu_glsl">Versione GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Codice di allocazione tipo (TAC)</string>

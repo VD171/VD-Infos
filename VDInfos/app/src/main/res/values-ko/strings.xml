@@ -92,6 +92,15 @@
     <string name="crash_body">앱에서 예기치 않은 오류가 발생했습니다. 어디에도 아무것도 전송되지 않았습니다. 아래 세부 정보를 복사하여 개발자에게 보낼 수 있습니다.</string>
     <string name="about_project">프로젝트</string>
     <string name="about_see_also">관련 앱</string>
+    <string name="about_sa_copgvd">기기 핑거프린트 및 Play Integrity 전역 스푸핑. 앱별 범위와 WebUI를 갖추고 기기 전체에 적용.</string>
+    <string name="about_sa_vdbackup">root 권한으로 앱과 데이터를 전체 백업 및 복원하며, 전적으로 WebUI에서 제어.</string>
+    <string name="about_sa_vddropbear">독립 실행형 root SSH 데몬(Dropbear).</string>
+    <string name="about_sa_vdgoogle">인터넷 없이 기기에서 읽는 당신의 Google 서비스(RCS, Wallet, Play Integrity 증명).</string>
+    <string name="about_sa_vdinstaller">단일, 배치, split APK를 위한 마찰 없는 root 사이드로드 설치 프로그램. Play Protect 검증기 토글과 설치 소스 스푸핑 포함.</string>
+    <string name="about_sa_vdliveupdate">KernelSU, APatch, Magisk 모듈에 내장된 플래시 없는 증분 자체 업데이트 엔진.</string>
+    <string name="about_sa_vdmodules">VD171 Android 생태계의 보금자리이자 카탈로그.</string>
+    <string name="about_sa_buildprop">Pixel build.prop 핑거프린트 데이터세트(@T3SL4의 fork).</string>
+    <string name="about_sa_mtprotostore">작은 Go CLI에서 Telegram을 오브젝트 스토어로 사용.</string>
     <string name="about_support">다운로드 및 지원</string>
     <string name="action_clear">검색 지우기</string>
     <string name="lang_dialog_title">언어</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">framework와 property가 다른 패치 날짜를 보인다. resetprop로 맞춰라; keybox 도구는 증명만 바꾸며 properties는 바꾸지 않는다.</string>
 
     <string name="t_attestation_app_id">증명 애플리케이션 ID(패키지 + 서명)</string>
+    <string name="t_km_os_coherence">증명 HAL 시대 vs 증명된 OS 버전</string>
+    <string name="t_patch_vs_build">증명 패치 수준 vs 주장된 build 패치</string>
+    <string name="t_vendor_patch_vs_build">증명 벤더 패치 수준 vs 벤더 prop</string>
+    <string name="t_challenge_echo">Attestation 챌린지 에코(최신성)</string>
+    <string name="t_signer_validity">증명 서명자 인증서 유효 기간</string>
     <string name="t_dev_ptmx_present">/dev/ptmx 있음</string>
     <string name="t_documents_providers">등록된 DocumentsProviders</string>
     <string name="t_kernel_modules">로드된 커널 모듈(KernelSU/SuSFS)</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">공급업체 패치 수준</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 해시 / vbmeta 다이제스트</string>
     <string name="t_verified_boot_key">Verified boot 키</string>
+    <string name="t_vbkey_coherence">Verified boot 키 일관성(locked + 전부 0 = 위조된 keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA 공개 키 다이제스트 (스톡 = 비어 있음)</string>
     <string name="t_verified_boot_state">Verified boot 상태</string>
     <string name="t_prop_area_tamper">시스템 속성 영역</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">cgroup 경로 형식</string>
     <string name="t_gpu_vendor">GPU 제조사</string>
     <string name="t_gpu_renderer">GPU 렌더러</string>
+    <string name="t_gpu_renderer_class">GPU 렌더러 계열(하드웨어 vs 에뮬레이터)</string>
+    <string name="t_selinux_cross_surface">커널 표면 전반의 SELinux 컨텍스트 일관성</string>
+    <string name="t_hook_thread_names">계측 런타임 스레드 이름</string>
+    <string name="t_native_bridge">Native-bridge / ARM-on-x86 변환</string>
     <string name="t_gpu_version">GPU 버전</string>
     <string name="t_gpu_glsl">GPU GLSL 버전</string>
     <string name="t_tel_typeAllocationCode">형식 할당 코드 (TAC)</string>

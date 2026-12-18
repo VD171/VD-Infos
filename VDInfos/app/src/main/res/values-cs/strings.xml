@@ -95,6 +95,15 @@
     <string name="crash_body">Aplikace narazila na neočekávanou chybu. Nikam nebylo nic odesláno. Níže uvedené podrobnosti můžete zkopírovat a odeslat vývojáři.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Viz také</string>
+    <string name="about_sa_copgvd">Globální spoofing fingerprintu zařízení a Play Integrity, pro celé zařízení s rozsahem podle aplikace a WebUI.</string>
+    <string name="about_sa_vdbackup">Úplné zálohování a obnova aplikací a dat jako root, plně řízené z WebUI.</string>
+    <string name="about_sa_vddropbear">Samostatný SSH démon s rootem (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Vaše služby Google (RCS, Wallet, atestace Play Integrity), čtené ve vašem zařízení bez internetu.</string>
+    <string name="about_sa_vdinstaller">Bezproblémový root sideload instalátor pro jednotlivé, dávkové a split APK, s přepínačem ověřovače Play Protect a spoofingem zdroje instalace.</string>
+    <string name="about_sa_vdliveupdate">Přírůstkový engine samoaktualizace bez flashování, zabudovaný do modulů KernelSU, APatch a Magisk.</string>
+    <string name="about_sa_vdmodules">Domov a katalog ekosystému Android VD171.</string>
+    <string name="about_sa_buildprop">Datová sada fingerprintů build.prop z Pixelu (fork @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Používejte Telegram jako úložiště objektů z malého Go CLI.</string>
     <string name="about_support">Stažení a podpora</string>
     <string name="action_clear">Vymazat hledání</string>
     <string name="lang_dialog_title">Jazyk</string>
@@ -110,6 +119,11 @@
     <string name="sol_patch_prop">Framework a property ukazují různá data patche. Srovnej je přes resetprop; nástroje keybox mění jen atestaci, ne properties.</string>
 
     <string name="t_attestation_app_id">ID aplikace v atestaci (balíček + podpis)</string>
+    <string name="t_km_os_coherence">Éra HAL atestace vs atestovaná verze OS</string>
+    <string name="t_patch_vs_build">Úroveň záplaty atestace vs deklarovaná záplata buildu</string>
+    <string name="t_vendor_patch_vs_build">Úroveň záplaty dodavatele v atestaci vs prop dodavatele</string>
+    <string name="t_challenge_echo">Echo challenge atestace (aktuálnost)</string>
+    <string name="t_signer_validity">Okno platnosti certifikátu podepisujícího v atestaci</string>
     <string name="t_dev_ptmx_present">/dev/ptmx přítomen</string>
     <string name="t_documents_providers">Registrované DocumentsProviders</string>
     <string name="t_kernel_modules">Načtené moduly jádra (KernelSU/SuSFS)</string>
@@ -289,6 +303,7 @@
     <string name="t_vendor_patch_level">Úroveň patche dodavatele</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / otisk vbmeta</string>
     <string name="t_verified_boot_key">Klíč verified boot</string>
+    <string name="t_vbkey_coherence">Koherence klíče verified boot (locked + samé nuly = padělaný keybox)</string>
     <string name="t_vbmeta_key_digest">Digest veřejného klíče VBMETA (stock = prázdné)</string>
     <string name="t_verified_boot_state">Stav verified boot</string>
     <string name="t_prop_area_tamper">Oblast systémových vlastností</string>
@@ -467,6 +482,10 @@
     <string name="t_proc_cgroup_format">Formát cesty cgroup</string>
     <string name="t_gpu_vendor">Výrobce GPU</string>
     <string name="t_gpu_renderer">Renderer GPU</string>
+    <string name="t_gpu_renderer_class">Rodina rendereru GPU (hardware vs emulátor)</string>
+    <string name="t_selinux_cross_surface">Koherence kontextu SELinux napříč povrchy jádra</string>
+    <string name="t_hook_thread_names">Názvy vláken běhového prostředí instrumentace</string>
+    <string name="t_native_bridge">Native-bridge / překlad ARM-na-x86</string>
     <string name="t_gpu_version">Verze GPU</string>
     <string name="t_gpu_glsl">Verze GLSL GPU</string>
     <string name="t_tel_typeAllocationCode">Kód přidělení typu (TAC)</string>

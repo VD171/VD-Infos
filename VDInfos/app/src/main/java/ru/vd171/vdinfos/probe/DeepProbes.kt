@@ -183,7 +183,7 @@ object DeepProbes {
 
     private val STOCK_PATHS = listOf(
         "/dev/__properties__" to 0, "/mnt" to 0, "/config" to 0,
-        "/metadata" to 29, "/apex" to 29, "/linkerconfig" to 29, "/debug_ramdisk" to 30
+        "/metadata" to 29, "/apex" to 29, "/linkerconfig" to 29
     )
     private fun stockPresent(p: String): Boolean =
         (0..7).any { m -> NativeBridge.statPresence(p, m).let { it == "present" || it == "present(denied)" } }

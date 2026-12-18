@@ -92,6 +92,15 @@
     <string name="crash_body">แอปพบข้อผิดพลาดที่ไม่คาดคิด ไม่มีการส่งอะไรไปที่ใดทั้งสิ้น คุณสามารถคัดลอกรายละเอียดด้านล่างและส่งให้ผู้พัฒนาได้</string>
     <string name="about_project">โปรเจกต์</string>
     <string name="about_see_also">ดูเพิ่มเติม</string>
+    <string name="about_sa_copgvd">การปลอมแปลงฟิงเกอร์พรินต์ของอุปกรณ์และ Play Integrity แบบรวม ทั่วทั้งอุปกรณ์ พร้อมขอบเขตต่อแอปและ WebUI</string>
+    <string name="about_sa_vdbackup">สำรองและกู้คืนแอปและข้อมูลอย่างสมบูรณ์ด้วยสิทธิ์ root ควบคุมทั้งหมดจาก WebUI</string>
+    <string name="about_sa_vddropbear">เดมอน SSH แบบสแตนด์อโลนที่มีสิทธิ์ root (Dropbear)</string>
+    <string name="about_sa_vdgoogle">บริการ Google ของคุณ (RCS, Wallet, การรับรอง Play Integrity) อ่านบนอุปกรณ์ของคุณโดยไม่ต้องใช้อินเทอร์เน็ต</string>
+    <string name="about_sa_vdinstaller">ตัวติดตั้ง sideload สิทธิ์ root ที่ราบรื่นสำหรับ APK เดี่ยว แบบชุด และ split พร้อมสวิตช์ตัวตรวจสอบ Play Protect และการปลอมแปลงแหล่งที่มาของการติดตั้ง</string>
+    <string name="about_sa_vdliveupdate">เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU, APatch และ Magisk</string>
+    <string name="about_sa_vdmodules">บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171</string>
+    <string name="about_sa_buildprop">ชุดข้อมูลฟิงเกอร์พรินต์ build.prop ของ Pixel (fork ของ @T3SL4)</string>
+    <string name="about_sa_mtprotostore">ใช้ Telegram เป็น object store จาก Go CLI ขนาดเล็ก</string>
     <string name="about_support">ดาวน์โหลดและการสนับสนุน</string>
     <string name="action_clear">ล้างการค้นหา</string>
     <string name="lang_dialog_title">ภาษา</string>
@@ -107,6 +116,11 @@
     <string name="sol_patch_prop">framework และ property แสดงวันที่แพตช์ต่างกัน จัดให้ตรงด้วย resetprop; เครื่องมือ keybox เปลี่ยนเฉพาะการรับรอง ไม่ใช่ properties</string>
 
     <string name="t_attestation_app_id">รหัสแอปของการรับรอง (แพ็กเกจ + ลายเซ็น)</string>
+    <string name="t_km_os_coherence">ยุคของ HAL การรับรอง เทียบกับเวอร์ชัน OS ที่รับรอง</string>
+    <string name="t_patch_vs_build">ระดับแพตช์การรับรอง เทียบกับแพตช์ build ที่อ้าง</string>
+    <string name="t_vendor_patch_vs_build">ระดับแพตช์ vendor ของการรับรอง เทียบกับ prop ของ vendor</string>
+    <string name="t_challenge_echo">เสียงสะท้อน challenge ของ attestation (ความสดใหม่)</string>
+    <string name="t_signer_validity">ช่วงความถูกต้องของใบรับรองผู้ลงนามการรับรอง</string>
     <string name="t_dev_ptmx_present">มี /dev/ptmx</string>
     <string name="t_documents_providers">DocumentsProviders ที่ลงทะเบียน</string>
     <string name="t_kernel_modules">โมดูลเคอร์เนลที่โหลดอยู่ (KernelSU/SuSFS)</string>
@@ -286,6 +300,7 @@
     <string name="t_vendor_patch_level">ระดับแพตช์ผู้จำหน่าย</string>
     <string name="t_verified_boot_hash_vbmeta_digest">แฮช verified boot / ไดเจสต์ vbmeta</string>
     <string name="t_verified_boot_key">คีย์ verified boot</string>
+    <string name="t_vbkey_coherence">ความสอดคล้องของคีย์ verified boot (locked + ศูนย์ทั้งหมด = keybox ที่ปลอมแปลง)</string>
     <string name="t_vbmeta_key_digest">ไดเจสต์คีย์สาธารณะ VBMETA (สต็อก = ว่าง)</string>
     <string name="t_verified_boot_state">สถานะ verified boot</string>
     <string name="t_prop_area_tamper">พื้นที่คุณสมบัติระบบ</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">รูปแบบเส้นทาง cgroup</string>
     <string name="t_gpu_vendor">ผู้ผลิต GPU</string>
     <string name="t_gpu_renderer">ตัวเรนเดอร์ GPU</string>
+    <string name="t_gpu_renderer_class">ตระกูลตัวเรนเดอร์ GPU (ฮาร์ดแวร์ เทียบกับอีมูเลเตอร์)</string>
+    <string name="t_selinux_cross_surface">ความสอดคล้องของบริบท SELinux ข้ามพื้นผิวเคอร์เนล</string>
+    <string name="t_hook_thread_names">ชื่อเธรดของรันไทม์การวัดวิเคราะห์ (instrumentation)</string>
+    <string name="t_native_bridge">Native-bridge / การแปล ARM-บน-x86</string>
     <string name="t_gpu_version">เวอร์ชัน GPU</string>
     <string name="t_gpu_glsl">เวอร์ชัน GLSL ของ GPU</string>
     <string name="t_tel_typeAllocationCode">รหัสจัดสรรประเภท (TAC)</string>

@@ -447,6 +447,11 @@
     <string name="t_batch_key_ec_vs_rsa">Chave de atestação: cadeia EC vs cadeia RSA</string>
     <string name="t_native_vs_jvm">Atestação: keystore2 nativo vs JVM</string>
     <string name="t_attestation_app_id">Id de aplicação da atestação (pacote + assinatura)</string>
+    <string name="t_km_os_coherence">Era da HAL de atestação vs versão do OS atestada</string>
+    <string name="t_patch_vs_build">Nível de patch da atestação vs patch do build declarado</string>
+    <string name="t_vendor_patch_vs_build">Nível de patch de vendor da atestação vs prop de vendor</string>
+    <string name="t_challenge_echo">Eco do challenge de attestation (atualidade)</string>
+    <string name="t_signer_validity">Janela de validade do certificado do signer da atestação</string>
     <string name="t_play_store_version">Versão da Play Store / GMS</string>
     <string name="t_own_debuggable">Este app: debuggable / build de debug</string>
     <string name="err_probe_timeout">tempo esgotado na sonda</string>
@@ -484,6 +489,10 @@
     <string name="t_proc_cgroup_format">Formato do caminho cgroup</string>
     <string name="t_gpu_vendor">Fabricante da GPU</string>
     <string name="t_gpu_renderer">Renderizador da GPU</string>
+    <string name="t_gpu_renderer_class">Família do renderizador da GPU (hardware vs emulador)</string>
+    <string name="t_selinux_cross_surface">Coerência do contexto SELinux entre superfícies do kernel</string>
+    <string name="t_hook_thread_names">Nomes de thread de runtime de instrumentação</string>
+    <string name="t_native_bridge">Native-bridge / tradução ARM-em-x86</string>
     <string name="t_gpu_version">Versão da GPU</string>
     <string name="t_gpu_glsl">Versão GLSL da GPU</string>
     <string name="t_tel_typeAllocationCode">Código de alocação de tipo (TAC)</string>

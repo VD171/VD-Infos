@@ -93,6 +93,15 @@
     <string name="crash_body">Die App ist auf einen unerwarteten Fehler gestoßen. Es wurde nichts irgendwohin gesendet. Du kannst die Details unten kopieren und an den Entwickler senden.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Siehe auch</string>
+    <string name="about_sa_copgvd">Globales Geräte-Fingerprint- und Play-Integrity-Spoofing, geräteweit mit App-spezifischem Bereich und einer WebUI.</string>
+    <string name="about_sa_vdbackup">Vollständiges Sichern und Wiederherstellen von Apps und Daten als root, komplett über eine WebUI gesteuert.</string>
+    <string name="about_sa_vddropbear">Ein eigenständiger SSH-Daemon mit root (Dropbear).</string>
+    <string name="about_sa_vdgoogle">Deine Google-Dienste (RCS, Wallet, Play-Integrity-Attestierungen), auf deinem Gerät ohne Internet gelesen.</string>
+    <string name="about_sa_vdinstaller">Ein reibungsloser Root-Sideload-Installer für einzelne, Batch- und Split-APKs, mit einem Schalter für den Play-Protect-Verifizierer und Spoofing der Installationsquelle.</string>
+    <string name="about_sa_vdliveupdate">Eine flash-lose, inkrementelle Selbstaktualisierungs-Engine, eingebettet in KernelSU-, APatch- und Magisk-Module.</string>
+    <string name="about_sa_vdmodules">Das Zuhause und der Katalog von VD171s Android-Ökosystem.</string>
+    <string name="about_sa_buildprop">Ein Datensatz von Pixel-build.prop-Fingerprints (Fork von @T3SL4).</string>
+    <string name="about_sa_mtprotostore">Nutze Telegram als Object Store über ein winziges Go-CLI.</string>
     <string name="about_support">Download und Support</string>
     <string name="action_clear">Suche löschen</string>
     <string name="lang_dialog_title">Sprache</string>
@@ -100,6 +109,11 @@
     <string name="lang_system_default">Systemstandard</string>
     <string name="lang_apply">Anwenden</string>
     <string name="t_attestation_app_id">Attestierungs-App-ID (Paket + Signatur)</string>
+    <string name="t_km_os_coherence">Attestierungs-HAL-Ära vs. attestierte OS-Version</string>
+    <string name="t_patch_vs_build">Attestierungs-Patch-Level vs. angegebener Build-Patch</string>
+    <string name="t_vendor_patch_vs_build">Attestierungs-Vendor-Patch-Level vs. Vendor-Prop</string>
+    <string name="t_challenge_echo">Attestation-Challenge-Echo (Frische)</string>
+    <string name="t_signer_validity">Attestierungs-Signer-Zertifikat-Gültigkeitsfenster</string>
     <string name="t_dev_ptmx_present">/dev/ptmx vorhanden</string>
     <string name="t_documents_providers">Registrierte DocumentsProviders</string>
     <string name="t_kernel_modules">Geladene Kernelmodule (KernelSU/SuSFS)</string>
@@ -279,6 +293,7 @@
     <string name="t_vendor_patch_level">Vendor-Patch-Level</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified-Boot-Hash / vbmeta-Digest</string>
     <string name="t_verified_boot_key">Verified-Boot-Schlüssel</string>
+    <string name="t_vbkey_coherence">Kohärenz des Verified-Boot-Schlüssels (locked + alles Null = gefälschte Keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA-Public-Key-Digest (Stock = leer)</string>
     <string name="t_verified_boot_state">Verified-Boot-Status</string>
     <string name="t_prop_area_tamper">Systemeigenschaften-Bereich</string>
@@ -464,6 +479,10 @@
     <string name="t_proc_cgroup_format">cgroup-Pfadformat</string>
     <string name="t_gpu_vendor">GPU-Hersteller</string>
     <string name="t_gpu_renderer">GPU-Renderer</string>
+    <string name="t_gpu_renderer_class">GPU-Renderer-Familie (Hardware vs. Emulator)</string>
+    <string name="t_selinux_cross_surface">SELinux-Kontext-Kohärenz über Kernel-Oberflächen hinweg</string>
+    <string name="t_hook_thread_names">Thread-Namen der Instrumentation-Runtime</string>
+    <string name="t_native_bridge">Native-bridge / ARM-auf-x86-Übersetzung</string>
     <string name="t_gpu_version">GPU-Version</string>
     <string name="t_gpu_glsl">GPU-GLSL-Version</string>
     <string name="t_tel_typeAllocationCode">Typzuweisungscode (TAC)</string>

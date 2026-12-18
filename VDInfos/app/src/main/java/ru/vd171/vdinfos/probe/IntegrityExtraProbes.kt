@@ -40,6 +40,58 @@ import java.io.File
 
 object IntegrityExtraProbes {
 
+    private fun selinuxCross(c: Context): Map<String, String> {
+        val dir = runCatching { c.applicationInfo.dataDir }.getOrNull() ?: return emptyMap()
+        val raw = NativeBridge.selinuxCrossSurface(dir) ?: return emptyMap()
+        return raw.split('\t').mapNotNull { seg ->
+            val i = seg.indexOf('='); if (i < 0) null else seg.substring(0, i) to seg.substring(i + 1)
+        }.toMap()
+    }
+
+    private fun selinuxCrossVerdict(c: Context): String {
+        val m = selinuxCross(c)
+        if (m.isEmpty() || m["selinuxfs"] != "1") return Sentinels.RESTRICTED
+        val cur = m["current"].orEmpty(); val peer = m["peersec"].orEmpty()
+        val peerUsable = peer.isNotEmpty() && !peer.contains(":unlabeled:")
+        return when {
+            cur.isNotEmpty() && peerUsable && cur != peer -> "MISMATCH current=$cur peersec=$peer"
+            cur.isEmpty() && peerUsable -> "BLINDED attr/current unreadable (peersec=$peer)"
+            cur.isNotEmpty() && peerUsable -> "coherent"
+            else -> Sentinels.RESTRICTED
+        }
+    }
+
+    private fun selinuxCrossDetail(c: Context): String {
+        val m = selinuxCross(c)
+        if (m.isEmpty()) return Sentinels.RESTRICTED
+        return listOf("current", "prev", "peersec", "fcon").joinToString(" ") {
+            "$it=${m[it].orEmpty().ifEmpty { "-" }}"
+        }
+    }
+
+    private fun hookThreadNames(): String {
+        val dir = File("/proc/self/task")
+        val tids = dir.list() ?: return Sentinels.RESTRICTED
+        val hits = sortedSetOf<String>()
+        for (tid in tids) {
+            val comm = runCatching { File(dir, "$tid/comm").readText().trim() }.getOrNull() ?: continue
+            val lc = comm.lowercase()
+            if (lc.startsWith("gum-js") || lc.startsWith("pool-frida") || lc == "frida" || lc.startsWith("frida-")) hits.add(comm)
+        }
+        return if (hits.isEmpty()) "clean" else "HOOK-RUNTIME threads: " + hits.joinToString(",")
+    }
+
+    private fun hookThreadCorroborate(): String {
+        val dir = File("/proc/self/task")
+        val tids = dir.list() ?: return Sentinels.RESTRICTED
+        val hits = sortedSetOf<String>()
+        for (tid in tids) {
+            val comm = runCatching { File(dir, "$tid/comm").readText().trim() }.getOrNull() ?: continue
+            if (comm == "gmain" || comm == "gdbus") hits.add(comm)
+        }
+        return if (hits.isEmpty()) "none" else hits.joinToString(",")
+    }
+
     private class ConcealDoors(
         val pkg: String, val listed: Boolean, val pi: Boolean,
         val ai: Boolean, val ctx: Boolean, val apk: Boolean,
@@ -1043,6 +1095,16 @@ object IntegrityExtraProbes {
             nm("SIGTRAP/BUS/SEGV/ILL handlers landing in anonymous or frida/gadget mappings") {
                 NativeBridge.signalHandlers()
             },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:selinux_cross_surface", ctx.getString(R.string.t_selinux_cross_surface), Category.INTEGRITY, listOf(
+            jm("expected: this process SELinux context is identical across independent kernel surfaces (attr/current == SO_PEERSEC)") { "coherent" },
+            jm("own context via /proc/self/attr/current vs SO_PEERSEC of a self socketpair - a disagreement or a blinded current is a SELinux-Hide tell") { c -> selinuxCrossVerdict(c) },
+            jm("surfaces read: attr/current, attr/prev, SO_PEERSEC, data-dir fcon", compare = false) { c -> selinuxCrossDetail(c) },
+        ), solution = ctx.getString(R.string.sol_root_detector)))
+        add(probe("integrity:hook_thread_names", ctx.getString(R.string.t_hook_thread_names), Category.INTEGRITY, listOf(
+            jm("expected: no instrumentation-runtime worker threads in this process") { "clean" },
+            jm("/proc/self/task thread names matching a Frida/Gum runtime (gum-js, pool-frida)") { hookThreadNames() },
+            jm("glib-style corroborating threads (gmain/gdbus, benign in many apps)", compare = false) { hookThreadCorroborate() },
         ), solution = ctx.getString(R.string.sol_root_detector)))
         add(probe("integrity:xposed_runtime", ctx.getString(R.string.t_xposed_runtime), Category.INTEGRITY, listOf(
             jm("expected: no Xposed/LSPosed framework resolvable in this process") { "absent" },

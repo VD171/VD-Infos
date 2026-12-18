@@ -93,6 +93,15 @@
     <string name="crash_body">ऐप में एक अप्रत्याशित त्रुटि हुई। कहीं कुछ नहीं भेजा गया। आप नीचे दिए विवरण कॉपी करके डेवलपर को भेज सकते हैं।</string>
     <string name="about_project">परियोजना</string>
     <string name="about_see_also">यह भी देखें</string>
+    <string name="about_sa_copgvd">वैश्विक डिवाइस फ़िंगरप्रिंट और Play Integrity स्पूफ़िंग, पूरे डिवाइस के लिए प्रति-ऐप दायरे और एक WebUI के साथ।</string>
+    <string name="about_sa_vdbackup">root के रूप में ऐप और डेटा का पूरा बैकअप और पुनर्स्थापना, पूरी तरह एक WebUI से संचालित।</string>
+    <string name="about_sa_vddropbear">एक स्वतंत्र, root वाला SSH डेमॉन (Dropbear)।</string>
+    <string name="about_sa_vdgoogle">आपकी Google सेवाएँ (RCS, Wallet, Play Integrity प्रमाणन), आपके डिवाइस पर बिना इंटरनेट के पढ़ी जाती हैं।</string>
+    <string name="about_sa_vdinstaller">एकल, बैच और split APK के लिए एक घर्षण-रहित root sideload इंस्टॉलर, Play Protect सत्यापनकर्ता टॉगल और इंस्टॉल-स्रोत स्पूफ़िंग के साथ।</string>
+    <string name="about_sa_vdliveupdate">KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ़्लैश-रहित, वृद्धिशील स्व-अपडेट इंजन।</string>
+    <string name="about_sa_vdmodules">VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग।</string>
+    <string name="about_sa_buildprop">Pixel build.prop फ़िंगरप्रिंट का एक डेटासेट (@T3SL4 का fork)।</string>
+    <string name="about_sa_mtprotostore">एक छोटे Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।</string>
     <string name="about_support">डाउनलोड और सहायता</string>
     <string name="action_clear">खोज साफ़ करें</string>
     <string name="lang_dialog_title">भाषा</string>
@@ -108,6 +117,11 @@
     <string name="sol_patch_prop">framework और property भिन्न पैच तिथियाँ दिखाते हैं। उन्हें resetprop से संरेखित करें; keybox टूल केवल प्रमाणन बदलते हैं, properties नहीं।</string>
 
     <string name="t_attestation_app_id">अटेस्टेशन ऐप्लिकेशन आईडी (पैकेज + हस्ताक्षर)</string>
+    <string name="t_km_os_coherence">प्रमाणन HAL युग बनाम प्रमाणित OS संस्करण</string>
+    <string name="t_patch_vs_build">प्रमाणन पैच स्तर बनाम घोषित build पैच</string>
+    <string name="t_vendor_patch_vs_build">प्रमाणन vendor पैच स्तर बनाम vendor prop</string>
+    <string name="t_challenge_echo">Attestation challenge की प्रतिध्वनि (ताज़गी)</string>
+    <string name="t_signer_validity">प्रमाणन हस्ताक्षरकर्ता प्रमाणपत्र वैधता विंडो</string>
     <string name="t_dev_ptmx_present">/dev/ptmx मौजूद</string>
     <string name="t_documents_providers">पंजीकृत DocumentsProviders</string>
     <string name="t_kernel_modules">लोड किए गए कर्नेल मॉड्यूल (KernelSU/SuSFS)</string>
@@ -287,6 +301,7 @@
     <string name="t_vendor_patch_level">विक्रेता पैच स्तर</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot हैश / vbmeta डाइजेस्ट</string>
     <string name="t_verified_boot_key">Verified boot कुंजी</string>
+    <string name="t_vbkey_coherence">Verified boot कुंजी संगति (locked + सभी शून्य = जाली keybox)</string>
     <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = खाली)</string>
     <string name="t_verified_boot_state">Verified boot स्थिति</string>
     <string name="t_prop_area_tamper">सिस्टम प्रॉपर्टी क्षेत्र</string>
@@ -465,6 +480,10 @@
     <string name="t_proc_cgroup_format">cgroup पथ प्रारूप</string>
     <string name="t_gpu_vendor">GPU निर्माता</string>
     <string name="t_gpu_renderer">GPU रेंडरर</string>
+    <string name="t_gpu_renderer_class">GPU रेंडरर परिवार (हार्डवेयर बनाम एमुलेटर)</string>
+    <string name="t_selinux_cross_surface">कर्नेल सतहों में SELinux संदर्भ संगति</string>
+    <string name="t_hook_thread_names">इंस्ट्रुमेंटेशन-रनटाइम थ्रेड नाम</string>
+    <string name="t_native_bridge">Native-bridge / ARM-on-x86 अनुवाद</string>
     <string name="t_gpu_version">GPU संस्करण</string>
     <string name="t_gpu_glsl">GPU GLSL संस्करण</string>
     <string name="t_tel_typeAllocationCode">टाइप आवंटन कोड (TAC)</string>
