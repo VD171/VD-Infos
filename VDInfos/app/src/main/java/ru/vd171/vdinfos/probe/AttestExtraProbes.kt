@@ -461,7 +461,7 @@ object AttestExtraProbes {
             },
         ), solution = ctx.getString(R.string.sol_attest_consistency)))
 
-        add(probe("attest:challenge_echo", ctx.getString(R.string.t_challenge_echo), Category.INTEGRITY, listOf(
+        add(probe("attest:challenge_echo_chains", ctx.getString(R.string.t_challenge_echo), Category.INTEGRITY, listOf(
             am("expected: each attestation echoes the exact challenge requested") {
                 if (Attestation.record != null) OK else null
             },

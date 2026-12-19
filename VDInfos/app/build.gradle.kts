@@ -46,8 +46,8 @@ android {
         applicationId = "ru.vd171.vdinfos"
         minSdk = 26
         targetSdk = 35
-        versionCode = 202900
-        versionName = "2.29"
+        versionCode = 202901
+        versionName = "2.29.1"
 
         vectorDrawables.useSupportLibrary = true
 

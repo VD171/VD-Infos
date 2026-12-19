@@ -31,6 +31,10 @@ The 2.x line is a ground-up rewrite, the last public 1.x release was
 [v1.11-beta6](https://github.com/VD171/VD-Infos/releases/tag/v1.11-beta6)
 (2024-12-02). Everything between it and 2.00 is the rewrite described below.
 
+## [2.29.1] - 2026-12-19
+
+- **Startup crash fixed.** v2.29 shipped two attestation probes under one id (`attest:challenge_echo`), so the probe registry rejected the duplicate and the app crashed on launch, before the first scan, on every device. The newer multi-chain echo check is now `attest:challenge_echo_chains`; both probes run again.
+
 ## [2.29] - 2026-12-18
 
 - **New probe: `integrity:selinux_cross_surface`.** It reads this process's own SELinux context from independent kernel surfaces (`/proc/self/attr/current`, the `SO_PEERSEC` of a socket paired to itself, `/proc/self/attr/prev`, and the data-directory file context) and compares them. A clean device answers the same context on every surface; a hider that blinds one interface while leaving another is the tell. A legitimately restricted surface is reported restricted, never as a failure.
