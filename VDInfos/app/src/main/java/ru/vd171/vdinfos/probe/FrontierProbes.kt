@@ -86,10 +86,30 @@ object FrontierProbes {
             " | android-build-id=${ab ?: "absent"}"
     }
 
+    private fun selfDomain(): String? = runCatching {
+        File("/proc/self/attr/current").readText().trim().trimEnd('\u0000').split(":").getOrNull(2)
+    }.getOrNull()
+
     fun tasks(ctx: Context): List<ProbeTask> = buildList {
 
         add(probe("net:sock_diag", ctx.getString(R.string.t_net_sock_diag), Category.NETWORK, listOf(
             nm("NETLINK_SOCK_DIAG create+dump") { NativeBridge.sockDiag() },
+        )))
+
+        add(probe("net:netlink_route", ctx.getString(R.string.t_netlink_route_boundary), Category.INTEGRITY, listOf(
+            jm("expected: an untrusted_app is denied a NETLINK_ROUTE RTM_GETLINK dump (the route-socket boundary holds)") {
+                if (selfDomain() != "untrusted_app") return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                "denied"
+            },
+            nm("NETLINK_ROUTE RTM_GETLINK dump as untrusted_app") {
+                if (selfDomain() != "untrusted_app") return@nm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                when (val r = NativeBridge.netlinkRoute()) {
+                    null -> ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                    "denied" -> "denied"
+                    else -> "LEAK the route socket accepted the dump ($r): the untrusted_app NETLINK_ROUTE boundary is dropped (a sepolicy reload cleared the ANDROID_NETLINK_* bits)"
+                }
+            },
+            nm("SELinux domain (/proc/self/attr/current)", compare = false) { selfDomain() ?: "unreadable" },
         )))
 
         add(probe("mount:peer_gap", ctx.getString(R.string.t_mount_peer_gap), Category.INTEGRITY, listOf(

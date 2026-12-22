@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning（签名者）</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation 安全级别</string>
+    <string name="t_sec_level_coherence">Attestation 与密钥安全级别对比</string>
+    <string name="t_key_security_env">密钥安全环境 (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP 叶级别 vs 密钥级别</string>
+    <string name="t_rkp_bootstate_coherence">RKP 引导状态一致性</string>
+    <string name="t_netlink_route_boundary">Netlink 路由套接字边界</string>
+    <string name="t_appcompat_override">按应用覆盖设备标识 (appcompat)</string>
     <string name="t_block_untrusted_touches">阻止不受信任的触摸</string>
     <string name="t_bluetooth_mac">蓝牙 MAC</string>
     <string name="t_bluetooth_bonded_devices">已配对蓝牙设备</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (原始)</string>
     <string name="t_http_proxy">HTTP 代理</string>
+    <string name="t_user_ca">用户添加的 CA（信任库）</string>
     <string name="t_hardware">硬件</string>
     <string name="t_hidden_api_policy">隐藏 API 策略</string>
     <string name="t_hidden_api_policy_p_apps">隐藏 API 策略 (P 应用)</string>

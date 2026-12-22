@@ -162,7 +162,7 @@ Các liên kết, kênh và cách ủng hộ: [HMA-OSS.md](HMA-OSS.md).
 - **[COPG-VD](https://github.com/VD171/COPG-VD)**: giả mạo dấu vân tay thiết bị toàn cục và Play Integrity, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sao lưu và khôi phục toàn bộ ứng dụng và dữ liệu bằng quyền root, điều khiển hoàn toàn từ một WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: một daemon SSH chạy bằng quyền root độc lập (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: các dịch vụ Google của bạn (RCS, Wallet, chứng thực Play Integrity), đọc trên thiết bị mà không cần internet.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: các dịch vụ Google của bạn (RCS, Wallet, chứng thực Play Integrity), đọc trên thiết bị qua root.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: một trình cài đặt sideload bằng quyền root mượt mà cho APK đơn, hàng loạt và tách, kèm nút bật/tắt trình xác minh Play Protect và giả mạo nguồn cài đặt.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: một engine tự cập nhật tăng dần, không cần flash, được nhúng vào các mô-đun KernelSU, APatch và Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: ngôi nhà và danh mục của hệ sinh thái Android của VD171.

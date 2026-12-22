@@ -218,6 +218,60 @@ object AttestProbes {
             am("attestation securityLevel", tag = "TEE RSA") { Attestation.recordRsa?.securityLevel },
             am("attestation securityLevel", compare = false, tag = "TEE StrongBox") { Attestation.recordStrongBox?.securityLevel },
         ), solution = ctx.getString(R.string.sol_boot)))
+        add(probe("attest:sec_level_coherence", ctx.getString(R.string.t_sec_level_coherence), Category.INTEGRITY, listOf(
+            jm("expected: the attestation security level and the key security level agree") { "coherent" },
+            am("attestationSecurityLevel [1] vs keymasterSecurityLevel [3]") {
+                val r = Attestation.record ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val a = r.securityLevel; val k = r.keymasterSecurityLevel
+                if (a.isBlank() || k.isBlank() || a.startsWith("?") || k.startsWith("?")) return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                if (a == k) "coherent"
+                else "DIVERGENT attestation=$a key=$k (the level where the attestation is signed and where the key lives must match; a split is a forged or mixed keybox)"
+            },
+            am("attestationSecurityLevel (where the attestation is signed)", compare = false) { Attestation.record?.securityLevel },
+            am("keymasterSecurityLevel (where the key material lives)", compare = false) { Attestation.record?.keymasterSecurityLevel },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+        add(probe("attest:key_security_env", ctx.getString(R.string.t_key_security_env), Category.INTEGRITY, listOf(
+            jm("expected: a hardware-attested key lives in the TEE or StrongBox, never in software") {
+                if (Attestation.record == null) null else "hardware"
+            },
+            am("key material security environment (keymasterSecurityLevel)") {
+                val k = Attestation.record?.keymasterSecurityLevel ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                if (k.equals("software", true)) "SOFTWARE (no hardware keystore: an emulator, or a software-only or hooked KeyMint, attesting in software)"
+                else "hardware"
+            },
+            am("environment (TEE / StrongBox / software)", compare = false) { Attestation.record?.keymasterSecurityLevel },
+        ), solution = ctx.getString(R.string.sol_secure_hw)))
+        add(probe("attest:rkp_level_source", ctx.getString(R.string.t_rkp_level_source), Category.INTEGRITY, listOf(
+            jm("expected: an RKP leaf subject O= level agrees with the attested key level, when both are present") {
+                if (Attestation.record?.leafSubjectOrg.isNullOrBlank()) null else "coherent"
+            },
+            am("leaf subject O= level vs keymasterSecurityLevel") {
+                val r = Attestation.record ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val org = r.leafSubjectOrg?.lowercase()?.takeIf { it == "tee" || it == "strongbox" } ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val k = r.keymasterSecurityLevel.lowercase()
+                if (k != "tee" && k != "strongbox") "coherent"
+                else if (org == k) "coherent"
+                else "DIVERGENT leaf subject O=${r.leafSubjectOrg} but keymasterSecurityLevel=${r.keymasterSecurityLevel} (an RKP leaf whose subject level disagrees with the key level)"
+            },
+            am("leaf subject O= (the RKP level source, when there is no .17)", compare = false) { Attestation.record?.leafSubjectOrg },
+            am("keymasterSecurityLevel [3]", compare = false) { Attestation.record?.keymasterSecurityLevel },
+        ), solution = ctx.getString(R.string.sol_attest_consistency)))
+        add(probe("attest:rkp_bootstate_coherence", ctx.getString(R.string.t_rkp_bootstate_coherence), Category.INTEGRITY, listOf(
+            jm("expected: the leaf verified-boot state agrees with the Google-signed RKP ProvisioningInfo vb_state") {
+                if (Attestation.record?.provVbState.isNullOrBlank()) null else "coherent"
+            },
+            am("leaf verifiedBootState+locked vs RKP .30 vb_state (key-8, Google CA2-signed)") {
+                val r = Attestation.record ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val vb = r.provVbState?.lowercase()?.trim()?.takeIf { it.isNotBlank() } ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                val leafGreen = r.verifiedBootState == "verified" && r.deviceLocked == "yes"
+                val vbBad = vb in listOf("1", "2", "3", "yellow", "orange", "red", "self-signed", "unverified", "failed")
+                if (leafGreen && vbBad)
+                    "INCOHERENT leaf reports verified+locked but the Google-signed RKP vb_state=${r.provVbState} (a leaked RKP keybox provisioned on a non-verified device)"
+                else "coherent"
+            },
+            am("leaf verifiedBootState / deviceLocked", compare = false) { Attestation.record?.let { "${it.verifiedBootState ?: "-"}/${it.deviceLocked ?: "-"}" } },
+            am("RKP .30 vb_state (key-8, Google-signed, unforgeable)", compare = false) { Attestation.record?.provVbState },
+        ), solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:versions", ctx.getString(R.string.t_attestation_keymaster_version), Category.INTEGRITY, listOf(
             am("attestation record") {
                 Attestation.record?.let { "att=${it.attestationVersion} km=${it.keymasterVersion}" }

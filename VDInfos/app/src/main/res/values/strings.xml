@@ -172,6 +172,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation security level</string>
+    <string name="t_sec_level_coherence">Attestation vs key security level</string>
+    <string name="t_key_security_env">Key security environment (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP leaf level vs key level</string>
+    <string name="t_rkp_bootstate_coherence">RKP boot-state coherence</string>
+    <string name="t_netlink_route_boundary">Netlink route-socket boundary</string>
+    <string name="t_appcompat_override">Per-app identity override (appcompat)</string>
     <string name="t_block_untrusted_touches">Block untrusted touches</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">Bluetooth bonded devices</string>
@@ -213,6 +219,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (raw)</string>
     <string name="t_http_proxy">HTTP proxy</string>
+    <string name="t_user_ca">User-added CAs (trust store)</string>
     <string name="t_hardware">Hardware</string>
     <string name="t_hidden_api_policy">Hidden API policy</string>
     <string name="t_hidden_api_policy_p_apps">Hidden API policy (P apps)</string>

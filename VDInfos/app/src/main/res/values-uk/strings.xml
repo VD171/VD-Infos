@@ -170,6 +170,12 @@
     <string name="t_attestation_provisioning_signer">Провізування attestation (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Рівень безпеки attestation</string>
+    <string name="t_sec_level_coherence">Рівень безпеки attestation проти ключа</string>
+    <string name="t_key_security_env">Середовище безпеки ключа (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Рівень листа RKP проти рівня ключа</string>
+    <string name="t_rkp_bootstate_coherence">Узгодженість стану завантаження RKP</string>
+    <string name="t_netlink_route_boundary">Межа маршрутного сокета Netlink</string>
+    <string name="t_appcompat_override">Перевизначення ідентичності пристрою для застосунків (appcompat)</string>
     <string name="t_block_untrusted_touches">Блокувати недовірені дотики</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
     <string name="t_bluetooth_bonded_devices">Спарені пристрої Bluetooth</string>
@@ -211,6 +217,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (сирий)</string>
     <string name="t_http_proxy">HTTP-проксі</string>
+    <string name="t_user_ca">CA, додані користувачем (сховище довіри)</string>
     <string name="t_hardware">Залізо</string>
     <string name="t_hidden_api_policy">Політика прихованих API</string>
     <string name="t_hidden_api_policy_p_apps">Політика прихованих API (застосунки P)</string>

@@ -118,6 +118,22 @@ object ServiceProbes {
             },
         ) + settingBlock("http_proxy", compare = false)))
 
+        add(probe("net:user_ca", ctx.getString(R.string.t_user_ca), Category.NETWORK, listOf(
+            jm("user-added CAs in the system trust store (KeyStore AndroidCAStore, user: aliases)", compare = false) {
+                runCatching {
+                    val ks = java.security.KeyStore.getInstance("AndroidCAStore")
+                    ks.load(null)
+                    val users = ks.aliases().toList().filter { it.startsWith("user:") }
+                    if (users.isEmpty()) "none"
+                    else users.size.toString() + ": " + users.mapNotNull { a ->
+                        (ks.getCertificate(a) as? java.security.cert.X509Certificate)
+                            ?.subjectX500Principal?.name
+                            ?.let { dn -> Regex("CN=([^,]+)").find(dn)?.groupValues?.get(1)?.trim() ?: dn.take(48) }
+                    }.joinToString(" | ")
+                }.getOrNull() ?: Sentinels.RESTRICTED
+            },
+        ), sensitive = true))
+
         add(probe("loc:providers", ctx.getString(R.string.t_location_providers), Category.SYSTEM, listOf(
             jm("LocationManager.getAllProviders()") { c ->
                 val lm = c.getSystemService(Context.LOCATION_SERVICE) as LocationManager

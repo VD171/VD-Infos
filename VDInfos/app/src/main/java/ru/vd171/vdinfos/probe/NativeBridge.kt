@@ -64,6 +64,7 @@ object NativeBridge {
     private external fun nLinkerMapsGap(): String?
     private external fun nDirZeroWidth(dir: String, ranges: IntArray): String?
     private external fun nSockDiag(): String?
+    private external fun nNetlinkRoute(): String?
     private external fun nStatMeta(path: String): String?
     private external fun nGpuInfo(): String?
     private external fun nPropList(): ByteArray?
@@ -186,6 +187,7 @@ object NativeBridge {
     fun dirZeroWidth(dir: String, ranges: IntArray): String? = guard { nDirZeroWidth(dir, ranges) }
 
     fun sockDiag(): String? = guard { nSockDiag()?.takeIf { it.isNotEmpty() } }
+    fun netlinkRoute(): String? = guard { nNetlinkRoute()?.takeIf { it.isNotEmpty() } }
 
     fun statMeta(path: String): Pair<Long, Long>? = guard {
         nStatMeta(path)?.split('\t')?.takeIf { it.size == 2 }?.let { it[0].toLong() to it[1].toLong() }

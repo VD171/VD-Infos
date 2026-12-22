@@ -220,7 +220,7 @@ Voltar ao README: [English](README.md) | [Português](README.pt.md).
 | **v2rayNG** | Um cliente V2Ray para Android, com suporte aos núcleos Xray e v2fly. | https://github.com/2dust/v2rayNG |
 | **VPN Hotspot** | Compartilha a sua conexão de VPN por hotspot ou repetidor (precisa de root). | https://github.com/Mygod/VPNHotspot |
 | **Ksu WebUI Standalone by KOWX712** | Fork mantido da implementação independente da WebUI do KernelSU. | https://github.com/KOWX712/KsuWebUIStandalone<br>https://t.me/kowchannel |
-| **STingerLab-SN** | Downstream ativo da WebUI independente do KernelSU; adiciona live-reload, editor embutido e console de dev no celular. | https://github.com/dnascorpionofficial/STingerLab-Store |
+| **STingerLab-SN** | Downstream ativo da WebUI independente do KernelSU; adiciona live-reload, editor embutido e console de dev no celular. | https://github.com/dnascorpionofficial/STingerLab-SN |
 | **WebUI X Portable** | A WebUI X do MMRL, empacotada para rodar sozinha. | https://github.com/MMRLApp/WebUI-X-Portable<br>https://t.me/MMRLApp |
 | **Aurora Store** | Um cliente não oficial e FOSS da Google Play, com design elegante. | https://github.com/whyorean/AuroraStore<br>https://gitlab.com/AuroraOSS/AuroraStore<br>https://t.me/AuroraOfficial<br>https://t.me/AuroraSupport<br>https://t.me/AuroraOSS |
 | **Neo Store** | Um cliente do F-Droid com UI moderna e um arsenal de recursos extras. | https://github.com/NeoApplications/Neo-Store<br>https://t.me/neo_applications |

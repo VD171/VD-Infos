@@ -158,6 +158,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning (imzalayan)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation güvenlik düzeyi</string>
+    <string name="t_sec_level_coherence">Attestation ile anahtar güvenlik düzeyi</string>
+    <string name="t_key_security_env">Anahtar güvenlik ortamı (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP yaprak düzeyi vs. anahtar düzeyi</string>
+    <string name="t_rkp_bootstate_coherence">RKP önyükleme durumu tutarlılığı</string>
+    <string name="t_netlink_route_boundary">Netlink rota soketi sınırı</string>
+    <string name="t_appcompat_override">Uygulama başına kimlik geçersiz kılma (appcompat)</string>
     <string name="t_block_untrusted_touches">Güvenilmeyen dokunuşları engelle</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">Eşleşmiş Bluetooth cihazları</string>
@@ -198,6 +204,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (ham)</string>
     <string name="t_http_proxy">HTTP proxy</string>
+    <string name="t_user_ca">Kullanıcı tarafından eklenen CA\'lar (güven deposu)</string>
     <string name="t_hardware">Donanım</string>
     <string name="t_hidden_api_policy">Gizli API politikası</string>
     <string name="t_hidden_api_policy_p_apps">Gizli API politikası (P uygulamaları)</string>

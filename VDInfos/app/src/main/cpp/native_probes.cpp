@@ -64,6 +64,7 @@
 #include <poll.h>
 #include <linux/netlink.h>
 #include <linux/sock_diag.h>
+#include <linux/rtnetlink.h>
 #include <linux/inet_diag.h>
 #include <EGL/egl.h>
 #include <GLES2/gl2.h>
@@ -840,10 +841,7 @@ jstring nKernelSpoof(JNIEnv* env, jobject) {
     for (const auto& p : probes) {
         int present = syscallPresent(p.nr);
         if (present < 0) { refused++; continue; }
-        if (present == 1) continue;  // present: benign - GKI/ACK backport these to older kernels, so a
-                                     // syscall newer than the claimed version is NOT a spoof (false alarm).
-        // present == 0: a kernel claiming >= the introduction version must expose this syscall; its
-        // absence means the uname version string is a downgrade lie (a backport cannot un-expose it).
+        if (present == 1) continue;
         bool claimedHasIt = (maj >= 0) && (maj > p.major || (maj == p.major && min >= p.minor));
         if (claimedHasIt) {
             if (!contradict.empty()) contradict += ",";
@@ -1010,10 +1008,30 @@ static bool arm64Trampoline(const uint32_t* c) {
 }
 #endif
 
+static size_t safeReadableLen(const void* p, size_t cap) {
+    if (!p || cap == 0) return 0;
+    int fd = open("/dev/null", O_WRONLY | O_CLOEXEC);
+    if (fd < 0) return 0;
+    size_t good = 0, lo = 0, hi = cap;
+    while (lo < hi) {
+        size_t mid = (lo + hi + 1) / 2;
+        ssize_t w = write(fd, p, mid);
+        if (w == static_cast<ssize_t>(mid)) { good = mid; lo = mid; } else hi = mid - 1;
+    }
+    close(fd);
+    return good;
+}
+static bool safeContains(const char* p, const char* needle) {
+    size_t n = safeReadableLen(p, 4096);
+    if (n == 0) return false;
+    size_t sl = strnlen(p, n), sn = strlen(needle);
+    return sl >= sn && sn > 0 && memmem(p, sl, needle, sn) != nullptr;
+}
+
 struct LibBaseCtx { const char* soname; uintptr_t base; };
 static int libBaseCb(struct dl_phdr_info* info, size_t, void* data) {
     auto* c = reinterpret_cast<LibBaseCtx*>(data);
-    if (info->dlpi_name && strstr(info->dlpi_name, c->soname)) { c->base = (uintptr_t) info->dlpi_addr; return 1; }
+    if (safeContains(info->dlpi_name, c->soname)) { c->base = (uintptr_t) info->dlpi_addr; return 1; }
     return 0;
 }
 static uintptr_t libLoadBias(const char* soname) {
@@ -1185,6 +1203,52 @@ jstring nSockDiag(JNIEnv* env, jobject) {
             return toJstring(env, std::string("nlerr:") + std::to_string(err->error));
         }
         if (h->nlmsg_type == SOCK_DIAG_BY_FAMILY) return toJstring(env, "leak");
+        if (h->nlmsg_type == NLMSG_DONE) return toJstring(env, "leak-empty");
+    }
+    return toJstring(env, "leak-empty");
+}
+
+jstring nNetlinkRoute(JNIEnv* env, jobject) {
+    int fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
+    if (fd < 0) {
+        if (errno == EACCES || errno == EPERM) return toJstring(env, "denied");
+        return toJstring(env, std::string("ERR(socket:") + std::to_string(errno) + ")");
+    }
+    struct Req { struct nlmsghdr nlh; struct rtgenmsg gen; } r{};
+    r.nlh.nlmsg_len = sizeof(r);
+    r.nlh.nlmsg_type = RTM_GETLINK;
+    r.nlh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP;
+    r.nlh.nlmsg_seq = 1;
+    r.gen.rtgen_family = AF_PACKET;
+    struct sockaddr_nl sa{};
+    sa.nl_family = AF_NETLINK;
+    ssize_t s = sendto(fd, &r, sizeof(r), 0,
+                       reinterpret_cast<struct sockaddr*>(&sa), sizeof(sa));
+    if (s < 0) {
+        int e = errno; close(fd);
+        if (e == EACCES || e == EPERM) return toJstring(env, "denied");
+        return toJstring(env, std::string("ERR(send:") + std::to_string(e) + ")");
+    }
+    struct pollfd pfd { fd, POLLIN, 0 };
+    if (poll(&pfd, 1, 400) <= 0) { close(fd); return toJstring(env, "no-reply"); }
+    char buf[8192];
+    ssize_t got = recv(fd, buf, sizeof(buf), 0);
+    close(fd);
+    if (got < 0) {
+        if (errno == EACCES || errno == EPERM) return toJstring(env, "denied");
+        return toJstring(env, std::string("ERR(recv:") + std::to_string(errno) + ")");
+    }
+    int len = static_cast<int>(got);
+    for (auto* h = reinterpret_cast<struct nlmsghdr*>(buf);
+         NLMSG_OK(h, len); h = NLMSG_NEXT(h, len)) {
+        if (h->nlmsg_type == NLMSG_ERROR) {
+            auto* err = static_cast<struct nlmsgerr*>(NLMSG_DATA(h));
+            if (err->error == -EACCES || err->error == -EPERM)
+                return toJstring(env, "denied");
+            if (err->error == 0) return toJstring(env, "leak");
+            return toJstring(env, std::string("nlerr:") + std::to_string(err->error));
+        }
+        if (h->nlmsg_type == RTM_NEWLINK) return toJstring(env, "leak");
         if (h->nlmsg_type == NLMSG_DONE) return toJstring(env, "leak-empty");
     }
     return toJstring(env, "leak-empty");
@@ -2557,8 +2621,6 @@ static std::string seReadAttrFile(const char* path) {
     return std::string(buf);
 }
 
-// Reads this process's own SELinux context from independent kernel surfaces, plus the data-dir file
-// context, so a hider that rewrites one surface (attr/current) but not another (SO_PEERSEC) is caught.
 jstring nSelinuxCrossSurface(JNIEnv* env, jobject, jstring jdir) {
     std::string current = seReadAttrFile("/proc/self/attr/current");
     std::string prev = seReadAttrFile("/proc/self/attr/prev");
@@ -2617,6 +2679,7 @@ const JNINativeMethod kMethods[] = {
     {"nLinkerMapsGap", "()Ljava/lang/String;", reinterpret_cast<void*>(nLinkerMapsGap)},
     {"nDirZeroWidth","(Ljava/lang/String;[I)Ljava/lang/String;", reinterpret_cast<void*>(nDirZeroWidth)},
     {"nSockDiag",   "()Ljava/lang/String;",                   reinterpret_cast<void*>(nSockDiag)},
+    {"nNetlinkRoute", "()Ljava/lang/String;",                 reinterpret_cast<void*>(nNetlinkRoute)},
     {"nStatMeta",   "(Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nStatMeta)},
     {"nGpuInfo",    "()Ljava/lang/String;",                   reinterpret_cast<void*>(nGpuInfo)},
     {"nDlPhdr",     "()Ljava/lang/String;",                   reinterpret_cast<void*>(nDlPhdr)},

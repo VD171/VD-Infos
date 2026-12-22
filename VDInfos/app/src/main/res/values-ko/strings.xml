@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning(서명자)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation 보안 수준</string>
+    <string name="t_sec_level_coherence">Attestation 대 키 보안 수준</string>
+    <string name="t_key_security_env">키 보안 환경 (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP 리프 레벨 vs 키 레벨</string>
+    <string name="t_rkp_bootstate_coherence">RKP 부팅 상태 일관성</string>
+    <string name="t_netlink_route_boundary">Netlink 라우트 소켓 경계</string>
+    <string name="t_appcompat_override">앱별 기기 ID 재정의 (appcompat)</string>
     <string name="t_block_untrusted_touches">신뢰할 수 없는 터치 차단</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">페어링된 Bluetooth 기기</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (원시)</string>
     <string name="t_http_proxy">HTTP 프록시</string>
+    <string name="t_user_ca">사용자가 추가한 CA(신뢰 저장소)</string>
     <string name="t_hardware">하드웨어</string>
     <string name="t_hidden_api_policy">숨겨진 API 정책</string>
     <string name="t_hidden_api_policy_p_apps">숨겨진 API 정책 (P 앱)</string>

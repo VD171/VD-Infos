@@ -160,6 +160,12 @@
     <string name="t_attestation_provisioning_signer">Provisioning attestation (podepisující)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Úroveň zabezpečení attestation</string>
+    <string name="t_sec_level_coherence">Úroveň zabezpečení attestation vs klíče</string>
+    <string name="t_key_security_env">Prostředí zabezpečení klíče (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Úroveň listu RKP vs. úroveň klíče</string>
+    <string name="t_rkp_bootstate_coherence">Koherence stavu spuštění RKP</string>
+    <string name="t_netlink_route_boundary">Hranice route-socketu Netlink</string>
+    <string name="t_appcompat_override">Přepsání identity zařízení pro jednotlivé aplikace (appcompat)</string>
     <string name="t_block_untrusted_touches">Blokovat nedůvěryhodné dotyky</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">Spárovaná zařízení Bluetooth</string>
@@ -200,6 +206,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (surové)</string>
     <string name="t_http_proxy">HTTP proxy</string>
+    <string name="t_user_ca">CA přidané uživatelem (úložiště důvěry)</string>
     <string name="t_hardware">Hardware</string>
     <string name="t_hidden_api_policy">Politika skrytého API</string>
     <string name="t_hidden_api_policy_p_apps">Politika skrytého API (aplikace P)</string>

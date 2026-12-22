@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning（署名者）</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation セキュリティレベル</string>
+    <string name="t_sec_level_coherence">Attestation とキーのセキュリティレベル比較</string>
+    <string name="t_key_security_env">キーのセキュリティ環境 (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP リーフレベル vs キーレベル</string>
+    <string name="t_rkp_bootstate_coherence">RKP ブート状態の整合性</string>
+    <string name="t_netlink_route_boundary">Netlink ルートソケットの境界</string>
+    <string name="t_appcompat_override">アプリごとの端末 ID 上書き (appcompat)</string>
     <string name="t_block_untrusted_touches">信頼できないタッチをブロック</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">ペア設定済み Bluetooth 端末</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (生)</string>
     <string name="t_http_proxy">HTTP プロキシ</string>
+    <string name="t_user_ca">ユーザー追加の CA（信頼ストア）</string>
     <string name="t_hardware">ハードウェア</string>
     <string name="t_hidden_api_policy">隠し API ポリシー</string>
     <string name="t_hidden_api_policy_p_apps">隠し API ポリシー (P アプリ)</string>

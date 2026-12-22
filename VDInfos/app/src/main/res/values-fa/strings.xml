@@ -158,6 +158,12 @@
     <string name="t_attestation_provisioning_signer">provisioning attestation (امضاکننده)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">سطح امنیتی attestation</string>
+    <string name="t_sec_level_coherence">سطح امنیتی attestation در برابر کلید</string>
+    <string name="t_key_security_env">محیط امنیتی کلید (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">سطح برگ RKP در برابر سطح کلید</string>
+    <string name="t_rkp_bootstate_coherence">انسجام وضعیت بوت RKP</string>
+    <string name="t_netlink_route_boundary">مرز سوکت مسیر Netlink</string>
+    <string name="t_appcompat_override">بازنویسی هویت دستگاه برای هر برنامه (appcompat)</string>
     <string name="t_block_untrusted_touches">مسدود کردن لمس‌های نامعتبر</string>
     <string name="t_bluetooth_mac">MAC بلوتوث</string>
     <string name="t_bluetooth_bonded_devices">دستگاه‌های جفت‌شده بلوتوث</string>
@@ -198,6 +204,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (خام)</string>
     <string name="t_http_proxy">پروکسی HTTP</string>
+    <string name="t_user_ca">گواهی‌های CA افزوده‌شده توسط کاربر (مخزن اعتماد)</string>
     <string name="t_hardware">سخت‌افزار</string>
     <string name="t_hidden_api_policy">سیاست API پنهان</string>
     <string name="t_hidden_api_policy_p_apps">سیاست API پنهان (برنامه‌های P)</string>

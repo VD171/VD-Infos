@@ -138,6 +138,12 @@
     <string name="t_attestation_provisioning_signer">Provisionamento do attestation (signer)</string>
     <string name="t_attestation_provisioning_info">ProvisioningInfo do attestation (RKP)</string>
     <string name="t_attestation_security_level">Nível de segurança do attestation</string>
+    <string name="t_sec_level_coherence">Nível de segurança do attestation vs chave</string>
+    <string name="t_key_security_env">Ambiente de segurança da chave (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Nível da folha RKP vs. nível da chave</string>
+    <string name="t_rkp_bootstate_coherence">Coerência do estado de inicialização do RKP</string>
+    <string name="t_netlink_route_boundary">Limite do socket de rota Netlink</string>
+    <string name="t_appcompat_override">Substituição de identidade por aplicativo (appcompat)</string>
     <string name="t_block_untrusted_touches">Bloquear toques não confiáveis</string>
     <string name="t_bluetooth_mac">MAC do Bluetooth</string>
     <string name="t_bluetooth_bonded_devices">Dispositivos Bluetooth pareados</string>
@@ -178,6 +184,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (cru)</string>
     <string name="t_http_proxy">Proxy HTTP</string>
+    <string name="t_user_ca">CAs adicionadas pelo usuário (armazenamento confiável)</string>
     <string name="t_hardware">Hardware</string>
     <string name="t_hidden_api_policy">Política de API oculta</string>
     <string name="t_hidden_api_policy_p_apps">Política de API oculta (apps P)</string>

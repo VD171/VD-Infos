@@ -44,9 +44,6 @@ object IsoMapsClient {
     private const val TTL_MS = 20_000L
     private const val NEG_TTL_MS = 5_000L
     private const val SCAN_TIMEOUT_MS = 5_000L
-    // Prewarm budget is kept ABOVE the engine per-probe timeout (8s) on purpose: the one-time isolated
-    // scan is amortized here, at scan start, so a heavy iso probe (smaps) later gets a cache hit instead
-    // of racing a fresh bind inside its own 8s slot and starving on a slow device.
     private const val PREWARM_TIMEOUT_MS = 10_000L
     private const val PREWARM_JOIN_MS = 12_000L
     private val cache = HashMap<String, Pair<Long, IsoScan>>()

@@ -150,6 +150,12 @@
     <string name="t_attestation_provisioning_signer">Provisionnement de l\'attestation (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Niveau de sécurité de l\'attestation</string>
+    <string name="t_sec_level_coherence">Niveau de sécurité attestation vs clé</string>
+    <string name="t_key_security_env">Environnement de sécurité de la clé (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Niveau de la feuille RKP vs niveau de la clé</string>
+    <string name="t_rkp_bootstate_coherence">Cohérence de l\'état de démarrage RKP</string>
+    <string name="t_netlink_route_boundary">Limite du socket de route Netlink</string>
+    <string name="t_appcompat_override">Remplacement de l\'identité par application (appcompat)</string>
     <string name="t_block_untrusted_touches">Bloquer les touchers non fiables</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
     <string name="t_bluetooth_bonded_devices">Appareils Bluetooth appairés</string>
@@ -190,6 +196,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (brut)</string>
     <string name="t_http_proxy">Proxy HTTP</string>
+    <string name="t_user_ca">CA ajoutées par l\'utilisateur (magasin de confiance)</string>
     <string name="t_hardware">Matériel</string>
     <string name="t_hidden_api_policy">Politique des API cachées</string>
     <string name="t_hidden_api_policy_p_apps">Politique des API cachées (apps P)</string>

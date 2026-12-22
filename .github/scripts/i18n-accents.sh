@@ -1,28 +1,17 @@
 #!/bin/sh
 # ======================================================================
-#  VD-ModuleKit  ::  i18n-accents.sh
-#  Catch ASCII-folded translations: an accented-Latin language file whose
-#  diacritics were stripped by a sync or processing pipeline.
+#  i18n-accents.sh :: catch ASCII-folded translations (an accented-Latin
+#  language file whose diacritics were stripped by a sync or pipeline).
 #
-#  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: Apache-2.0
-#
 #  Licensed under the Apache License, Version 2.0; you may obtain a copy at
 #  http://www.apache.org/licenses/LICENSE-2.0
 #
-#  Site           : https://vd171.ru
-#  Site           : https://vd.priv8.ru
-#  Site           : https://vd171.github.io/VD-Modules/
-#  Source         : https://github.com/VD171/VD-ModuleKit
-#  GitHub         : @VD171 https://github.com/VD171
-#  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
-#  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
-#  Channel        : @Priv8_VD https://t.me/Priv8_VD
-#  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
-#  E-mail         : vd.priv8@pm.me
+#  Identity-neutral: this shared tool carries no account name, so it can be
+#  vendored into any repository.
 # ======================================================================
 #
-# i18n-accents - catch ASCII-FOLDED translations: an accented-Latin language file whose diacritics were
+# i18n-accents, catch ASCII-FOLDED translations: an accented-Latin language file whose diacritics were
 # stripped by a sync/processing pipeline (German with ue/ae instead of umlauts; es/fr/it WebUI jsons with
 # near-zero accents). The content and the keys are all there, only the diacritics are gone, so a
 # key-parity check passes clean while the translation is silently mangled. This closes that blind-spot:
@@ -32,13 +21,13 @@
 # Scans the given dir(s) recursively for two kinds of translation file:
 #   - *.json lang files whose stem is a language code (webroot/lang/<code>.json, locales/<code>.json, ...)
 #   - *.md doc translations under a <code>/ dir, or named README.<code>.md / <code>-*.md
-# The language code comes from the path/name. Only ACCENTED-LATIN languages are checked - the ones that
+# The language code comes from the path/name. Only ACCENTED-LATIN languages are checked, the ones that
 # reliably carry diacritics in any substantial text: es fr it pt de cs pl sv tr vi ro hu hr sk. Near-ASCII
 # Latin langs (en nl id) and NON-Latin scripts (ar fa hi ja ko th zh ru uk ...) are recognized as
 # translations but NOT accent-checked: they are empty-or-present, a different failure that would
 # false-positive here.
 #
-# Heuristic (deliberately CONSERVATIVE - only a CLEAR fold flags, never merely low-accent content):
+# Heuristic (deliberately CONSERVATIVE, only a CLEAR fold flags, never merely low-accent content):
 #   - A file is JUDGED only when it has SUBSTANTIAL content (> CONTENT_FLOOR non-whitespace chars OR
 #     > KEYS_FLOOR json keys); a tiny file is skipped (cannot tell).
 #   - A judged file is FLAGGED as folded when its non-ASCII byte count is below ABS_ACCENT_FLOOR (a clean
@@ -47,7 +36,7 @@
 #     (Italian) sits several times above the ratio floor, so genuinely-accented files pass.
 #
 # Usage: i18n-accents.sh <dir> [<dir>...]
-# Exit: 0 all checked files retain diacritics (or nothing to check) - 1 folding detected - 2 bad usage.
+# Exit: 0 all checked files retain diacritics (or nothing to check), 1 folding detected, 2 bad usage.
 set -u
 
 # --- floors (tuned against the real fleet; see tooling/AUDIT.md) ---
@@ -91,6 +80,21 @@ lang_code_of() {
 	esac
 }
 
+if [ "${1:-}" = "--self-test" ]; then
+	# A substantial pt translation that lost its diacritics (accent-stripped "clean fold") must FAIL;
+	# the same file WITH its accents must pass. Travels with the vendored copy into module CI.
+	st=$(mktemp -d); mkdir -p "$st/ok" "$st/bad"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuração não removível, você está na pré-ação número %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/ok/pt.json"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuracao nao removivel, voce esta na pre-acao numero %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/bad/pt.json"
+	"$0" "$st/ok"  >/dev/null 2>&1 && _ok=0 || _ok=$?
+	"$0" "$st/bad" >/dev/null 2>&1 && _bad=0 || _bad=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_bad:-9}" = 1 ]; then
+		echo "SELF-TEST OK: accented pt passes, accent-stripped pt FAILs"; exit 0
+	fi
+	echo "SELF-TEST FAIL: accented=$_ok (want 0), stripped=$_bad (want 1)"; exit 1
+fi
+
 [ "$#" -gt 0 ] || { echo "usage: i18n-accents.sh <dir> [<dir>...]" >&2; exit 2; }
 for d; do [ -d "$d" ] || { echo "i18n-accents: not a directory: $d" >&2; exit 2; }; done
 
@@ -116,7 +120,7 @@ while IFS= read -r f; do
 	keys=0
 	case "$f" in *.json) keys=$(( $(grep -oE '"[^"]+"[[:space:]]*:' "$f" 2>/dev/null | wc -l) )) ;; esac
 
-	# substantial? (otherwise a tiny file - can't judge, skip clean)
+	# substantial? (otherwise a tiny file, can't judge, skip clean)
 	if [ "$content" -le "$CONTENT_FLOOR" ] && [ "$keys" -le "$KEYS_FLOOR" ]; then
 		continue
 	fi
@@ -125,15 +129,15 @@ while IFS= read -r f; do
 
 	permille=$(( nonascii * 1000 / content ))
 	if [ "$nonascii" -lt "$ABS_ACCENT_FLOOR" ] || [ "$permille" -lt "$RATIO_PERMILLE" ]; then
-		printf '::error::i18n-accents: ASCII-folded translation: %s (lang=%s, non-ASCII=%s, content=%s, density=%s per-mille) - accented-Latin diacritics appear stripped\n' \
+		printf '::error::i18n-accents: ASCII-folded translation: %s (lang=%s, non-ASCII=%s, content=%s, density=%s per-mille), accented-Latin diacritics appear stripped\n' \
 			"$f" "$code" "$nonascii" "$content" "$permille" >&2
 		flagged=$((flagged + 1))
 	fi
 done < "$tmp"
 
 if [ "$flagged" -gt 0 ]; then
-	printf 'i18n-accents: FAIL - %d accented-Latin translation(s) look ASCII-folded (diacritics lost); re-sync from the un-folded source\n' "$flagged" >&2
+	printf 'i18n-accents: FAIL, %d accented-Latin translation(s) look ASCII-folded (diacritics lost); re-sync from the un-folded source\n' "$flagged" >&2
 	exit 1
 fi
-printf 'i18n-accents: OK - %d accented-Latin translation(s) checked, all retain diacritics\n' "$checked"
+printf 'i18n-accents: OK, %d accented-Latin translation(s) checked, all retain diacritics\n' "$checked"
 exit 0

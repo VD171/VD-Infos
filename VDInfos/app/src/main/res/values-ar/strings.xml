@@ -162,6 +162,12 @@
     <string name="t_attestation_provisioning_signer">provisioning attestation (المُوقّع)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">مستوى أمان attestation</string>
+    <string name="t_sec_level_coherence">مستوى أمان attestation مقابل المفتاح</string>
+    <string name="t_key_security_env">بيئة أمان المفتاح (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">مستوى ورقة RKP مقابل مستوى المفتاح</string>
+    <string name="t_rkp_bootstate_coherence">تماسك حالة إقلاع RKP</string>
+    <string name="t_netlink_route_boundary">حدود مقبس التوجيه في Netlink</string>
+    <string name="t_appcompat_override">تجاوز هوية الجهاز لكل تطبيق (appcompat)</string>
     <string name="t_block_untrusted_touches">حظر اللمسات غير الموثوقة</string>
     <string name="t_bluetooth_mac">MAC البلوتوث</string>
     <string name="t_bluetooth_bonded_devices">أجهزة البلوتوث المقترنة</string>
@@ -202,6 +208,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (خام)</string>
     <string name="t_http_proxy">وكيل HTTP</string>
+    <string name="t_user_ca">شهادات CA المضافة من المستخدم (مخزن الثقة)</string>
     <string name="t_hardware">العتاد</string>
     <string name="t_hidden_api_policy">سياسة API المخفية</string>
     <string name="t_hidden_api_policy_p_apps">سياسة API المخفية (تطبيقات P)</string>

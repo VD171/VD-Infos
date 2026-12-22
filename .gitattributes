@@ -2,5 +2,5 @@
 # Keeps language stats honest and excludes it from VD source-rule linting (no AGPL banner / has generated comments).
 VDInfos/app/src/main/cpp/keystore2_aidl/** linguist-vendored linguist-generated
 
-# CI helper vendored from the VD-ModuleKit (Apache-2.0); keeps its own origin banner on purpose.
+# Vendored CI helper scripts (Apache-2.0), shared code, not this repo's own source.
 .github/scripts/** linguist-vendored

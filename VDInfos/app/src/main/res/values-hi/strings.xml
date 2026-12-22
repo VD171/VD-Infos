@@ -158,6 +158,12 @@
     <string name="t_attestation_provisioning_signer">Attestation provisioning (हस्ताक्षरकर्ता)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation सुरक्षा स्तर</string>
+    <string name="t_sec_level_coherence">Attestation बनाम कुंजी सुरक्षा स्तर</string>
+    <string name="t_key_security_env">कुंजी सुरक्षा वातावरण (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP लीफ स्तर बनाम कुंजी स्तर</string>
+    <string name="t_rkp_bootstate_coherence">RKP बूट-स्थिति सुसंगति</string>
+    <string name="t_netlink_route_boundary">Netlink रूट-सॉकेट सीमा</string>
+    <string name="t_appcompat_override">प्रति-ऐप पहचान ओवरराइड (appcompat)</string>
     <string name="t_block_untrusted_touches">अविश्वसनीय स्पर्श अवरुद्ध करें</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
     <string name="t_bluetooth_bonded_devices">युग्मित Bluetooth डिवाइस</string>
@@ -198,6 +204,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (कच्चा)</string>
     <string name="t_http_proxy">HTTP प्रॉक्सी</string>
+    <string name="t_user_ca">उपयोगकर्ता द्वारा जोड़े गए CA (ट्रस्ट स्टोर)</string>
     <string name="t_hardware">हार्डवेयर</string>
     <string name="t_hidden_api_policy">छिपी API नीति</string>
     <string name="t_hidden_api_policy_p_apps">छिपी API नीति (P ऐप्स)</string>

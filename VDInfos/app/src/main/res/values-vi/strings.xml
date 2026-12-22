@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">Provisioning attestation (người ký)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Mức bảo mật attestation</string>
+    <string name="t_sec_level_coherence">Mức bảo mật attestation so với khóa</string>
+    <string name="t_key_security_env">Môi trường bảo mật khóa (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Cấp lá RKP so với cấp khóa</string>
+    <string name="t_rkp_bootstate_coherence">Tính nhất quán trạng thái khởi động RKP</string>
+    <string name="t_netlink_route_boundary">Ranh giới socket định tuyến Netlink</string>
+    <string name="t_appcompat_override">Ghi đè danh tính thiết bị theo ứng dụng (appcompat)</string>
     <string name="t_block_untrusted_touches">Chặn chạm không tin cậy</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
     <string name="t_bluetooth_bonded_devices">Thiết bị Bluetooth đã ghép nối</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (thô)</string>
     <string name="t_http_proxy">Proxy HTTP</string>
+    <string name="t_user_ca">CA do người dùng thêm (kho tin cậy)</string>
     <string name="t_hardware">Phần cứng</string>
     <string name="t_hidden_api_policy">Chính sách API ẩn</string>
     <string name="t_hidden_api_policy_p_apps">Chính sách API ẩn (ứng dụng P)</string>

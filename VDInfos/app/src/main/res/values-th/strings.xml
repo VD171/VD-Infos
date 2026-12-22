@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">provisioning attestation (ผู้ลงนาม)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">ระดับความปลอดภัย attestation</string>
+    <string name="t_sec_level_coherence">ระดับความปลอดภัย attestation เทียบกับคีย์</string>
+    <string name="t_key_security_env">สภาพแวดล้อมความปลอดภัยของคีย์ (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">ระดับใบ RKP เทียบกับระดับคีย์</string>
+    <string name="t_rkp_bootstate_coherence">ความสอดคล้องของสถานะการบูต RKP</string>
+    <string name="t_netlink_route_boundary">ขอบเขตของ route-socket ของ Netlink</string>
+    <string name="t_appcompat_override">การลบล้างข้อมูลระบุตัวตนของอุปกรณ์แต่ละแอป (appcompat)</string>
     <string name="t_block_untrusted_touches">บล็อกการสัมผัสที่ไม่น่าเชื่อถือ</string>
     <string name="t_bluetooth_mac">MAC บลูทูธ</string>
     <string name="t_bluetooth_bonded_devices">อุปกรณ์บลูทูธที่จับคู่แล้ว</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (ดิบ)</string>
     <string name="t_http_proxy">พร็อกซี HTTP</string>
+    <string name="t_user_ca">CA ที่ผู้ใช้เพิ่ม (ที่เก็บความน่าเชื่อถือ)</string>
     <string name="t_hardware">ฮาร์ดแวร์</string>
     <string name="t_hidden_api_policy">นโยบาย API ที่ซ่อน</string>
     <string name="t_hidden_api_policy_p_apps">นโยบาย API ที่ซ่อน (แอป P)</string>

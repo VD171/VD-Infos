@@ -84,6 +84,7 @@ object Attestation {
         val signerSpkiHex: String?,
         val leafKeyAlg: String?,
         val leafSigAlg: String?,
+        val leafSubjectOrg: String?,
         val provisioning: String?,
         val provisioningByStructure: String?,
         val rootName: String?,
@@ -91,6 +92,7 @@ object Attestation {
         val provVbmetaDigest: String? = null,
         val provFingerprint: String? = null,
         val provBootVerdict: String? = null,
+        val provVbState: String? = null,
         val provManufacturer: String? = null,
         val attestationAppId: String?,
         val moduleHashHex: String? = null,
@@ -384,7 +386,7 @@ object Attestation {
             ((l.criticalExtensionOIDs ?: emptySet()) + (l.nonCriticalExtensionOIDs ?: emptySet()))
                 .filterNot { isExpectedLeafOid(it) }.sorted().joinToString(", ").ifEmpty { "none" }
         }
-        var provVbmeta: String? = null; var provFp: String? = null; var provBootVerdict: String? = null; var provManuf: String? = null
+        var provVbmeta: String? = null; var provFp: String? = null; var provBootVerdict: String? = null; var provManuf: String? = null; var provVbState: String? = null
         val provisioningInfo = x509.asReversed().firstNotNullOfOrNull { c ->
             c.getExtensionValue(PROV_OID)?.let { raw ->
                 runCatching {
@@ -395,7 +397,7 @@ object Attestation {
                             fun top(k: Long) = v.entries.firstOrNull { (it.key as? Long) == k }?.value?.toString()
                             val nested = v.entries.firstOrNull { (it.key as? Long) == 5L }?.value as? Map<*, *>
                             fun sec(k: Long) = nested?.entries?.firstOrNull { (it.key as? Long) == k }?.value?.toString()
-                            provManuf = top(3L); provVbmeta = sec(2L)?.lowercase(); provFp = sec(4L); provBootVerdict = sec(1L)
+                            provManuf = top(3L); provVbmeta = sec(2L)?.lowercase(); provFp = sec(4L); provBootVerdict = sec(1L); provVbState = top(8L)
                             v.entries.joinToString(", ") { (k, x) ->
                                 val name = PROV_NAMES[k] ?: k
                                 if ((k as? Long) == 5L && x is Map<*, *>)
@@ -420,9 +422,10 @@ object Attestation {
             signerSerial = signerSerial, signerSubject = signerSubject,
             signerSubjectSerialNo = signerSubjSn, signerSpkiHex = signerSpki,
             leafKeyAlg = leaf.publicKey?.algorithm, leafSigAlg = leaf.sigAlgName,
+            leafSubjectOrg = rdn(leaf.subjectX500Principal.getName(javax.security.auth.x500.X500Principal.RFC1779), "O")?.takeIf { it.isNotBlank() },
             provisioning = provisioning,
             provisioningByStructure = provisioningByStructure, rootName = rootName, provisioningInfo = provisioningInfo,
-            provVbmetaDigest = provVbmeta, provFingerprint = provFp, provBootVerdict = provBootVerdict, provManufacturer = provManuf,
+            provVbmetaDigest = provVbmeta, provFingerprint = provFp, provBootVerdict = provBootVerdict, provManufacturer = provManuf, provVbState = provVbState,
             attestationAppId = attAppId,
             moduleHashHex = moduleHash, chainLen = chain.size,
             rotLevel = rotLevel, originLevel = originLevel, purposeLevel = purposeLevel,

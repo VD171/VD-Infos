@@ -1045,5 +1045,19 @@ object IntegrityProbes {
             sm("grep '^Groups:' /proc/self/status | cut -f2- | tr ' \t' '\n' | grep . | sort -n | paste -sd, -",
                 "sh: /proc/self/status Groups"),
         )))
+
+        add(probe("integrity:appcompat_override", ctx.getString(R.string.t_appcompat_override), Category.INTEGRITY, run {
+            val fields = listOf("manufacturer", "brand", "model", "device", "name", "product", "fingerprint", "marketname")
+            fun hits(read: (String) -> String?): String {
+                val h = fields.mapNotNull { f -> read("ro.appcompat_override.ro.product.$f")?.takeIf { it.isNotBlank() }?.let { "$f=$it" } }
+                return if (h.isEmpty()) "clean" else "OVERRIDE " + h.joinToString("; ")
+            }
+            listOf(
+                jm("expected: no per-app identity override properties set (a clean device sets none)") { "clean" },
+                nm("ro.appcompat_override.ro.product.* via native prop read (A17+ per-app identity spoof via zygote reload)") { hits { k -> NativeBridge.sysprop(k) } },
+                jm("ro.appcompat_override.ro.product.* via SystemProperties (divergence from native = a hidden override)") { hits { k -> SystemProps.get(k) } },
+            )
+        }))
+
     }
 }

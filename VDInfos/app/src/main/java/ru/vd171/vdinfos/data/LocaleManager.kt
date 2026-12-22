@@ -66,7 +66,7 @@ object LocaleManager {
         "fr" to "Français",
         "ru" to "Русский",
         "uk" to "Українська",
-        "in" to "Bahasa Indonesia",
+        "id" to "Bahasa Indonesia",
         "tr" to "Türkçe",
         "pl" to "Polski",
         "nl" to "Nederlands",

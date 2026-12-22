@@ -158,6 +158,12 @@
     <string name="t_attestation_provisioning_signer">Attestation-provisioning (signerare)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Attestation-säkerhetsnivå</string>
+    <string name="t_sec_level_coherence">Attestation- vs. nyckel-säkerhetsnivå</string>
+    <string name="t_key_security_env">Nyckelns säkerhetsmiljö (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">RKP-lövnivå vs. nyckelnivå</string>
+    <string name="t_rkp_bootstate_coherence">Koherens för RKP-startstatus</string>
+    <string name="t_netlink_route_boundary">Gräns för Netlink-routesocket</string>
+    <string name="t_appcompat_override">Åsidosättning av enhetsidentitet per app (appcompat)</string>
     <string name="t_block_untrusted_touches">Blockera ej betrodda tryck</string>
     <string name="t_bluetooth_mac">Bluetooth-MAC</string>
     <string name="t_bluetooth_bonded_devices">Parkopplade Bluetooth-enheter</string>
@@ -198,6 +204,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (rå)</string>
     <string name="t_http_proxy">HTTP-proxy</string>
+    <string name="t_user_ca">Användartillagda CA (förtroendelager)</string>
     <string name="t_hardware">Hårdvara</string>
     <string name="t_hidden_api_policy">Dold API-policy</string>
     <string name="t_hidden_api_policy_p_apps">Dold API-policy (P-appar)</string>

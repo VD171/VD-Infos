@@ -46,8 +46,8 @@ android {
         applicationId = "ru.vd171.vdinfos"
         minSdk = 26
         targetSdk = 35
-        versionCode = 202901
-        versionName = "2.29.1"
+        versionCode = 203000
+        versionName = "2.30"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -138,6 +138,8 @@ android {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
 
+    sourceSets["main"].res.srcDir(layout.buildDirectory.dir("generated/vd-res"))
+
     applicationVariants.all {
         val vn = versionName
         val bt = buildType.name
@@ -185,3 +187,13 @@ tasks.named("preBuild").configure {
         }
     }
 }
+
+// Future-proof the Indonesian locale. The JDK/Android runtime still maps the modern tag "id" to the legacy
+// code "in", so values-in is the folder that resolves today; a platform that stops mapping would instead
+// ask for "id". Emit a values-b+id (BCP47) copy from the same source folder at build time, so the APK
+// carries both the legacy and the modern qualifier with a single source folder and no drift.
+val syncIndonesianBcp47 = tasks.register<Copy>("syncIndonesianBcp47") {
+    from("src/main/res/values-in")
+    into(layout.buildDirectory.dir("generated/vd-res/values-b+id"))
+}
+tasks.named("preBuild").configure { dependsOn(syncIndonesianBcp47) }

@@ -157,6 +157,12 @@
     <string name="t_attestation_provisioning_signer">Provisioning attestation (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
     <string name="t_attestation_security_level">Level keamanan attestation</string>
+    <string name="t_sec_level_coherence">Level keamanan attestation vs kunci</string>
+    <string name="t_key_security_env">Lingkungan keamanan kunci (TEE / StrongBox)</string>
+    <string name="t_rkp_level_source">Level daun RKP vs. level kunci</string>
+    <string name="t_rkp_bootstate_coherence">Koherensi status boot RKP</string>
+    <string name="t_netlink_route_boundary">Batas route-socket Netlink</string>
+    <string name="t_appcompat_override">Penggantian identitas per aplikasi (appcompat)</string>
     <string name="t_block_untrusted_touches">Blokir sentuhan tak tepercaya</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
     <string name="t_bluetooth_bonded_devices">Perangkat Bluetooth terpasangkan</string>
@@ -197,6 +203,7 @@
     <string name="t_gsf_id_hex">GSF ID (hex)</string>
     <string name="t_gsf_id_raw">GSF ID (mentah)</string>
     <string name="t_http_proxy">Proxy HTTP</string>
+    <string name="t_user_ca">CA yang ditambahkan pengguna (penyimpanan tepercaya)</string>
     <string name="t_hardware">Perangkat keras</string>
     <string name="t_hidden_api_policy">Kebijakan API tersembunyi</string>
     <string name="t_hidden_api_policy_p_apps">Kebijakan API tersembunyi (aplikasi P)</string>
