@@ -135,7 +135,11 @@ dlink() {   # <base> <lang-prefix-or-empty> <code> : a localized doc link for th
   [ -f "$WIKI/$_pg.md" ] || return 0
   echo "- [[$(doclabel "$1" "$3")|$_pg]]"
 }
-tagline() {   # <code> : the localized one-line tagline lifted from that language's README
+tagline() {   # <code> : the localized one-line tagline: from wiki-taglines.tsv beside this script, else from that language's README
+  if [ -f "$_HERE/wiki-taglines.tsv" ]; then
+    _tt="$(awk -F '\t' -v l="$1" '$1 == l { print $2; exit }' "$_HERE/wiki-taglines.tsv")"
+    [ -n "$_tt" ] && { printf '%s\n' "$_tt"; return 0; }
+  fi
   if [ "$1" = en ]; then _rf="$ROOT_DIR/README.md"; else _rf="$ROOT_DIR/README.$1.md"; fi
   [ -f "$_rf" ] || return 0
   case "$WIKI_TAGLINE_STYLE" in
@@ -143,7 +147,16 @@ tagline() {   # <code> : the localized one-line tagline lifted from that languag
       { grep -o '<b>[^<]*</b>' "$_rf" || true; } | head -1 | sed -e 's/<[^>]*>//g' -e 's/&amp;/\&/g' -e 's/&lt;/</g' -e 's/&gt;/>/g'
       ;;
     *)
-      awk 'NF==0{next} /^#/{next} /^\[/{next} /^>/{next} /^</{next} /^\|/{next} {sub(/[ \t]+$/,""); print; exit}' "$_rf"
+      # the first paragraph of prose, whole: not a comment (the banner), an HTML block, a heading, a quote, a list or a table
+      awk '
+        c { if (/-->/) c = 0; next }
+        /^[ \t]*<!--/ { if (!/-->/) c = 1; next }
+        NF == 0 { if (p != "") exit; h = 0; next }
+        h { next }
+        p == "" && /^[ \t]*</ { h = 1; next }
+        p == "" && /^[ \t]*([#>|\[!]|[-*] |[-=*_][-=*_][-=*_]+[ \t]*$)/ { next }
+        { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); p = (p == "") ? $0 : p " " $0 }
+        END { if (p != "") print p }' "$_rf"
       ;;
   esac
 }

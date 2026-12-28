@@ -39,7 +39,7 @@ on:
       - 'SECURITY.md'
       - 'README.md'
       - '.github/workflows/wiki-sync.yml'
-      - '.github/scripts/gen_wiki.sh'
+      - '.github/scripts/*wiki*'
   workflow_dispatch: {}
 
 permissions:
