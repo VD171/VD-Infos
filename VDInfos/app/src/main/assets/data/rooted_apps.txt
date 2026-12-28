@@ -86,7 +86,7 @@ com.aistra.hail
 com.akylas.enforcedoze
 com.zacharee1.systemuituner
 
-# RASP banking-app blocklists
+# Also looked for by app protection kits
 com.koushikdutta.superuser
 com.noshufou.android.su.elite
 com.yellowes.su

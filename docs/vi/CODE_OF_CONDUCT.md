@@ -56,7 +56,7 @@ Ví dụ về hành vi không thể chấp nhận:
 ## Thực thi
 
 Các trường hợp hành vi lạm dụng, quấy rối hoặc không thể chấp nhận bằng cách khác có thể được báo cáo
-tới người bảo trì tại **vd.priv8@pm.me**. Mọi khiếu nại sẽ được xem xét và điều tra một cách nhanh
+riêng cho người bảo trì (xem [SECURITY.md](SECURITY.md) để biết cách liên hệ). Mọi khiếu nại sẽ được xem xét và điều tra một cách nhanh
 chóng và công bằng. Người bảo trì có nghĩa vụ tôn trọng quyền riêng tư và an toàn của người báo cáo
 bất kỳ sự việc nào.
 

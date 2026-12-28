@@ -29,7 +29,7 @@
 
 # Mitwirken
 
-Danke für Ihr Interesse an VD Infos. Beiträge sind willkommen: Erkennungslisten,
+Danke für dein Interesse an VD Infos. Beiträge sind willkommen: Erkennungslisten,
 Übersetzungen, Fehlerberichte, Dokumentation und Code. Die meisten Beiträge brauchen kein
 Kotlin.
 
@@ -49,43 +49,43 @@ entfernen bedeutet, eine Zeile zu bearbeiten und einen Pull Request zu öffnen:
 
 Ein `#` beginnt einen Kommentar und Leerzeilen werden ignoriert. Einige Dateien packen
 ein paar durch Leerzeichen oder Tabs getrennte Felder pro Zeile oder optionale Markierer;
-behalten Sie die Form der Zeilen bei, die bereits in der Datei stehen.
+behalte die Form der Zeilen bei, die bereits in der Datei stehen.
 
 ## Grundregeln
 
 - **VD Infos liest die Wahrheit und fälscht niemals etwas.** Es meldet genau das, was
-  jede Methode zurückgab. Mildern Sie keinen Messwert, um ihn schöner aussehen zu lassen,
-  und fügen Sie nichts hinzu, das einen Wert ändern statt ihn lesen würde.
-- **Datenschutz ist absolut.** Alles läuft auf dem Gerät. Fügen Sie niemals einen
+  jede Methode zurückgab. Mildere keinen Messwert, um ihn schöner aussehen zu lassen,
+  und füge nichts hinzu, das einen Wert ändern statt ihn lesen würde.
+- **Datenschutz ist absolut.** Alles läuft auf dem Gerät. Füge niemals einen
   Netzwerkaufruf hinzu oder irgendetwas, das einen Messwert vom Gerät sendet.
 - **Exporte bleiben maskiert.** Identitätstragende Werte werden in einem geteilten
-  Bericht maskiert. Behalten Sie das bei.
+  Bericht maskiert. Behalte das bei.
 
 ## Übersetzungen
 
 Übersetzungen sind ein wertvoller Beitrag. Die Readme wird pro Sprache übersetzt
 (`README.<lang>.md`), die App-Strings pro Sprache und diese Dokumentation unter
-`docs/<lang>/`. Halten Sie die Terminologie innerhalb einer Sprache konsistent, passen
-Sie sich dem bestehenden Ton an und übersetzen Sie niemals maschinell einen Fachbegriff,
-bei dem Sie unsicher sind.
+`docs/<lang>/`. Halte die Terminologie innerhalb einer Sprache konsistent, passe dich
+dem bestehenden Ton an und übersetze niemals maschinell einen Fachbegriff, bei dem du
+unsicher bist.
 
 ## Einen Fehler melden
 
-Öffnen Sie ein Issue mit Ihrem Gerätemodell, der Android-Version und, wenn es um einen
+Öffne ein Issue mit deinem Gerätemodell, der Android-Version und, wenn es um einen
 Messwert geht, einem geteilten **Export** (dessen identitätstragende Werte maskiert
 sind). Der Export ist genau dafür gebaut.
 
 ## Code
 
-- Build release, niemals debug. Testen Sie auf einem echten Gerät. Siehe
+- Build release, niemals debug. Teste auf einem echten Gerät. Siehe
   [Bauen](BUILDING.md).
-- Halten Sie Kommentare aus dem Code heraus, Namen erklären die Absicht. Der einzige
+- Halte Kommentare aus dem Code heraus, Namen erklären die Absicht. Der einzige
   Header ist das Lizenzbanner am Anfang jeder Quelldatei.
-- Passen Sie sich dem bestehenden Stil an und halten Sie Änderungen fokussiert.
+- Passe dich dem bestehenden Stil an und halte Änderungen fokussiert.
 
 ## Lizenz
 
-Durch Ihren Beitrag stimmen Sie zu, dass Ihr Beitrag unter der
+Durch deinen Beitrag stimmst du zu, dass dein Beitrag unter der
 **GNU AGPL-3.0-or-later** des Projekts lizenziert wird.
 
 <!-- doc-footer -->

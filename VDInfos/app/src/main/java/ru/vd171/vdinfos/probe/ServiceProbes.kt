@@ -119,6 +119,21 @@ object ServiceProbes {
         ) + settingBlock("http_proxy", compare = false)))
 
         add(probe("net:user_ca", ctx.getString(R.string.t_user_ca), Category.NETWORK, listOf(
+            jm("expected: no user-added CA is also a system CA (a match is one promoted to the system store, or a system root installed again by hand)") { "none" },
+            jm("user-added CAs that are also system CAs (same certificate under user: and system: aliases)") {
+                runCatching {
+                    val ks = java.security.KeyStore.getInstance("AndroidCAStore")
+                    ks.load(null)
+                    val (user, others) = ks.aliases().toList().partition { it.startsWith("user:") }
+                    val added = user.mapNotNull { ks.getCertificate(it) }.toSet()
+                    val both = if (added.isEmpty()) emptyList() else others.filter { it.startsWith("system:") }
+                        .mapNotNull { ks.getCertificate(it) }.filter { it in added }
+                    if (both.isEmpty()) "none"
+                    else "PROMOTED(${both.size}): " + both.joinToString(" | ") {
+                        (it as? java.security.cert.X509Certificate)?.subjectX500Principal?.name.orEmpty()
+                    }
+                }.getOrNull() ?: Sentinels.RESTRICTED
+            },
             jm("user-added CAs in the system trust store (KeyStore AndroidCAStore, user: aliases)", compare = false) {
                 runCatching {
                     val ks = java.security.KeyStore.getInstance("AndroidCAStore")

@@ -31,13 +31,13 @@
 
 Dies ist eine Übersichtskarte, wie VD Infos zusammengesetzt ist. Sie beschreibt die Form
 der App, nicht den Katalog dessen, was sie liest: der Sinn eines Methoden-Debuggers ist
-es, jeden Messwert vor Sie zu legen, und das Lesen ist Ihre Sache, auf Ihrem eigenen
+es, jeden Messwert vor dich zu legen, und das Lesen ist deine Sache, auf deinem eigenen
 Gerät.
 
 ## Entwurfsziele
 
-- **Ein Wert, jede Methode.** Lesen Sie jede Information über jede Methode, die sie lesen
-  kann, und reihen Sie die Messwerte auf. Ein Debugger bringt Beweise zum Vorschein, er
+- **Ein Wert, jede Methode.** Lies jede Information über jede Methode, die sie lesen
+  kann, und reihe die Messwerte auf. Ein Debugger bringt Beweise zum Vorschein, er
   fällt kein Urteil.
 - **Auf dem Gerät und leise.** Kein Netzwerk, kein Konto, keine Hintergrundarbeit. Die
   App läuft nur, während sie geöffnet ist.
@@ -62,7 +62,7 @@ damit sie verglichen werden können:
 
 Die Linsen aufzureihen ist die ganze Idee: Die App zeigt, wo die Lesungen übereinstimmen
 und wo sie sich unterscheiden. Was ein Unterschied für einen bestimmten Wert, auf einem
-bestimmten Gerät, bedeutet, ist Ihre Sache zu lesen.
+bestimmten Gerät, bedeutet, ist deine Sache zu lesen.
 
 ## Wie ein Scan abläuft
 
@@ -99,11 +99,11 @@ Zeile zu bearbeiten. Siehe [Mitwirken](CONTRIBUTING.md).
 
 ## Was VD Infos niemals tut
 
-- Es ändert niemals etwas an Ihrem System. Es liest und vergleicht nur.
+- Es ändert niemals etwas an deinem System. Es liest und vergleicht nur.
 - Es spricht niemals mit dem Netzwerk. Es funktioniert vollständig offline.
 - Es läuft niemals im Hintergrund, plant keinen Scan und hält keinen Dienst am Leben.
 - Es sendet niemals einen Messwert irgendwohin. Ein Bericht verlässt das Gerät nur, wenn
-  Sie ihn teilen oder speichern, mit maskierten identitätstragenden Werten.
+  du ihn teilst oder speicherst, mit maskierten identitätstragenden Werten.
 
 <!-- doc-footer -->
 

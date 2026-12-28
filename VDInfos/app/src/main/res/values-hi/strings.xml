@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">मेथड डिबगर</string>
+    <string name="app_tagline">डिवाइस मेथड डिबगर</string>
 
     <!-- क्रियाएँ -->
     <string name="action_reveal">पहचान दिखाएँ</string>
@@ -112,25 +112,25 @@
     <!-- समाधान -->
     <string name="sol_title">कैसे ठीक करें</string>
     <string name="card_details">विवरण</string>
-    <string name="sol_root_detector">ये इंस्टॉल ऐप्स root खोजती हैं। यहाँ मिले पैकेजों को अपने छिपाव फ्रेमवर्क (HMA-OSS) में लक्ष्य के रूप में जोड़ें।</string>
-    <string name="sol_attest_patch">प्रमाणन property से भिन्न security patch रिपोर्ट करता है। इसे अपने keybox टूल में सेट करें (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); केवल प्रमाणन बदलता है।</string>
-    <string name="sol_patch_prop">framework और property भिन्न पैच तिथियाँ दिखाते हैं। उन्हें resetprop से संरेखित करें; keybox टूल केवल प्रमाणन बदलते हैं, properties नहीं।</string>
+    <string name="sol_root_detector">ये इंस्टॉल ऐप्स root खोजती हैं। यहाँ मिले पैकेजों को अपने hiding framework (HMA-OSS) में लक्ष्य के रूप में जोड़ें।</string>
+    <string name="sol_attest_patch">attestation property से भिन्न security patch रिपोर्ट करता है। इसे अपने keybox टूल में सेट करें (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); केवल attestation बदलता है।</string>
+    <string name="sol_patch_prop">framework और property भिन्न पैच तिथियाँ दिखाते हैं। उन्हें resetprop से संरेखित करें; keybox टूल केवल attestation बदलते हैं, properties नहीं।</string>
 
-    <string name="t_attestation_app_id">अटेस्टेशन ऐप्लिकेशन आईडी (पैकेज + हस्ताक्षर)</string>
-    <string name="t_km_os_coherence">प्रमाणन HAL युग बनाम प्रमाणित OS संस्करण</string>
-    <string name="t_patch_vs_build">प्रमाणन पैच स्तर बनाम घोषित build पैच</string>
-    <string name="t_vendor_patch_vs_build">प्रमाणन vendor पैच स्तर बनाम vendor prop</string>
+    <string name="t_attestation_app_id">Attestation ऐप्लिकेशन आईडी (पैकेज + हस्ताक्षर)</string>
+    <string name="t_km_os_coherence">Attestation HAL युग बनाम प्रमाणित OS संस्करण</string>
+    <string name="t_patch_vs_build">Attestation पैच स्तर बनाम घोषित build पैच</string>
+    <string name="t_vendor_patch_vs_build">Attestation vendor पैच स्तर बनाम vendor prop</string>
     <string name="t_challenge_echo">Attestation challenge की प्रतिध्वनि (ताज़गी)</string>
-    <string name="t_signer_validity">प्रमाणन हस्ताक्षरकर्ता प्रमाणपत्र वैधता विंडो</string>
+    <string name="t_signer_validity">Attestation हस्ताक्षरकर्ता प्रमाणपत्र वैधता विंडो</string>
     <string name="t_dev_ptmx_present">/dev/ptmx मौजूद</string>
     <string name="t_documents_providers">पंजीकृत DocumentsProviders</string>
     <string name="t_kernel_modules">लोड किए गए कर्नेल मॉड्यूल (KernelSU/SuSFS)</string>
     <string name="t_kernel_syscall_fingerprint">कर्नेल संस्करण क्रॉस-चेक</string>
     <string name="t_key_inside_secure_hw">सुरक्षित हार्डवेयर में कुंजी (KeyInfo)</string>
-    <string name="t_rot_ec_vs_rsa">अटेस्टेशन रूट ऑफ ट्रस्ट: EC बनाम RSA अनुरोध</string>
-    <string name="t_leaf_sig_alg">अटेस्टेशन लीफ: कुंजी बनाम हस्ताक्षर एल्गोरिदम</string>
-    <string name="t_batch_key_ec_vs_rsa">अटेस्टेशन कुंजी: EC श्रृंखला बनाम RSA श्रृंखला</string>
-    <string name="t_native_vs_jvm">प्रमाणन: नेटिव keystore2 बनाम JVM</string>
+    <string name="t_rot_ec_vs_rsa">Attestation रूट ऑफ ट्रस्ट: EC बनाम RSA अनुरोध</string>
+    <string name="t_leaf_sig_alg">Attestation लीफ: कुंजी बनाम हस्ताक्षर एल्गोरिदम</string>
+    <string name="t_batch_key_ec_vs_rsa">Attestation कुंजी: EC श्रृंखला बनाम RSA श्रृंखला</string>
+    <string name="t_native_vs_jvm">Attestation: नेटिव keystore2 बनाम JVM</string>
     <string name="t_local_tmp_contents">/data/local/tmp की सामग्री</string>
     <string name="t_native_lib_origin">नेटिव लाइब्रेरी का स्रोत (dladdr)</string>
     <string name="t_own_debuggable">यह ऐप: debuggable / डिबग बिल्ड</string>
@@ -144,7 +144,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">सुगम्यता सक्षम</string>
     <string name="t_accounts">खाते</string>
-    <string name="t_active_subscriptions">सक्रिय सदस्यताएँ</string>
+    <string name="t_active_subscriptions">सक्रिय SIM</string>
     <string name="t_advertising_id">विज्ञापन ID</string>
     <string name="t_advertising_id_keys_settings_stores">विज्ञापन ID कुंजियाँ (settings)</string>
     <string name="t_spoof_consistency">Spoof संगति: %1$s</string>
@@ -160,9 +160,10 @@
     <string name="t_attestation_security_level">Attestation सुरक्षा स्तर</string>
     <string name="t_sec_level_coherence">Attestation बनाम कुंजी सुरक्षा स्तर</string>
     <string name="t_key_security_env">कुंजी सुरक्षा वातावरण (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP लीफ स्तर बनाम कुंजी स्तर</string>
+    <string name="t_rkp_level_source">Attestation बनाम हस्ताक्षरकर्ता सुरक्षा स्तर</string>
     <string name="t_rkp_bootstate_coherence">RKP बूट-स्थिति सुसंगति</string>
     <string name="t_netlink_route_boundary">Netlink रूट-सॉकेट सीमा</string>
+    <string name="t_frontier_setresuid_kill">setresuid uid-ड्रॉप सीमा</string>
     <string name="t_appcompat_override">प्रति-ऐप पहचान ओवरराइड (appcompat)</string>
     <string name="t_block_untrusted_touches">अविश्वसनीय स्पर्श अवरुद्ध करें</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -225,7 +226,7 @@
     <string name="t_kernel_version_string">कर्नेल (वर्शन स्ट्रिंग)</string>
     <string name="t_kptr_restrict">कर्नेल पॉइंटर एक्सपोजर</string>
     <string name="t_kernel_version_claim">कर्नेल वर्शन का दावा (ro.kernel.version बनाम uname)</string>
-    <string name="t_kernel_script_scan">कर्नेल संस्करण स्क्रिप्ट</string>
+    <string name="t_kernel_script_scan">कर्नेल संस्करण की लेखन प्रणाली</string>
     <string name="t_kernel_build_date">कर्नेल बिल्ड तिथि बनाम ROM</string>
     <string name="t_kernel_config">कर्नेल कॉन्फ़िग (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">कर्नेल मॉड्यूल और सिंबल</string>
@@ -309,7 +310,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot हैश / vbmeta डाइजेस्ट</string>
     <string name="t_verified_boot_key">Verified boot कुंजी</string>
     <string name="t_vbkey_coherence">Verified boot कुंजी संगति (locked + सभी शून्य = जाली keybox)</string>
-    <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = खाली)</string>
+    <string name="t_vbmeta_key_digest">VBMETA public key digest</string>
+    <string name="t_boot_key_owner">Verified Boot कुंजी बनाम घोषित डिवाइस</string>
+    <string name="t_era_framework">फ़्रेमवर्क API बनाम Android संस्करण</string>
+    <string name="t_era_props">सिस्टम प्रॉपर्टी बनाम Android संस्करण</string>
+    <string name="t_era_modules">सिस्टम मॉड्यूल बनाम Android संस्करण</string>
+    <string name="t_era_features">सिस्टम सुविधाएँ बनाम Android संस्करण</string>
+    <string name="t_hidden_api_gate">छिपे हुए API पर रोक</string>
+    <string name="sol_version_era">सिस्टम में उस Android संस्करण से अलग संस्करण की सामग्री है जो वह बताता है। बताए गए संस्करण को चल रहे सिस्टम से मिलाएँ।</string>
     <string name="t_verified_boot_state">Verified boot स्थिति</string>
     <string name="t_prop_area_tamper">सिस्टम प्रॉपर्टी क्षेत्र</string>
     <string name="t_supplementary_groups">पूरक समूह</string>
@@ -470,15 +478,16 @@
     <string name="t_isrc_gap_update_owner_drift">विसंगति: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">विसंगति: ऐप खुद अपना installer है</string>
     <string name="t_isrc_landscape">इंस्टॉल-स्रोत परिदृश्य (इंस्टॉलर के अनुसार सभी ऐप्स)</string>
-    <string name="t_installed_packages_diff">इंस्टॉल किए गए पैकेज: भिन्न (JVM x pm)</string>
+    <string name="t_installed_packages_diff">इंस्टॉल किए गए पैकेज: भिन्न (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">बदले पर अनुपस्थित पैकेज</string>
-    <string name="t_installed_applications_diff">इंस्टॉल किए गए अनुप्रयोग: भिन्न (JVM x pm)</string>
+    <string name="t_installed_applications_diff">इंस्टॉल किए गए अनुप्रयोग: भिन्न (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux status पेज (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux नीति प्रोब (टाइप + AVC)</string>
     <string name="t_manager_doors">प्रबंधक ऐप दृश्यता</string>
     <string name="t_net_sock_diag">Netlink sock_diag नीति</string>
     <string name="t_mount_peer_gap">माउंट peer-group अखंडता</string>
     <string name="t_mount_fdinfo_mnt">माउंट id बनाम खुले डिस्क्रिप्टर</string>
+    <string name="t_mount_overlay_upperdir">ओवरले upperdir (माउंटेड मॉड्यूल)</string>
     <string name="t_proc_readproc_gid">Zygote पूरक GIDs</string>
     <string name="t_proc_fd_graph">डिस्क्रिप्टर गणना</string>
     <string name="t_mem_anon_exec">अनाम निष्पादन-योग्य मैपिंग</string>
@@ -528,8 +537,8 @@
     <string name="t_sb_intermediate_subject">StrongBox CA मार्कर</string>
     <string name="t_sb_capability">StrongBox capability प्रोफ़ाइल</string>
     <string name="t_sb_enforced">StrongBox कुंजी प्रवर्तन स्तर</string>
-    <string name="t_sb_version">StrongBox अटेस्टेशन संस्करण</string>
-    <string name="t_sb_chain">StrongBox अटेस्टेशन श्रृंखला</string>
+    <string name="t_sb_version">StrongBox attestation संस्करण</string>
+    <string name="t_sb_chain">StrongBox attestation श्रृंखला</string>
     <string name="t_sb_rkp">StrongBox कुंजी provisioning</string>
     <string name="t_sb_latency">StrongBox कुंजी-जनन समय</string>
     <string name="t_local_tmp_list">/data/local/tmp सूची</string>
@@ -567,9 +576,9 @@
     <string name="t_prov_manufacturer">RKP निर्माता बनाम डिवाइस</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta बनाम runtime</string>
     <string name="t_vbmeta_empty_digest">खाली-इनपुट vbmeta डाइजेस्ट</string>
-    <string name="t_attest_ext_count">प्रमाणन एक्सटेंशन गणना</string>
+    <string name="t_attest_ext_count">Attestation एक्सटेंशन गणना</string>
     <string name="t_attest_unexpected_ext_oids">attestation leaf में अप्रत्याशित extension OIDs</string>
-    <string name="t_oversized_challenge">बड़ा प्रमाणन चैलेंज</string>
+    <string name="t_oversized_challenge">बड़ा attestation चैलेंज</string>
     <string name="t_prov_verdict">RKP verified boot फ़ैसला</string>
     <string name="t_settings_stock_baseline">डेवलपर/सुरक्षा सेटिंग्स बेसलाइन</string>
     <string name="t_signature_source">साइनिंग सर्टिफ़िकेट स्रोत सुसंगति</string>
@@ -577,6 +586,7 @@
     <string name="t_signing_keys">साइनिंग कीज़ (release-keys अपेक्षित)</string>
     <string name="t_statfs_consistency">स्टोरेज आकार सुसंगति</string>
     <string name="t_verifier_adb_installs">USB पर ऐप सत्यापन (package verifier)</string>
+    <string name="t_play_protect">Play Protect की स्थिति</string>
     <string name="t_zygisk_loader_footprint">मेमोरी में लोडर अवशेष</string>
     <string name="t_zygote_gid">Zygote GID सुसंगति</string>
     <string name="about_trademarks">VD Infos एक स्वतंत्र, अनौपचारिक शोध एवं निदान उपकरण है। यह किसी भी ऐसे विक्रेता से संबद्ध, समर्थित या प्रायोजित नहीं है जिसके सॉफ़्टवेयर, सेवाओं या चिह्नों को यह पढ़ता, पहचानता या नामित करता है (Google LLC और Android Open Source Project सहित)। \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" तथा अन्य सभी उत्पाद नाम, लोगो और ट्रेडमार्क अपने-अपने स्वामियों की संपत्ति हैं। VD Infos केवल वही पढ़ता है जो पहले से आपके डिवाइस पर मौजूद है और कहीं कुछ भी नहीं भेजता।</string>
@@ -592,12 +602,13 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures और हार्डवेयर nodes किसी डिवाइस feature पर असहमत हैं, यानी कोई feature एक path से छिपाया या नकली बनाया गया है पर दूसरों से नहीं। हर feature-query path और हार्डवेयर को समान उपस्थिति रिपोर्ट कराएँ।</string>
     <string name="sol_fingerprint_rebuild">build fingerprint build के समय BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS के रूप में बनता है। जब Build.FINGERPRINT उसके अपने component फ़ील्ड से की गई पुनर्रचना के बराबर नहीं होता, तो किसी spoof ने हर component को संरेखित किए बिना fingerprint बदला (या इसके विपरीत)। fingerprint और उसके component को सुसंगत बनाएँ।</string>
     <string name="sol_hidden_app_usage_leak">कोई पैकेज installed-package सूची से बाहर रखे जाने पर भी usage-stats APIs के ज़रिए सामने आ सकता है। ऐसे पैकेज अपने hiding framework (HMA-OSS) में जोड़ें ताकि वे केवल package सूची से ही नहीं, usage-stats APIs से भी छिपें।</string>
+    <string name="sol_play_protect">Play Protect पूरी तरह चालू नहीं है। Play Store खोलें, Play Protect की सेटिंग में जाएँ और सभी विकल्प चालू करें।</string>
     <string name="sol_launch_sender_pkg_leak">measured ROMs पर लौटाया गया IntentSender केवल (caller, name) से keyed होता है: इसके creator फ़ील्ड caller के होते हैं और equals केवल name से भिन्न होता है, इसलिए यह कोई installed/hidden संकेत नहीं रखता (किसी यादृच्छिक absent name से तुलना एक false positive है)। यह तभी leak करता है जब कोई दृश्य installed पैकेज और कोई absent name किसी caller-स्वतंत्र फ़ील्ड से भिन्न हों; ऐसे में hiding framework (HMA-OSS) को hidden पैकेज के लिए absent-समकक्ष लौटाने दें।</string>
     <string name="sol_libc_identity">लोड की गई libc mapping (device और inode) डिस्क पर मौजूद libc.so फ़ाइल से मेल नहीं खाती, यानी लाइब्रेरी बदली गई या bind-mounted की गई (एक hooked libc)। असली libc परोसें, या प्रतिस्थापन mount को ऐप से छिपाएँ।</string>
-    <string name="sol_lock_coherence">किसी stock locked डिवाइस पर हर bootloader-lock और verified-boot property सहमत होती है: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, warranty untripped। जब एक locked का दावा करे पर दूसरा अब भी unlocked पढ़े, तो किसी spoof ने कुछ को patch किया पर सभी को नहीं। हर lock property को एक ही स्थिति में सामान्य करें।</string>
+    <string name="sol_lock_coherence">किसी स्टॉक locked डिवाइस पर हर bootloader-lock और verified-boot property सहमत होती है: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, वारंटी अक्षुण्ण। जब एक locked का दावा करे पर दूसरा अब भी unlocked पढ़े, तो किसी spoof ने कुछ को patch किया पर सभी को नहीं। हर lock property को एक ही स्थिति में सामान्य करें।</string>
     <string name="sol_otacerts_signing_key">OTA signing certificate (otacerts.zip) सार्वजनिक AOSP test key है, इसलिए ro.build.tags के release-keys का दावा करने पर भी build test-signed के रूप में पढ़ा जाता है। अपने file-redirection मॉड्यूल के ज़रिए release-signed otacerts.zip परोसें और हर partition में ro.*.build.tags संरेखित करें ताकि फ़ाइल और properties सहमत हों।</string>
     <string name="sol_perm_path_coherence">एक ही permission कई code paths से resolve होती है: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), getPackageInfo(GET_PERMISSIONS) के granted flags, और निम्न-स्तरीय IPackageManager.checkUidPermission binder। अछूते सिस्टम पर सभी पहुँच-योग्य paths सहमत होते हैं, और कोई privileged permission (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) हर एक पर denied होती है। कोई hook जो किसी permission को एक path पर जाली बनाए या छिपाए पर दूसरे पर नहीं, या कोई privileged permission प्रदान करे जो एक सामान्य ऐप कभी धारण नहीं कर सकता, यहाँ विचलित होता है। permissions को हर path पर सुसंगत रूप से resolve करें; केवल उस path पर grant spoof न करें जिसे कोई detector संयोगवश पढ़ता है।</string>
-    <string name="sol_phantom_monitor">कोई stock डिवाइस यह उजागर नहीं करता कि phantom-process monitor बदला गया या नहीं। इस सेटिंग को अपने hiding framework (HMA-OSS) spoof presets में जोड़ें ताकि यह किसी stock डिवाइस जैसा पढ़ा जाए, और feature-flag override property से बचें।</string>
+    <string name="sol_phantom_monitor">कोई स्टॉक डिवाइस यह उजागर नहीं करता कि phantom-process monitor बदला गया या नहीं। इस सेटिंग को अपने hiding framework (HMA-OSS) spoof presets में जोड़ें ताकि यह किसी स्टॉक डिवाइस जैसी पढ़ी जाए, और feature-flag override property से बचें।</string>
     <string name="sol_platform_signer">platform (android) पैकेज हस्ताक्षर किसी गैर-OEM signer (एक custom ROM या AOSP test key) या किसी ऐसे OEM को उजागर करता है जो दावा किए गए manufacturer से मेल नहीं खाता। platform हस्ताक्षर spoof करें (जैसा PlayIntegrityFork का spoofSignature करता है) ताकि android पैकेज दावा किए गए OEM का platform certificate रिपोर्ट करे।</string>
     <string name="sol_prov_fingerprint">RKP fingerprint (RKP certificate से) इस डिवाइस के build fingerprint से मेल नहीं खाता, यानी keybox किसी दूसरे डिवाइस का है। इस डिवाइस पर provisioned किया गया keybox उपयोग करें।</string>
     <string name="sol_prov_vbmeta_reuse">RKP vbmeta_digest (RKP certificate से) डिवाइस के runtime verified boot hash से मेल नहीं खाता, यानी keybox किसी दूसरे डिवाइस पर provisioned हुआ था (एक पुनः उपयोग किया या साझा keybox) या provisioning के बाद डिवाइस अपडेट हुआ। इस डिवाइस पर provisioned किया गया keybox उपयोग करें।</string>
@@ -632,7 +643,14 @@
     <string name="sol_loop_orphan">स्टॉक डिवाइस पर हर ext4 loop इस namespace में एक सिस्टम माउंट द्वारा समर्थित होता है। बिना सिस्टम माउंट पॉइंट वाला loop स्टॉक लेआउट के बाहर माउंट किया गया मॉड्यूल या overlay है। ऐसे loops को किसी सिस्टम पाथ के नीचे माउंट करें, या उन्हें ऐसे mount namespace में रखें जिसे यह ऐप साझा नहीं करता।</string>
     <string name="sol_multiuser_oracle">कोई द्वितीयक उपयोगकर्ता या निजी स्पेस तब लीक होता है जब /data/user/&lt;id&gt; पर किया गया stat उसे मौजूद के रूप में पढ़ता है जबकि UserManager उसे सूचीबद्ध नहीं करता। दोनों को मेल खिलाएँ: या तो उपयोगकर्ता की डेटा डायरेक्टरी को किसी बिना-विशेषाधिकार वाली ऐप के लिए अगम्य रखें, या ऐसे उपयोगकर्ता को न छिपाएँ जिसे उसकी अपनी डायरेक्टरी अब भी उजागर करती है।</string>
     <string name="sol_prov_manufacturer">RKP निर्माता (RKP प्रमाणपत्र से) इस डिवाइस से मेल नहीं खाता, इसलिए keybox किसी अन्य डिवाइस के लिए प्रोविज़न किया गया था। इस डिवाइस पर प्रोविज़न किया गया keybox उपयोग करें।</string>
-    <string name="sol_rom_identity">किसी ईमानदार डिवाइस पर SoC, baseband और init पहचान घोषित ब्रांड और मॉडल से मेल खाती है। जब कोई ROM या हार्डवेयर पहचान प्रॉपर्टी दावा किए गए डिवाइस का खंडन करती है, तो किसी fingerprint spoof ने प्रोडक्ट props को ढका पर हार्डवेयर वाले को नहीं। हर पहचान सतह (SoC, baseband, init.svc, cpuinfo) को spoof किए गए डिवाइस के अनुरूप रखें।</string>
+    <string name="sol_rom_identity">किसी ईमानदार डिवाइस पर SoC, baseband और init पहचान घोषित ब्रांड और मॉडल से मेल खाती है। जब कोई ROM या हार्डवेयर पहचान property दावा किए गए डिवाइस का खंडन करती है, तो किसी fingerprint spoof ने प्रोडक्ट props को ढका पर हार्डवेयर वालों को नहीं। हर पहचान सतह (SoC, baseband, init.svc, cpuinfo) को spoof किए गए डिवाइस के अनुरूप रखें।</string>
     <string name="sol_stock_path_hidden">कोई मानक Android सिस्टम पाथ स्टॉक डिवाइस पर मौजूद होता है, इसलिए ऐसा स्टॉक पाथ जो अनुपस्थित के रूप में पढ़ा जाता है इसका अर्थ है कि कोई हाइडिंग लेयर उसे ज़रूरत से ज़्यादा छिपा रही है, जो स्वयं एक tell है। केवल root और मॉड्यूल पाथ छिपाएँ, ऐसा पाथ कभी नहीं जो किसी साफ़ डिवाइस पर मौजूद होता है।</string>
     <string name="sol_version_cluster">स्टॉक बिल्ड अपनी रिलीज़ स्थिति के बारे में स्वयं से सहमत रहती है: codename, release-या-preview SDK और fingerprint token सभी release पढ़े जाते हैं, या सभी preview, कभी मिश्रित नहीं। जब एक सिग्नल release पढ़ा जाता है जबकि दूसरा preview, तो किसी spoof ने कुछ वर्शन props बदले पर सभी नहीं। हर वर्शन-स्थिति सिग्नल को एक ही चैनल पर संरेखित करें।</string>
+    <string name="t_vulkan_device">Vulkan भौतिक डिवाइस प्रकार</string>
+    <string name="t_coherence_first_api_le_sdk">आरंभिक API स्तर बनाम चालू SDK</string>
+    <string name="t_sensor_feature_default_desync">सेंसर सुविधा बनाम डिफ़ॉल्ट सेंसर</string>
+    <string name="t_tel_feature_phonetype_desync">टेलीफ़ोनी सुविधा बनाम फ़ोन प्रकार</string>
+    <string name="t_tee_health">TEE की स्थिति (हार्डवेयर कुंजी बनाम attestation)</string>
+    <string name="t_syscall_interposed">syscall() प्रवेश: libc बनाम kernel</string>
+    <string name="t_pixel_build_id">Pixel Build ID बनाम प्रकाशित बिल्ड</string>
 </resources>

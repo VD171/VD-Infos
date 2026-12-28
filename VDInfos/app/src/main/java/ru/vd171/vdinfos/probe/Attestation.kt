@@ -84,7 +84,7 @@ object Attestation {
         val signerSpkiHex: String?,
         val leafKeyAlg: String?,
         val leafSigAlg: String?,
-        val leafSubjectOrg: String?,
+        val signerLevel: String?,
         val provisioning: String?,
         val provisioningByStructure: String?,
         val rootName: String?,
@@ -109,7 +109,7 @@ object Attestation {
         oid.startsWith("2.5.29.") || oid.startsWith("1.3.6.1.4.1.11129.") || oid == "1.3.6.1.5.5.7.1.1"
 
     val record: Record? by lazy { runCatching { build(ALIAS, PRIMARY) }.getOrNull() }
-    val error: String? by lazy { runCatching { build(ALIAS, PRIMARY); null }.exceptionOrNull()?.toString() }
+    val error: String? get() = failureEc
     val recordPlain: Record? by lazy { runCatching { build(ALIAS_PLAIN, listOf(false to false)) }.getOrNull() }
     val recordStrongBox: Record? by lazy { runCatching { build(ALIAS_SB, listOf(true to false)) }.getOrNull() }
     val recordAltChallenge: Record? by lazy { runCatching { build(ALIAS_ALT, listOf(false to false), CHALLENGE_ALT) }.getOrNull() }
@@ -130,6 +130,16 @@ object Attestation {
         val chain = certs.toTypedArray<java.security.cert.Certificate>()
         return parse(chain[0] as X509Certificate, chain)
     }
+
+    private val failures = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    internal fun describe(t: Throwable): String =
+        generateSequence(t) { it.cause }.take(5)
+            .map { e -> e.javaClass.simpleName + (e.message?.let { ": " + it.lineSequence().first().take(160) } ?: "") }
+            .distinct().joinToString(" <- ")
+
+    val failureEc: String? get() = if (record == null) failures[ALIAS] else null
+    val failureRsa: String? get() = if (recordRsa == null) failures[ALIAS_RSA] else null
 
     private fun build(alias: String, attempts: List<Pair<Boolean, Boolean>>, challenge: ByteArray = CHALLENGE): Record {
         var chain: Array<java.security.cert.Certificate>? = null
@@ -160,8 +170,8 @@ object Attestation {
             kpg.initialize(b.build())
             kpg.generateKeyPair()
             val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-            ks.getCertificateChain(alias)?.takeIf { it.isNotEmpty() }
-        }.getOrNull()
+            ks.getCertificateChain(alias)?.takeIf { it.isNotEmpty() } ?: throw IllegalStateException("key created, no certificate chain")
+        }.onFailure { if (!strongbox || !failures.containsKey(alias)) failures[alias] = describe(it) }.getOrNull()
 
     private fun buildRsa(alias: String, challenge: ByteArray): Record {
         val chain = genRsa(alias, challenge) ?: throw IllegalStateException("rsa attestation unavailable")
@@ -183,8 +193,8 @@ object Attestation {
             kpg.initialize(b.build())
             kpg.generateKeyPair()
             val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-            ks.getCertificateChain(alias)?.takeIf { it.isNotEmpty() }
-        }.getOrNull()
+            ks.getCertificateChain(alias)?.takeIf { it.isNotEmpty() } ?: throw IllegalStateException("key created, no certificate chain")
+        }.onFailure { failures[alias] = describe(it) }.getOrNull()
 
     private const val PROV_OID = "1.3.6.1.4.1.11129.2.1.30"
     private val PROV_NAMES = mapOf(
@@ -222,6 +232,14 @@ object Attestation {
 
     private fun rdn(dn: String, key: String): String? =
         dn.split(",").map { it.trim() }.firstOrNull { it.startsWith("$key=") }?.substringAfter("=")?.trim('"')
+
+    internal fun subjectLevel(encodedName: ByteArray): String? {
+        val name = org.bouncycastle.asn1.x500.X500Name.getInstance(encodedName)
+        return listOf(org.bouncycastle.asn1.x500.style.BCStyle.O, org.bouncycastle.asn1.x500.style.BCStyle.T)
+            .flatMap { oid -> name.getRDNs(oid).flatMap { it.typesAndValues.filter { v -> v.type == oid } } }
+            .map { org.bouncycastle.asn1.x500.style.IETFUtils.valueToString(it.value).trim().lowercase() }
+            .firstOrNull { it == "tee" || it == "strongbox" }
+    }
 
     private class Cbor(val b: ByteArray) {
         var i = 0
@@ -351,13 +369,14 @@ object Attestation {
 
         var signerDays: Long? = null; var provisioning: String? = null
         var signerSerial: String? = null; var signerSubject: String? = null; var signerSpki: String? = null
-        var signerSubjSn: String? = null
+        var signerSubjSn: String? = null; var signerLevel: String? = null
         if (chain.size >= 2) {
             val signer = chain[1] as X509Certificate
             signerDays = (signer.notAfter.time - signer.notBefore.time) / 86400000L
             provisioning = if (signerDays > 730) "batch_keybox" else "rkp"
             signerSerial = signer.serialNumber?.toString(16)
             signerSubject = rdn(signer.subjectX500Principal.getName(javax.security.auth.x500.X500Principal.RFC1779), "CN")
+            signerLevel = runCatching { subjectLevel(signer.subjectX500Principal.encoded) }.getOrNull()
             signerSpki = signer.publicKey?.encoded?.let {
                 hex(java.security.MessageDigest.getInstance("SHA-256").digest(it)).take(16)
             }
@@ -422,7 +441,7 @@ object Attestation {
             signerSerial = signerSerial, signerSubject = signerSubject,
             signerSubjectSerialNo = signerSubjSn, signerSpkiHex = signerSpki,
             leafKeyAlg = leaf.publicKey?.algorithm, leafSigAlg = leaf.sigAlgName,
-            leafSubjectOrg = rdn(leaf.subjectX500Principal.getName(javax.security.auth.x500.X500Principal.RFC1779), "O")?.takeIf { it.isNotBlank() },
+            signerLevel = signerLevel,
             provisioning = provisioning,
             provisioningByStructure = provisioningByStructure, rootName = rootName, provisioningInfo = provisioningInfo,
             provVbmetaDigest = provVbmeta, provFingerprint = provFp, provBootVerdict = provBootVerdict, provManufacturer = provManuf, provVbState = provVbState,

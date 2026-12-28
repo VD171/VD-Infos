@@ -25,6 +25,7 @@
 package ru.vd171.vdinfos
 
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -71,6 +72,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val locales = resources.configuration.locales.toLanguageTags()
+        if (shownLocales != null && shownLocales != locales) viewModelStore.clear()
+        shownLocales = locales
         ru.vd171.vdinfos.probe.FlagSecureState.measure(window)
         enableEdgeToEdge()
         setContent {
@@ -82,10 +86,7 @@ class MainActivity : ComponentActivity() {
                         val changed = tag != LocaleManager.tag(this)
                         LocaleManager.save(this, tag)
                         showLang = false
-                        if (changed) {
-                            this@MainActivity.viewModelStore.clear()
-                            recreate()
-                        }
+                        if (changed && Build.VERSION.SDK_INT < 33) recreate()
                     }
                 }
                 var crash by remember { mutableStateOf(CrashReporter.consume(this)) }
@@ -106,6 +107,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        private var shownLocales: String? = null
         private const val IDLE_FINISH_MS = 3 * 60 * 1000L
         private val idleHandler = Handler(Looper.getMainLooper())
     }

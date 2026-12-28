@@ -65,20 +65,44 @@ object AttestExtraProbes {
         }
     }.getOrNull()
 
-    private fun keyInfo(): KeyInfo? = runCatching {
+    private class HardwareKey(val info: KeyInfo, val signs: Boolean)
+
+    private val hardwareKey: Result<HardwareKey> by lazy {
         runCatching {
-            val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-            if (ks.containsAlias(ALIAS)) ks.deleteEntry(ALIAS)
+            runCatching {
+                val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+                if (ks.containsAlias(ALIAS)) ks.deleteEntry(ALIAS)
+            }
+            val kpg = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
+            kpg.initialize(
+                KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY)
+                    .setDigests(KeyProperties.DIGEST_SHA256).build()
+            )
+            val kp = kpg.generateKeyPair()
+            val factory = KeyFactory.getInstance(kp.private.algorithm, "AndroidKeyStore")
+            val info = factory.getKeySpec(kp.private, KeyInfo::class.java) as KeyInfo
+            val data = ByteArray(32) { it.toByte() }
+            val signature = java.security.Signature.getInstance("SHA256withECDSA").run { initSign(kp.private); update(data); sign() }
+            val signs = java.security.Signature.getInstance("SHA256withECDSA").run { initVerify(kp.public); update(data); verify(signature) }
+            HardwareKey(info, signs)
         }
-        val kpg = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
-        kpg.initialize(
-            KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY)
-                .setDigests(KeyProperties.DIGEST_SHA256).build()
-        )
-        val kp = kpg.generateKeyPair()
-        val factory = KeyFactory.getInstance(kp.private.algorithm, "AndroidKeyStore")
-        factory.getKeySpec(kp.private, KeyInfo::class.java) as KeyInfo
-    }.getOrNull()
+    }
+
+    private fun keyInfo(): KeyInfo? = hardwareKey.getOrNull()?.info
+
+    private fun teeHealth(): String {
+        val key = hardwareKey.getOrNull()
+        val hardware = key?.info?.isInsideSecureHardware == true
+        val attests = Attestation.record != null || Attestation.recordRsa != null
+        return when {
+            attests && hardware -> "working: hardware keys and attestation"
+            attests -> "attestation answers, no hardware key was created"
+            hardware && key?.signs == true -> "attestation broken: the hardware creates and uses keys but cannot attest them"
+            hardware -> "attestation broken and the hardware key does not sign"
+            key != null -> "software keystore, no attestation"
+            else -> "the keystore creates no key and no attestation"
+        }
+    }
 
     private fun secLevelName(v: Int) = when (v) {
         0 -> "software"; 1 -> "tee"; 2 -> "strongbox"; -1 -> "unrestricted"; else -> "?$v"
@@ -284,6 +308,18 @@ object AttestExtraProbes {
             },
         )))
 
+        add(probe("attest:tee_health", ctx.getString(R.string.t_tee_health), Category.INTEGRITY, listOf(
+            jm("hardware key vs attestation (informational, a broken attestation is a defect and not a root sign)", compare = false) { teeHealth() },
+            jm("plain hardware key: level and signature", compare = false) {
+                hardwareKey.fold(
+                    { "secure_hardware=${it.info.isInsideSecureHardware}" +
+                        (if (Build.VERSION.SDK_INT >= 31) " level=${secLevelName(it.info.securityLevel)}" else "") + " signs=${it.signs}" },
+                    { Attestation.describe(it) },
+                )
+            },
+            am("EC attestation, original error", compare = false) { if (Attestation.record != null) "attested" else Attestation.failureEc ?: "no detail" },
+            am("RSA attestation, original error", compare = false) { if (Attestation.recordRsa != null) "attested" else Attestation.failureRsa ?: "no detail" },
+        )))
         add(probe("attest:key_secure_hw", ctx.getString(R.string.t_key_inside_secure_hw), Category.INTEGRITY, listOf(
             @Suppress("DEPRECATION")
             jm("KeyInfo.isInsideSecureHardware", compare = false) { keyInfo()?.isInsideSecureHardware?.toString() },
@@ -470,7 +506,7 @@ object AttestExtraProbes {
                 if (echo == Attestation.CHALLENGE_HEX) OK else "echo != request (cached or replayed attestation)"
             },
             am("alt-challenge echo", tag = "ALT") {
-                val echo = (Attestation.recordAltChallenge ?: return@am OK).challengeHex ?: return@am OK
+                val echo = (Attestation.recordAltChallenge ?: return@am null).challengeHex ?: return@am OK
                 if (echo == Attestation.CHALLENGE_ALT_HEX) OK else "echo != request (cached or replayed attestation)"
             },
         ), solution = ctx.getString(R.string.sol_attest_consistency)))

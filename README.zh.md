@@ -159,7 +159,7 @@ Root 隐藏与检测的参考（指南、模块、框架、检测器）收录于
 
 ## 另请参阅
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹和 Play Integrity 伪装，支持按应用范围和 WebUI。
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹伪装，支持按应用范围和 WebUI。
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: 以 root 权限完整备份和恢复应用与数据，全部通过 WebUI 操作。
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 一个独立的 root SSH 守护进程（Dropbear）。
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: 你的 Google 服务（RCS、Wallet、Play Integrity 认证），在设备上通过 root 读取。
@@ -190,7 +190,7 @@ Root 隐藏与检测的参考（指南、模块、框架、检测器）收录于
 
 VD Infos 是一款独立的、非官方的研究与诊断工具。它与其读取、检测或提及的软件、服务或商标的任何厂商（包括 Google LLC 和 Android 开源项目）均无关联，未获其认可或赞助。"Android"、"Google"、"Google Play"、"Play Integrity"、"Widevine" 以及所有其他产品名称、徽标和商标均为其各自所有者的财产。VD Infos 只读取你设备上已有的内容，不向任何地方发送任何信息。
 
-## Tags
+## 标签
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

@@ -65,8 +65,10 @@ object NativeBridge {
     private external fun nDirZeroWidth(dir: String, ranges: IntArray): String?
     private external fun nSockDiag(): String?
     private external fun nNetlinkRoute(): String?
+    private external fun nSetresuidKill(): String?
     private external fun nStatMeta(path: String): String?
     private external fun nGpuInfo(): String?
+    private external fun nVulkanDevice(): String?
     private external fun nPropList(): ByteArray?
     private external fun nDlPhdr(): String?
     private external fun nFridaPorts(): String?
@@ -85,6 +87,8 @@ object NativeBridge {
     private external fun nUidPriorityScanSel(uids: IntArray, sel: Int): String?
     private external fun nUidLiveScanSel(start: Int, end: Int, sel: Int): IntArray?
     private external fun nPtraceSelfAttach(): Int
+    private external fun nTracerIdentity(): String?
+    private external fun nSyscallInterposed(): String?
     private external fun nSeccompMode(): Int
     private external fun nSeccompProcMode(): Int
     private external fun nSeccompFilters(): Int
@@ -128,6 +132,8 @@ object NativeBridge {
     fun statPresence(path: String, method: Int): String = guard { nStatPresence(path, method) } ?: "n/a"
 
     fun ptraceSelfAttach(): Int? = guard { nPtraceSelfAttach() }
+    fun syscallInterposed(): String? = guard { nSyscallInterposed()?.takeIf { it.isNotEmpty() } }
+    fun tracerIdentity(): String? = guard { nTracerIdentity()?.takeIf { it.isNotEmpty() } }
     fun seccompMode(): Int? = guard { nSeccompMode() }
     fun vdsoAnomalies(): String? = guard { nVdsoAnomalies() }
     fun signalHandlers(): String? = guard { nSignalHandlers() }
@@ -188,6 +194,7 @@ object NativeBridge {
 
     fun sockDiag(): String? = guard { nSockDiag()?.takeIf { it.isNotEmpty() } }
     fun netlinkRoute(): String? = guard { nNetlinkRoute()?.takeIf { it.isNotEmpty() } }
+    fun setresuidKill(): String? = guard { nSetresuidKill()?.takeIf { it.isNotEmpty() } }
 
     fun statMeta(path: String): Pair<Long, Long>? = guard {
         nStatMeta(path)?.split('\t')?.takeIf { it.size == 2 }?.let { it[0].toLong() to it[1].toLong() }
@@ -197,6 +204,11 @@ object NativeBridge {
         guard { nGpuInfo()?.split('\t')?.takeIf { it.size == 4 } }
     }
     fun gpuInfo(): List<String>? = gpuCache
+
+    private val vulkanCache: String? by lazy {
+        guard { nVulkanDevice()?.takeIf { it.isNotEmpty() } }
+    }
+    fun vulkanDevice(): String? = vulkanCache
 
     data class DlPhdr(val hitCount: Int, val hits: String, val outsideCount: Int, val outside: String)
 
@@ -214,11 +226,11 @@ object NativeBridge {
         }
     }
 
-    data class AnonHoles(val stableCount: Int, val holes: String, val churnRuns: Int, val churnMinors: Int, val window: Int, val rawCount: Int)
+    data class AnonHoles(val stableCount: Int, val holes: String, val churnRuns: Int, val churnMinors: Int, val window: Int, val rawCount: Int, val nearStorage: Int)
 
     fun anonHoles(): AnonHoles? = guard {
-        nAnonHoles()?.split('\t')?.takeIf { it.size == 6 }?.let {
-            AnonHoles(it[0].toIntOrNull() ?: 0, it[1], it[2].toIntOrNull() ?: 0, it[3].toIntOrNull() ?: 0, it[4].toIntOrNull() ?: 0, it[5].toIntOrNull() ?: 0)
+        nAnonHoles()?.split('\t')?.takeIf { it.size == 7 }?.let {
+            AnonHoles(it[0].toIntOrNull() ?: 0, it[1], it[2].toIntOrNull() ?: 0, it[3].toIntOrNull() ?: 0, it[4].toIntOrNull() ?: 0, it[5].toIntOrNull() ?: 0, it[6].toIntOrNull() ?: 0)
         }
     }
 
@@ -256,19 +268,19 @@ object NativeBridge {
         }
     }
 
-    data class HeapHookXref(val xrefs: Int, val suspectExecCount: Int, val hitRegions: String)
+    data class HeapHookXref(val xrefs: Int, val suspectExecCount: Int, val hitRegions: String, val coverage: String)
 
     fun heapHookXref(): HeapHookXref? = guard {
-        nHeapHookXref()?.split('\t')?.takeIf { it.size == 3 }?.let {
-            HeapHookXref(it[0].toIntOrNull() ?: 0, it[1].toIntOrNull() ?: 0, it[2])
+        nHeapHookXref()?.split('\t')?.takeIf { it.size == 4 }?.let {
+            HeapHookXref(it[0].toIntOrNull() ?: 0, it[1].toIntOrNull() ?: 0, it[2], it[3])
         }
     }
 
-    data class HiddenRegionXref(val hiddenPtrs: Int, val hiddenPages: Int, val pages: String)
+    data class HiddenRegionXref(val hiddenPtrs: Int, val hiddenPages: Int, val pages: String, val coverage: String)
 
     fun hiddenRegionXref(): HiddenRegionXref? = guard {
-        nHiddenRegionXref()?.split('\t')?.takeIf { it.size == 3 }?.let {
-            HiddenRegionXref(it[0].toIntOrNull() ?: 0, it[1].toIntOrNull() ?: 0, it[2])
+        nHiddenRegionXref()?.split('\t')?.takeIf { it.size == 4 }?.let {
+            HiddenRegionXref(it[0].toIntOrNull() ?: 0, it[1].toIntOrNull() ?: 0, it[2], it[3])
         }
     }
 

@@ -159,17 +159,17 @@ root छिपाने और पहचानने के संदर्भ (
 
 ## यह भी देखें
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: वैश्विक डिवाइस फ़िंगरप्रिंट और Play Integrity स्पूफिंग, प्रति-ऐप स्कोप और एक WebUI के साथ पूरे डिवाइस पर।
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: वैश्विक डिवाइस फ़िंगरप्रिंट स्पूफिंग, प्रति-ऐप स्कोप और एक WebUI के साथ पूरे डिवाइस पर।
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root के रूप में पूरा ऐप और डेटा बैकअप और रिस्टोर, पूरी तरह एक WebUI से संचालित।
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: एक स्वतंत्र, root युक्त SSH डीमन (Dropbear)।
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: आपकी Google सेवाएँ (RCS, Wallet, Play Integrity प्रमाणन), आपके डिवाइस पर रूट के ज़रिए पढ़ी जाती हैं।
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: आपकी Google सेवाएँ (RCS, Wallet, Play Integrity प्रमाणन), आपके डिवाइस पर root के ज़रिए पढ़ी जाती हैं।
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: सिंगल, बैच और स्प्लिट APKs के लिए एक सहज root साइडलोड इंस्टॉलर, जिसमें Play Protect वेरिफायर टॉगल और इंस्टॉल-सोर्स स्पूफिंग है।
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, इंक्रीमेंटल सेल्फ-अपडेट इंजन।
-- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, वृद्धिशील सेल्फ-अपडेट इंजन।
+- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 के Android इकोसिस्टम का घर और कैटलॉग।
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` फ़िंगरप्रिंट का एक डेटासेट ([@T3SL4](https://github.com/0x11DFE) का फ़ोर्क)।
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: एक छोटे Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।
 
-## Contacts
+## संपर्क
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -190,7 +190,7 @@ root छिपाने और पहचानने के संदर्भ (
 
 VD Infos एक स्वतंत्र, अनौपचारिक शोध और डायग्नोस्टिक्स उपकरण है। यह उन किसी भी विक्रेता से संबद्ध, समर्थित या प्रायोजित नहीं है जिनके सॉफ़्टवेयर, सेवाओं या चिह्नों को यह पढ़ता, पहचानता या नाम देता है (Google LLC और Android Open Source Project सहित)। "Android", "Google", "Google Play", "Play Integrity", "Widevine" और अन्य सभी उत्पाद नाम, लोगो और ट्रेडमार्क अपने-अपने स्वामियों की संपत्ति हैं। VD Infos केवल वही पढ़ता है जो पहले से आपके डिवाइस पर मौजूद है और कहीं कुछ नहीं भेजता।
 
-## Tags
+## टैग
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

@@ -60,6 +60,10 @@ object AssetData {
         name to type
     }
 
+    internal fun versionEras(ctx: Context): List<EraReading.Item> = lines(ctx, "data/version_eras.txt").mapNotNull(EraReading::parse)
+
+    internal fun bootKeys(ctx: Context): List<BootKeyReading.Entry> = lines(ctx, "data/boot_keys.txt").mapNotNull(BootKeyReading::parse)
+
     fun devGated(ctx: Context): List<Pair<String, String>> = lines(ctx, "data/dev_gated_settings.txt").map {
         val p = it.split(Regex("\\s+"))
         p[0] to (p.getOrNull(1) ?: "0")

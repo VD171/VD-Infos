@@ -85,7 +85,7 @@ Setiap item dibaca lewat setiap metode yang mampu membacanya (Java SDK / native 
 
 ## Unduh dan dukungan
 
-Setiap rilis menerbitkan dua APK: **SDK_35** menyasar sandbox modern yang ketat dan inilah yang dipakai, **SDK_27** menyasar level API lama, berguna untuk perbandingan. Keduanya terpasang di Android 8.0 ke atas.
+Setiap rilis menerbitkan dua APK: **SDK_35** menyasar sandbox modern yang ketat dan inilah yang dipakai, **SDK_27** menyasar level API lama, berguna untuk perbandingan. Keduanya dapat dipasang di Android 8.0 ke atas.
 
 * Release (APK): https://github.com/VD171/VD-Infos/releases
 * https://github.com/VD171/VD-Infos
@@ -129,7 +129,7 @@ Sebagian besar kontribusi tidak butuh Kotlin: daftarnya berupa teks biasa di `VD
 * `props.txt`: katalog properti sistem, `KATEGORI<tab>kunci`
 * `spoof_keys.txt`: matriks spoof settings, `kunci:TIPE`
 * `known_certs.txt`: katalog sertifikat penandatanganan, `SHA-256<tab>pemilik` (hash lengkap, diambil dari APK asli dengan `apksigner verify --print-certs`)
-* berkas `.txt` lainnya: juga satu entri per baris (potongan nama modul kernel, nama di `/data/local/tmp`)
+* berkas `.txt` lainnya: juga satu entri per baris (potongan nama modul kernel, nama berkas di `/data/local/tmp`)
 
 Tanda `#` memulai komentar, baris kosong diabaikan. Beberapa berkas memuat beberapa bidang yang dipisah spasi atau tab per baris, atau penanda opsional (`S` dan `@field` di `props.txt`), pertahankan bentuk baris yang sudah ada di berkas. Kontribusi kode juga diterima. Dengan berkontribusi Anda setuju karya Anda dirilis di bawah AGPL-3.0-or-later proyek ini.
 
@@ -159,17 +159,17 @@ Tautan, kanal, dan cara mendukungnya: [HMA-OSS.md](HMA-OSS.md).
 
 ## Lihat juga
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global dan Play Integrity, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: pencadangan dan pemulihan penuh aplikasi dan data sebagai root, dikendalikan sepenuhnya dari sebuah WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: sebuah daemon SSH ber-root mandiri (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: layanan Google Anda (RCS, Wallet, atestasi Play Integrity), dibaca di perangkat melalui root.
-- **[VDInstaller](https://github.com/VD171/VD-Installer)**: penginstal sideload root yang mulus untuk APK tunggal, massal, dan terpisah, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.
+- **[VDInstaller](https://github.com/VD171/VD-Installer)**: penginstal sideload root yang mulus untuk APK tunggal, massal, dan split, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: mesin pembaruan mandiri inkremental tanpa flash yang disematkan ke dalam modul KernelSU, APatch, dan Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: rumah dan katalog ekosistem Android VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: kumpulan data sidik jari `build.prop` Pixel (fork dari [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: gunakan Telegram sebagai penyimpanan objek dari sebuah Go CLI mungil.
 
-## Contacts
+## Kontak
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -190,7 +190,7 @@ Tautan, kanal, dan cara mendukungnya: [HMA-OSS.md](HMA-OSS.md).
 
 VD Infos adalah alat riset dan diagnostik independen, tidak resmi. Alat ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh vendor mana pun yang perangkat lunak, layanan, atau mereknya dibaca, dideteksi, atau disebutnya (termasuk Google LLC dan Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" dan semua nama produk, logo, serta merek dagang lainnya adalah milik pemiliknya masing-masing. VD Infos hanya membaca apa yang sudah ada di perangkat Anda dan tidak mengirim apa pun ke mana pun.
 
-## Tags
+## Tag
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

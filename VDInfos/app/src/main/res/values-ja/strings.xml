@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">メソッドデバッガー</string>
+    <string name="app_tagline">端末のメソッドデバッガー</string>
 
     <!-- アクション -->
     <string name="action_reveal">識別情報を表示</string>
@@ -111,25 +111,25 @@
     <!-- 解決方法 -->
     <string name="sol_title">解決方法</string>
     <string name="card_details">詳細</string>
-    <string name="sol_root_detector">これらのインストール済みアプリは root を探す。ここで見つかったパッケージを隠蔽フレームワーク（HMA-OSS）にターゲットとして追加する。</string>
-    <string name="sol_attest_patch">認証が property と異なる security patch を報告する。keybox ツールで設定する（TrickyStore security_patch.txt、OhMyKeymint config.toml [trust]）；認証のみを変える。</string>
-    <string name="sol_patch_prop">framework と property が異なるパッチ日付を示す。resetprop で揃える；keybox ツールは認証のみを変え、properties は変えない。</string>
+    <string name="sol_root_detector">これらのインストール済みアプリは root を探します。ここで見つかったパッケージを隠蔽フレームワーク（HMA-OSS）にターゲットとして追加してください。</string>
+    <string name="sol_attest_patch">構成証明がプロパティと異なる security patch を報告しています。keybox ツールで設定してください（TrickyStore security_patch.txt、OhMyKeymint config.toml [trust]）；構成証明のみを変えます。</string>
+    <string name="sol_patch_prop">framework とプロパティが異なるパッチ日付を示しています。resetprop で揃えてください；keybox ツールは構成証明のみを変え、プロパティは変えません。</string>
 
-    <string name="t_attestation_app_id">アテステーションのアプリ ID（パッケージ + 署名）</string>
+    <string name="t_attestation_app_id">構成証明のアプリ ID（パッケージ + 署名）</string>
     <string name="t_km_os_coherence">構成証明の HAL 世代 vs 構成証明された OS バージョン</string>
     <string name="t_patch_vs_build">構成証明のパッチレベル vs 申告された build パッチ</string>
     <string name="t_vendor_patch_vs_build">構成証明のベンダーパッチレベル vs ベンダー prop</string>
-    <string name="t_challenge_echo">Attestation チャレンジのエコー（鮮度）</string>
+    <string name="t_challenge_echo">構成証明チャレンジのエコー（鮮度）</string>
     <string name="t_signer_validity">構成証明の署名者証明書の有効期間</string>
     <string name="t_dev_ptmx_present">/dev/ptmx あり</string>
     <string name="t_documents_providers">登録済みの DocumentsProviders</string>
     <string name="t_kernel_modules">読み込まれたカーネルモジュール（KernelSU/SuSFS）</string>
     <string name="t_kernel_syscall_fingerprint">カーネルバージョンの相互確認</string>
     <string name="t_key_inside_secure_hw">セキュアハードウェア内の鍵（KeyInfo）</string>
-    <string name="t_rot_ec_vs_rsa">アテステーションの信頼の起点: EC と RSA のリクエスト</string>
-    <string name="t_leaf_sig_alg">アテステーションのリーフ証明書: 鍵と署名アルゴリズム</string>
-    <string name="t_batch_key_ec_vs_rsa">アテステーション鍵: EC チェーンと RSA チェーン</string>
-    <string name="t_native_vs_jvm">認証: ネイティブ keystore2 と JVM</string>
+    <string name="t_rot_ec_vs_rsa">構成証明の信頼の起点: EC と RSA のリクエスト</string>
+    <string name="t_leaf_sig_alg">構成証明のリーフ証明書: 鍵と署名アルゴリズム</string>
+    <string name="t_batch_key_ec_vs_rsa">構成証明鍵: EC チェーンと RSA チェーン</string>
+    <string name="t_native_vs_jvm">構成証明: ネイティブ keystore2 と JVM</string>
     <string name="t_local_tmp_contents">/data/local/tmp の中身</string>
     <string name="t_native_lib_origin">ネイティブライブラリの出所（dladdr）</string>
     <string name="t_own_debuggable">このアプリ: debuggable / デバッグビルド</string>
@@ -143,25 +143,26 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">ユーザー補助 有効</string>
     <string name="t_accounts">アカウント</string>
-    <string name="t_active_subscriptions">有効なサブスクリプション</string>
+    <string name="t_active_subscriptions">有効な SIM</string>
     <string name="t_advertising_id">広告 ID</string>
     <string name="t_advertising_id_keys_settings_stores">広告 ID キー (settings)</string>
-    <string name="t_spoof_consistency">Spoof 整合性: %1$s</string>
-    <string name="t_spoof_sweep">Spoof 整合性スイープ（全 settings）</string>
+    <string name="t_spoof_consistency">偽装の整合性: %1$s</string>
+    <string name="t_spoof_sweep">偽装の整合性スイープ（全 settings）</string>
     <string name="t_analysis_emulator_apps">解析 / エミュレーターアプリ</string>
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">他プロセスの cmdline (init)</string>
     <string name="t_another_process_maps_init">他プロセスの maps (init)</string>
-    <string name="t_attestation_keymaster_version">Attestation / keymaster バージョン</string>
-    <string name="t_attestation_available">Attestation 利用可能</string>
-    <string name="t_attestation_provisioning_signer">Attestation provisioning（署名者）</string>
+    <string name="t_attestation_keymaster_version">構成証明 / keymaster バージョン</string>
+    <string name="t_attestation_available">構成証明が利用可能</string>
+    <string name="t_attestation_provisioning_signer">構成証明のプロビジョニング（署名者）</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Attestation セキュリティレベル</string>
-    <string name="t_sec_level_coherence">Attestation とキーのセキュリティレベル比較</string>
+    <string name="t_attestation_security_level">構成証明のセキュリティレベル</string>
+    <string name="t_sec_level_coherence">構成証明とキーのセキュリティレベル比較</string>
     <string name="t_key_security_env">キーのセキュリティ環境 (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP リーフレベル vs キーレベル</string>
+    <string name="t_rkp_level_source">構成証明と署名者のセキュリティレベル比較</string>
     <string name="t_rkp_bootstate_coherence">RKP ブート状態の整合性</string>
     <string name="t_netlink_route_boundary">Netlink ルートソケットの境界</string>
+    <string name="t_frontier_setresuid_kill">setresuid による uid 降格の境界</string>
     <string name="t_appcompat_override">アプリごとの端末 ID 上書き (appcompat)</string>
     <string name="t_block_untrusted_touches">信頼できないタッチをブロック</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -243,7 +244,7 @@
     <string name="t_network_interfaces">ネットワークインターフェース</string>
     <string name="t_os_release">OS バージョン</string>
     <string name="t_os_security_patch_level">OS セキュリティパッチレベル</string>
-    <string name="t_os_version_attested">OS バージョン（認証済み）</string>
+    <string name="t_os_version_attested">OS バージョン（構成証明済み）</string>
     <string name="t_pid">PID</string>
     <string name="t_primary_abi">主 ABI</string>
     <string name="t_primary_imei">主 IMEI</string>
@@ -308,7 +309,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot ハッシュ / vbmeta ダイジェスト</string>
     <string name="t_verified_boot_key">Verified boot キー</string>
     <string name="t_vbkey_coherence">Verified boot キーの整合性（locked + すべてゼロ = 偽造された keybox）</string>
-    <string name="t_vbmeta_key_digest">VBMETA 公開鍵ダイジェスト (stock = 空)</string>
+    <string name="t_vbmeta_key_digest">VBMETA 公開鍵ダイジェスト</string>
+    <string name="t_boot_key_owner">Verified Boot 鍵と宣言されたデバイスの比較</string>
+    <string name="t_era_framework">フレームワーク API と Android バージョンの比較</string>
+    <string name="t_era_props">システムプロパティと Android バージョンの比較</string>
+    <string name="t_era_modules">システムモジュールと Android バージョンの比較</string>
+    <string name="t_era_features">システム機能と Android バージョンの比較</string>
+    <string name="t_hidden_api_gate">非公開 API の制限</string>
+    <string name="sol_version_era">システムには、報告しているものとは別の Android バージョンの内容が含まれています。報告するバージョンを実行中のシステムに合わせてください。</string>
     <string name="t_verified_boot_state">Verified boot 状態</string>
     <string name="t_prop_area_tamper">システムプロパティ領域</string>
     <string name="t_supplementary_groups">補助グループ</string>
@@ -468,16 +476,17 @@
     <string name="t_isrc_gap_system_shell_installed">不整合: システムアプリが shell 経由でインストール</string>
     <string name="t_isrc_gap_update_owner_drift">不整合: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">不整合: アプリが自身の installer</string>
-    <string name="t_isrc_landscape">インストールソース全体像（インストーラー別全アプリ）</string>
-    <string name="t_installed_packages_diff">インストール済みパッケージ: 相違 (JVM x pm)</string>
+    <string name="t_isrc_landscape">インストール元の全体像（インストーラー別全アプリ）</string>
+    <string name="t_installed_packages_diff">インストール済みパッケージ: 相違 (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">変更されたが存在しないパッケージ</string>
-    <string name="t_installed_applications_diff">インストール済みアプリケーション: 相違 (JVM x pm)</string>
+    <string name="t_installed_applications_diff">インストール済みアプリケーション: 相違 (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux status ページ (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux ポリシープローブ (型 + AVC)</string>
     <string name="t_manager_doors">マネージャーアプリの可視性</string>
     <string name="t_net_sock_diag">Netlink sock_diag ポリシー</string>
     <string name="t_mount_peer_gap">マウント peer-group の整合性</string>
     <string name="t_mount_fdinfo_mnt">マウント id と開いた記述子</string>
+    <string name="t_mount_overlay_upperdir">オーバーレイの upperdir（マウント済みモジュール）</string>
     <string name="t_proc_readproc_gid">zygote の補助 GID</string>
     <string name="t_proc_fd_graph">記述子の集計</string>
     <string name="t_mem_anon_exec">匿名の実行可能マッピング</string>
@@ -522,14 +531,14 @@
     <string name="t_symlink_consistency">シンボリックリンクreadlinkの一貫性</string>
     <string name="t_custom_rom_paths">カスタムROMマーカー</string>
     <string name="t_vdso_anomaly">vDSOマッピングの異常</string>
-    <string name="t_sb_tee_signer">StrongBox attestation プロファイル</string>
+    <string name="t_sb_tee_signer">StrongBox 構成証明プロファイル</string>
     <string name="t_manufacturer_xref">メーカーのクロスチェック</string>
     <string name="t_sb_intermediate_subject">StrongBox CA マーカー</string>
     <string name="t_sb_capability">StrongBox capability プロファイル</string>
     <string name="t_sb_enforced">StrongBox 鍵の適用レベル</string>
-    <string name="t_sb_version">StrongBox アテステーションのバージョン</string>
-    <string name="t_sb_chain">StrongBox アテステーションチェーン</string>
-    <string name="t_sb_rkp">StrongBox 鍵の provisioning</string>
+    <string name="t_sb_version">StrongBox 構成証明のバージョン</string>
+    <string name="t_sb_chain">StrongBox 構成証明チェーン</string>
+    <string name="t_sb_rkp">StrongBox 鍵のプロビジョニング</string>
     <string name="t_sb_latency">StrongBox 鍵生成のタイミング</string>
     <string name="t_local_tmp_list">/data/local/tmp の一覧</string>
     <string name="t_nettype_consistency">ネットワーク種別 vs 実インターフェース</string>
@@ -540,11 +549,11 @@
     <string name="t_adb_usb_exposure">ADB/USB デバッグの露出</string>
     <string name="t_anon_elf_struct">匿名メモリ内の ELF 構造</string>
     <string name="t_atexit_drift">Atexit ランタイムのずれ</string>
-    <string name="t_attestation_challenge_echo">Attestation チャレンジのエコー</string>
-    <string name="t_attest_synth_paradox">Attestation 対ランタイム状態</string>
+    <string name="t_attestation_challenge_echo">構成証明チャレンジのエコー</string>
+    <string name="t_attest_synth_paradox">構成証明対ランタイム状態</string>
     <string name="t_baseband_coherence">baseband バージョンの整合</string>
     <string name="t_datadir_errno_oracle">パッケージデータディレクトリの調査</string>
-    <string name="t_device_id">Attestation の端末識別 対 Build</string>
+    <string name="t_device_id">構成証明の端末識別 対 Build</string>
     <string name="t_feature_spoof">システム機能の整合</string>
     <string name="t_fingerprint_rebuild">fingerprint の再構築</string>
     <string name="t_gap_mapped">メモリマップのカバレッジ</string>
@@ -566,9 +575,9 @@
     <string name="t_prov_manufacturer">RKP メーカー 対 端末</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 対 ランタイム</string>
     <string name="t_vbmeta_empty_digest">空入力のvbmetaダイジェスト</string>
-    <string name="t_attest_ext_count">認証拡張の数</string>
-    <string name="t_attest_unexpected_ext_oids">認証リーフ証明書の予期しない拡張 OID</string>
-    <string name="t_oversized_challenge">過大な認証チャレンジ</string>
+    <string name="t_attest_ext_count">構成証明拡張の数</string>
+    <string name="t_attest_unexpected_ext_oids">構成証明リーフ証明書の予期しない拡張 OID</string>
+    <string name="t_oversized_challenge">過大な構成証明チャレンジ</string>
     <string name="t_prov_verdict">RKP の verified boot 判定</string>
     <string name="t_settings_stock_baseline">開発者/セキュリティ設定のベースライン</string>
     <string name="t_signature_source">署名証明書ソースの整合</string>
@@ -576,6 +585,7 @@
     <string name="t_signing_keys">署名鍵（release-keys を期待）</string>
     <string name="t_statfs_consistency">ストレージサイズの整合性</string>
     <string name="t_verifier_adb_installs">USB 経由のアプリ検証（package verifier）</string>
+    <string name="t_play_protect">Play Protect の状態</string>
     <string name="t_zygisk_loader_footprint">メモリ内のローダー残留</string>
     <string name="t_zygote_gid">zygote GID の整合性</string>
     <string name="about_trademarks">VD Infos は独立した非公式の調査・診断ツールです。読み取り、検出、または名称を示すソフトウェア、サービス、標章を提供するいかなるベンダー（Google LLC および Android Open Source Project を含む）とも提携しておらず、これらによる承認やスポンサーも受けていません。\"Android\"、\"Google\"、\"Google Play\"、\"Play Integrity\"、\"Widevine\" およびその他すべての製品名、ロゴ、商標は、それぞれの所有者に帰属します。VD Infos はお使いのデバイスに既に存在するもののみを読み取り、いかなる場所へも何も送信しません。</string>
@@ -583,17 +593,18 @@
     <string name="sol_art_dexopt_self">root で再コンパイルするか（pm compile -a -m speed）、再起動して boot image を再生成し、アプリを再 dexopt してください。</string>
     <string name="sol_atexit_drift">libc の終了ハンドラ __cxa_atexit と __cxa_finalize は libc 内で解決されなければなりません。別のライブラリや匿名領域に解決される場合、Zygisk 方式のインジェクタがこれらに割り込んでいます。このプロセスからインジェクションを取り除いてください。</string>
     <string name="sol_baseband_coherence">モデムのバージョンは getRadioVersion と gsm.version.baseband 系のいずれからも報告され、すべて同じファームウェアを読み取ります。ある取得元だけ食い違う場合、プロパティ偽装が一部のエイリアスだけを改変し、すべては改変していません。baseband バージョンのすべての取得元を同一に保ってください。</string>
-    <string name="sol_boot">ハードウェア認証（TEE）がブート状態を報告します。このアプリのパッケージを keybox ツールのターゲット一覧に追加し、ロックされた検証済みデバイスとして報告されるようにしてください。</string>
-    <string name="sol_attest_consistency">これらのプローブは、同じデバイスを示すはずの2つの認証経路を相互に照合します：EC チェーンと RSA チェーン、ネイティブ keystore2 チェーンとマネージドチェーン、またはリーフ署名と期待される keybox タイプ。食い違いは、一方の経路だけが書き換えられてもう一方はそのまま、または共有された keybox が使われていることを意味します。keybox ツールをすべての認証経路に向け、すべてが一致した状態を保つようにしてください。</string>
+    <string name="sol_boot">ハードウェア構成証明（TEE）がブート状態を報告します。このアプリのパッケージを keybox ツールのターゲット一覧に追加し、ロックされた検証済みデバイスとして報告されるようにしてください。</string>
+    <string name="sol_attest_consistency">これらのプローブは、同じデバイスを示すはずの2つの構成証明の経路を相互に照合します：EC チェーンと RSA チェーン、ネイティブ keystore2 チェーンとマネージドチェーン、またはリーフ署名と期待される keybox タイプ。食い違いは、一方の経路だけが書き換えられてもう一方はそのまま、または共有された keybox が使われていることを意味します。keybox ツールをすべての構成証明の経路に向け、すべてが一致した状態を保つようにしてください。</string>
     <string name="sol_secure_hw">鍵はセキュアハードウェア、すなわち TEE または StrongBox セキュアエレメントの中に存在すべきで、これらはサポートしない鍵パラメータを拒否します。ソフトウェアのセキュリティレベル、またはサポートされないパラメータを受け入れる StrongBox は、セキュアハードウェアがエミュレートされていることを意味します。本物のセキュアハードウェアを備えたデバイス、またはそれを忠実に再現するツールを使用してください。</string>
     <string name="sol_datadir_errno_oracle">パッケージのデータディレクトリに対する stat は、パッケージ照会がなくてもインストール済みであることを明らかにしてしまうことがあります。そのようなパッケージを隠蔽フレームワーク（HMA-OSS）に追加し、データディレクトリが単に拒否されるのではなく、存在しないものとして読み取られるようにしてください。</string>
-    <string name="sol_device_id">認証されたハードウェアの識別情報（brand、device、manufacturer）がビルドプロパティと一致しないため、検証側はプロパティが偽装されていると判別できます。ro.product.brand、ro.product.device、ro.product.manufacturer をハードウェア認証値に揃えてください（product と model は正当に異なります。認証はコードネームを含みます）。</string>
+    <string name="sol_device_id">構成証明されたハードウェアの識別情報（brand、device、manufacturer）がビルドプロパティと一致しないため、検証側はプロパティが偽装されていると判別できます。ro.product.brand、ro.product.device、ro.product.manufacturer をハードウェア構成証明の値に揃えてください（product と model は正当に異なります。構成証明はコードネームを含みます）。</string>
     <string name="sol_feature_spoof">hasSystemFeature、getSystemAvailableFeatures、ハードウェアノードがあるデバイス機能について食い違っており、ある経路だけで機能が隠されたり偽装されたりして、他の経路では行われていません。すべての機能照会経路とハードウェアが同じ有無を報告するようにしてください。</string>
     <string name="sol_fingerprint_rebuild">ビルドのフィンガープリントはビルド時に BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS として構成されます。Build.FINGERPRINT が自身の構成フィールドからの再構成と一致しない場合、偽装がすべての構成要素を揃えずにフィンガープリントを変更しています（またはその逆）。フィンガープリントとその構成要素を整合させてください。</string>
     <string name="sol_hidden_app_usage_leak">パッケージは、インストール済みパッケージ一覧から除外されていても、usage-stats API を通じて表面化することがあります。そのようなパッケージを隠蔽フレームワーク（HMA-OSS）に追加し、パッケージ一覧からだけでなく usage-stats API からも隠されるようにしてください。</string>
+    <string name="sol_play_protect">Play Protect が完全には有効になっていません。Play ストアを開き、Play Protect の設定ですべてのオプションをオンにしてください。</string>
     <string name="sol_launch_sender_pkg_leak">評価した ROM では、返される IntentSender は (caller, name) のみをキーとします。その creator フィールドは呼び出し元のものであり、equals は name だけで区別されるため、インストール/隠蔽のシグナルを持ちません（ランダムな存在しない name と比較するのは誤検出です）。これが漏れるのは、可視のインストール済みパッケージと存在しない name が呼び出し元に依存しないフィールドで異なる場合に限られます。その場合は、隠蔽フレームワーク（HMA-OSS）が隠されたパッケージについて「存在しない」ものと同等の結果を返すようにしてください。</string>
     <string name="sol_libc_identity">読み込まれた libc のマッピング（device と inode）がディスク上の libc.so ファイルと一致しないため、ライブラリが置き換えられたか bind-mount されています（フックされた libc）。本物の libc を提供するか、置き換えのマウントをアプリから隠してください。</string>
-    <string name="sol_lock_coherence">純正のロック済みデバイスでは、すべてのブートローダーロックおよび verified-boot プロパティが一致します。flash.locked=1、verifiedbootstate=green、vbmeta.device_state=locked、warranty は未発動です。一方がロック済みと主張しつつ他方が依然としてアンロックと読み取る場合、偽装が一部だけを改変し、すべては改変していません。すべてのロックプロパティを同じ状態に正規化してください。</string>
+    <string name="sol_lock_coherence">純正のロック済みデバイスでは、すべてのブートローダーロックおよび verified-boot プロパティが一致します。flash.locked=1、verifiedbootstate=green、vbmeta.device_state=locked、保証は無効になっていません。一方がロック済みと主張しつつ他方が依然としてアンロックと読み取る場合、偽装が一部だけを改変し、すべては改変していません。すべてのロックプロパティを同じ状態に正規化してください。</string>
     <string name="sol_otacerts_signing_key">OTA の署名証明書（otacerts.zip）が公開 AOSP テストキーであるため、ro.build.tags が release-keys を主張していてもビルドはテスト署名として読み取られます。ファイルリダイレクトモジュールを通じて release 署名された otacerts.zip を提供し、すべてのパーティションで ro.*.build.tags を揃えて、ファイルとプロパティが一致するようにしてください。</string>
     <string name="sol_perm_path_coherence">同じ権限は複数のコード経路で解決されます。PackageManager.checkPermission、Context.checkPermission(perm,pid,uid)、getPackageInfo(GET_PERMISSIONS) の付与フラグ、低レベルの IPackageManager.checkUidPermission バインダです。手を加えていないシステムでは到達可能なすべての経路が一致し、特権権限（START_ANY_ACTIVITY、INSTALL_PACKAGES、MANAGE_USERS）はいずれでも拒否されます。ある経路だけで権限を偽造または隠蔽するフック、あるいは通常のアプリが決して保持できない特権権限を付与するフックは、ここで食い違います。すべての経路で権限を一貫して解決してください。検出側がたまたま読む経路だけで付与を偽装しないでください。</string>
     <string name="sol_phantom_monitor">純正デバイスは、phantom プロセスモニタが変更されたかどうかを露出しません。その設定を隠蔽フレームワーク（HMA-OSS）の偽装プリセットに追加して純正デバイスと同じように読み取られるようにし、feature-flag の上書きプロパティは使わないでください。</string>
@@ -618,7 +629,7 @@
     <string name="t_rom_identity">SoC と宣言されたデバイス識別情報の比較</string>
     <string name="t_settings_read_gate">制限付き設定の読み取りゲート</string>
     <string name="t_stock_path_hidden">システムパスの可視性</string>
-    <string name="t_strongbox_level">StrongBox によるアテステーションのレベル</string>
+    <string name="t_strongbox_level">StrongBox による構成証明のレベル</string>
     <string name="t_uid_hidden_running">実行中の UID とパッケージ一覧の比較</string>
     <string name="t_cgroup_uid_leak">cgroup に残存する UID とパッケージ一覧の比較</string>
     <string name="t_private_flags">プライベートフラグの整合性 (プラットフォームキー / 特権)</string>
@@ -630,8 +641,15 @@
     <string name="sol_loop_orphan">ストック端末ではすべての ext4 loop はこの namespace 内のシステムマウントに裏付けられています。システムのマウントポイントを持たない loop は、ストックのレイアウト外でマウントされたモジュールまたはオーバーレイです。そうした loop をシステムパスの下にマウントするか、このアプリが共有しないマウント namespace に置いてください。</string>
     <string name="sol_debug_ramdisk">ストックのブートでは /debug_ramdisk は空か存在しません。そこに配置されたファイルは early-boot の root またはモジュールのペイロードです。/debug_ramdisk から配置済みの内容を削除するか、このアプリが読み取れない namespace に置いてください。</string>
     <string name="sol_stock_path_hidden">標準的な Android のシステムパスはストック端末に存在するため、ストックのパスが存在しないと読み取れるなら、隠蔽レイヤーがそれを過剰に隠しているということであり、それ自体が手がかりになります。root とモジュールのパスだけを隠し、クリーンな端末に存在するパスは決して隠さないでください。</string>
-    <string name="sol_rom_identity">正直な端末では SoC、baseband、init の識別情報が、宣言されたブランドとモデルに一致します。ROM またはハードウェアの識別 property が主張された端末と矛盾する場合、fingerprint のなりすましは製品側の property は覆ったがハードウェア側は覆っていません。あらゆる識別面（SoC、baseband、init.svc、cpuinfo）をなりすまし先の端末と一貫させてください。</string>
-    <string name="sol_version_cluster">ストックのビルドは自身のリリース状態について矛盾しません。codename、release-or-preview の SDK、fingerprint のトークンがすべて release を示すか、すべて preview を示すかであり、混在することはありません。ある信号が release を示す一方で別の信号が preview を示す場合、なりすましは一部の version property を変えたがすべてではありません。version-state のすべての信号を同じチャンネルにそろえてください。</string>
+    <string name="sol_rom_identity">正直な端末では SoC、baseband、init の識別情報が、宣言されたブランドとモデルに一致します。ROM またはハードウェアの識別プロパティが主張された端末と矛盾する場合、fingerprint の偽装は製品側のプロパティは覆ったがハードウェア側は覆っていません。あらゆる識別面（SoC、baseband、init.svc、cpuinfo）を偽装先の端末と一貫させてください。</string>
+    <string name="sol_version_cluster">ストックのビルドは自身のリリース状態について矛盾しません。codename、release-or-preview の SDK、fingerprint のトークンがすべて release を示すか、すべて preview を示すかであり、混在することはありません。ある信号が release を示す一方で別の信号が preview を示す場合、偽装は一部のバージョンプロパティを変えたがすべてではありません。version-state のすべての信号を同じチャンネルにそろえてください。</string>
     <string name="sol_multiuser_oracle">/data/user/&lt;id&gt; への stat が存在すると読み取る一方で UserManager がそれを列挙しないとき、セカンダリユーザーまたはプライベートスペースが漏れています。両者を一致させてください。ユーザーデータディレクトリを非特権アプリから到達不能に保つか、あるいは自身のディレクトリがまだ露呈しているユーザーを隠さないでください。</string>
     <string name="sol_prov_manufacturer">RKP の製造元（RKP 証明書による）がこの端末と一致しないため、keybox は別の端末向けにプロビジョニングされています。この端末でプロビジョニングされた keybox を使ってください。</string>
+    <string name="t_vulkan_device">Vulkan 物理デバイスの種類</string>
+    <string name="t_coherence_first_api_le_sdk">初期 API レベルと実行中の SDK</string>
+    <string name="t_sensor_feature_default_desync">センサー機能とデフォルトセンサー</string>
+    <string name="t_tel_feature_phonetype_desync">テレフォニー機能と電話タイプ</string>
+    <string name="t_tee_health">TEE の状態（ハードウェアキーと構成証明）</string>
+    <string name="t_syscall_interposed">syscall() の入口: libc とカーネル</string>
+    <string name="t_pixel_build_id">Pixel の Build ID と公開ビルド</string>
 </resources>

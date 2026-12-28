@@ -55,8 +55,7 @@ Exempel på oacceptabelt beteende:
 
 ## Efterlevnad
 
-Fall av kränkande, trakasserande eller på annat sätt oacceptabelt beteende kan rapporteras till
-underhållaren på **vd.priv8@pm.me**. Alla klagomål kommer att granskas och utredas snabbt och
+Fall av kränkande, trakasserande eller på annat sätt oacceptabelt beteende kan rapporteras privat till underhållaren (se [SECURITY.md](SECURITY.md) för kontakt). Alla klagomål kommer att granskas och utredas snabbt och
 rättvist. Underhållaren är skyldig att respektera integriteten och säkerheten hos rapportören av
 varje incident.
 

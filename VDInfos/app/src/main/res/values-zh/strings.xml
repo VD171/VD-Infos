@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">方法调试器</string>
+    <string name="app_tagline">设备方法调试器</string>
 
     <!-- 操作 -->
     <string name="action_reveal">显示身份信息</string>
@@ -87,9 +87,9 @@
     <string name="about_source">源代码</string>
     <string name="about_license">许可证</string>
     <string name="about_contacts">联系方式</string>
-    <string name="about_privacy">不存储、不发送、不传输任何信息。一切都在设备上运行，报告只有在您自己分享或保存时才会离开设备。</string>
+    <string name="about_privacy">不存储、不发送、不传输任何信息。一切都在设备上运行，报告只有在你自己分享或保存时才会离开设备。</string>
     <string name="crash_title">意外错误</string>
-    <string name="crash_body">应用遇到意外错误。没有向任何地方发送任何内容。您可以复制下方详情并发送给开发者。</string>
+    <string name="crash_body">应用遇到意外错误。没有向任何地方发送任何内容。你可以复制下方详情并发送给开发者。</string>
     <string name="about_project">项目</string>
     <string name="about_see_also">另请参阅</string>
     <string name="about_sa_copgvd">设备指纹和 Play Integrity 的全局伪装，覆盖整个设备，支持按应用的范围和 WebUI。</string>
@@ -116,11 +116,11 @@
     <string name="sol_patch_prop">framework 与 property 显示不同的补丁日期。用 resetprop 对齐；keybox 工具只改证明，不改 properties。</string>
 
     <string name="t_attestation_app_id">证明应用 ID（包名 + 签名）</string>
-    <string name="t_km_os_coherence">认证 HAL 时代 vs 已认证的 OS 版本</string>
-    <string name="t_patch_vs_build">认证补丁级别 vs 声称的 build 补丁</string>
-    <string name="t_vendor_patch_vs_build">认证供应商补丁级别 vs 供应商 prop</string>
-    <string name="t_challenge_echo">认证 challenge 回显（新鲜度）</string>
-    <string name="t_signer_validity">认证签名者证书有效期窗口</string>
+    <string name="t_km_os_coherence">证明 HAL 时代 vs 已证明的 OS 版本</string>
+    <string name="t_patch_vs_build">证明补丁级别 vs 声称的 build 补丁</string>
+    <string name="t_vendor_patch_vs_build">证明供应商补丁级别 vs 供应商 prop</string>
+    <string name="t_challenge_echo">证明 challenge 回显（新鲜度）</string>
+    <string name="t_signer_validity">证明签名者证书有效期窗口</string>
     <string name="t_dev_ptmx_present">存在 /dev/ptmx</string>
     <string name="t_documents_providers">已注册的 DocumentsProviders</string>
     <string name="t_kernel_modules">已加载的内核模块（KernelSU/SuSFS）</string>
@@ -143,7 +143,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">无障碍已启用</string>
     <string name="t_accounts">账户</string>
-    <string name="t_active_subscriptions">活跃订阅</string>
+    <string name="t_active_subscriptions">已启用的 SIM 卡</string>
     <string name="t_advertising_id">广告 ID</string>
     <string name="t_advertising_id_keys_settings_stores">广告 ID 键 (settings)</string>
     <string name="t_spoof_consistency">Spoof 一致性：%1$s</string>
@@ -152,16 +152,17 @@
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">其他进程 cmdline (init)</string>
     <string name="t_another_process_maps_init">其他进程 maps (init)</string>
-    <string name="t_attestation_keymaster_version">Attestation / keymaster 版本</string>
-    <string name="t_attestation_available">Attestation 可用</string>
-    <string name="t_attestation_provisioning_signer">Attestation provisioning（签名者）</string>
+    <string name="t_attestation_keymaster_version">证明 / keymaster 版本</string>
+    <string name="t_attestation_available">证明可用</string>
+    <string name="t_attestation_provisioning_signer">证明 provisioning（签名者）</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Attestation 安全级别</string>
-    <string name="t_sec_level_coherence">Attestation 与密钥安全级别对比</string>
+    <string name="t_attestation_security_level">证明安全级别</string>
+    <string name="t_sec_level_coherence">证明与密钥安全级别对比</string>
     <string name="t_key_security_env">密钥安全环境 (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP 叶级别 vs 密钥级别</string>
+    <string name="t_rkp_level_source">证明与签名者安全级别对比</string>
     <string name="t_rkp_bootstate_coherence">RKP 引导状态一致性</string>
     <string name="t_netlink_route_boundary">Netlink 路由套接字边界</string>
+    <string name="t_frontier_setresuid_kill">setresuid 降 uid 边界</string>
     <string name="t_appcompat_override">按应用覆盖设备标识 (appcompat)</string>
     <string name="t_block_untrusted_touches">阻止不受信任的触摸</string>
     <string name="t_bluetooth_mac">蓝牙 MAC</string>
@@ -243,7 +244,7 @@
     <string name="t_network_interfaces">网络接口</string>
     <string name="t_os_release">系统版本</string>
     <string name="t_os_security_patch_level">系统安全补丁级别</string>
-    <string name="t_os_version_attested">系统版本（已认证）</string>
+    <string name="t_os_version_attested">系统版本（已证明）</string>
     <string name="t_pid">PID</string>
     <string name="t_primary_abi">主 ABI</string>
     <string name="t_primary_imei">主 IMEI</string>
@@ -308,7 +309,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 哈希 / vbmeta 摘要</string>
     <string name="t_verified_boot_key">Verified boot 密钥</string>
     <string name="t_vbkey_coherence">Verified boot 密钥一致性（locked + 全零 = 伪造的 keybox）</string>
-    <string name="t_vbmeta_key_digest">VBMETA 公钥摘要（原厂 = 空）</string>
+    <string name="t_vbmeta_key_digest">VBMETA 公钥摘要</string>
+    <string name="t_boot_key_owner">Verified Boot 密钥对比声称的设备</string>
+    <string name="t_era_framework">框架 API 对比 Android 版本</string>
+    <string name="t_era_props">系统属性对比 Android 版本</string>
+    <string name="t_era_modules">系统模块对比 Android 版本</string>
+    <string name="t_era_features">系统功能对比 Android 版本</string>
+    <string name="t_hidden_api_gate">隐藏 API 限制</string>
+    <string name="sol_version_era">系统中含有与其报告的版本不同的 Android 版本内容。请让报告的版本与正在运行的系统一致。</string>
     <string name="t_verified_boot_state">Verified boot 状态</string>
     <string name="t_prop_area_tamper">系统属性区域</string>
     <string name="t_supplementary_groups">补充组</string>
@@ -469,15 +477,16 @@
     <string name="t_isrc_gap_update_owner_drift">差异: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">差异: 应用是自己的 installer</string>
     <string name="t_isrc_landscape">安装来源全貌（按安装程序的所有应用）</string>
-    <string name="t_installed_packages_diff">已安装软件包: 差异 (JVM x pm)</string>
+    <string name="t_installed_packages_diff">已安装软件包: 差异 (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">已变更但缺失的软件包</string>
-    <string name="t_installed_applications_diff">已安装应用程序: 差异 (JVM x pm)</string>
+    <string name="t_installed_applications_diff">已安装应用程序: 差异 (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux status 页 (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux 策略探针 (类型 + AVC)</string>
     <string name="t_manager_doors">管理器应用可见性</string>
     <string name="t_net_sock_diag">Netlink sock_diag 策略</string>
     <string name="t_mount_peer_gap">挂载 peer-group 完整性</string>
     <string name="t_mount_fdinfo_mnt">挂载 id 与打开的描述符</string>
+    <string name="t_mount_overlay_upperdir">overlay 的 upperdir（已挂载模块）</string>
     <string name="t_proc_readproc_gid">zygote 附加 GID</string>
     <string name="t_proc_fd_graph">描述符普查</string>
     <string name="t_mem_anon_exec">匿名可执行映射</string>
@@ -522,7 +531,7 @@
     <string name="t_symlink_consistency">符号链接 readlink 一致性</string>
     <string name="t_custom_rom_paths">定制 ROM 标记</string>
     <string name="t_vdso_anomaly">vDSO 映射异常</string>
-    <string name="t_sb_tee_signer">StrongBox 认证画像</string>
+    <string name="t_sb_tee_signer">StrongBox 证明画像</string>
     <string name="t_manufacturer_xref">制造商交叉核对</string>
     <string name="t_sb_intermediate_subject">StrongBox CA 标记</string>
     <string name="t_sb_capability">StrongBox capability 配置文件</string>
@@ -540,11 +549,11 @@
     <string name="t_adb_usb_exposure">ADB/USB 调试暴露</string>
     <string name="t_anon_elf_struct">匿名内存中的 ELF 结构</string>
     <string name="t_atexit_drift">Atexit 运行时漂移</string>
-    <string name="t_attestation_challenge_echo">认证 challenge 回显</string>
-    <string name="t_attest_synth_paradox">认证与运行时状态</string>
+    <string name="t_attestation_challenge_echo">证明 challenge 回显</string>
+    <string name="t_attest_synth_paradox">证明与运行时状态</string>
     <string name="t_baseband_coherence">baseband 版本一致性</string>
     <string name="t_datadir_errno_oracle">包数据目录探测</string>
-    <string name="t_device_id">认证设备标识与 Build</string>
+    <string name="t_device_id">证明设备标识与 Build</string>
     <string name="t_feature_spoof">系统特性一致性</string>
     <string name="t_fingerprint_rebuild">fingerprint 重建</string>
     <string name="t_gap_mapped">内存映射覆盖</string>
@@ -566,9 +575,9 @@
     <string name="t_prov_manufacturer">RKP 制造商与设备</string>
     <string name="t_prov_vbmeta_reuse">RKP vbmeta 与运行时</string>
     <string name="t_vbmeta_empty_digest">空输入的 vbmeta 摘要</string>
-    <string name="t_attest_ext_count">认证扩展数量</string>
+    <string name="t_attest_ext_count">证明扩展数量</string>
     <string name="t_attest_unexpected_ext_oids">证明叶证书中意外的扩展 OID</string>
-    <string name="t_oversized_challenge">超大认证质询</string>
+    <string name="t_oversized_challenge">超大证明质询</string>
     <string name="t_prov_verdict">RKP 的 verified boot 判定</string>
     <string name="t_settings_stock_baseline">开发者/安全设置基线</string>
     <string name="t_signature_source">签名证书来源一致性</string>
@@ -576,9 +585,10 @@
     <string name="t_signing_keys">签名密钥（应为 release-keys）</string>
     <string name="t_statfs_consistency">存储容量一致性</string>
     <string name="t_verifier_adb_installs">通过 USB 验证应用（package verifier）</string>
+    <string name="t_play_protect">Play Protect 状态</string>
     <string name="t_zygisk_loader_footprint">内存中的加载器残留</string>
     <string name="t_zygote_gid">zygote GID 一致性</string>
-    <string name="about_trademarks">VD Infos 是一款独立的非官方研究与诊断工具。它与其所读取、检测或提及的软件、服务或标志所属的任何供应商（包括 Google LLC 和 Android Open Source Project）均无隶属关系，亦未获其认可或赞助。\"Android\"、\"Google\"、\"Google Play\"、\"Play Integrity\"、\"Widevine\" 以及所有其他产品名称、徽标和商标均为其各自所有者的财产。VD Infos 仅读取您设备上已有的内容，不会向任何地方发送任何数据。</string>
+    <string name="about_trademarks">VD Infos 是一款独立的非官方研究与诊断工具。它与其所读取、检测或提及的软件、服务或标志所属的任何供应商（包括 Google LLC 和 Android Open Source Project）均无隶属关系，亦未获其认可或赞助。\"Android\"、\"Google\"、\"Google Play\"、\"Play Integrity\"、\"Widevine\" 以及所有其他产品名称、徽标和商标均为其各自所有者的财产。VD Infos 仅读取你设备上已有的内容，不会向任何地方发送任何数据。</string>
     <string name="note_art_dexopt_self">健康信号，而非 root 迹象。磁盘上存在 AOT base.odex，但应用以解释模式运行（没有可执行映射），说明该 odex 被拒绝（boot-image 过期，apex 更新后 ART boot image 发生了变化）。此时服务类应用和 Play Protect 的应用校验可能来不及及时启动。这是用户侧的代理信号；权威检查在 root 侧。</string>
     <string name="sol_art_dexopt_self">以 root 重新编译（pm compile -a -m speed），或重启以重新生成 boot image 并对应用重新执行 dexopt。</string>
     <string name="sol_atexit_drift">libc 的退出处理函数 __cxa_atexit 和 __cxa_finalize 必须解析到 libc 内部。当它们解析到另一个库或匿名区域时，说明有 Zygisk 式注入器拦截了它们。请从该进程中移除此注入。</string>
@@ -586,14 +596,15 @@
     <string name="sol_boot">硬件证明（TEE）报告引导状态。把本应用的包加入你的 keybox 工具的目标列表，使其报告设备为已锁定、已验证。</string>
     <string name="sol_attest_consistency">这些探针交叉核对两条本应描述同一设备的证明路径：EC 链对比 RSA 链、原生 keystore2 链对比托管链，或叶签名对比预期的 keybox 类型。出现不一致，说明其中一条路径被改写而另一条没有，或正在使用共享的 keybox。让你的 keybox 工具针对每一条证明路径，使它们全部保持一致。</string>
     <string name="sol_secure_hw">密钥应位于安全硬件中：TEE，或 StrongBox 安全元件（它会拒绝不支持的密钥参数）。若为软件安全级别，或 StrongBox 接受了不支持的参数，则说明安全硬件是模拟的。请使用具备真正安全硬件的设备，或能忠实模拟它的工具。</string>
-    <string name="sol_datadir_errno_oracle">对某个包的数据目录执行 stat，即使没有包查询权限也可能暴露它已安装。把这类包加入你的隐藏框架（HMA-OSS），使其数据目录读起来像不存在，而不仅仅是被拒绝访问。</string>
+    <string name="sol_datadir_errno_oracle">对某个包的数据目录执行 stat，即使不查询任何包也可能暴露它已安装。把这类包加入你的隐藏框架（HMA-OSS），使其数据目录读起来像不存在，而不仅仅是被拒绝访问。</string>
     <string name="sol_device_id">证明中的硬件身份（brand、device、manufacturer）与 build properties 不一致，因此验证方能看出这些 property 是伪造的。请让 ro.product.brand、ro.product.device 和 ro.product.manufacturer 与硬件证明的值对齐（product 和 model 存在合理差异：证明中携带的是代号 codename）。</string>
     <string name="sol_feature_spoof">hasSystemFeature、getSystemAvailableFeatures 和硬件节点对某项设备特性的报告不一致，说明某个特性在某条路径上被隐藏或伪造，而在其他路径上没有。请让每条特性查询路径与硬件对该特性是否存在的报告保持一致。</string>
     <string name="sol_fingerprint_rebuild">build fingerprint 在构建时按 BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS 组成。当 Build.FINGERPRINT 与根据其各组成字段重建出的结果不相等时，说明某次 spoof 改了 fingerprint 却没有对齐每个组成部分（或反之）。请让 fingerprint 与其各组成部分保持一致。</string>
     <string name="sol_hidden_app_usage_leak">即使某个包被排除在已安装包列表之外，它仍可能通过 usage-stats API 暴露出来。把这类包加入你的隐藏框架（HMA-OSS），使其同样对 usage-stats API 隐藏，而不仅仅是在包列表中隐藏。</string>
+    <string name="sol_play_protect">Play Protect 未完全开启。请打开 Play 商店，进入 Play Protect 设置并开启所有选项。</string>
     <string name="sol_launch_sender_pkg_leak">在实测过的 ROM 上，返回的 IntentSender 仅以 (caller, name) 为键：其 creator 字段就是调用方的，equals 仅因 name 不同而不同，因此它不携带已安装/已隐藏的信号（拿它与一个随机的不存在的 name 比较会产生误报）。只有当一个可见的已安装包与一个不存在的 name 在某个与调用方无关的字段上不同时，才会发生泄露；若如此，请让隐藏框架（HMA-OSS）对隐藏的包返回与不存在等价的结果。</string>
     <string name="sol_libc_identity">已加载的 libc 映射（device 和 inode）与磁盘上的 libc.so 文件不一致，说明该库被替换或被 bind-mount（一个被 hook 的 libc）。请提供真正的 libc，或对应用隐藏这个替换挂载。</string>
-    <string name="sol_lock_coherence">在原厂已锁定的设备上，每个 bootloader 锁定和 verified boot property 都一致：flash.locked=1、verifiedbootstate=green、vbmeta.device_state=locked、保修未触发。当其中一个声称已锁定而另一个仍读作未锁定时，说明某次 spoof 只改了部分而非全部。请把每个锁定 property 规整为同一状态。</string>
+    <string name="sol_lock_coherence">在原厂已锁定的设备上，每个 bootloader 锁定和 verified boot property 都一致：flash.locked=1、verifiedbootstate=green、vbmeta.device_state=locked、保修标志完好。当其中一个声称已锁定而另一个仍读作未锁定时，说明某次 spoof 只改了部分而非全部。请把每个锁定 property 规整为同一状态。</string>
     <string name="sol_otacerts_signing_key">OTA 签名证书（otacerts.zip）是公开的 AOSP test key，因此即使 ro.build.tags 声称 release-keys，该 build 仍读作 test-signed。请通过你的文件重定向模块提供一个 release 签名的 otacerts.zip，并在每个分区上对齐 ro.*.build.tags，使文件与 property 一致。</string>
     <string name="sol_perm_path_coherence">同一个权限由多条代码路径解析：PackageManager.checkPermission、Context.checkPermission(perm,pid,uid)、getPackageInfo(GET_PERMISSIONS) 的授予标志，以及底层的 IPackageManager.checkUidPermission binder。在未被改动的系统上，所有可达路径都一致，而特权权限（START_ANY_ACTIVITY、INSTALL_PACKAGES、MANAGE_USERS）在每条路径上都被拒绝。如果某个 hook 在一条路径上伪造或隐藏权限而在另一条上没有，或者授予了普通应用永远不可能持有的特权权限，就会在这里出现分歧。请在每条路径上一致地解析权限；不要只在检测器恰好读取的那条路径上伪造授予。</string>
     <string name="sol_phantom_monitor">原厂设备不会暴露 phantom-process monitor 是否被改动过。把该 setting 加入你的隐藏框架（HMA-OSS）的 spoof 预设，使其读起来与原厂设备一致，并避免使用那个 feature-flag 覆盖 property。</string>
@@ -634,4 +645,11 @@
     <string name="sol_rom_identity">在诚实的设备上，SoC、baseband 和 init 身份与所声明的品牌和型号相符。当某个 ROM 或硬件身份属性与所声称的设备相矛盾时，说明 fingerprint 伪造覆盖了产品属性，却未覆盖硬件属性。请让每一处身份面（SoC、baseband、init.svc、cpuinfo）都与被伪造的设备保持一致。</string>
     <string name="sol_stock_path_hidden">标准的 Android 系统路径在原厂设备上是存在的，因此一个被读取为缺失的原厂路径，意味着某个隐藏层对它过度隐藏，而这本身就是一个破绽。只隐藏 root 和模块路径，绝不要隐藏在干净设备上存在的路径。</string>
     <string name="sol_version_cluster">原厂构建在其发布状态上是自洽的：代号、release 或 preview 的 SDK 以及 fingerprint 令牌要么全部读作 release，要么全部读作 preview，绝不混杂。当一个信号读作 release 而另一个读作 preview 时，说明伪造改动了部分版本属性却未改动全部。请将每一个版本状态信号对齐到同一通道。</string>
+    <string name="t_vulkan_device">Vulkan 物理设备类型</string>
+    <string name="t_coherence_first_api_le_sdk">初始 API 级别与运行中的 SDK</string>
+    <string name="t_sensor_feature_default_desync">传感器功能与默认传感器</string>
+    <string name="t_tel_feature_phonetype_desync">电话功能与电话类型</string>
+    <string name="t_tee_health">TEE 状态（硬件密钥与证明）</string>
+    <string name="t_syscall_interposed">syscall() 入口：libc 与内核</string>
+    <string name="t_pixel_build_id">Pixel Build ID 与已发布版本</string>
 </resources>

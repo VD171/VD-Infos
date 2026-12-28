@@ -34,14 +34,14 @@ Sicherheitsmeldungen ernst genommen.
 
 ## Eine Schwachstelle melden
 
-Bitte melden Sie Sicherheitsprobleme **privat**, nicht in einem öffentlichen Issue:
+Bitte melde Sicherheitsprobleme **privat**, nicht in einem öffentlichen Issue:
 
 - E-Mail **vd.priv8@pm.me**.
-- Beschreiben Sie das Problem, die betroffene Version und wie man es reproduziert.
-- Wenn es Datenoffenlegung betrifft, beschreiben Sie die Art des Problems, Sie müssen
+- Beschreibe das Problem, die betroffene Version und wie man es reproduziert.
+- Wenn es Datenoffenlegung betrifft, beschreibe die Art des Problems, du musst
   keinen funktionierenden Exploit beifügen.
 
-Sie erhalten so bald wie möglich eine Antwort. Bitte geben Sie ein angemessenes
+Du erhältst so bald wie möglich eine Antwort. Bitte gib ein angemessenes
 Zeitfenster, um das Problem zu beheben, bevor es öffentlich bekannt gemacht wird.
 
 ## Was als Sicherheitsproblem zählt
@@ -59,15 +59,15 @@ Wegen dessen, was VD Infos verspricht, sind diese besonders wichtig:
 ## Was kein Sicherheitsproblem ist
 
 - Ein Messwert, der "falsch" aussieht, aber der ehrliche Wert ist, den eine Methode
-  zurückgab. VD Infos meldet, was jede Methode sagte, das Lesen des Vergleichs ist Ihre
+  zurückgab. VD Infos meldet, was jede Methode sagte, das Lesen des Vergleichs ist deine
   Sache. Siehe das [Benutzerhandbuch](USER-GUIDE.md).
 - Ein Messwert, der als nicht verfügbar markiert ist. Das bedeutet, dass eine Methode
-  diesen Wert auf Ihrem Gerät nicht lesen konnte, was selbst Teil des Vergleichs ist.
+  diesen Wert auf deinem Gerät nicht lesen konnte, was selbst Teil des Vergleichs ist.
 
 ## Unterstützte Versionen
 
-Nur die zuletzt veröffentlichte Version wird unterstützt. Bitte reproduzieren Sie auf dem
-neuesten Build, bevor Sie melden.
+Nur die zuletzt veröffentlichte Version wird unterstützt. Bitte reproduziere auf dem
+neuesten Build, bevor du meldest.
 
 <!-- doc-footer -->
 

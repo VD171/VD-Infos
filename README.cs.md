@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Debugger metod.</b><br>
+  <b>Debugger metod zařízení.</b><br>
   Přečti každou hodnotu zařízení každou metodou, která ji dokáže přečíst, a seřaď je vedle sebe k porovnání.
 </p>
 
@@ -159,10 +159,10 @@ Jeho odkazy, kanály a jak jej podpořit: [HMA-OSS.md](HMA-OSS.md).
 
 ## Viz také
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení a Play Integrity, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: úplné zálohování a obnovení aplikací a dat pomocí root, ovládané výhradně z WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: samostatný rootovaný SSH démon (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: tvoje služby Google (RCS, Wallet, atestace Play Integrity), čtené v zařízení přes root.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: vaše služby Google (RCS, Wallet, atestace Play Integrity), čtené v zařízení přes root.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: bezproblémový rootový instalátor pro sideload jednotlivých, dávkových a rozdělených APK, s přepínačem ověřování Play Protect a falšováním zdroje instalace.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: přírůstkový engine pro samoaktualizaci bez flashování, vložený do modulů KernelSU, APatch a Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: domov a katalog ekosystému Androidu od VD171.
@@ -190,7 +190,7 @@ Jeho odkazy, kanály a jak jej podpořit: [HMA-OSS.md](HMA-OSS.md).
 
 VD Infos je nezávislý, neoficiální výzkumný a diagnostický nástroj. Není spojen s žádným z dodavatelů, jejichž software, služby nebo značky čte, detekuje nebo jmenuje, ani jimi není podporován či sponzorován (včetně Google LLC a Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" a všechny ostatní názvy produktů, loga a ochranné známky jsou majetkem příslušných vlastníků. VD Infos čte pouze to, co už na vašem zařízení je, a nikam nic neodesílá.
 
-## Tags
+## Štítky
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

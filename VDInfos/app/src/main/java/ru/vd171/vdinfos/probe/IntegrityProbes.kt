@@ -254,7 +254,7 @@ object IntegrityProbes {
 
     private fun adbdTell(v: String?): String = if (v == "running") "adbd=running" else "clean"
 
-    private fun snTell(v: String?): String = if (!v.isNullOrEmpty()) "init.svc.sn=$v" else "clean"
+    private fun snTell(v: String?): String = if (v == "running") "init.svc.sn=$v" else "clean"
 
     private fun verifierAdbTell(c: Context): String {
         val k = "verifier_verify_adb_installs"
@@ -262,22 +262,33 @@ object IntegrityProbes {
         return if (v == "0") "$k=0 (adb-install verification disabled)" else "clean"
     }
 
+    private fun playProtectSetting(c: Context, k: String): String? =
+        settingViaCall(c, k) ?: settingViaProvider(c, k) ?: settingViaBulk(c, k) ?: try {
+            @Suppress("DEPRECATION")
+            android.provider.Settings.Global.getString(c.contentResolver, k)
+        } catch (_: SecurityException) {
+            Sentinels.RESTRICTED
+        }
+
+    private val NO_EVIDENCE = setOf("absent", "blocked", "nosym", "n/a")
+    private val READABLE = setOf("present", "present(denied)")
+    private const val CONTROL_PATH = "/system"
+
     private fun rootPresenceScan(test: (String) -> String): String {
         val opaque = ROOT_PRESENCE_CONTAINERS.filter { pathOpaque(it) }
-        val hidden = linkedSetOf<String>()
         val hits = ROOT_PRESENCE_PATHS.mapNotNull { p ->
-            val cover = opaque.firstOrNull { p.startsWith("$it/") }
-            if (cover != null) { hidden.add(cover); return@mapNotNull null }
+            if (opaque.any { p == it || p.startsWith("$it/") }) return@mapNotNull null
             val s = test(p)
-            if (s == "absent" || s == "blocked") return@mapNotNull null
+            if (s in NO_EVIDENCE) return@mapNotNull null
             if (s == "present(denied)") {
                 val parent = p.substringBeforeLast('/', "")
                 if (parent.isNotEmpty() && parent != "/" && pathOpaque(parent)) return@mapNotNull null
             }
             "$p=$s"
         }
-        val all = hits + hidden.map { "$it/[*]=indeterminate(parent-opaque)" }
-        return if (all.isEmpty()) "clean" else all.joinToString(",")
+        val seen = hits.any { it.substringAfterLast('=').startsWith("present") }
+        if (!seen && test(CONTROL_PATH) !in READABLE) return Sentinels.RESTRICTED
+        return if (hits.isEmpty()) "clean" else hits.joinToString(",")
     }
 
     private fun lexForms(p: String): List<String> {
@@ -447,13 +458,15 @@ object IntegrityProbes {
     private fun orgToken(s: String?): String =
         s.orEmpty().lowercase().replace(Regex("[^a-z0-9]"), "")
 
+    private val ODM_SIGNERS = mapOf("ontim" to setOf("motorola"))
+
     private fun platformSignerVerdict(c: Context): String? {
         val subject = platformCertSubject(c) ?: return null
         if (otacertsIsAospTestKey(subject)) return "aosp-test-key platform cert"
         val certOrg = orgToken(Regex("O=([^,]+)").find(subject)?.groupValues?.get(1))
         val claimed = orgToken(Build.MANUFACTURER)
         if (certOrg.isEmpty() || claimed.isEmpty()) return "indeterminate (O=${certOrg.ifEmpty { "?" }} manufacturer=${claimed.ifEmpty { "?" }})"
-        val coherent = certOrg.contains(claimed) || claimed.contains(certOrg)
+        val coherent = certOrg.contains(claimed) || claimed.contains(certOrg) || claimed in ODM_SIGNERS[certOrg].orEmpty()
         return if (coherent) "coherent" else "mismatch (platform O=$certOrg vs claimed manufacturer=$claimed)"
     }
 
@@ -481,7 +494,10 @@ object IntegrityProbes {
         )))
 
         add(probe("integrity:root_dirs_present", ctx.getString(R.string.t_root_dirs_present), Category.INTEGRITY, listOf(
-            jm("expected: every root dir reads absent") { "clean" },
+            jm("expected: no root dir visible, a container closed to apps is the factory state") { "clean" },
+            jm("containers that exist and are closed to apps (factory state)", compare = false) {
+                ROOT_PRESENCE_CONTAINERS.filter { pathOpaque(it) }.joinToString(",").ifEmpty { "none" }
+            },
             jm("Os.stat errno (libcore)") { rootPresenceScan { osStatPresence(it) } },
             jm("Os.lstat errno (libcore)") { rootPresenceScan { osLstatPresence(it) } },
             jm("Os.access F_OK errno (libcore)") { rootPresenceScan { osAccessPresence(it) } },
@@ -501,14 +517,13 @@ object IntegrityProbes {
                 "; do if ls -d \"\$d\" >/dev/null 2>&1; then :; " +
                 "elif ls -d \"\$d\" 2>&1 | grep -qiE 'denied|permission'; then op=\"\$op \$d\"; fi; done; " +
                 "{ for p in " + ROOT_PRESENCE_PATHS.joinToString(" ") +
-                "; do sk=0; for d in \$op; do case \"\$p\" in \"\$d\"/?*) sk=1;; esac; done; " +
+                "; do sk=0; for d in \$op; do case \"\$p\" in \"\$d\"|\"\$d\"/?*) sk=1;; esac; done; " +
                 "[ \"\$sk\" = 1 ] && continue; " +
                 "if ls -d \"\$p\" >/dev/null 2>&1; then echo \"\$p=present\"; " +
                 "elif ls -d \"\$p\" 2>&1 | grep -qiE 'denied|permission'; then " +
                 "par=\${p%/*}; " +
                 "if ls -d \"\$par/.vdnope\" 2>&1 | grep -qiE 'denied|permission'; then :; " +
-                "else echo \"\$p=denied\"; fi; fi; done; " +
-                "for d in \$op; do echo \"\$d/[*]=indeterminate(parent-opaque)\"; done; } " +
+                "else echo \"\$p=denied\"; fi; fi; done; } " +
                 "| paste -sd, - | grep . || echo clean",
                 "ls -d errno per root dir (unhooked subprocess)"),
             jm("discriminator: coherent-absent is hook-produced when su-path libc fns are inline-hooked (see inline_hooks)", compare = false) {
@@ -528,6 +543,24 @@ object IntegrityProbes {
             jm("init.svc.adbd (SystemProperties)") { adbdTell(SystemProps.get("init.svc.adbd")) },
             jm("init.svc.sn (SystemProperties)") { snTell(SystemProps.get("init.svc.sn")) },
         )))
+
+        add(probe("integrity:play_protect", ctx.getString(R.string.t_play_protect), Category.INTEGRITY, listOf(
+            jm("expected: Play Protect accepted, scanning and sharing unknown apps") { PlayProtectReading.ON },
+            jm("package_verifier_user_consent (1 = accepted, -1 = declined)") { c ->
+                PlayProtectReading.state("package_verifier_user_consent", playProtectSetting(c, "package_verifier_user_consent"))
+            },
+            jm("package_verifier_enable (absent or 1 = on)") { c ->
+                PlayProtectReading.state("package_verifier_enable", playProtectSetting(c, "package_verifier_enable"), absent = PlayProtectReading.ON)
+            },
+            jm("upload_apk_enable (1 = unknown apps are sent to Google for a check)") { c ->
+                PlayProtectReading.state("upload_apk_enable", playProtectSetting(c, "upload_apk_enable"))
+            },
+            jm("INFO: each setting by lens and store, with adb_enabled as a readable control", compare = false) { c ->
+                "targetSdk=${c.applicationInfo.targetSdkVersion}\n" +
+                    listOf("package_verifier_user_consent", "package_verifier_enable", "upload_apk_enable", "verifier_verify_adb_installs", "adb_enabled")
+                        .joinToString("\n") { settingLensMatrix(c, it) }
+            },
+        ), solution = ctx.getString(R.string.sol_play_protect)))
 
         add(probe("integrity:verifier_adb_installs", ctx.getString(R.string.t_verifier_adb_installs), Category.INTEGRITY, listOf(
             jm("expected: verify-apps-over-USB setting absent (null)") { "clean" },
@@ -917,26 +950,22 @@ object IntegrityProbes {
         add(probe("integrity:heap_hook_xref", ctx.getString(R.string.t_heap_hook_xref), Category.INTEGRITY, listOf(
             jm("expected: no heap pointer references injected executable memory (no dangling hook table)") { "clean" },
             nm("writable-heap words pointing inside a non-system executable region (a hook/trampoline table inherited from zygote by fork keeps pointing into the injected agent: the structural tell, name-independent)") {
-                val x = NativeBridge.heapHookXref() ?: return@nm Sentinels.NONE
-                if (x.suspectExecCount == 0 || x.xrefs == 0) "clean"
-                else "HEAP_HOOK_XREF x${x.xrefs} -> ${x.hitRegions}"
+                HeapReading.hookVerdict(HeapReading.hooks.get())
             },
-            nm("suspect executable region count / referenced regions", compare = false) {
-                val x = NativeBridge.heapHookXref() ?: return@nm Sentinels.NONE
-                "suspect_exec=${x.suspectExecCount} refs=${x.hitRegions}"
+            nm("suspect executable region count / referenced regions / heap memory read", compare = false) {
+                val x = HeapReading.hooks.get() ?: return@nm Sentinels.RESTRICTED
+                "suspect_exec=${x.suspectExecCount} refs=${x.hitRegions} read: ${x.coverage}"
             },
         )))
 
         add(probe("integrity:hidden_region_xref", ctx.getString(R.string.t_hidden_region_xref), Category.INTEGRITY, listOf(
             jm("expected: no heap pointer targets readable memory absent from /proc/self/maps") { "clean" },
             nm("heap words pointing into a READABLE address that no /proc/self/maps entry covers (a mapping hidden by maps-morph/sus_map is still mapped, so heap references into the morphed injected .so land in a maps gap: maps- AND name-independent, defeats the comprehensive morph)") {
-                val x = NativeBridge.hiddenRegionXref() ?: return@nm Sentinels.NONE
-                if (x.hiddenPtrs < 4) "clean"
-                else "HIDDEN_REGION x${x.hiddenPtrs} in ${x.hiddenPages} page(s): ${x.pages}"
+                HeapReading.hiddenVerdict(HeapReading.hidden.get())
             },
-            nm("hidden-region pointer count / target pages", compare = false) {
-                val x = NativeBridge.hiddenRegionXref() ?: return@nm Sentinels.NONE
-                "hidden_ptrs=${x.hiddenPtrs} pages=${x.hiddenPages} ${x.pages}"
+            nm("hidden-region pointer count / target pages / heap memory read", compare = false) {
+                val x = HeapReading.hidden.get() ?: return@nm Sentinels.RESTRICTED
+                "hidden_ptrs=${x.hiddenPtrs} pages=${x.hiddenPages} ${x.pages} read: ${x.coverage}"
             },
         )))
 
@@ -966,10 +995,10 @@ object IntegrityProbes {
         add(probe("integrity:anon_minor", ctx.getString(R.string.t_anon_minor), Category.INTEGRITY, listOf(
             jm("expected: no stable hidden anon-bdev superblock") { "0" },
             jm("stable anon-minor holes (short runs, confirmed across two reads)") {
-                NativeBridge.anonHoles()?.stableCount?.toString() ?: Sentinels.NONE
+                AnonHoleReading.verdict(NativeBridge.anonHoles(), Build.VERSION.SDK_INT)
             },
             jm("detail", compare = false) {
-                NativeBridge.anonHoles()?.let { "stable=${it.stableCount} raw=${it.rawCount} holes=${it.holes}\nchurn=runs${it.churnRuns}/minors${it.churnMinors}\nwindow=${it.window}" } ?: Sentinels.NONE
+                NativeBridge.anonHoles()?.let { "stable=${it.stableCount} raw=${it.rawCount} holes=${it.holes} near_storage=${it.nearStorage}\nchurn=runs${it.churnRuns}/minors${it.churnMinors}\nwindow=${it.window}" } ?: Sentinels.NONE
             },
         )))
 
@@ -1014,9 +1043,9 @@ object IntegrityProbes {
             nm("vpn/tun iface in /proc/net/{if_inet6,route,dev} (native read)") {
                 NativeBridge.procNetScan()?.tunIfaces
             },
-            sm("if ! head -c1 /proc/net/dev >/dev/null 2>&1; then echo EACCES; else { cat /proc/net/if_inet6 2>/dev/null; awk 'NR>1{print \$1}' /proc/net/route 2>/dev/null; sed 's/:.*//' /proc/net/dev 2>/dev/null; } | grep -oE '(tun|ppp|tap|pptp)[0-9]*' | sort -u | paste -sd, - | grep . || echo none; fi",
+            sm("if ! head -c1 /proc/net/dev >/dev/null 2>&1; then echo EACCES; else { sed 's/.* //' /proc/net/if_inet6 2>/dev/null; tail -n +2 /proc/net/route 2>/dev/null | cut -f1; sed 's/:.*//;s/^ *//' /proc/net/dev 2>/dev/null; } | grep -E '^(tun|ppp|tap|pptp)' | grep -vE '^tunl[0-9]+\$' | sort -u | paste -sd, - | grep . || echo none; fi",
                 "tun iface via /proc/net (cat)"),
-            sm("if ! ls /sys/class/net >/dev/null 2>&1; then echo EACCES; else ls /sys/class/net | grep -oE '^(tun|ppp|tap|pptp)[0-9]*' | sort -u | paste -sd, - | grep . || echo none; fi",
+            sm("if ! ls /sys/class/net >/dev/null 2>&1; then echo EACCES; else ls /sys/class/net | grep -E '^(tun|ppp|tap|pptp)' | grep -vE '^tunl[0-9]+\$' | sort -u | paste -sd, - | grep . || echo none; fi",
                 "tun iface via /sys/class/net (independent)"),
         )))
 

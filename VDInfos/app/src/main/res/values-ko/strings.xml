@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">메서드 디버거</string>
+    <string name="app_tagline">기기 메서드 디버거</string>
 
     <!-- 작업 -->
     <string name="action_reveal">식별 정보 표시</string>
@@ -111,15 +111,15 @@
     <!-- 해결 방법 -->
     <string name="sol_title">해결 방법</string>
     <string name="card_details">세부 정보</string>
-    <string name="sol_root_detector">이 설치된 앱들은 root를 찾는다. 여기서 찾은 패키지를 은닉 프레임워크(HMA-OSS)에 대상으로 추가하라.</string>
-    <string name="sol_attest_patch">증명이 property와 다른 security patch를 보고한다. keybox 도구에서 설정하라(TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); 증명만 바꾼다.</string>
-    <string name="sol_patch_prop">framework와 property가 다른 패치 날짜를 보인다. resetprop로 맞춰라; keybox 도구는 증명만 바꾸며 properties는 바꾸지 않는다.</string>
+    <string name="sol_root_detector">이 설치된 앱들은 root를 찾습니다. 여기서 찾은 패키지를 은닉 프레임워크(HMA-OSS)에 대상으로 추가하세요.</string>
+    <string name="sol_attest_patch">증명이 속성과 다른 security patch를 보고합니다. keybox 도구에서 설정하세요(TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); 증명만 바꿉니다.</string>
+    <string name="sol_patch_prop">framework와 속성이 다른 패치 날짜를 보입니다. resetprop로 맞추세요; keybox 도구는 증명만 바꾸며 속성은 바꾸지 않습니다.</string>
 
     <string name="t_attestation_app_id">증명 애플리케이션 ID(패키지 + 서명)</string>
     <string name="t_km_os_coherence">증명 HAL 시대 vs 증명된 OS 버전</string>
     <string name="t_patch_vs_build">증명 패치 수준 vs 주장된 build 패치</string>
     <string name="t_vendor_patch_vs_build">증명 벤더 패치 수준 vs 벤더 prop</string>
-    <string name="t_challenge_echo">Attestation 챌린지 에코(최신성)</string>
+    <string name="t_challenge_echo">증명 챌린지 에코(최신성)</string>
     <string name="t_signer_validity">증명 서명자 인증서 유효 기간</string>
     <string name="t_dev_ptmx_present">/dev/ptmx 있음</string>
     <string name="t_documents_providers">등록된 DocumentsProviders</string>
@@ -143,25 +143,26 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">접근성 사용 설정됨</string>
     <string name="t_accounts">계정</string>
-    <string name="t_active_subscriptions">활성 구독</string>
+    <string name="t_active_subscriptions">활성 SIM</string>
     <string name="t_advertising_id">광고 ID</string>
     <string name="t_advertising_id_keys_settings_stores">광고 ID 키 (settings)</string>
-    <string name="t_spoof_consistency">Spoof 일관성: %1$s</string>
-    <string name="t_spoof_sweep">Spoof 일관성 스윕(모든 settings)</string>
+    <string name="t_spoof_consistency">스푸핑 일관성: %1$s</string>
+    <string name="t_spoof_sweep">스푸핑 일관성 스윕(모든 settings)</string>
     <string name="t_analysis_emulator_apps">분석 / 에뮬레이터 앱</string>
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">다른 프로세스 cmdline (init)</string>
     <string name="t_another_process_maps_init">다른 프로세스 maps (init)</string>
-    <string name="t_attestation_keymaster_version">Attestation / keymaster 버전</string>
-    <string name="t_attestation_available">Attestation 사용 가능</string>
-    <string name="t_attestation_provisioning_signer">Attestation provisioning(서명자)</string>
+    <string name="t_attestation_keymaster_version">증명 / keymaster 버전</string>
+    <string name="t_attestation_available">증명 사용 가능</string>
+    <string name="t_attestation_provisioning_signer">증명 프로비저닝(서명자)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Attestation 보안 수준</string>
-    <string name="t_sec_level_coherence">Attestation 대 키 보안 수준</string>
+    <string name="t_attestation_security_level">증명 보안 수준</string>
+    <string name="t_sec_level_coherence">증명 대 키 보안 수준</string>
     <string name="t_key_security_env">키 보안 환경 (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP 리프 레벨 vs 키 레벨</string>
+    <string name="t_rkp_level_source">증명 대 서명자 보안 수준</string>
     <string name="t_rkp_bootstate_coherence">RKP 부팅 상태 일관성</string>
     <string name="t_netlink_route_boundary">Netlink 라우트 소켓 경계</string>
+    <string name="t_frontier_setresuid_kill">setresuid uid 강등 경계</string>
     <string name="t_appcompat_override">앱별 기기 ID 재정의 (appcompat)</string>
     <string name="t_block_untrusted_touches">신뢰할 수 없는 터치 차단</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -243,7 +244,7 @@
     <string name="t_network_interfaces">네트워크 인터페이스</string>
     <string name="t_os_release">OS 버전</string>
     <string name="t_os_security_patch_level">OS 보안 패치 수준</string>
-    <string name="t_os_version_attested">OS 버전(인증됨)</string>
+    <string name="t_os_version_attested">OS 버전(증명됨)</string>
     <string name="t_pid">PID</string>
     <string name="t_primary_abi">기본 ABI</string>
     <string name="t_primary_imei">기본 IMEI</string>
@@ -308,7 +309,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot 해시 / vbmeta 다이제스트</string>
     <string name="t_verified_boot_key">Verified boot 키</string>
     <string name="t_vbkey_coherence">Verified boot 키 일관성(locked + 전부 0 = 위조된 keybox)</string>
-    <string name="t_vbmeta_key_digest">VBMETA 공개 키 다이제스트 (스톡 = 비어 있음)</string>
+    <string name="t_vbmeta_key_digest">VBMETA 공개 키 다이제스트</string>
+    <string name="t_boot_key_owner">Verified Boot 키와 선언된 기기 비교</string>
+    <string name="t_era_framework">프레임워크 API와 Android 버전 비교</string>
+    <string name="t_era_props">시스템 속성과 Android 버전 비교</string>
+    <string name="t_era_modules">시스템 모듈과 Android 버전 비교</string>
+    <string name="t_era_features">시스템 기능과 Android 버전 비교</string>
+    <string name="t_hidden_api_gate">숨겨진 API 제한</string>
+    <string name="sol_version_era">시스템에 보고된 것과 다른 Android 버전의 내용이 들어 있습니다. 보고되는 버전을 실행 중인 시스템과 일치시키세요.</string>
     <string name="t_verified_boot_state">Verified boot 상태</string>
     <string name="t_prop_area_tamper">시스템 속성 영역</string>
     <string name="t_supplementary_groups">보조 그룹</string>
@@ -468,16 +476,17 @@
     <string name="t_isrc_gap_system_shell_installed">불일치: 시스템 앱이 shell로 설치됨</string>
     <string name="t_isrc_gap_update_owner_drift">불일치: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">불일치: 앱이 자신의 installer</string>
-    <string name="t_isrc_landscape">설치 소스 전경 (설치자별 전체 앱)</string>
-    <string name="t_installed_packages_diff">설치된 패키지: 불일치 (JVM x pm)</string>
+    <string name="t_isrc_landscape">설치 출처 전경 (설치 프로그램별 전체 앱)</string>
+    <string name="t_installed_packages_diff">설치된 패키지: 불일치 (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">변경되었으나 없는 패키지</string>
-    <string name="t_installed_applications_diff">설치된 애플리케이션: 불일치 (JVM x pm)</string>
+    <string name="t_installed_applications_diff">설치된 애플리케이션: 불일치 (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux status 페이지 (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux 정책 프로브 (타입 + AVC)</string>
     <string name="t_manager_doors">관리자 앱 가시성</string>
     <string name="t_net_sock_diag">Netlink sock_diag 정책</string>
     <string name="t_mount_peer_gap">마운트 peer-group 무결성</string>
     <string name="t_mount_fdinfo_mnt">마운트 id 대 열린 디스크립터</string>
+    <string name="t_mount_overlay_upperdir">오버레이 upperdir (마운트된 모듈)</string>
     <string name="t_proc_readproc_gid">zygote 보조 GID</string>
     <string name="t_proc_fd_graph">디스크립터 집계</string>
     <string name="t_mem_anon_exec">익명 실행 매핑</string>
@@ -522,14 +531,14 @@
     <string name="t_symlink_consistency">심볼릭 링크 readlink 일관성</string>
     <string name="t_custom_rom_paths">커스텀 ROM 마커</string>
     <string name="t_vdso_anomaly">vDSO 매핑 이상</string>
-    <string name="t_sb_tee_signer">StrongBox attestation 프로필</string>
+    <string name="t_sb_tee_signer">StrongBox 증명 프로필</string>
     <string name="t_manufacturer_xref">제조사 교차 확인</string>
     <string name="t_sb_intermediate_subject">StrongBox CA 마커</string>
     <string name="t_sb_capability">StrongBox capability 프로파일</string>
     <string name="t_sb_enforced">StrongBox 키 적용 수준</string>
     <string name="t_sb_version">StrongBox 증명 버전</string>
     <string name="t_sb_chain">StrongBox 증명 체인</string>
-    <string name="t_sb_rkp">StrongBox 키 provisioning</string>
+    <string name="t_sb_rkp">StrongBox 키 프로비저닝</string>
     <string name="t_sb_latency">StrongBox 키 생성 타이밍</string>
     <string name="t_local_tmp_list">/data/local/tmp 목록</string>
     <string name="t_nettype_consistency">네트워크 유형 vs 실제 인터페이스</string>
@@ -540,11 +549,11 @@
     <string name="t_adb_usb_exposure">ADB/USB 디버깅 노출</string>
     <string name="t_anon_elf_struct">익명 메모리의 ELF 구조</string>
     <string name="t_atexit_drift">Atexit 런타임 드리프트</string>
-    <string name="t_attestation_challenge_echo">Attestation 챌린지 에코</string>
-    <string name="t_attest_synth_paradox">Attestation 대 런타임 상태</string>
+    <string name="t_attestation_challenge_echo">증명 챌린지 에코</string>
+    <string name="t_attest_synth_paradox">증명 대 런타임 상태</string>
     <string name="t_baseband_coherence">baseband 버전 일관성</string>
     <string name="t_datadir_errno_oracle">패키지 데이터 디렉터리 조사</string>
-    <string name="t_device_id">Attestation 기기 신원 대 Build</string>
+    <string name="t_device_id">증명 기기 신원 대 Build</string>
     <string name="t_feature_spoof">시스템 기능 일관성</string>
     <string name="t_fingerprint_rebuild">fingerprint 재구성</string>
     <string name="t_gap_mapped">메모리 맵 커버리지</string>
@@ -576,6 +585,7 @@
     <string name="t_signing_keys">서명 키 (release-keys 예상)</string>
     <string name="t_statfs_consistency">저장소 크기 일관성</string>
     <string name="t_verifier_adb_installs">USB로 앱 검증 (package verifier)</string>
+    <string name="t_play_protect">Play Protect 상태</string>
     <string name="t_zygisk_loader_footprint">메모리의 로더 잔여물</string>
     <string name="t_zygote_gid">zygote GID 일관성</string>
     <string name="about_trademarks">VD Infos는 독립적인 비공식 조사 및 진단 도구입니다. 이 도구가 읽거나 감지하거나 명칭을 언급하는 소프트웨어, 서비스 또는 표장을 보유한 어떠한 공급업체(Google LLC 및 Android Open Source Project 포함)와도 제휴, 보증 또는 후원 관계가 없습니다. \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" 및 기타 모든 제품명, 로고, 상표는 각 소유자의 자산입니다. VD Infos는 사용자의 기기에 이미 있는 것만 읽으며 어디에도 아무것도 전송하지 않습니다.</string>
@@ -583,20 +593,21 @@
     <string name="sol_art_dexopt_self">root로 다시 컴파일하거나(pm compile -a -m speed) 재부팅하여 boot image를 다시 생성하고 앱을 다시 dexopt하세요.</string>
     <string name="sol_atexit_drift">libc 종료 핸들러 __cxa_atexit와 __cxa_finalize는 libc 내부에서 해석되어야 합니다. 다른 라이브러리나 익명 영역으로 해석되면 Zygisk 방식의 인젝터가 이들에 끼어든 것입니다. 이 프로세스에서 인젝션을 제거하세요.</string>
     <string name="sol_baseband_coherence">모뎀 버전은 getRadioVersion과 gsm.version.baseband 계열에서 모두 보고되며, 전부 같은 펌웨어를 읽습니다. 한 출처만 어긋나면 속성 스푸핑이 일부 별칭만 수정하고 전부를 수정하지 않은 것입니다. 모든 baseband 버전 출처를 동일하게 유지하세요.</string>
-    <string name="sol_boot">하드웨어 인증(TEE)이 부팅 상태를 보고합니다. 이 앱 패키지를 keybox 도구의 대상 목록에 추가하여 잠긴 검증된 기기로 보고되도록 하세요.</string>
+    <string name="sol_boot">하드웨어 증명(TEE)이 부팅 상태를 보고합니다. 이 앱 패키지를 keybox 도구의 대상 목록에 추가하여 잠긴 검증된 기기로 보고되도록 하세요.</string>
     <string name="sol_attest_consistency">이 프로브들은 같은 기기를 나타내야 하는 두 증명 경로를 교차 검증합니다: EC 체인 대 RSA 체인, 네이티브 keystore2 체인 대 매니지드 체인, 또는 리프 서명 대 기대되는 keybox 유형. 불일치는 한쪽 경로만 다시 쓰이고 다른 쪽은 그대로이거나, 공유된 keybox가 사용 중임을 뜻합니다. keybox 도구가 모든 증명 경로를 대상으로 하도록 하여 모두 일관성을 유지하세요.</string>
     <string name="sol_secure_hw">키는 보안 하드웨어, 즉 TEE 또는 StrongBox 보안 요소 안에 있어야 하며, 이는 지원하지 않는 키 파라미터를 거부합니다. 소프트웨어 보안 수준이거나 지원되지 않는 파라미터를 받아들이는 StrongBox는 보안 하드웨어가 에뮬레이트되었음을 뜻합니다. 진짜 보안 하드웨어를 갖춘 기기나 이를 충실히 모사하는 도구를 사용하세요.</string>
     <string name="sol_datadir_errno_oracle">패키지의 데이터 디렉터리에 대한 stat은 패키지 조회가 없어도 설치됨을 드러낼 수 있습니다. 그런 패키지를 은닉 프레임워크(HMA-OSS)에 추가하여 데이터 디렉터리가 단지 거부되는 것이 아니라 존재하지 않는 것으로 읽히도록 하세요.</string>
-    <string name="sol_device_id">인증된 하드웨어 식별 정보(brand, device, manufacturer)가 빌드 속성과 일치하지 않아 검증자가 속성이 스푸핑되었음을 알 수 있습니다. ro.product.brand, ro.product.device, ro.product.manufacturer를 하드웨어 인증 값에 맞추세요(product와 model은 정당하게 다릅니다. 인증은 코드명을 담습니다).</string>
+    <string name="sol_device_id">증명된 하드웨어 식별 정보(brand, device, manufacturer)가 빌드 속성과 일치하지 않아 검증자가 속성이 스푸핑되었음을 알 수 있습니다. ro.product.brand, ro.product.device, ro.product.manufacturer를 하드웨어 증명 값에 맞추세요(product와 model은 정당하게 다릅니다. 증명은 코드명을 담습니다).</string>
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures, 하드웨어 노드가 어떤 기기 기능에 대해 서로 어긋나, 한 경로로만 기능이 숨겨지거나 위조되고 다른 경로에서는 그렇지 않습니다. 모든 기능 조회 경로와 하드웨어가 동일한 유무를 보고하도록 하세요.</string>
     <string name="sol_fingerprint_rebuild">빌드 지문은 빌드 시점에 BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS로 구성됩니다. Build.FINGERPRINT가 자신의 구성 필드로부터의 재구성과 같지 않으면, 스푸핑이 모든 구성 요소를 맞추지 않고 지문을 변경한 것입니다(또는 그 반대). 지문과 그 구성 요소를 일관되게 만드세요.</string>
     <string name="sol_hidden_app_usage_leak">패키지는 설치된 패키지 목록에서 제외되어 있어도 usage-stats API를 통해 드러날 수 있습니다. 그런 패키지를 은닉 프레임워크(HMA-OSS)에 추가하여 패키지 목록뿐 아니라 usage-stats API에서도 숨겨지도록 하세요.</string>
+    <string name="sol_play_protect">Play Protect가 완전히 켜져 있지 않습니다. Play 스토어를 열고 Play Protect 설정에서 모든 옵션을 켜세요.</string>
     <string name="sol_launch_sender_pkg_leak">측정된 ROM에서 반환되는 IntentSender는 (caller, name)만으로 식별됩니다. creator 필드는 호출자의 것이고 equals는 name만으로 구분되므로 설치/은닉 신호를 담지 않습니다(존재하지 않는 임의의 name과 비교하는 것은 오탐입니다). 보이는 설치된 패키지와 존재하지 않는 name이 호출자와 무관한 필드에서 다를 때만 누출됩니다. 그 경우 은닉 프레임워크(HMA-OSS)가 숨겨진 패키지에 대해 \'존재하지 않음\'과 동등한 결과를 반환하도록 하세요.</string>
     <string name="sol_libc_identity">로드된 libc 매핑(device와 inode)이 디스크의 libc.so 파일과 일치하지 않아 라이브러리가 교체되었거나 bind-mount되었습니다(후킹된 libc). 진짜 libc를 제공하거나 교체 마운트를 앱에서 숨기세요.</string>
-    <string name="sol_lock_coherence">정품 잠금 기기에서는 모든 부트로더 잠금 및 verified-boot 속성이 일치합니다. flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked이며 보증은 해제되지 않았습니다. 하나는 잠김이라고 하면서 다른 하나는 여전히 잠금 해제로 읽히면, 스푸핑이 일부만 수정하고 전부를 수정하지 않은 것입니다. 모든 잠금 속성을 같은 상태로 정규화하세요.</string>
+    <string name="sol_lock_coherence">잠긴 스톡 기기에서는 모든 부트로더 잠금 및 verified-boot 속성이 일치합니다. flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked이며 보증은 무효화되지 않았습니다. 하나는 잠김이라고 하면서 다른 하나는 여전히 잠금 해제로 읽히면, 스푸핑이 일부만 수정하고 전부를 수정하지 않은 것입니다. 모든 잠금 속성을 같은 상태로 정규화하세요.</string>
     <string name="sol_otacerts_signing_key">OTA 서명 인증서(otacerts.zip)가 공개 AOSP 테스트 키라서, ro.build.tags가 release-keys를 주장해도 빌드가 테스트 서명으로 읽힙니다. 파일 리디렉션 모듈을 통해 release 서명된 otacerts.zip을 제공하고 모든 파티션에서 ro.*.build.tags를 맞춰 파일과 속성이 일치하도록 하세요.</string>
     <string name="sol_perm_path_coherence">같은 권한은 여러 코드 경로로 해석됩니다. PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), getPackageInfo(GET_PERMISSIONS)의 부여 플래그, 저수준 IPackageManager.checkUidPermission 바인더입니다. 손대지 않은 시스템에서는 도달 가능한 모든 경로가 일치하며, 특권 권한(START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS)은 어디서나 거부됩니다. 한 경로에서만 권한을 위조하거나 숨기는 후킹, 또는 일반 앱이 결코 가질 수 없는 특권 권한을 부여하는 후킹은 여기서 어긋납니다. 모든 경로에서 권한을 일관되게 해석하세요. 탐지기가 우연히 읽는 경로에서만 부여를 스푸핑하지 마세요.</string>
-    <string name="sol_phantom_monitor">정품 기기는 phantom 프로세스 모니터가 변경되었는지 노출하지 않습니다. 이 설정을 은닉 프레임워크(HMA-OSS) 스푸핑 프리셋에 추가하여 정품 기기처럼 읽히도록 하고, feature-flag 재정의 속성은 피하세요.</string>
+    <string name="sol_phantom_monitor">스톡 기기는 phantom 프로세스 모니터가 변경되었는지 노출하지 않습니다. 이 설정을 은닉 프레임워크(HMA-OSS) 스푸핑 프리셋에 추가하여 스톡 기기처럼 읽히도록 하고, feature-flag 재정의 속성은 피하세요.</string>
     <string name="sol_platform_signer">플랫폼(android) 패키지 서명이 OEM이 아닌 서명자(커스텀 ROM 또는 AOSP 테스트 키)나, 주장하는 manufacturer와 일치하지 않는 OEM을 드러냅니다. 플랫폼 서명을 스푸핑하여(PlayIntegrityFork의 spoofSignature처럼) android 패키지가 주장하는 OEM의 플랫폼 인증서를 보고하도록 하세요.</string>
     <string name="sol_prov_fingerprint">RKP 지문(RKP 인증서에서 나온)이 이 기기의 빌드 지문과 일치하지 않아 keybox가 다른 기기의 것입니다. 이 기기에서 프로비저닝된 keybox를 사용하세요.</string>
     <string name="sol_prov_vbmeta_reuse">RKP vbmeta_digest(RKP 인증서에서 나온)가 기기 런타임 verified boot 해시와 일치하지 않아, keybox가 다른 기기에서 프로비저닝되었거나(재사용되거나 공유된 keybox) 프로비저닝 후 기기가 업데이트된 것입니다. 이 기기에서 프로비저닝된 keybox를 사용하세요.</string>
@@ -618,7 +629,7 @@
     <string name="t_rom_identity">SoC와 선언된 기기 식별 정보 비교</string>
     <string name="t_settings_read_gate">제한된 설정 읽기 게이트</string>
     <string name="t_stock_path_hidden">시스템 경로 가시성</string>
-    <string name="t_strongbox_level">StrongBox 기반 인증 수준</string>
+    <string name="t_strongbox_level">StrongBox 기반 증명 수준</string>
     <string name="t_uid_hidden_running">실행 중인 UID와 패키지 목록 비교</string>
     <string name="t_cgroup_uid_leak">cgroup 잔여 UID와 패키지 목록 비교</string>
     <string name="t_private_flags">비공개 플래그 일관성 (플랫폼 키 / 권한)</string>
@@ -630,8 +641,15 @@
     <string name="sol_loop_orphan">스톡 기기에서는 모든 ext4 loop 가 이 namespace 의 시스템 마운트로 뒷받침됩니다. 시스템 마운트 지점이 없는 loop 는 스톡 레이아웃 밖에서 마운트된 모듈 또는 오버레이입니다. 그런 loop 를 시스템 경로 아래에 마운트하거나, 이 앱이 공유하지 않는 마운트 namespace 에 보관하세요.</string>
     <string name="sol_debug_ramdisk">스톡 부팅에서 /debug_ramdisk 는 비어 있거나 존재하지 않습니다. 거기에 배치된 파일은 early-boot root 또는 모듈 페이로드입니다. /debug_ramdisk 에서 배치된 내용을 비우거나, 이 앱이 읽을 수 없는 namespace 에 보관하세요.</string>
     <string name="sol_stock_path_hidden">표준 Android 시스템 경로는 스톡 기기에 존재하므로, 스톡 경로가 없는 것으로 읽힌다면 숨김 계층이 그것을 과도하게 숨기고 있다는 뜻이며, 그 자체가 단서입니다. root 와 모듈 경로만 숨기고, 깨끗한 기기에 존재하는 경로는 절대 숨기지 마세요.</string>
-    <string name="sol_rom_identity">정직한 기기에서는 SoC, baseband, init 신원이 선언된 브랜드 및 모델과 일치합니다. ROM 또는 하드웨어 신원 property 가 주장된 기기와 모순되면, fingerprint 스푸핑이 제품 property 는 가렸지만 하드웨어 property 는 가리지 못한 것입니다. 모든 신원 표면(SoC, baseband, init.svc, cpuinfo)을 스푸핑한 기기와 일관되게 유지하세요.</string>
-    <string name="sol_version_cluster">스톡 빌드는 자신의 릴리스 상태에 대해 일관됩니다. codename, release-or-preview SDK, fingerprint 토큰이 모두 release 로 읽히거나 모두 preview 로 읽히며, 섞이는 일이 없습니다. 한 신호가 release 로 읽히는 반면 다른 신호가 preview 로 읽힌다면, 스푸핑이 일부 버전 property 는 바꿨지만 전부는 아닙니다. 모든 version-state 신호를 같은 채널에 맞추세요.</string>
+    <string name="sol_rom_identity">정직한 기기에서는 SoC, baseband, init 신원이 선언된 브랜드 및 모델과 일치합니다. ROM 또는 하드웨어 신원 속성이 주장된 기기와 모순되면, fingerprint 스푸핑이 제품 속성은 가렸지만 하드웨어 속성은 가리지 못한 것입니다. 모든 신원 표면(SoC, baseband, init.svc, cpuinfo)을 스푸핑한 기기와 일관되게 유지하세요.</string>
+    <string name="sol_version_cluster">스톡 빌드는 자신의 릴리스 상태에 대해 일관됩니다. codename, release-or-preview SDK, fingerprint 토큰이 모두 release 로 읽히거나 모두 preview 로 읽히며, 섞이는 일이 없습니다. 한 신호가 release 로 읽히는 반면 다른 신호가 preview 로 읽힌다면, 스푸핑이 일부 버전 속성은 바꿨지만 전부는 아닙니다. 모든 version-state 신호를 같은 채널에 맞추세요.</string>
     <string name="sol_multiuser_oracle">/data/user/&lt;id&gt; 에 대한 stat 이 존재한다고 읽는 반면 UserManager 가 그것을 나열하지 않으면 보조 사용자나 프라이빗 공간이 노출됩니다. 둘을 일치시키세요. 사용자 데이터 디렉터리를 권한 없는 앱이 도달할 수 없게 유지하거나, 자신의 디렉터리가 여전히 드러내는 사용자를 숨기지 마세요.</string>
     <string name="sol_prov_manufacturer">RKP 제조사(RKP 인증서 기준)가 이 기기와 일치하지 않으므로, keybox 가 다른 기기용으로 프로비저닝되었습니다. 이 기기에서 프로비저닝된 keybox 를 사용하세요.</string>
+    <string name="t_vulkan_device">Vulkan 물리 장치 유형</string>
+    <string name="t_coherence_first_api_le_sdk">초기 API 레벨 대 실행 중인 SDK</string>
+    <string name="t_sensor_feature_default_desync">센서 기능 대 기본 센서</string>
+    <string name="t_tel_feature_phonetype_desync">전화 기능 대 전화 유형</string>
+    <string name="t_tee_health">TEE 상태 (하드웨어 키 대 증명)</string>
+    <string name="t_syscall_interposed">syscall() 진입점: libc 대 커널</string>
+    <string name="t_pixel_build_id">Pixel Build ID 대 공개된 빌드</string>
 </resources>

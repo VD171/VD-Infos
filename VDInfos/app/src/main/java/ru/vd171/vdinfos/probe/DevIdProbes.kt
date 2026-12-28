@@ -84,6 +84,7 @@ object DevIdProbes {
         add(probe("id:primary_imei", ctx.getString(R.string.t_primary_imei), Category.IDENTITY, listOf(
             jm("TelephonyManager.getImei()") { c -> if (Build.VERSION.SDK_INT >= 26) tm(c)?.imei else null },
             jm("TelephonyManager.getPrimaryImei() [reflection]") { c ->
+                if (Build.VERSION.SDK_INT < 34) return@jm null
                 tm(c)?.let { t -> TelephonyManager::class.java.getMethod("getPrimaryImei").invoke(t) as? String }
             },
         ), sensitive = true))

@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Metod-debugger</string>
+    <string name="app_tagline">Enhetens metod-debugger</string>
 
     <!-- Åtgärder -->
     <string name="action_reveal">Visa identiteter</string>
@@ -112,15 +112,15 @@
     <!-- Lösning -->
     <string name="sol_title">Så här åtgärdar du</string>
     <string name="card_details">Detaljer</string>
-    <string name="sol_root_detector">Dessa installerade appar letar efter root. Lägg till paketen som hittas här som mål i ditt döljramverk (HMA-OSS).</string>
-    <string name="sol_attest_patch">Attestering rapporterar en annan security patch än property. Ställ in den i ditt keybox-verktyg (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); ändrar bara attesteringen.</string>
-    <string name="sol_patch_prop">Framework och property visar olika patch-datum. Jämka dem med resetprop; keybox-verktyg ändrar bara attesteringen, inte properties.</string>
+    <string name="sol_root_detector">Dessa installerade appar letar efter root. Lägg till paketen som hittas här som mål i ditt döljningsramverk (HMA-OSS).</string>
+    <string name="sol_attest_patch">Attestering rapporterar en annan security patch än egenskapen. Ställ in den i ditt keybox-verktyg (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); ändrar bara attesteringen.</string>
+    <string name="sol_patch_prop">Framework och egenskapen visar olika patch-datum. Jämka dem med resetprop; keybox-verktyg ändrar bara attesteringen, inte egenskaperna.</string>
 
     <string name="t_attestation_app_id">Attesteringens app-id (paket + signatur)</string>
     <string name="t_km_os_coherence">Attesterings-HAL-era vs attesterad OS-version</string>
     <string name="t_patch_vs_build">Attesterings-patchnivå vs angiven build-patch</string>
     <string name="t_vendor_patch_vs_build">Attesterings-vendor-patchnivå vs vendor-prop</string>
-    <string name="t_challenge_echo">Attestation-challenge-eko (färskhet)</string>
+    <string name="t_challenge_echo">Attesterings-challenge-eko (färskhet)</string>
     <string name="t_signer_validity">Attesterings-signerarcertifikat-giltighetsfönster</string>
     <string name="t_dev_ptmx_present">/dev/ptmx finns</string>
     <string name="t_documents_providers">Registrerade DocumentsProviders</string>
@@ -144,7 +144,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Tillgänglighet aktiverad</string>
     <string name="t_accounts">Konton</string>
-    <string name="t_active_subscriptions">Aktiva abonnemang</string>
+    <string name="t_active_subscriptions">Aktiva SIM-kort</string>
     <string name="t_advertising_id">Annons-id</string>
     <string name="t_advertising_id_keys_settings_stores">Annons-id-nycklar (settings)</string>
     <string name="t_spoof_consistency">Spoof-konsistens: %1$s</string>
@@ -153,16 +153,17 @@
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">annan process cmdline (init)</string>
     <string name="t_another_process_maps_init">annan process maps (init)</string>
-    <string name="t_attestation_keymaster_version">Attestation- / keymaster-version</string>
-    <string name="t_attestation_available">Attestation tillgängligt</string>
-    <string name="t_attestation_provisioning_signer">Attestation-provisioning (signerare)</string>
+    <string name="t_attestation_keymaster_version">Attesterings- / keymaster-version</string>
+    <string name="t_attestation_available">Attestering tillgänglig</string>
+    <string name="t_attestation_provisioning_signer">Attesterings-provisionering (signerare)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Attestation-säkerhetsnivå</string>
-    <string name="t_sec_level_coherence">Attestation- vs. nyckel-säkerhetsnivå</string>
+    <string name="t_attestation_security_level">Attesterings-säkerhetsnivå</string>
+    <string name="t_sec_level_coherence">Attesterings- vs. nyckel-säkerhetsnivå</string>
     <string name="t_key_security_env">Nyckelns säkerhetsmiljö (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP-lövnivå vs. nyckelnivå</string>
+    <string name="t_rkp_level_source">Attesterings- vs. signerare-säkerhetsnivå</string>
     <string name="t_rkp_bootstate_coherence">Koherens för RKP-startstatus</string>
     <string name="t_netlink_route_boundary">Gräns för Netlink-routesocket</string>
+    <string name="t_frontier_setresuid_kill">setresuid uid-sänkningsgräns</string>
     <string name="t_appcompat_override">Åsidosättning av enhetsidentitet per app (appcompat)</string>
     <string name="t_block_untrusted_touches">Blockera ej betrodda tryck</string>
     <string name="t_bluetooth_mac">Bluetooth-MAC</string>
@@ -225,7 +226,7 @@
     <string name="t_kernel_version_string">Kärna (versionssträng)</string>
     <string name="t_kptr_restrict">Exponering av kärnpekare</string>
     <string name="t_kernel_version_claim">Kärnans versionspåstående (ro.kernel.version vs uname)</string>
-    <string name="t_kernel_script_scan">Kärnversionsskrift</string>
+    <string name="t_kernel_script_scan">Skriftsystem i kärnversionen</string>
     <string name="t_kernel_build_date">Kärnans byggdatum vs ROM</string>
     <string name="t_kernel_config">Kärnkonfiguration (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Kärnmoduler och symboler</string>
@@ -309,7 +310,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta-digest</string>
     <string name="t_verified_boot_key">Verified boot-nyckel</string>
     <string name="t_vbkey_coherence">Koherens för verified boot-nyckeln (locked + allt noll = förfalskad keybox)</string>
-    <string name="t_vbmeta_key_digest">VBMETA-publik-nyckel-digest (stock = tomt)</string>
+    <string name="t_vbmeta_key_digest">VBMETA-publik-nyckel-digest</string>
+    <string name="t_boot_key_owner">Verified Boot-nyckel mot deklarerad enhet</string>
+    <string name="t_era_framework">Ramverkets API:er mot Android-version</string>
+    <string name="t_era_props">Systemegenskaper mot Android-version</string>
+    <string name="t_era_modules">Systemmoduler mot Android-version</string>
+    <string name="t_era_features">Systemfunktioner mot Android-version</string>
+    <string name="t_hidden_api_gate">Begränsning av dolda API:er</string>
+    <string name="sol_version_era">Systemet innehåller delar från en annan Android-version än den som rapporteras. Se till att den rapporterade versionen stämmer med systemet som körs.</string>
     <string name="t_verified_boot_state">Verified boot-status</string>
     <string name="t_prop_area_tamper">Systemegenskapsområde</string>
     <string name="t_supplementary_groups">Tilläggsgrupper</string>
@@ -469,16 +477,17 @@
     <string name="t_isrc_gap_system_shell_installed">Avvikelse: systemapp installerad via shell</string>
     <string name="t_isrc_gap_update_owner_drift">Avvikelse: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Avvikelse: appen är sin egen installer</string>
-    <string name="t_isrc_landscape">Installationskällslandskap (alla appar per installatör)</string>
-    <string name="t_installed_packages_diff">Installerade paket: avvikande (JVM x pm)</string>
+    <string name="t_isrc_landscape">Installationskällslandskap (alla appar per installerare)</string>
+    <string name="t_installed_packages_diff">Installerade paket: avvikande (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Ändrade men saknade paket</string>
-    <string name="t_installed_applications_diff">Installerade applikationer: avvikande (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Installerade applikationer: avvikande (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux statussida (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux-policysond (typer + AVC)</string>
     <string name="t_manager_doors">Synlighet för hanterarapp</string>
     <string name="t_net_sock_diag">Netlink sock_diag-policy</string>
     <string name="t_mount_peer_gap">Integritet för monteringars peer-group</string>
     <string name="t_mount_fdinfo_mnt">Mount-id vs öppna deskriptorer</string>
+    <string name="t_mount_overlay_upperdir">Overlay-upperdir (monterad modul)</string>
     <string name="t_proc_readproc_gid">Zygotes kompletterande GID:er</string>
     <string name="t_proc_fd_graph">Deskriptorräkning</string>
     <string name="t_mem_anon_exec">Anonyma körbara mappningar</string>
@@ -530,7 +539,7 @@
     <string name="t_sb_enforced">StrongBox-nyckelns efterlevnadsnivå</string>
     <string name="t_sb_version">StrongBox-attesteringsversion</string>
     <string name="t_sb_chain">StrongBox-attesteringskedja</string>
-    <string name="t_sb_rkp">StrongBox-nyckel-provisioning</string>
+    <string name="t_sb_rkp">StrongBox-nyckel-provisionering</string>
     <string name="t_sb_latency">StrongBox-nyckelgenereringstid</string>
     <string name="t_local_tmp_list">Listning av /data/local/tmp</string>
     <string name="t_nettype_consistency">Nätverkstyp vs verkligt gränssnitt</string>
@@ -541,11 +550,11 @@
     <string name="t_adb_usb_exposure">ADB/USB-felsökningsexponering</string>
     <string name="t_anon_elf_struct">ELF-struktur i anonymt minne</string>
     <string name="t_atexit_drift">Atexit-körtidsavvikelse</string>
-    <string name="t_attestation_challenge_echo">Attestation-challenge-eko</string>
-    <string name="t_attest_synth_paradox">Attestation vs. körningstillstånd</string>
+    <string name="t_attestation_challenge_echo">Attesterings-challenge-eko</string>
+    <string name="t_attest_synth_paradox">Attestering vs. körningstillstånd</string>
     <string name="t_baseband_coherence">Baseband-versionskoherens</string>
     <string name="t_datadir_errno_oracle">Sondering av paketets datakatalog</string>
-    <string name="t_device_id">Attestation-enhetsidentitet vs. Build</string>
+    <string name="t_device_id">Attesterings-enhetsidentitet vs. Build</string>
     <string name="t_feature_spoof">Konsistens för systemfunktioner</string>
     <string name="t_fingerprint_rebuild">Fingerprint-rekonstruktion</string>
     <string name="t_gap_mapped">Täckning av minnesmappning</string>
@@ -577,6 +586,7 @@
     <string name="t_signing_keys">Signeringsnycklar (release-keys förväntas)</string>
     <string name="t_statfs_consistency">Lagringsstorlekens konsistens</string>
     <string name="t_verifier_adb_installs">Verifiera appar via USB (package verifier)</string>
+    <string name="t_play_protect">Status för Play Protect</string>
     <string name="t_zygisk_loader_footprint">Loaderrester i minnet</string>
     <string name="t_zygote_gid">Zygote-GID-konsistens</string>
     <string name="about_trademarks">VD Infos är ett oberoende, inofficiellt forsknings- och diagnostikverktyg. Det är inte anslutet till, godkänt av eller sponsrat av någon av de leverantörer vars programvara, tjänster eller märken det läser, upptäcker eller namnger (inklusive Google LLC och Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" och alla andra produktnamn, logotyper och varumärken tillhör sina respektive ägare. VD Infos läser endast det som redan finns på din enhet och skickar ingenting någonstans.</string>
@@ -584,7 +594,7 @@
     <string name="sol_art_dexopt_self">Kompilera om som root (pm compile -a -m speed) eller starta om för att återskapa boot-imagen och köra dexopt på apparna igen.</string>
     <string name="sol_atexit_drift">libc-avslutshanterarna __cxa_atexit och __cxa_finalize måste resolva inuti libc. När de resolvar till ett annat bibliotek eller en anonym region har en injektor av Zygisk-typ lagt sig emellan. Ta bort injektionen från den här processen.</string>
     <string name="sol_baseband_coherence">Modemversionen rapporteras av både getRadioVersion och gsm.version.baseband-familjen; de läser alla samma firmware. När en källa avviker har en egenskapsförfalskning patchat vissa alias men inte alla. Håll varje källa för baseband-version identisk.</string>
-    <string name="sol_boot">Hårdvaruattestering (TEE) rapporterar boot-tillståndet. Lägg till det här appaketet i målet för ditt keybox-verktyg så att det rapporterar en låst, verifierad enhet.</string>
+    <string name="sol_boot">Hårdvaruattestering (TEE) rapporterar boot-tillståndet. Lägg till det här appaketet i mållistan för ditt keybox-verktyg så att det rapporterar en låst, verifierad enhet.</string>
     <string name="sol_attest_consistency">Dessa prober korskontrollerar två attesteringsvägar som måste beskriva samma enhet: EC-kedjan mot RSA-kedjan, den nativa keystore2-kedjan mot den hanterade, eller lövsignaturen mot den förväntade keybox-typen. En avvikelse betyder att en väg skrevs om medan den andra inte gjorde det, eller att en delad keybox används. Rikta ditt keybox-verktyg mot varje attesteringsväg så att alla förblir konsekventa.</string>
     <string name="sol_secure_hw">Nyckeln bör finnas i säker hårdvara: i TEE eller i ett säkert StrongBox-element, som avvisar nyckelparametrar som det inte stödjer. En säkerhetsnivå i programvara, eller en StrongBox som accepterar parametrar som inte stöds, betyder att den säkra hårdvaran är emulerad. Använd en enhet med äkta säker hårdvara, eller ett verktyg som modellerar den troget.</string>
     <string name="sol_datadir_errno_oracle">En stat på ett pakets datakatalog kan avslöja att det är installerat även utan paketfråga. Lägg till sådana paket i ditt döljningsramverk (HMA-OSS) så att deras datakataloger läses som frånvarande, inte bara nekade.</string>
@@ -592,12 +602,13 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures och hårdvarunoderna är oense om en enhetsfunktion, så en funktion döljs eller fejkas via en väg men inte de andra. Se till att varje väg för funktionsförfrågan och hårdvaran rapporterar samma närvaro.</string>
     <string name="sol_fingerprint_rebuild">Build-fingeravtrycket sätts samman vid byggtid som BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS. När Build.FINGERPRINT inte är lika med den återuppbyggnaden från sina egna komponentfält har en förfalskning ändrat fingeravtrycket utan att justera varje komponent (eller tvärtom). Gör fingeravtrycket och dess komponenter konsistenta.</string>
     <string name="sol_hidden_app_usage_leak">Ett paket kan dyka upp via usage-stats-API:erna även när det hålls utanför listan över installerade paket. Lägg till sådana paket i ditt döljningsramverk (HMA-OSS) så att de döljs även från usage-stats-API:erna, inte bara från paketlistan.</string>
+    <string name="sol_play_protect">Play Protect är inte helt aktiverat. Öppna Play Butik, gå till inställningarna för Play Protect och aktivera alla alternativ.</string>
     <string name="sol_launch_sender_pkg_leak">På uppmätta ROM:ar nycklas den returnerade IntentSender endast av (caller, name): dess creator-fält är anroparens och equals skiljer sig enbart på namnet, så den bär ingen signal om installerad/dold (att jämföra mot ett slumpmässigt frånvarande namn är en falsk positiv). Den läcker bara om ett synligt installerat paket och ett frånvarande namn skiljer sig på ett anroparoberoende fält; om så är fallet, låt döljningsramverket (HMA-OSS) returnera motsvarigheten för frånvarande för dolda paket.</string>
     <string name="sol_libc_identity">Den inlästa libc-mappningen (device och inode) matchar inte filen libc.so på disk, så biblioteket byttes ut eller bind-monterades (en hookad libc). Tillhandahåll den äkta libc, eller dölj ersättningsmonteringen från appen.</string>
-    <string name="sol_lock_coherence">På en stock låst enhet är varje egenskap för bootloader-lås och verified boot överens: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garanti ej utlöst. När en hävdar låst medan en annan fortfarande läser olåst har en förfalskning patchat några men inte alla. Normalisera varje låsegenskap till samma tillstånd.</string>
+    <string name="sol_lock_coherence">På en låst stock-enhet är varje egenskap för bootloader-lås och verified boot överens: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garantin intakt. När en hävdar låst medan en annan fortfarande läser olåst har en förfalskning patchat några men inte alla. Normalisera varje låsegenskap till samma tillstånd.</string>
     <string name="sol_otacerts_signing_key">OTA-signeringscertifikatet (otacerts.zip) är den publika AOSP-testnyckeln, så bygget läses som test-signerat även när ro.build.tags hävdar release-keys. Tillhandahåll en release-signerad otacerts.zip via din filomdirigeringsmodul och justera ro.*.build.tags över varje partition så att filen och egenskaperna stämmer överens.</string>
     <string name="sol_perm_path_coherence">Samma behörighet resolvas av flera kodvägar: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), de beviljade flaggorna i getPackageInfo(GET_PERMISSIONS) och lågnivåbindaren IPackageManager.checkUidPermission. På ett orört system är alla nåbara vägar överens, och en privilegierad behörighet (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) nekas på var och en. En hook som förfalskar eller döljer en behörighet på en väg men inte en annan, eller som beviljar en privilegierad behörighet som en vanlig app aldrig kan inneha, avviker här. Resolva behörigheter konsekvent över varje väg; förfalska inte en beviljning på enbart den väg som en detektor råkar läsa.</string>
-    <string name="sol_phantom_monitor">En stock enhet avslöjar inte om phantom-process-övervakaren ändrats. Lägg till inställningen i förfalskningsförinställningarna i ditt döljningsramverk (HMA-OSS) så att den läses som på en stock enhet, och undvik egenskapen som åsidosätter feature-flaggan.</string>
+    <string name="sol_phantom_monitor">En stock-enhet avslöjar inte om phantom-process-övervakaren ändrats. Lägg till inställningen i förfalskningsförinställningarna i ditt döljningsramverk (HMA-OSS) så att den läses som på en stock-enhet, och undvik egenskapen som åsidosätter feature-flaggan.</string>
     <string name="sol_platform_signer">Signaturen för plattformspaketet (android) avslöjar en icke-OEM-signerare (en anpassad ROM eller AOSP-testnyckeln) eller en OEM som inte matchar den uppgivna tillverkaren. Förfalska plattformssignaturen (som PlayIntegrityForks spoofSignature gör) så att android-paketet rapporterar den uppgivna OEM:ens plattformscertifikat.</string>
     <string name="sol_prov_fingerprint">RKP-fingeravtrycket (från RKP-certifikatet) matchar inte den här enhetens build-fingeravtryck, så keyboxen tillhör en annan enhet. Använd en keybox som provisionerats på den här enheten.</string>
     <string name="sol_prov_vbmeta_reuse">RKP vbmeta_digest (från RKP-certifikatet) matchar inte enhetens verified boot-hash vid körning, så keyboxen provisionerades på en annan enhet (en återanvänd eller delad keybox) eller enheten uppdaterades efter provisioneringen. Använd en keybox som provisionerats på den här enheten.</string>
@@ -631,8 +642,15 @@
     <string name="sol_debug_ramdisk">Vid en stock-boot är /debug_ramdisk tom eller saknas. Filer som placerats där är en root- eller modul-payload tidigt i uppstarten. Rensa /debug_ramdisk från placerat innehåll, eller håll det i ett namespace som den här appen inte kan läsa.</string>
     <string name="sol_loop_orphan">På en stock-enhet backas varje ext4-loop av en systemmontering i det här namespace. En loop utan systemmonteringspunkt är en modul eller overlay monterad utanför stock-upplägget. Montera sådana loopar under en systemsökväg, eller håll dem i ett mount-namespace som den här appen inte delar.</string>
     <string name="sol_multiuser_oracle">En sekundär användare eller ett privat utrymme läcker när en stat på /data/user/&lt;id&gt; läser den som närvarande medan UserManager inte listar den. Få de två att stämma överens: håll antingen användarens datakatalog oåtkomlig för en icke-privilegierad app, eller dölj inte en användare som dess egen katalog ändå avslöjar.</string>
-    <string name="sol_prov_manufacturer">RKP-tillverkaren (från RKP-certifikatet) stämmer inte med den här enheten, så keyboxen tilldelades en annan enhet. Använd en keybox som tilldelats på den här enheten.</string>
+    <string name="sol_prov_manufacturer">RKP-tillverkaren (från RKP-certifikatet) stämmer inte med den här enheten, så keyboxen provisionerades för en annan enhet. Använd en keybox som provisionerats på den här enheten.</string>
     <string name="sol_rom_identity">På en ärlig enhet matchar SoC, baseband och init-identitet det angivna varumärket och modellen. När en ROM- eller hårdvaruidentitetsegenskap motsäger den påstådda enheten täckte en fingerprint-spoof produktegenskaperna men inte hårdvaruegenskaperna. Håll varje identitetsyta (SoC, baseband, init.svc, cpuinfo) förenlig med den spoofade enheten.</string>
     <string name="sol_stock_path_hidden">En standardsystemsökväg i Android finns på en stock-enhet, så en stock-sökväg som läses som frånvarande betyder att ett döljande lager överdöljer den, vilket i sig är en avslöjare. Dölj bara root- och modulsökvägar, aldrig en sökväg som finns på en ren enhet.</string>
     <string name="sol_version_cluster">Ett stock-bygge är överens med sig självt om sitt utgåvetillstånd: kodnamn, release-eller-preview-SDK och fingerprint-token läses alla som release, eller alla som preview, aldrig blandat. När en signal läses som release medan en annan läses som preview ändrade en spoof vissa versionsegenskaper men inte alla. Rikta in varje versionstillståndssignal mot samma kanal.</string>
+    <string name="t_vulkan_device">Fysisk Vulkan-enhetstyp</string>
+    <string name="t_coherence_first_api_le_sdk">Ursprunglig API-nivå vs SDK som körs</string>
+    <string name="t_sensor_feature_default_desync">Sensorfunktion vs standardsensor</string>
+    <string name="t_tel_feature_phonetype_desync">Telefonifunktion vs telefontyp</string>
+    <string name="t_tee_health">TEE-status (hårdvarunyckel vs attestering)</string>
+    <string name="t_syscall_interposed">syscall()-ingång: libc vs kernel</string>
+    <string name="t_pixel_build_id">Pixel Build ID vs publicerad build</string>
 </resources>

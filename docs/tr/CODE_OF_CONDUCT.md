@@ -54,8 +54,7 @@ Kabul edilemez davranış örnekleri:
 
 ## Yaptırım
 
-Taciz edici, rahatsız edici veya başka türlü kabul edilemez davranış örnekleri, yürütücüye
-**vd.priv8@pm.me** adresinden bildirilebilir. Tüm şikayetler hızlı ve adil bir şekilde incelenecek ve
+Taciz edici, rahatsız edici veya başka türlü kabul edilemez davranış örnekleri, yürütücüye özel olarak bildirilebilir (iletişim için [SECURITY.md](SECURITY.md) dosyasına bakın). Tüm şikayetler hızlı ve adil bir şekilde incelenecek ve
 soruşturulacaktır. Yürütücü, herhangi bir olayın bildiricisinin gizliliğine ve güvenliğine saygı
 göstermekle yükümlüdür.
 

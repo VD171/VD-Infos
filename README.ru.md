@@ -159,12 +159,12 @@ cpp/            native_probes.cpp: нативная линза, без зави�
 
 ## Смотрите также
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: глобальная подмена отпечатка устройства и Play Integrity, для всего устройства с охватом по приложениям и с WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: глобальная подмена отпечатка устройства, для всего устройства с охватом по приложениям и с WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: полное резервное копирование и восстановление приложений и данных с root, полностью управляемое из WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: автономный SSH-демон с root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: ваши сервисы Google (RCS, Wallet, аттестации Play Integrity), считываются на устройстве через root.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: беспроблемный установщик с root для одиночных, пакетных и разделённых APK в обход магазина, с переключателем проверки Play Protect и подменой источника установки.
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: инкрементный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: инкрементальный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: дом и каталог Android-экосистемы VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: набор данных отпечатков `build.prop` устройств Pixel (форк [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: используйте Telegram как объектное хранилище из крошечного Go CLI.
@@ -190,7 +190,7 @@ cpp/            native_probes.cpp: нативная линза, без зави�
 
 VD Infos является независимым, неофициальным инструментом для исследований и диагностики. Он не связан, не одобрен и не спонсируется ни одним из поставщиков, чьё программное обеспечение, сервисы или знаки он читает, обнаруживает или называет (включая Google LLC и Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" и все прочие названия продуктов, логотипы и товарные знаки являются собственностью их владельцев. VD Infos лишь читает то, что уже есть на вашем устройстве, и ничего никуда не отправляет.
 
-## Tags
+## Теги
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

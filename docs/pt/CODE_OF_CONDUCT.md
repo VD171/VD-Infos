@@ -57,7 +57,7 @@ Exemplos de comportamento inaceitável:
 ## Aplicação
 
 Casos de comportamento abusivo, de assédio ou de outra forma inaceitável podem ser relatados
-ao mantenedor em **vd.priv8@pm.me**. Todas as reclamações serão revisadas e investigadas
+em privado ao mantenedor (veja [SECURITY.md](SECURITY.md) para contato). Todas as reclamações serão revisadas e investigadas
 pronta e justamente. O mantenedor é obrigado a respeitar a privacidade e a segurança
 de quem relata qualquer incidente.
 

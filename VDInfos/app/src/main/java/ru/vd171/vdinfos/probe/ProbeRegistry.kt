@@ -57,6 +57,7 @@ object ProbeRegistry {
             addAll(IntegrityExtraProbes.tasks(context))
             addAll(PixelBuildProbes.tasks(context))
             addAll(PixelCorpusProbes.tasks(context))
+            addAll(EraProbes.tasks(context))
             addAll(ServiceProbes.tasks(context))
             addAll(ParanoidProbes.tasks(context))
             addAll(FrontierProbes.tasks(context))

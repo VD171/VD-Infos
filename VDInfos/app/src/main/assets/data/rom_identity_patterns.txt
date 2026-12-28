@@ -19,11 +19,8 @@
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
-# ROM/HW identity prop-name patterns (regex). A device whose CLAIMED identity
-# (codename/brand/SOC) would not carry these, but exposes them, is a tell.
-# Kept in sync with the prop-removal patterns (remove == detect).
-# Anchored at runtime: miui exempt on a genuine Xiaomi claim, the MTK family
-# exempt on a genuine MediaTek SOC claim; ro.infinity (custom ROM) never exempt.
+# Property names (regex) that contradict the claimed identity.
+# MIUI is accepted on a Xiaomi and the MTK family on a MediaTek SoC.
 ro\.infinity\.
 miui
 log\.tag\.mtk

@@ -26,10 +26,12 @@ package ru.vd171.vdinfos.probe
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import android.telephony.TelephonyManager
 import ru.vd171.vdinfos.R
 import ru.vd171.vdinfos.core.model.Category
+import ru.vd171.vdinfos.core.model.Sentinels
 import ru.vd171.vdinfos.engine.ProbeTask
 
 @SuppressLint("HardwareIds", "MissingPermission")
@@ -92,5 +94,15 @@ object TelephonyProbes {
         add(t(ctx, "simCarrierIdName", R.string.t_tel_simCarrierIdName) { if (Build.VERSION.SDK_INT >= 28) it.simCarrierIdName?.toString() else null })
         add(t(ctx, "simSpecificCarrierId", R.string.t_tel_simSpecificCarrierId) { if (Build.VERSION.SDK_INT >= 29) it.simSpecificCarrierId.toString() else null })
         add(t(ctx, "visualVoicemailPackageName", R.string.t_tel_visualVoicemailPackageName) { if (Build.VERSION.SDK_INT >= 26) it.visualVoicemailPackageName else null })
+        add(probe("tel:feature_phonetype_desync", ctx.getString(R.string.t_tel_feature_phonetype_desync), Category.TELEPHONY, listOf(
+            jm("expected: FEATURE_TELEPHONY and getPhoneType() agree (both present, or both absent on a Wi-Fi-only device)") { "coherent" },
+            jm("hasSystemFeature(FEATURE_TELEPHONY) vs getPhoneType()==PHONE_TYPE_NONE on a voice-capable device") { c ->
+                if (!c.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) return@jm "coherent"
+                val manager = tm(c) ?: return@jm Sentinels.RESTRICTED
+                if (manager.phoneType != TelephonyManager.PHONE_TYPE_NONE) "coherent"
+                else if (!manager.isVoiceCapable) Sentinels.RESTRICTED
+                else "DESYNC FEATURE_TELEPHONY declared but getPhoneType()==NONE: a telephony radio is advertised with no backing HAL = emulator or cloud-phone mask"
+            },
+        )))
     }
 }

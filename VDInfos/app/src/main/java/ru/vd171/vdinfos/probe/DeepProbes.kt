@@ -132,13 +132,18 @@ object DeepProbes {
         }
         return m
     }
+    private fun loopIndex(loop: String): Int = loop.removePrefix("loop").toIntOrNull() ?: Int.MAX_VALUE
+
     private fun loopOrphans(): String {
-        val ext4 = ext4Loops() ?: return "clean"
+        val ext4 = ext4Loops() ?: return Sentinels.RESTRICTED
         if (ext4.isEmpty()) return "clean"
         val mp = loopMountPoints()
+        val firstSystemLoop = mp.filterValues { point -> SYS_LOOP_PREFIXES.any { point.startsWith(it) } }
+            .keys.minOfOrNull(::loopIndex)
         val suspicious = ext4.filter { loop ->
             val point = mp[loop]
-            point == null || SYS_LOOP_PREFIXES.none { point.startsWith(it) }
+            if (point != null) SYS_LOOP_PREFIXES.none { point.startsWith(it) }
+            else firstSystemLoop == null || loopIndex(loop) > firstSystemLoop
         }
         return if (suspicious.isEmpty()) "clean" else "non-system-loop: " + suspicious.joinToString(",")
     }
@@ -182,8 +187,8 @@ object DeepProbes {
     }
 
     private val STOCK_PATHS = listOf(
-        "/dev/__properties__" to 0, "/mnt" to 0, "/config" to 0,
-        "/metadata" to 29, "/apex" to 29, "/linkerconfig" to 29
+        "/dev/__properties__" to 0, "/mnt" to 0, "/config" to 0, "/system/bin/surfaceflinger" to 0,
+        "/metadata" to 29, "/apex" to 29, "/linkerconfig" to 29, "/debug_ramdisk" to 30
     )
     private fun stockPresent(p: String): Boolean =
         (0..7).any { m -> NativeBridge.statPresence(p, m).let { it == "present" || it == "present(denied)" } }
@@ -304,10 +309,14 @@ object DeepProbes {
         ), solution = ctx.getString(R.string.sol_root_detector)))
 
         add(probe("integrity:tracerpid", ctx.getString(R.string.t_tracerpid_debugger), Category.INTEGRITY, listOf(
-            jm("grep TracerPid /proc/self/status") { grepLine(File("/proc/self/status").readText(), "TracerPid") },
-            nm("open/read /proc/self/status") { grepLine(NativeBridge.readFile("/proc/self/status", 4096), "TracerPid") },
+            jm("grep TracerPid /proc/self/status") { TracerReading.settled { grepLine(File("/proc/self/status").readText(), "TracerPid") } },
+            nm("open/read /proc/self/status") { TracerReading.settled { grepLine(NativeBridge.readFile("/proc/self/status", 4096), "TracerPid") } },
             sm("grep TracerPid /proc/self/status | awk '{print $2}'", "grep TracerPid"),
             nsm("grep TracerPid /proc/self/status | awk '{print $2}'", "popen: grep TracerPid"),
+            jm("tracer that attached for an instant and left (informational)", compare = false) {
+                TracerReading.settled { grepLine(File("/proc/self/status").readText(), "TracerPid") }
+                TracerReading.left ?: "none"
+            },
         )))
         add(probe("integrity:mount_markers", ctx.getString(R.string.t_mount_markers_magisk_overlay), Category.INTEGRITY, listOf(
             jm("expected: no root-module marker or module-over-system bind in mountinfo") { "clean" },

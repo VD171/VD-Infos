@@ -112,7 +112,7 @@ shell), comparados lado a lado:
   recusado corretamente, uma superfície alcançável quando não deveria ser é
   sinalizada para revisão.
 * **Identificadores de anúncio**: o GAID pelo serviço do Play, mais a família de
-  chaves (AAID, OAID/VAID e `pps_*`) varrida nos três settings stores.
+  chaves (AAID, OAID/VAID e `pps_*` da Huawei) varrida nos três settings stores.
 * **Detectores de root / hook / emulador**: artefatos e sinais deixados por
   gerenciadores de root, frameworks de hook e emuladores comuns (Magisk, KernelSU,
   APatch, Xposed/LSPosed, Riru e afins), mais o verified boot state.
@@ -151,7 +151,7 @@ ui/             Jetpack Compose, Material 3, cor dinâmica, progresso ao vivo
 cpp/            native_probes.cpp: a lente nativa, sem dependências
 ```
 
-* **Paralelismo**: As sondas em fan-out no dispatcher default com concorrência
+* **Paralelismo**: As sondas se distribuem em fan-out pelo dispatcher default com concorrência
   limitada, os resultados entram no UI conforme chegam.
 * **Nada em background**: sem serviços nem varreduras agendadas, o app roda só
   enquanto está aberto e se fecha sozinho quando fica ocioso.
@@ -201,7 +201,7 @@ Seus links, canais e como apoiá-lo: [HMA-OSS.md](HMA-OSS.md).
 
 ## Veja também
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing global de fingerprint e Play Integrity do aparelho, por aparelho inteiro com escopo por app e uma WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing global do fingerprint do aparelho, no aparelho inteiro com escopo por app e uma WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: backup e restauração completos de apps e dados como root, tudo por uma WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: um daemon SSH independente com root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: seus serviços Google (RCS, Wallet, atestações do Play Integrity), lidos no seu aparelho via root.
@@ -235,7 +235,7 @@ manter forks abertos.
 
 O VD Infos é uma ferramenta independente e não oficial de pesquisa e diagnóstico. Não é afiliado, endossado nem patrocinado por nenhum dos fornecedores cujo software, serviços ou marcas ele lê, detecta ou nomeia (incluindo a Google LLC e o Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" e todos os demais nomes de produtos, logotipos e marcas registradas são propriedade de seus respectivos donos. O VD Infos apenas lê o que já está no seu aparelho e não envia nada a lugar nenhum.
 
-## Tags
+## Etiquetas
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

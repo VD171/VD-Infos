@@ -112,9 +112,9 @@
     <!-- راه‌حل -->
     <string name="sol_title">چگونه رفع کنیم</string>
     <string name="card_details">جزئیات</string>
-    <string name="sol_root_detector">این اپ‌های نصب‌شده دنبال root می‌گردند. بسته‌های یافته‌شده اینجا را به‌عنوان هدف به چارچوب پنهان‌سازی‌ات (HMA-OSS) اضافه کن.</string>
-    <string name="sol_attest_patch">گواهی security patchی متفاوت از property گزارش می‌دهد. آن را در ابزار keybox خود تنظیم کن (TrickyStore security_patch.txt، OhMyKeymint config.toml [trust])؛ تنها گواهی را تغییر می‌دهد.</string>
-    <string name="sol_patch_prop">framework و property تاریخ‌های وصلهٔ متفاوت نشان می‌دهند. آن‌ها را با resetprop هم‌تراز کن؛ ابزارهای keybox تنها گواهی را تغییر می‌دهند، نه properties را.</string>
+    <string name="sol_root_detector">این اپ‌های نصب‌شده دنبال root می‌گردند. بسته‌های یافته‌شده اینجا را به‌عنوان هدف به چارچوب پنهان‌سازی خود (HMA-OSS) اضافه کنید.</string>
+    <string name="sol_attest_patch">گواهی security patchی متفاوت از property گزارش می‌دهد. آن را در ابزار keybox خود تنظیم کنید (TrickyStore security_patch.txt، OhMyKeymint config.toml [trust])؛ تنها گواهی را تغییر می‌دهد.</string>
+    <string name="sol_patch_prop">framework و property تاریخ‌های وصلهٔ متفاوت نشان می‌دهند. آن‌ها را با resetprop هم‌تراز کنید؛ ابزارهای keybox تنها گواهی را تغییر می‌دهند، نه properties را.</string>
 
     <string name="t_attestation_app_id">شناسه برنامه در گواهی‌سنجی (بسته + امضا)</string>
     <string name="t_km_os_coherence">دوره‌ی HAL گواهی در برابر نسخه‌ی OS گواهی‌شده</string>
@@ -144,7 +144,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">دسترس‌پذیری فعال</string>
     <string name="t_accounts">حساب‌ها</string>
-    <string name="t_active_subscriptions">اشتراک‌های فعال</string>
+    <string name="t_active_subscriptions">سیم‌کارت‌های فعال</string>
     <string name="t_advertising_id">شناسه تبلیغاتی</string>
     <string name="t_advertising_id_keys_settings_stores">کلیدهای شناسه تبلیغاتی (settings)</string>
     <string name="t_spoof_consistency">سازگاری spoof: %1$s</string>
@@ -160,9 +160,10 @@
     <string name="t_attestation_security_level">سطح امنیتی attestation</string>
     <string name="t_sec_level_coherence">سطح امنیتی attestation در برابر کلید</string>
     <string name="t_key_security_env">محیط امنیتی کلید (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">سطح برگ RKP در برابر سطح کلید</string>
+    <string name="t_rkp_level_source">سطح امنیتی attestation در برابر امضاکننده</string>
     <string name="t_rkp_bootstate_coherence">انسجام وضعیت بوت RKP</string>
     <string name="t_netlink_route_boundary">مرز سوکت مسیر Netlink</string>
+    <string name="t_frontier_setresuid_kill">مرز کاهش uid با setresuid</string>
     <string name="t_appcompat_override">بازنویسی هویت دستگاه برای هر برنامه (appcompat)</string>
     <string name="t_block_untrusted_touches">مسدود کردن لمس‌های نامعتبر</string>
     <string name="t_bluetooth_mac">MAC بلوتوث</string>
@@ -225,7 +226,7 @@
     <string name="t_kernel_version_string">هسته (رشتهٔ نسخه)</string>
     <string name="t_kptr_restrict">افشای اشاره‌گر هسته</string>
     <string name="t_kernel_version_claim">ادعای نسخهٔ هسته (ro.kernel.version در برابر uname)</string>
-    <string name="t_kernel_script_scan">خط نسخه هسته</string>
+    <string name="t_kernel_script_scan">نظام نوشتاری نسخه هسته</string>
     <string name="t_kernel_build_date">تاریخ ساخت هسته در برابر ROM</string>
     <string name="t_kernel_config">پیکربندی هسته (‎/proc/config.gz)</string>
     <string name="t_kernel_module_scan">ماژول‌ها و نمادهای هسته</string>
@@ -309,7 +310,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">هش verified boot / چکیده vbmeta</string>
     <string name="t_verified_boot_key">کلید verified boot</string>
     <string name="t_vbkey_coherence">انسجام کلید verified boot (locked + همه صفر = keybox جعلی)</string>
-    <string name="t_vbmeta_key_digest">چکیده کلید عمومی VBMETA (استوک = خالی)</string>
+    <string name="t_vbmeta_key_digest">چکیده کلید عمومی VBMETA</string>
+    <string name="t_boot_key_owner">کلید Verified Boot در برابر دستگاه اعلام‌شده</string>
+    <string name="t_era_framework">رابط‌های چارچوب در برابر نسخه Android</string>
+    <string name="t_era_props">ویژگی‌های سیستم در برابر نسخه Android</string>
+    <string name="t_era_modules">ماژول‌های سیستم در برابر نسخه Android</string>
+    <string name="t_era_features">قابلیت‌های سیستم در برابر نسخه Android</string>
+    <string name="t_hidden_api_gate">محدودیت رابط‌های پنهان</string>
+    <string name="sol_version_era">سیستم محتوایی از نسخه‌ای از Android دارد که با نسخه گزارش‌شده فرق می‌کند. نسخه گزارش‌شده را با سیستم در حال اجرا یکسان کنید.</string>
     <string name="t_verified_boot_state">وضعیت verified boot</string>
     <string name="t_prop_area_tamper">ناحیه ویژگی سیستم</string>
     <string name="t_supplementary_groups">گروه‌های تکمیلی</string>
@@ -357,7 +365,7 @@
     <string name="t_tracerpid_iso">اشکال‌زدا متصل</string>
     <string name="t_fd_iso">دسته‌های باز</string>
     <string name="t_selinux_iso">زمینه امنیتی</string>
-    <string name="t_selinux_ksu_domain">دامنه SELinux کرنل‌اس‌یو</string>
+    <string name="t_selinux_ksu_domain">دامنه SELinux KernelSU</string>
     <string name="t_su_iso">دسترسی ابرکاربر</string>
     <string name="t_prop_dual_iso">ویژگی‌های سیستم</string>
     <string name="t_smaps_iso">حافظه قابل‌نوشتن و اجرایی</string>
@@ -470,15 +478,16 @@
     <string name="t_isrc_gap_update_owner_drift">ناهمخوانی: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">ناهمخوانی: برنامه installer خودش است</string>
     <string name="t_isrc_landscape">تصویر منبع نصب (همه برنامه‌ها بر اساس نصب‌کننده)</string>
-    <string name="t_installed_packages_diff">بسته‌های نصب‌شده: متفاوت (JVM x pm)</string>
+    <string name="t_installed_packages_diff">بسته‌های نصب‌شده: متفاوت (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">بسته‌های تغییریافته اما غایب</string>
-    <string name="t_installed_applications_diff">برنامه‌های نصب‌شده: متفاوت (JVM x pm)</string>
+    <string name="t_installed_applications_diff">برنامه‌های نصب‌شده: متفاوت (JVM vs pm)</string>
     <string name="t_selinux_status">صفحهٔ status سلینوکس (policyload/seq)</string>
     <string name="t_selinux_policy_probe">کاوشگر سیاست SELinux (نوع‌ها + AVC)</string>
     <string name="t_manager_doors">نمایان بودن اپ مدیر</string>
     <string name="t_net_sock_diag">سیاست Netlink sock_diag</string>
     <string name="t_mount_peer_gap">یکپارچگی peer-group سوارسازی‌ها</string>
     <string name="t_mount_fdinfo_mnt">شناسهٔ سوارسازی در برابر توصیف‌گرهای باز</string>
+    <string name="t_mount_overlay_upperdir">upperdir اورلی (ماژول سوارشده)</string>
     <string name="t_proc_readproc_gid">GIDهای تکمیلی زایگوت</string>
     <string name="t_proc_fd_graph">سرشماری توصیف‌گرها</string>
     <string name="t_mem_anon_exec">نگاشت‌های اجراییِ بی‌نام</string>
@@ -525,7 +534,7 @@
     <string name="t_vdso_anomaly">ناهنجاری نگاشت vDSO</string>
     <string name="t_sb_tee_signer">پروفایل attestation StrongBox</string>
     <string name="t_manufacturer_xref">بررسی متقابل سازنده</string>
-    <string name="t_sb_intermediate_subject">نشانگر CA استرانگ‌باکس</string>
+    <string name="t_sb_intermediate_subject">نشانگر CA StrongBox</string>
     <string name="t_sb_capability">پروفایل capability StrongBox</string>
     <string name="t_sb_enforced">سطح اعمال کلید StrongBox</string>
     <string name="t_sb_version">نسخه گواهی StrongBox</string>
@@ -577,13 +586,14 @@
     <string name="t_signing_keys">کلیدهای امضا (انتظار release-keys)</string>
     <string name="t_statfs_consistency">انسجام اندازه حافظه ذخیره‌سازی</string>
     <string name="t_verifier_adb_installs">بررسی اپ‌ها از طریق USB (package verifier)</string>
+    <string name="t_play_protect">وضعیت Play Protect</string>
     <string name="t_zygisk_loader_footprint">باقیمانده لودر در حافظه</string>
     <string name="t_zygote_gid">انسجام GID زایگوت</string>
     <string name="about_trademarks">VD Infos یک ابزار پژوهش و عیب‌یابی مستقل و غیررسمی است. این ابزار به هیچ‌یک از عرضه‌کنندگانی که نرم‌افزار، خدمات یا نشان‌های آن‌ها را می‌خواند، شناسایی می‌کند یا نام می‌برد وابسته نیست و مورد تأیید یا حمایت مالی آن‌ها نیز قرار ندارد (از جمله Google LLC و Android Open Source Project). \"Android\"، \"Google\"، \"Google Play\"، \"Play Integrity\"، \"Widevine\" و تمامی نام‌های محصول، نشان‌واره‌ها و علائم تجاری دیگر، متعلق به صاحبان مربوط به خود هستند. VD Infos تنها آنچه را که از پیش روی دستگاه شما وجود دارد می‌خواند و چیزی را به هیچ‌کجا ارسال نمی‌کند.</string>
     <string name="note_art_dexopt_self">نشانه سلامت، نه نشانه روت. یک base.odex از نوع AOT روی دیسک وجود دارد اما اپ به‌صورت تفسیری اجرا می‌شود (بدون نگاشت اجرایی)، یعنی odex رد شده است (تصویر بوت قدیمی شده؛ تصویر بوت ART پس از یک به‌روزرسانی apex تغییر کرده است). در این حالت ممکن است اپ‌های سرویس و بررسی اپ‌های Play Protect به‌موقع راه‌اندازی نشوند. این یک پراکسی سمت کاربر است؛ بررسی معتبر سمت روت انجام می‌شود.</string>
     <string name="sol_art_dexopt_self">به‌عنوان روت دوباره کامپایل کنید (pm compile -a -m speed) یا دستگاه را ری‌استارت کنید تا تصویر بوت بازسازی و dexopt اپ‌ها دوباره انجام شود.</string>
     <string name="sol_atexit_drift">کنترل‌گرهای خروج libc یعنی __cxa_atexit و __cxa_finalize باید داخل libc رزالو شوند. وقتی به کتابخانه‌ای دیگر یا ناحیه‌ای ناشناس رزالو می‌شوند، یک تزریق‌کننده از نوع Zygisk آن‌ها را دستکاری کرده است. تزریق را از این فرایند حذف کنید.</string>
-    <string name="sol_baseband_coherence">نسخه مودم را هم getRadioVersion و هم خانواده gsm.version.baseband گزارش می‌کنند؛ همه آن‌ها یک firmware را می‌خوانند. وقتی یک منبع ناسازگار است، یک spoof ویژگی‌ها برخی نام‌های مستعار را وصله کرده اما نه همه را. همه منابع نسخه baseband را یکسان نگه دارید.</string>
+    <string name="sol_baseband_coherence">نسخه مودم را هم getRadioVersion و هم خانواده gsm.version.baseband گزارش می‌کنند؛ همه آن‌ها یک firmware را می‌خوانند. وقتی یک منبع ناسازگار است، یک spoof property برخی نام‌های مستعار را وصله کرده اما نه همه را. همه منابع نسخه baseband را یکسان نگه دارید.</string>
     <string name="sol_boot">گواهی سخت‌افزاری (TEE) وضعیت بوت را گزارش می‌کند. بسته این اپ را به فهرست اهداف ابزار keybox خود اضافه کنید تا دستگاهی قفل‌شده و verified گزارش شود.</string>
     <string name="sol_attest_consistency">این کاوش‌ها دو مسیر گواهی را که باید همان دستگاه را توصیف کنند با هم مقایسه می‌کنند: زنجیره EC در برابر زنجیره RSA، زنجیره keystore2 بومی در برابر مدیریت‌شده، یا امضای برگ در برابر نوع keybox مورد انتظار. ناهمخوانی یعنی یکی از مسیرها بازنویسی شده و دیگری نه، یا یک keybox مشترک در حال استفاده است. ابزار keybox خود را به هر مسیر گواهی هدف‌گیری کنید تا همه آن‌ها سازگار بمانند.</string>
     <string name="sol_secure_hw">کلید باید در سخت‌افزار امن قرار داشته باشد: TEE، یا یک عنصر امن StrongBox که پارامترهای کلیدی را که پشتیبانی نمی‌کند رد می‌کند. یک سطح امنیتی نرم‌افزاری، یا StrongBoxی که پارامترهای پشتیبانی‌نشده را می‌پذیرد، یعنی سخت‌افزار امن شبیه‌سازی شده است. از دستگاهی با سخت‌افزار امن واقعی، یا ابزاری که آن را صادقانه مدل می‌کند، استفاده کنید.</string>
@@ -592,12 +602,13 @@
     <string name="sol_feature_spoof">hasSystemFeature، getSystemAvailableFeatures و نودهای سخت‌افزاری درباره یک ویژگی دستگاه با هم اختلاف دارند، پس یک ویژگی از یک مسیر پنهان یا جعل شده اما از مسیرهای دیگر نه. کاری کنید همه مسیرهای کوئری ویژگی و گزارش سخت‌افزار حضور یکسانی نشان دهند.</string>
     <string name="sol_fingerprint_rebuild">fingerprint مربوط به build در زمان build به‌شکل BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS ساخته می‌شود. وقتی Build.FINGERPRINT با بازسازی آن از روی فیلدهای مؤلفه خودش برابر نیست، یک spoof فینگرپرینت را بدون هماهنگ‌سازی همه مؤلفه‌ها (یا برعکس) تغییر داده است. فینگرپرینت و مؤلفه‌هایش را سازگار کنید.</string>
     <string name="sol_hidden_app_usage_leak">یک بسته می‌تواند از طریق APIهای usage-stats آشکار شود حتی وقتی از فهرست بسته‌های نصب‌شده بیرون نگه داشته شده است. چنین بسته‌هایی را به چارچوب پنهان‌سازی خود (HMA-OSS) اضافه کنید تا از APIهای usage-stats هم پنهان شوند، نه فقط از فهرست بسته‌ها.</string>
+    <string name="sol_play_protect">سرویس Play Protect به‌طور کامل روشن نیست. فروشگاه Play را باز کنید، به تنظیمات Play Protect بروید و همه گزینه‌ها را روشن کنید.</string>
     <string name="sol_launch_sender_pkg_leak">در ROMهای measured، IntentSender بازگردانده‌شده فقط با (caller، name) کلید می‌خورد: فیلدهای سازنده آن متعلق به caller است و equals تنها در name تفاوت دارد، پس هیچ سیگنال نصب‌شده/پنهان را حمل نمی‌کند (مقایسه با یک name غایب تصادفی یک مثبت کاذب است). تنها در صورتی نشت می‌کند که یک بسته نصب‌شده نمایان و یک name غایب در فیلدی مستقل از caller تفاوت داشته باشند؛ در این صورت کاری کنید چارچوب پنهان‌سازی (HMA-OSS) برای بسته‌های پنهان معادلِ غایب را بازگرداند.</string>
     <string name="sol_libc_identity">نگاشت libc بارگذاری‌شده (device و inode) با فایل libc.so روی دیسک همخوانی ندارد، پس کتابخانه جایگزین یا bind-mount شده است (یک libc هوک‌شده). libc اصیل را ارائه دهید، یا mount جایگزین را از اپ پنهان کنید.</string>
-    <string name="sol_lock_coherence">در یک دستگاه stock قفل‌شده هر property مربوط به قفل bootloader و verified boot سازگار است: flash.locked=1، verifiedbootstate=green، vbmeta.device_state=locked، گارانتی دست‌نخورده. وقتی یکی قفل‌شده را اعلام می‌کند درحالی‌که دیگری هنوز باز خوانده می‌شود، یک spoof برخی را وصله کرده اما نه همه را. همه propertyهای قفل را به یک وضعیت یکسان نرمال کنید.</string>
+    <string name="sol_lock_coherence">در یک دستگاه کارخانه‌ای قفل‌شده هر property مربوط به قفل bootloader و verified boot سازگار است: flash.locked=1، verifiedbootstate=green، vbmeta.device_state=locked، گارانتی دست‌نخورده. وقتی یکی قفل‌شده را اعلام می‌کند درحالی‌که دیگری هنوز باز خوانده می‌شود، یک spoof برخی را وصله کرده اما نه همه را. همه propertyهای قفل را به یک وضعیت یکسان نرمال کنید.</string>
     <string name="sol_otacerts_signing_key">گواهی امضای OTA (otacerts.zip) همان کلید test عمومی AOSP است، پس build به‌صورت test-signed خوانده می‌شود حتی وقتی ro.build.tags ادعای release-keys دارد. یک otacerts.zip امضاشده با release را از طریق ماژول هدایت فایل خود ارائه دهید و ro.*.build.tags را در همه پارتیشن‌ها هماهنگ کنید تا فایل و propertyها همخوان شوند.</string>
     <string name="sol_perm_path_coherence">یک مجوز واحد توسط چند مسیر کد رزالو می‌شود: PackageManager.checkPermission، Context.checkPermission(perm,pid,uid)، فلگ‌های اعطاشده getPackageInfo(GET_PERMISSIONS) و binder سطح‌پایین IPackageManager.checkUidPermission. در یک سیستم دست‌نخورده همه مسیرهای در دسترس سازگارند، و یک مجوز ممتاز (START_ANY_ACTIVITY، INSTALL_PACKAGES، MANAGE_USERS) در همه آن‌ها رد شده است. یک هوک که مجوزی را روی یک مسیر جعل یا پنهان می‌کند اما روی مسیر دیگر نه، یا مجوزی ممتاز را که یک اپ معمولی هرگز نمی‌تواند داشته باشد اعطا می‌کند، اینجا واگرا می‌شود. مجوزها را به‌طور سازگار در همه مسیرها رزالو کنید؛ یک اعطا را فقط روی مسیری که یک آشکارساز اتفاقی می‌خواند جعل نکنید.</string>
-    <string name="sol_phantom_monitor">یک دستگاه stock آشکار نمی‌کند که آیا مانیتور فرایند phantom تغییر کرده است. این تنظیم را به پیش‌تنظیم‌های spoof چارچوب پنهان‌سازی خود (HMA-OSS) اضافه کنید تا مانند یک دستگاه stock خوانده شود، و از property مربوط به override فیچر-فلگ پرهیز کنید.</string>
+    <string name="sol_phantom_monitor">یک دستگاه کارخانه‌ای آشکار نمی‌کند که آیا مانیتور فرایند phantom تغییر کرده است. این تنظیم را به پیش‌تنظیم‌های spoof چارچوب پنهان‌سازی خود (HMA-OSS) اضافه کنید تا مانند یک دستگاه کارخانه‌ای خوانده شود، و از property مربوط به override فیچر-فلگ پرهیز کنید.</string>
     <string name="sol_platform_signer">امضای بسته platform (android) یک امضاکننده غیر OEM (یک ROM سفارشی یا کلید test AOSP) یا یک OEM را که با سازنده ادعاشده همخوانی ندارد آشکار می‌کند. امضای platform را جعل کنید (همان‌طور که spoofSignature از PlayIntegrityFork انجام می‌دهد) تا بسته android گواهی platform مربوط به OEM ادعاشده را گزارش کند.</string>
     <string name="sol_prov_fingerprint">fingerprint مربوط به RKP (از گواهی RKP) با fingerprint مربوط به build این دستگاه همخوانی ندارد، پس keybox به دستگاهی دیگر تعلق دارد. از keyboxی استفاده کنید که روی این دستگاه provision شده باشد.</string>
     <string name="sol_prov_vbmeta_reuse">vbmeta_digest مربوط به RKP (از گواهی RKP) با هش verified boot زمان اجرای دستگاه همخوانی ندارد، پس keybox روی دستگاهی دیگر provision شده است (یک keybox بازاستفاده‌شده یا مشترک) یا دستگاه پس از provisioning به‌روزرسانی شده است. از keyboxی استفاده کنید که روی این دستگاه provision شده باشد.</string>
@@ -628,11 +639,18 @@
     <string name="usage_access_body">تشخیص بسته‌ای که از فهرست بسته‌های نصب‌شده پنهان شده از طریق APIهای usage-stats به دسترسی Usage نیاز دارد. آن را در تنظیمات سیستم به این اپ بدهید و سپس بازگردید.</string>
     <string name="usage_access_open">باز کردن تنظیمات</string>
     <string name="usage_access_title">دسترسی Usage لازم است</string>
-    <string name="sol_debug_ramdisk">در بوت کارخانه‌ای، /debug_ramdisk خالی یا غایب است. فایل‌های مرحله‌بندی‌شده در آنجا یک root بوت اولیه یا payload ماژول هستند. محتوای مرحله‌بندی‌شده را از /debug_ramdisk پاک کن، یا آن را در namespace نگه دار که این برنامه نتواند بخواند.</string>
-    <string name="sol_loop_orphan">روی یک دستگاه کارخانه‌ای هر loop از نوع ext4 توسط یک mount سیستمی در این namespace پشتیبانی می‌شود. یک loop بدون نقطه‌ی mount سیستمی، یک ماژول یا overlay است که خارج از چیدمان کارخانه‌ای سوار شده. چنین loopهایی را زیر یک مسیر سیستمی سوار کن، یا آن‌ها را در یک mount namespace نگه دار که این برنامه به اشتراک نمی‌گذارد.</string>
-    <string name="sol_multiuser_oracle">یک کاربر ثانویه یا فضای خصوصی وقتی لو می‌رود که stat روی /data/user/&lt;id&gt; آن را موجود بخواند در حالی که UserManager آن را فهرست نمی‌کند. این دو را هم‌راستا کن: یا دایرکتوری داده‌ی کاربر را برای برنامه‌ی بدون امتیاز دست‌نیافتنی نگه دار، یا کاربری را که دایرکتوری خودش هنوز آشکارش می‌کند پنهان نکن.</string>
-    <string name="sol_prov_manufacturer">سازنده‌ی RKP (از گواهی RKP) با این دستگاه مطابقت ندارد، پس keybox برای دستگاه دیگری تدارک دیده شده است. از keybox تدارک‌دیده‌شده روی همین دستگاه استفاده کن.</string>
-    <string name="sol_rom_identity">روی یک دستگاه صادق، هویت SoC، baseband و init با برند و مدل اعلام‌شده مطابقت دارد. وقتی یک ویژگی هویتی ROM یا سخت‌افزار با دستگاه ادعاشده در تضاد است، یک spoof از fingerprint، propهای محصول را پوشانده اما propهای سخت‌افزار را نه. هر سطح هویتی (SoC، baseband، init.svc، cpuinfo) را با دستگاه spoofشده سازگار نگه دار.</string>
-    <string name="sol_stock_path_hidden">یک مسیر سیستمی استاندارد Android روی دستگاه کارخانه‌ای حاضر است، پس مسیری کارخانه‌ای که غایب خوانده می‌شود یعنی یک لایه‌ی پنهان‌سازی بیش از حد آن را پنهان می‌کند، که خودش یک tell است. فقط مسیرهای root و ماژول را پنهان کن، هرگز مسیری که روی دستگاه تمیز وجود دارد.</string>
-    <string name="sol_version_cluster">یک build کارخانه‌ای درباره‌ی وضعیت انتشار خود با خودش هم‌نظر است: codename، SDK از نوع release-یا-preview و توکن fingerprint همگی release خوانده می‌شوند، یا همگی preview، هرگز مخلوط. وقتی یک سیگنال release خوانده می‌شود در حالی که دیگری preview خوانده می‌شود، یک spoof برخی propهای نسخه را تغییر داده اما نه همه را. هر سیگنال وضعیت نسخه را به همان کانال هم‌راستا کن.</string>
+    <string name="sol_debug_ramdisk">در بوت کارخانه‌ای، /debug_ramdisk خالی یا غایب است. فایل‌های مرحله‌بندی‌شده در آنجا یک root بوت اولیه یا payload ماژول هستند. محتوای مرحله‌بندی‌شده را از /debug_ramdisk پاک کنید، یا آن را در یک namespace نگه دارید که این برنامه نتواند بخواند.</string>
+    <string name="sol_loop_orphan">روی یک دستگاه کارخانه‌ای هر loop از نوع ext4 توسط یک mount سیستمی در این namespace پشتیبانی می‌شود. یک loop بدون نقطه‌ی mount سیستمی، یک ماژول یا overlay است که خارج از چیدمان کارخانه‌ای سوار شده. چنین loopهایی را زیر یک مسیر سیستمی سوار کنید، یا آن‌ها را در یک mount namespace نگه دارید که این برنامه به اشتراک نمی‌گذارد.</string>
+    <string name="sol_multiuser_oracle">یک کاربر ثانویه یا فضای خصوصی وقتی لو می‌رود که stat روی /data/user/&lt;id&gt; آن را موجود بخواند در حالی که UserManager آن را فهرست نمی‌کند. این دو را هم‌راستا کنید: یا دایرکتوری داده‌ی کاربر را برای برنامه‌ی بدون امتیاز دست‌نیافتنی نگه دارید، یا کاربری را که دایرکتوری خودش هنوز آشکارش می‌کند پنهان نکنید.</string>
+    <string name="sol_prov_manufacturer">سازنده‌ی RKP (از گواهی RKP) با این دستگاه مطابقت ندارد، پس keybox برای دستگاه دیگری provision شده است. از keyboxی استفاده کنید که روی همین دستگاه provision شده باشد.</string>
+    <string name="sol_rom_identity">روی یک دستگاه صادق، هویت SoC، baseband و init با برند و مدل اعلام‌شده مطابقت دارد. وقتی یک property هویتی ROM یا سخت‌افزار با دستگاه ادعاشده در تضاد است، یک spoof از fingerprint، propهای محصول را پوشانده اما propهای سخت‌افزار را نه. هر سطح هویتی (SoC، baseband، init.svc، cpuinfo) را با دستگاه spoofشده سازگار نگه دارید.</string>
+    <string name="sol_stock_path_hidden">یک مسیر سیستمی استاندارد Android روی دستگاه کارخانه‌ای حاضر است، پس مسیری کارخانه‌ای که غایب خوانده می‌شود یعنی یک لایه‌ی پنهان‌سازی بیش از حد آن را پنهان می‌کند، که خودش یک tell است. فقط مسیرهای root و ماژول را پنهان کنید، هرگز مسیری که روی دستگاه تمیز وجود دارد.</string>
+    <string name="sol_version_cluster">یک build کارخانه‌ای درباره‌ی وضعیت انتشار خود با خودش هم‌نظر است: codename، SDK از نوع release-یا-preview و توکن fingerprint همگی release خوانده می‌شوند، یا همگی preview، هرگز مخلوط. وقتی یک سیگنال release خوانده می‌شود در حالی که دیگری preview خوانده می‌شود، یک spoof برخی propهای نسخه را تغییر داده اما نه همه را. هر سیگنال وضعیت نسخه را به همان کانال هم‌راستا کنید.</string>
+    <string name="t_vulkan_device">نوع دستگاه فیزیکی Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">سطح API اولیه در برابر SDK در حال اجرا</string>
+    <string name="t_sensor_feature_default_desync">ویژگی حسگر در برابر حسگر پیش‌فرض</string>
+    <string name="t_tel_feature_phonetype_desync">ویژگی تلفنی در برابر نوع تلفن</string>
+    <string name="t_tee_health">سلامت TEE (کلید سخت‌افزاری در برابر attestation)</string>
+    <string name="t_syscall_interposed">ورودی syscall(): libc در برابر هسته</string>
+    <string name="t_pixel_build_id">Build ID پیکسل در برابر بیلد منتشرشده</string>
 </resources>

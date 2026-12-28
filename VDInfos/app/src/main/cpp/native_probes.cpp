@@ -28,6 +28,7 @@
 #include <cerrno>
 #include <unistd.h>
 #include <fcntl.h>
+#include <sys/uio.h>
 #include <sys/utsname.h>
 #include <sys/statvfs.h>
 #include <sys/statfs.h>
@@ -52,8 +53,13 @@
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <dlfcn.h>
+#include <vulkan/vulkan_core.h>
 #include <link.h>
 #include <elf.h>
+#include <atomic>
+#include <chrono>
+#include <map>
+#include <unordered_map>
 #include <set>
 #include <sys/sysmacros.h>
 #include <arpa/inet.h>
@@ -257,31 +263,68 @@ jboolean nExists(JNIEnv* env, jobject, jstring jpath) {
 #ifndef __NR_faccessat2
 #define __NR_faccessat2 439
 #endif
-#ifndef __NR_statfs
-#define __NR_statfs 43
+#if defined(__NR_newfstatat)
+#define VD_NR_FSTATAT __NR_newfstatat
+#define VD_FSTATAT_NAME "newfstatat"
+#else
+#define VD_NR_FSTATAT __NR_fstatat64
+#define VD_FSTATAT_NAME "fstatat64"
 #endif
-#ifndef __NR_faccessat
-#define __NR_faccessat 48
+
+static long kernelCall(long nr, long a, long b, long c, long d, long e = 0) {
+#if defined(__aarch64__)
+    register long x8 asm("x8") = nr;
+    register long x0 asm("x0") = a;
+    register long x1 asm("x1") = b;
+    register long x2 asm("x2") = c;
+    register long x3 asm("x3") = d;
+    register long x4 asm("x4") = e;
+    asm volatile("svc 0" : "+r"(x0) : "r"(x8), "r"(x1), "r"(x2), "r"(x3), "r"(x4) : "memory", "cc");
+    return x0;
+#elif defined(__arm__)
+    register long r5 asm("r5") = nr;
+    register long r0 asm("r0") = a;
+    register long r1 asm("r1") = b;
+    register long r2 asm("r2") = c;
+    register long r3 asm("r3") = d;
+    register long r4 asm("r4") = e;
+    asm volatile("mov ip, r7\n mov r7, r5\n svc 0\n mov r7, ip" : "+r"(r0) : "r"(r5), "r"(r1), "r"(r2), "r"(r3), "r"(r4) : "memory", "cc", "ip");
+    return r0;
+#elif defined(__x86_64__)
+    long ret;
+    register long r10 asm("r10") = d;
+    register long r8 asm("r8") = e;
+    asm volatile("syscall" : "=a"(ret) : "a"(nr), "D"(a), "S"(b), "d"(c), "r"(r10), "r"(r8) : "rcx", "r11", "memory", "cc");
+    return ret;
+#else
+    long ret;
+    asm volatile("int $0x80" : "=a"(ret) : "a"(nr), "b"(a), "c"(b), "d"(c), "S"(d), "D"(e) : "memory", "cc");
+    return ret;
 #endif
-#ifndef __NR_openat
-#define __NR_openat 56
-#endif
-#ifndef __NR_readlinkat
-#define __NR_readlinkat 78
-#endif
-#ifndef __NR_newfstatat
-#define __NR_newfstatat 79
-#endif
-#ifndef __NR_statx
-#define __NR_statx 291
-#endif
+}
 
 static __thread sigjmp_buf g_sysJmp;
 static __thread volatile sig_atomic_t g_sysArmed = 0;
+static std::atomic<int> g_sysArmedThreads{0};
+static struct sigaction g_sysPrevious;
 static pthread_once_t g_sysOnce = PTHREAD_ONCE_INIT;
 
-static void sigsysTrap(int, siginfo_t*, void*) {
-    if (g_sysArmed) { g_sysArmed = 0; siglongjmp(g_sysJmp, 1); }
+static void sigsysTrap(int sig, siginfo_t* info, void* context) {
+    if (g_sysArmedThreads.load(std::memory_order_relaxed) > 0 && g_sysArmed) {
+        g_sysArmed = 0;
+        siglongjmp(g_sysJmp, 1);
+    }
+    if (g_sysPrevious.sa_flags & SA_SIGINFO) {
+        if (g_sysPrevious.sa_sigaction != nullptr) g_sysPrevious.sa_sigaction(sig, info, context);
+        return;
+    }
+    if (g_sysPrevious.sa_handler == SIG_IGN) return;
+    if (g_sysPrevious.sa_handler != SIG_DFL) { g_sysPrevious.sa_handler(sig); return; }
+    struct sigaction standard {};
+    standard.sa_handler = SIG_DFL;
+    sigemptyset(&standard.sa_mask);
+    sigaction(sig, &standard, nullptr);
+    raise(sig);
 }
 
 static void installSigsys() {
@@ -290,18 +333,21 @@ static void installSigsys() {
     sa.sa_sigaction = sigsysTrap;
     sa.sa_flags = SA_SIGINFO | SA_NODEFER;
     sigemptyset(&sa.sa_mask);
-    sigaction(SIGSYS, &sa, nullptr);
+    sigaction(SIGSYS, &sa, &g_sysPrevious);
 }
 
 static void onSigsys(int) { _exit(2); }
 
 static int rawSyscallGuarded(long* out, long nr, long a0, long a1, long a2, long a3, long a4 = 0) {
     pthread_once(&g_sysOnce, installSigsys);
-    if (sigsetjmp(g_sysJmp, 1) != 0) return 1;
+    if (sigsetjmp(g_sysJmp, 1) != 0) { g_sysArmedThreads.fetch_sub(1); return 1; }
+    g_sysArmedThreads.fetch_add(1);
     g_sysArmed = 1;
     errno = 0;
-    long r = syscall(nr, a0, a1, a2, a3, a4);
+    long r = kernelCall(nr, a0, a1, a2, a3, a4);
     g_sysArmed = 0;
+    g_sysArmedThreads.fetch_sub(1);
+    if (r < 0 && r >= -4095) { errno = static_cast<int>(-r); r = -1; }
     *out = r;
     return 0;
 }
@@ -494,7 +540,7 @@ jstring nStatPresence(JNIEnv* env, jobject, jstring jpath, jint method) {
         case 19: {
             struct stat st {};
             long r = -1;
-            int blocked = rawSyscallGuarded(&r, __NR_newfstatat, AT_FDCWD,
+            int blocked = rawSyscallGuarded(&r, VD_NR_FSTATAT, AT_FDCWD,
                                             reinterpret_cast<long>(path),
                                             reinterpret_cast<long>(&st), 0);
             if (blocked) { result = "blocked"; break; }
@@ -504,7 +550,7 @@ jstring nStatPresence(JNIEnv* env, jobject, jstring jpath, jint method) {
         case 20: {
             struct stat st {};
             long r = -1;
-            int blocked = rawSyscallGuarded(&r, __NR_newfstatat, AT_FDCWD,
+            int blocked = rawSyscallGuarded(&r, VD_NR_FSTATAT, AT_FDCWD,
                                             reinterpret_cast<long>(path),
                                             reinterpret_cast<long>(&st), AT_SYMLINK_NOFOLLOW);
             if (blocked) { result = "blocked"; break; }
@@ -522,9 +568,13 @@ jstring nStatPresence(JNIEnv* env, jobject, jstring jpath, jint method) {
         case 22: {
             struct statfs sf {};
             long r = -1;
-            int blocked = rawSyscallGuarded(&r, __NR_statfs,
-                                            reinterpret_cast<long>(path),
+#if defined(__NR_statfs64)
+            int blocked = rawSyscallGuarded(&r, __NR_statfs64, reinterpret_cast<long>(path),
+                                            static_cast<long>(sizeof(sf)), reinterpret_cast<long>(&sf), 0);
+#else
+            int blocked = rawSyscallGuarded(&r, __NR_statfs, reinterpret_cast<long>(path),
                                             reinterpret_cast<long>(&sf), 0, 0);
+#endif
             if (blocked) { result = "blocked"; break; }
             result = presenceOf(static_cast<int>(r), errno);
             break;
@@ -1008,19 +1058,29 @@ static bool arm64Trampoline(const uint32_t* c) {
 }
 #endif
 
-static size_t safeReadableLen(const void* p, size_t cap) {
-    if (!p || cap == 0) return 0;
-    int fd = open("/dev/null", O_WRONLY | O_CLOEXEC);
-    if (fd < 0) return 0;
-    size_t good = 0, lo = 0, hi = cap;
-    while (lo < hi) {
-        size_t mid = (lo + hi + 1) / 2;
-        ssize_t w = write(fd, p, mid);
-        if (w == static_cast<ssize_t>(mid)) { good = mid; lo = mid; } else hi = mid - 1;
+static size_t safeReadableLen(const char* p, size_t max) {
+    if (p == nullptr || max == 0) return 0;
+    int fds[2];
+    if (pipe(fds) != 0) return 0;
+    fcntl(fds[1], F_SETFL, O_NONBLOCK);
+    const size_t pg = (size_t) sysconf(_SC_PAGESIZE);
+    if (max > 4096) max = 4096;
+    size_t total = 0;
+    while (total < max) {
+        const uintptr_t at = reinterpret_cast<uintptr_t>(p + total);
+        size_t chunk = pg - (at % pg);
+        if (chunk > max - total) chunk = max - total;
+        ssize_t n = write(fds[1], p + total, chunk);
+        if (n <= 0) break;
+        const bool nul = memchr(p + total, 0, (size_t) n) != nullptr;
+        total += (size_t) n;
+        if (nul || (size_t) n < chunk) break;
     }
-    close(fd);
-    return good;
+    close(fds[0]);
+    close(fds[1]);
+    return total;
 }
+
 static bool safeContains(const char* p, const char* needle) {
     size_t n = safeReadableLen(p, 4096);
     if (n == 0) return false;
@@ -1254,6 +1314,37 @@ jstring nNetlinkRoute(JNIEnv* env, jobject) {
     return toJstring(env, "leak-empty");
 }
 
+jstring nSetresuidKill(JNIEnv* env, jobject) {
+#if !defined(__NR_setresuid)
+    return toJstring(env, "restricted");
+#else
+    uid_t cur = getuid();
+    if (cur == 0) return toJstring(env, "restricted");
+    uid_t target = (cur > 10000) ? 10000 : (cur - 1);
+    if (target >= cur) return toJstring(env, "restricted");
+    pid_t pid = fork();
+    if (pid < 0) return toJstring(env, "restricted");
+    if (pid == 0) {
+        struct sigaction sa {};
+        sa.sa_handler = onSigsys;
+        sigemptyset(&sa.sa_mask);
+        sigaction(SIGSYS, &sa, nullptr);
+        errno = 0;
+        long r = syscall(__NR_setresuid, (long) target, (long) target, (long) target);
+        _exit(r == 0 ? 100 : 0);
+    }
+    int st = 0;
+    while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    if (WIFSIGNALED(st) && WTERMSIG(st) == SIGKILL) return toJstring(env, "sigkill");
+    if (WIFEXITED(st)) {
+        int code = WEXITSTATUS(st);
+        if (code == 0) return toJstring(env, "clean");
+        if (code == 100) return toJstring(env, "success");
+    }
+    return toJstring(env, "restricted");
+#endif
+}
+
 jstring nStatMeta(JNIEnv* env, jobject, jstring jpath) {
     const char* path = env->GetStringUTFChars(jpath, nullptr);
     struct stat st {};
@@ -1299,6 +1390,61 @@ jstring nGpuInfo(JNIEnv* env, jobject) {
     return toJstring(env, out);
 }
 
+jstring nVulkanDevice(JNIEnv* env, jobject) {
+    void* lib = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
+    if (lib == nullptr) return toJstring(env, "no-vulkan");
+    auto fpCreate = reinterpret_cast<PFN_vkCreateInstance>(dlsym(lib, "vkCreateInstance"));
+    auto fpEnum = reinterpret_cast<PFN_vkEnumeratePhysicalDevices>(dlsym(lib, "vkEnumeratePhysicalDevices"));
+    auto fpProps = reinterpret_cast<PFN_vkGetPhysicalDeviceProperties>(dlsym(lib, "vkGetPhysicalDeviceProperties"));
+    auto fpDestroy = reinterpret_cast<PFN_vkDestroyInstance>(dlsym(lib, "vkDestroyInstance"));
+    if (fpCreate == nullptr || fpEnum == nullptr || fpProps == nullptr) {
+        dlclose(lib);
+        return toJstring(env, "no-vulkan");
+    }
+    VkApplicationInfo appInfo{};
+    appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+    appInfo.apiVersion = VK_API_VERSION_1_0;
+    VkInstanceCreateInfo ci{};
+    ci.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+    ci.pApplicationInfo = &appInfo;
+    VkInstance inst = VK_NULL_HANDLE;
+    if (fpCreate(&ci, nullptr, &inst) != VK_SUCCESS || inst == VK_NULL_HANDLE) {
+        dlclose(lib);
+        return toJstring(env, "no-vulkan");
+    }
+    uint32_t count = 0;
+    if (fpEnum(inst, &count, nullptr) != VK_SUCCESS || count == 0) {
+        if (fpDestroy != nullptr) fpDestroy(inst, nullptr);
+        dlclose(lib);
+        return toJstring(env, "no-device");
+    }
+    if (count > 16) count = 16;
+    std::vector<VkPhysicalDevice> devs(count, VK_NULL_HANDLE);
+    fpEnum(inst, &count, devs.data());
+    int gpu = 0, cpu = 0, other = 0;
+    std::string names;
+    for (uint32_t i = 0; i < count; i++) {
+        if (devs[i] == VK_NULL_HANDLE) continue;
+        VkPhysicalDeviceProperties p{};
+        fpProps(devs[i], &p);
+        switch (p.deviceType) {
+            case VK_PHYSICAL_DEVICE_TYPE_CPU: cpu++; break;
+            case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU:
+            case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU:
+            case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU: gpu++; break;
+            default: other++; break;
+        }
+        if (!names.empty()) names += ",";
+        names += p.deviceName;
+    }
+    if (fpDestroy != nullptr) fpDestroy(inst, nullptr);
+    dlclose(lib);
+    std::string out = "n=" + std::to_string(count) + " gpu=" + std::to_string(gpu) +
+                      " cpu=" + std::to_string(cpu) + " other=" + std::to_string(other) +
+                      " [" + names + "]";
+    return toJstring(env, out);
+}
+
 static void propListCb(void* cookie, const char* name, const char* value, uint32_t) {
     auto* out = static_cast<std::string*>(cookie);
     out->append(name ? name : "");
@@ -1333,29 +1479,6 @@ static bool pathAllowed(const char* p) {
 
 static const char* kDlNeedles[] = {"magisk", "zygisk", "lsposed", "riru", "frida",
                                    "substrate", "edxposed", "/data/adb", "memfd", "(deleted)", nullptr};
-
-static size_t safeReadableLen(const char* p, size_t max) {
-    if (p == nullptr || max == 0) return 0;
-    int fds[2];
-    if (pipe(fds) != 0) return 0;
-    fcntl(fds[1], F_SETFL, O_NONBLOCK);
-    const size_t pg = (size_t) sysconf(_SC_PAGESIZE);
-    if (max > 4096) max = 4096;
-    size_t total = 0;
-    while (total < max) {
-        const uintptr_t at = reinterpret_cast<uintptr_t>(p + total);
-        size_t chunk = pg - (at % pg);
-        if (chunk > max - total) chunk = max - total;
-        ssize_t n = write(fds[1], p + total, chunk);
-        if (n <= 0) break;
-        const bool nul = memchr(p + total, 0, (size_t) n) != nullptr;
-        total += (size_t) n;
-        if (nul || (size_t) n < chunk) break;
-    }
-    close(fds[0]);
-    close(fds[1]);
-    return total;
-}
 
 struct DlAcc { int nhits = 0; int noutside = 0; std::string hits; std::string outside; };
 
@@ -1481,8 +1604,15 @@ jstring nFridaPorts(JNIEnv* env, jobject) {
     return toJstring(env, out);
 }
 
+static bool kernelTunnel(const std::string& name) {
+    static const size_t stem = strlen("tunl");
+    if (name.size() <= stem || name.rfind("tunl", 0) != 0) return false;
+    return std::all_of(name.begin() + stem, name.end(), [](unsigned char c) { return isdigit(c) != 0; });
+}
+
 static void collectVpnIface(const std::string& name, std::set<std::string>& out) {
     static const char* pfx[] = {"tun", "ppp", "tap", "pptp"};
+    if (kernelTunnel(name)) return;
     for (auto p : pfx) if (name.rfind(p, 0) == 0) { out.insert(name); return; }
 }
 
@@ -1790,6 +1920,11 @@ jstring nZygiskFootprint(JNIEnv* env, jobject) {
 }
 
 static size_t peekPage(int wfd, int rfd, unsigned long long addr, char* dst, size_t len) {
+    struct iovec local { dst, len };
+    struct iovec remote { reinterpret_cast<void*>(static_cast<uintptr_t>(addr)), len };
+    ssize_t direct = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
+    if (direct > 0) return (size_t) direct;
+    if (direct < 0 && errno == EFAULT) return 0;
     ssize_t w = write(wfd, reinterpret_cast<const void*>(addr), len);
     if (w <= 0) return 0;
     size_t total = 0;
@@ -1801,10 +1936,64 @@ static size_t peekPage(int wfd, int rfd, unsigned long long addr, char* dst, siz
     return total;
 }
 
+struct HeapRange { unsigned long long lo, hi; bool native; };
+
+static bool heapRange(const std::string& tail, unsigned long long lo, unsigned long long hi, std::vector<HeapRange>& out) {
+    const bool native = tail.find("[anon:libc_malloc") != std::string::npos || tail.find("[anon:scudo") != std::string::npos ||
+                        tail.find("[anon:GWP-ASan") != std::string::npos || tail.find("[heap]") != std::string::npos;
+    if (!native && tail.find("[anon:dalvik-") == std::string::npos) return false;
+    out.push_back({lo, hi, native});
+    return true;
+}
+
+static constexpr unsigned long long kNativeHeapBudget = 64ull << 20;
+static constexpr unsigned long long kJavaHeapBudget = 32ull << 20;
+static constexpr std::chrono::milliseconds kHiddenPageTestTime{5000};
+
+template <typename OnWord>
+static std::string scanHeapWords(int wfd, int rfd, const std::vector<HeapRange>& heaps, OnWord onWord) {
+    const size_t psz = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    std::vector<char> page(psz);
+    unsigned long long readBytes[2] = {0, 0};
+    unsigned long long refused = 0;
+    int refusal = 0;
+    for (int kind = 0; kind < 2; kind++) {
+        const bool native = kind == 0;
+        const unsigned long long budget = native ? kNativeHeapBudget : kJavaHeapBudget;
+        for (const auto& heap : heaps) {
+            if (heap.native != native) continue;
+            unsigned char resident[256];
+            for (unsigned long long at = heap.lo; at < heap.hi && readBytes[kind] < budget;) {
+                const size_t pages = static_cast<size_t>(std::min<unsigned long long>(sizeof(resident), (heap.hi - at) / psz));
+                if (pages == 0) break;
+                const bool known = mincore(reinterpret_cast<void*>(static_cast<uintptr_t>(at)), pages * psz, resident) == 0;
+                for (size_t n = 0; n < pages && readBytes[kind] < budget; n++) {
+                    if (known && (resident[n] & 1) == 0) continue;
+                    errno = 0;
+                    const size_t got = peekPage(wfd, rfd, at + n * psz, page.data(), psz);
+                    if (got == 0 && errno != EFAULT) { refused++; refusal = errno; }
+                    readBytes[kind] += got;
+                    for (size_t off = 0; off + sizeof(uintptr_t) <= got; off += sizeof(uintptr_t)) {
+                        uintptr_t word;
+                        memcpy(&word, page.data() + off, sizeof(word));
+                        onWord(static_cast<unsigned long long>(word));
+                    }
+                }
+                at += static_cast<unsigned long long>(pages) * psz;
+            }
+        }
+    }
+    std::string coverage = "native=" + std::to_string(readBytes[0] >> 10) + "K java=" + std::to_string(readBytes[1] >> 10) + "K";
+    if (refused > 0) coverage += " refused=" + std::to_string(refused) + " errno=" + std::to_string(refusal);
+    return coverage;
+}
+
 jstring nHeapHookXref(JNIEnv* env, jobject) {
     std::string maps = readFileRaw("/proc/self/maps", 8u << 20);
-    struct Range { unsigned long long lo, hi; };
-    std::vector<Range> suspectExec, heaps;
+    struct Range { unsigned long long lo, hi; std::string name; };
+    std::vector<Range> suspectExec;
+    std::vector<HeapRange> heaps;
+    std::vector<std::string> hitNames;
     size_t pos = 0;
     while (pos < maps.size()) {
         size_t nl = maps.find('\n', pos);
@@ -1823,55 +2012,48 @@ jstring nHeapHookXref(JNIEnv* env, jobject) {
                          tail.find("/vendor/") != std::string::npos || tail.find("/product/") != std::string::npos ||
                          tail.find("/system_ext/") != std::string::npos || tail.find("/data/app/") != std::string::npos ||
                          tail.find("/memfd:jit") != std::string::npos || tail.find("[vdso]") != std::string::npos ||
-                         tail.find("[vectors]") != std::string::npos || tail.find("/linkerconfig") != std::string::npos ||
+                         tail.find("[vectors]") != std::string::npos || tail.find("[sigpage]") != std::string::npos ||
+                         tail.find("/dev/ashmem/dalvik-jit-code-cache") != std::string::npos ||
+                         tail.find("/dev/ashmem/jit-") != std::string::npos || tail.find("/linkerconfig") != std::string::npos ||
                          tail.find("/dalvik-cache/") != std::string::npos || tail.find("[anon:dalvik-") != std::string::npos;
-            if (!legit) suspectExec.push_back({start, end});
-        }
-        if (rp == 'r' && wp == 'w' && (tail.find("[anon:libc_malloc") != std::string::npos ||
-            tail.find("[anon:scudo") != std::string::npos || tail.find("[anon:GWP-ASan") != std::string::npos ||
-            tail.find("[anon:dalvik-") != std::string::npos))
-            heaps.push_back({start, end});
-    }
-    if (suspectExec.empty()) return toJstring(env, "0\t0\t-");
-    int pfd[2];
-    if (pipe(pfd) != 0) return toJstring(env, "0\t0\t-");
-    fcntl(pfd[1], F_SETFL, O_NONBLOCK);
-    unsigned long long scanned = 0, cap = 48ull << 20;
-    int xrefs = 0;
-    std::vector<unsigned long long> hitRegions;
-    char page[4096];
-    for (auto& h : heaps) {
-        for (unsigned long long p = h.lo; p + 8 <= h.hi && scanned < cap; p += sizeof(page)) {
-            size_t want = (size_t) std::min<unsigned long long>(sizeof(page), h.hi - p);
-            size_t got = peekPage(pfd[1], pfd[0], p, page, want);
-            for (size_t off = 0; off + 8 <= got; off += 8) {
-                scanned += 8;
-                unsigned long long v;
-                memcpy(&v, page + off, 8);
-                for (auto& s : suspectExec) {
-                    if (v >= s.lo && v < s.hi) {
-                        xrefs++;
-                        bool seen = false;
-                        for (auto r : hitRegions) if (r == s.lo) { seen = true; break; }
-                        if (!seen && hitRegions.size() < 16) hitRegions.push_back(s.lo);
-                        break;
-                    }
-                }
+            if (!legit) {
+                size_t n = line.find_first_of("/[", sp);
+                suspectExec.push_back({start, end, n == std::string::npos ? std::string("nameless") : line.substr(n, 60)});
             }
         }
-        if (scanned >= cap) break;
+        if (rp == 'r' && wp == 'w') heapRange(tail, start, end, heaps);
     }
+    if (suspectExec.empty()) return toJstring(env, "0\t0\t-\tnot needed");
+    int pfd[2];
+    if (pipe(pfd) != 0) return nullptr;
+    fcntl(pfd[1], F_SETFL, O_NONBLOCK);
+    int xrefs = 0;
+    std::vector<unsigned long long> hitRegions;
+    const std::string coverage = scanHeapWords(pfd[1], pfd[0], heaps, [&](unsigned long long v) {
+        for (const auto& region : suspectExec) {
+            if (v < region.lo || v >= region.hi) continue;
+            xrefs++;
+            if (hitRegions.size() < 16 && std::find(hitRegions.begin(), hitRegions.end(), region.lo) == hitRegions.end()) {
+                hitRegions.push_back(region.lo);
+                hitNames.push_back(region.name);
+            }
+            break;
+        }
+    });
     close(pfd[0]);
     close(pfd[1]);
     std::string regs;
-    for (auto r : hitRegions) { char b[24]; snprintf(b, sizeof(b), "0x%llx", r); if (!regs.empty()) regs += "|"; regs += b; }
-    std::string out = std::to_string(xrefs) + "\t" + std::to_string((int) suspectExec.size()) + "\t" + (regs.empty() ? "-" : regs);
+    for (size_t r = 0; r < hitRegions.size(); r++) { char b[24]; snprintf(b, sizeof(b), "0x%llx", hitRegions[r]); if (!regs.empty()) regs += "|"; regs += std::string(b) + "(" + hitNames[r] + ")"; }
+    std::string out = std::to_string(xrefs) + "\t" + std::to_string((int) suspectExec.size()) + "\t" + (regs.empty() ? "-" : regs) + "\t" + coverage;
     return toJstring(env, out);
 }
 
+static std::vector<std::pair<unsigned long long, unsigned long long>> parseMapsRegions();
+
 jstring nHiddenRegionXref(JNIEnv* env, jobject) {
     std::string maps = readFileRaw("/proc/self/maps", 8u << 20);
-    std::vector<std::pair<unsigned long long, unsigned long long>> regions, heaps;
+    std::vector<std::pair<unsigned long long, unsigned long long>> regions;
+    std::vector<HeapRange> heaps;
     size_t pos = 0;
     while (pos < maps.size()) {
         size_t nl = maps.find('\n', pos);
@@ -1886,10 +2068,7 @@ jstring nHiddenRegionXref(JNIEnv* env, jobject) {
         regions.push_back({lo, hi});
         char rp = line[sp + 1], wp = line[sp + 2];
         std::string tail = line.substr(sp);
-        if (rp == 'r' && wp == 'w' && (tail.find("[anon:libc_malloc") != std::string::npos ||
-            tail.find("[anon:scudo") != std::string::npos || tail.find("[anon:GWP-ASan") != std::string::npos ||
-            tail.find("[anon:dalvik-") != std::string::npos))
-            heaps.push_back({lo, hi});
+        if (rp == 'r' && wp == 'w') heapRange(tail, lo, hi, heaps);
     }
     std::sort(regions.begin(), regions.end());
     auto inRegion = [&](unsigned long long v) -> bool {
@@ -1900,46 +2079,52 @@ jstring nHiddenRegionXref(JNIEnv* env, jobject) {
         return v >= it->first && v < it->second;
     };
     int pfd[2];
-    if (pipe(pfd) != 0) return toJstring(env, "0\t0\t-");
+    if (pipe(pfd) != 0) return nullptr;
     fcntl(pfd[1], F_SETFL, O_NONBLOCK);
     auto readable = [&](unsigned long long v) -> bool {
-        ssize_t n = write(pfd[1], reinterpret_cast<const void*>(v), 8);
-        if (n > 0) { char b[8]; ssize_t r = read(pfd[0], b, (size_t) n); (void) r; return true; }
-        return false;
+        char word[8];
+        return peekPage(pfd[1], pfd[0], v, word, sizeof(word)) > 0;
     };
-    std::set<unsigned long long> rdOk, rdBad, hiddenPages;
+    std::unordered_map<unsigned long long, int> cited;
+    std::map<unsigned long long, int> hiddenPages;
     int hiddenPtrs = 0;
-    unsigned long long scanned = 0, cap = 48ull << 20;
-    char page[4096];
-    for (auto& h : heaps) {
-        for (unsigned long long pp = h.first; pp + 8 <= h.second && scanned < cap; pp += sizeof(page)) {
-            size_t want = (size_t) std::min<unsigned long long>(sizeof(page), h.second - pp);
-            size_t got = peekPage(pfd[1], pfd[0], pp, page, want);
-            for (size_t off = 0; off + 8 <= got; off += 8) {
-                scanned += 8;
-                unsigned long long v;
-                memcpy(&v, page + off, 8);
-                if (v < 0x10000ULL || v >= 0x800000000000ULL) continue;
-                if (inRegion(v)) continue;
-                unsigned long long pg = v & ~0xfffULL;
-                bool ok;
-                if (rdOk.count(pg)) ok = true;
-                else if (rdBad.count(pg)) ok = false;
-                else {
-                    if (rdOk.size() + rdBad.size() >= 8192) continue;
-                    ok = readable(v);
-                    if (ok) rdOk.insert(pg); else rdBad.insert(pg);
-                }
-                if (ok) { hiddenPtrs++; if (hiddenPages.size() < 32) hiddenPages.insert(pg); }
-            }
+    std::string coverage = scanHeapWords(pfd[1], pfd[0], heaps, [&](unsigned long long v) {
+        if (v < 0x10000ULL || v >= 0x800000000000ULL || inRegion(v)) return;
+        cited[v & ~0xfffULL]++;
+    });
+    std::vector<std::pair<unsigned long long, int>> candidates(cited.begin(), cited.end());
+    std::sort(candidates.begin(), candidates.end(), [](const auto& x, const auto& y) {
+        return x.second != y.second ? x.second > y.second : x.first < y.first;
+    });
+    const auto deadline = std::chrono::steady_clock::now() + kHiddenPageTestTime;
+    size_t tested = 0;
+    for (const auto& candidate : candidates) {
+        if ((tested & 0xff) == 0 && std::chrono::steady_clock::now() >= deadline) break;
+        tested++;
+        if (readable(candidate.first)) hiddenPages[candidate.first] = candidate.second;
+    }
+    coverage += " candidates=" + std::to_string(candidates.size()) + " untested=" + std::to_string(candidates.size() - tested);
+    for (int pass = 0; pass < 3 && !hiddenPages.empty(); pass++) {
+        if (pass > 0) usleep(150000);
+        regions = parseMapsRegions();
+        for (auto it = hiddenPages.begin(); it != hiddenPages.end();) {
+            if (inRegion(it->first) || !readable(it->first)) it = hiddenPages.erase(it);
+            else ++it;
         }
-        if (scanned >= cap) break;
     }
     close(pfd[0]);
     close(pfd[1]);
     std::string pgs;
-    for (auto p : hiddenPages) { char b[24]; snprintf(b, sizeof(b), "0x%llx", p); if (!pgs.empty()) pgs += "|"; pgs += b; }
-    std::string out = std::to_string(hiddenPtrs) + "\t" + std::to_string((int) hiddenPages.size()) + "\t" + (pgs.empty() ? "-" : pgs);
+    int pageCount = 0;
+    for (const auto& p : hiddenPages) {
+        hiddenPtrs += p.second;
+        if (++pageCount > 32) continue;
+        char b[24];
+        snprintf(b, sizeof(b), "0x%llx", p.first);
+        if (!pgs.empty()) pgs += "|";
+        pgs += b;
+    }
+    std::string out = std::to_string(hiddenPtrs) + "\t" + std::to_string(pageCount) + "\t" + (pgs.empty() ? "-" : pgs) + "\t" + coverage;
     return toJstring(env, out);
 }
 
@@ -2078,7 +2263,7 @@ jstring nAnonHoles(JNIEnv* env, jobject) {
     ceils.push_back("/storage/emulated/0"); ceils.push_back("/storage/emulated");
     int ceil = -1;
     for (auto& cp : ceils) { int m; if (statAnonMinor(cp.c_str(), m)) { ceil = m; break; } }
-    if (flr < 0 || ceil <= flr) return toJstring(env, "0\tNONE(ok)\t0\t0\t0\t0");
+    if (flr < 0 || ceil <= flr) return toJstring(env, "0\tNOT_READ\t0\t0\t0\t0\t0");
     int churnRuns = 0, churnMin = 0, churnRuns2 = 0, churnMin2 = 0;
     std::set<int> firstHoles = anonShortHoles(anonPresentSet(pkg), flr, ceil, churnRuns, churnMin);
     usleep(25000);
@@ -2087,9 +2272,11 @@ jstring nAnonHoles(JNIEnv* env, jobject) {
     for (int k : firstHoles) if (secondHoles.find(k) != secondHoles.end()) {
         if (!holes.empty()) holes += ","; holes += std::to_string(k); stable++;
     }
+    int nearStorage = 0;
+    for (int k = ceil - 1; firstHoles.count(k) != 0 && secondHoles.count(k) != 0; k--) nearStorage++;
     std::string out = std::to_string(stable) + "\t" + (holes.empty() ? "NONE(ok)" : holes) + "\t" +
                       std::to_string(churnRuns) + "\t" + std::to_string(churnMin) + "\t" +
-                      std::to_string(ceil - flr - 1) + "\t" + std::to_string(static_cast<int>(firstHoles.size()));
+                      std::to_string(ceil - flr - 1) + "\t" + std::to_string(static_cast<int>(firstHoles.size())) + "\t" + std::to_string(nearStorage);
     return toJstring(env, out);
 }
 
@@ -2205,18 +2392,18 @@ jintArray nUidLiveScanSel(JNIEnv* env, jobject, jint start, jint end, jint sel) 
 jstring nUidPriorityScanSel(JNIEnv* env, jobject, jintArray juids, jint sel) {
     jsize n = env->GetArrayLength(juids);
     jint* uids = env->GetIntArrayElements(juids, nullptr);
-    if (uids == nullptr) return toJstring(env, "clean");
+    if (uids == nullptr) return toJstring(env, "restricted");
 
     int pipefd[2];
     if (pipe(pipefd) != 0) {
         env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
-        return toJstring(env, "clean");
+        return toJstring(env, "restricted");
     }
     pid_t pid = fork();
     if (pid < 0) {
         close(pipefd[0]); close(pipefd[1]);
         env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
-        return toJstring(env, "clean");
+        return toJstring(env, "restricted");
     }
     if (pid == 0) {
         struct sigaction sa {};
@@ -2267,10 +2454,10 @@ jstring nUidPriorityScanSel(JNIEnv* env, jobject, jintArray juids, jint sel) {
     while ((got = read(pipefd[0], rb, sizeof(rb))) > 0) raw.append(rb, (size_t) got);
     close(pipefd[0]);
     int st = 0;
-    waitpid(pid, &st, 0);
+    while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     env->ReleaseIntArrayElements(juids, uids, JNI_ABORT);
 
-    if (WIFEXITED(st) && WEXITSTATUS(st) == 2) return toJstring(env, "clean");
+    if (!WIFEXITED(st) || WEXITSTATUS(st) != 0) return toJstring(env, "restricted");
     std::string leak;
     for (size_t off = 0; off + 4 <= raw.size(); off += 4) {
         int32_t ruid;
@@ -2323,14 +2510,101 @@ static int asTracerPid(pid_t pid) {
     return -1;
 }
 
+static ssize_t asReadProc(int pid, const char* leaf, char* out, size_t cap) {
+    char path[48]; int p = 0;
+    for (const char* s = "/proc/"; *s; s++) path[p++] = *s;
+    p += asUtoa((unsigned) pid, path + p);
+    for (const char* s = leaf; *s; s++) path[p++] = *s;
+    path[p] = '\0';
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return 0;
+    ssize_t n = read(fd, out, cap);
+    close(fd);
+    return n > 0 ? n : 0;
+}
+
+static sigjmp_buf g_ifaceJmp;
+static void ifaceTrap(int sig) { siglongjmp(g_ifaceJmp, sig == SIGSYS ? 2 : 1); }
+
+jstring nSyscallInterposed(JNIEnv* env, jobject) {
+    struct Entry { const char* name; long nr; };
+    static const Entry entries[] = {
+        {"openat", __NR_openat}, {"faccessat", __NR_faccessat}, {"readlinkat", __NR_readlinkat},
+        {VD_FSTATAT_NAME, VD_NR_FSTATAT}, {"statx", __NR_statx},
+    };
+    constexpr size_t count = sizeof(entries) / sizeof(entries[0]);
+    int pfd[2];
+    if (pipe2(pfd, O_CLOEXEC | O_NONBLOCK) != 0) return toJstring(env, "restricted");
+    pid_t child = fork();
+    if (child < 0) { close(pfd[0]); close(pfd[1]); return toJstring(env, "restricted"); }
+    if (child == 0) {
+        struct sigaction sa {};
+        sa.sa_handler = ifaceTrap;
+        sa.sa_flags = SA_NODEFER;
+        sigemptyset(&sa.sa_mask);
+        for (int sig : {SIGSEGV, SIGBUS, SIGSYS}) sigaction(sig, &sa, nullptr);
+        alarm(5);
+        for (size_t i = 0; i < count; i++) {
+            volatile char mark = 'r';
+            if (entries[i].nr >= 0) {
+                volatile bool viaLibc = false;
+                int trap = sigsetjmp(g_ifaceJmp, 1);
+                if (trap == 0) {
+                    long direct = kernelCall(entries[i].nr, -1, -1, 0, 0);
+                    viaLibc = true;
+                    errno = 0;
+                    long wrapped = syscall(entries[i].nr, -1L, -1L, 0L, 0L);
+                    mark = (wrapped < 0 ? -static_cast<long>(errno) : wrapped) == direct ? 'c' : 'd';
+                } else if (trap == 1 && viaLibc) {
+                    mark = 'x';
+                }
+            }
+            char out = mark;
+            (void) !write(pfd[1], &out, 1);
+        }
+        _exit(0);
+    }
+    int st = 0;
+    while (waitpid(child, &st, 0) < 0 && errno == EINTR) {}
+    close(pfd[1]);
+    char marks[count];
+    ssize_t n = read(pfd[0], marks, sizeof(marks));
+    close(pfd[0]);
+    std::string crashed, differs;
+    int clean = 0;
+    for (ssize_t i = 0; i < n; i++) {
+        std::string* to = marks[i] == 'x' ? &crashed : marks[i] == 'd' ? &differs : nullptr;
+        if (marks[i] == 'c') clean++;
+        if (to == nullptr) continue;
+        if (!to->empty()) *to += ",";
+        *to += entries[i].name;
+    }
+    if (crashed.empty() && differs.empty()) return toJstring(env, clean > 0 ? "clean" : "restricted");
+    std::string out;
+    if (!crashed.empty()) out += "faults: " + crashed;
+    if (!differs.empty()) out += (out.empty() ? "" : " | ") + std::string("answers differ: ") + differs;
+    return toJstring(env, out);
+}
+
+static constexpr int kTracerChecks = 5;
+static constexpr useconds_t kTracerCheckUs = 500000;
+static std::string g_tracer;
+
+jstring nTracerIdentity(JNIEnv* env, jobject) {
+    return toJstring(env, g_tracer);
+}
+
 jint nPtraceSelfAttach(JNIEnv*, jobject) {
     pid_t parent = getpid();
-    int pfd[2];
+    int pfd[2], ipc[2];
+    g_tracer.clear();
     if (pipe(pfd) != 0) return -1;
+    if (pipe2(ipc, O_CLOEXEC | O_NONBLOCK) != 0) { close(pfd[0]); close(pfd[1]); return -1; }
     pid_t child = fork();
-    if (child < 0) { close(pfd[0]); close(pfd[1]); return -1; }
+    if (child < 0) { close(pfd[0]); close(pfd[1]); close(ipc[0]); close(ipc[1]); return -1; }
     if (child == 0) {
         close(pfd[1]);
+        close(ipc[0]);
         char g;
         while (read(pfd[0], &g, 1) < 0 && errno == EINTR) {}
         close(pfd[0]);
@@ -2347,16 +2621,33 @@ jint nPtraceSelfAttach(JNIEnv*, jobject) {
             ptrace(PTRACE_DETACH, parent, nullptr, nullptr);
             _exit(0);
         }
-        if (e == EPERM) { int tp = asTracerPid(parent); _exit(tp > 0 ? 1 : 2); }
+        if (e == EPERM) {
+            int tp = asTracerPid(parent);
+            if (tp <= 0) _exit(2);
+            char who[64];
+            ssize_t n = asReadProc(tp, "/comm", who, sizeof(who));
+            if (n > 0) (void) !write(ipc[1], who, (size_t) n);
+            for (int i = 0; i < kTracerChecks; i++) {
+                usleep(kTracerCheckUs);
+                if (asTracerPid(parent) != tp) _exit(4);
+            }
+            _exit(1);
+        }
         _exit(2);
     }
     close(pfd[0]);
+    close(ipc[1]);
     prctl(PR_SET_PTRACER, (unsigned long)child, 0, 0, 0);
     while (write(pfd[1], "g", 1) < 0 && errno == EINTR) {}
     close(pfd[1]);
     int st = 0;
     while (waitpid(child, &st, 0) < 0 && errno == EINTR) {}
     prctl(PR_SET_PTRACER, 0, 0, 0, 0);
+    char who[64];
+    ssize_t wn = read(ipc[0], who, sizeof(who));
+    close(ipc[0]);
+    if (wn > 0) g_tracer.assign(who, (size_t) wn);
+    while (!g_tracer.empty() && g_tracer.back() == '\n') g_tracer.pop_back();
     if (WIFEXITED(st)) return (jint) WEXITSTATUS(st);
     return 2;
 }
@@ -2599,6 +2890,7 @@ jstring nCgroupUidScan(JNIEnv* env, jclass, jstring jbase, jint lo, jint hi) {
             if (found.size() < 60000) {
                 if (!found.empty()) found += ' ';
                 found += std::to_string(uid);
+                if (st.st_nlink > 2) found += '+';
             }
         } else if (errno == EACCES || errno == EPERM) {
             eacces++;
@@ -2680,8 +2972,10 @@ const JNINativeMethod kMethods[] = {
     {"nDirZeroWidth","(Ljava/lang/String;[I)Ljava/lang/String;", reinterpret_cast<void*>(nDirZeroWidth)},
     {"nSockDiag",   "()Ljava/lang/String;",                   reinterpret_cast<void*>(nSockDiag)},
     {"nNetlinkRoute", "()Ljava/lang/String;",                 reinterpret_cast<void*>(nNetlinkRoute)},
+    {"nSetresuidKill", "()Ljava/lang/String;",                reinterpret_cast<void*>(nSetresuidKill)},
     {"nStatMeta",   "(Ljava/lang/String;)Ljava/lang/String;", reinterpret_cast<void*>(nStatMeta)},
     {"nGpuInfo",    "()Ljava/lang/String;",                   reinterpret_cast<void*>(nGpuInfo)},
+    {"nVulkanDevice", "()Ljava/lang/String;",                 reinterpret_cast<void*>(nVulkanDevice)},
     {"nDlPhdr",     "()Ljava/lang/String;",                   reinterpret_cast<void*>(nDlPhdr)},
     {"nFridaPorts", "()Ljava/lang/String;",                   reinterpret_cast<void*>(nFridaPorts)},
     {"nProcNetScan", "()Ljava/lang/String;",                  reinterpret_cast<void*>(nProcNetScan)},
@@ -2698,6 +2992,8 @@ const JNINativeMethod kMethods[] = {
     {"nUidLiveScanSel", "(III)[I",                            reinterpret_cast<void*>(nUidLiveScanSel)},
     {"nUidPriorityScanSel", "([II)Ljava/lang/String;",        reinterpret_cast<void*>(nUidPriorityScanSel)},
     {"nPropList",   "()[B",                                   reinterpret_cast<void*>(nPropList)},
+    {"nSyscallInterposed", "()Ljava/lang/String;",            reinterpret_cast<void*>(nSyscallInterposed)},
+    {"nTracerIdentity", "()Ljava/lang/String;",               reinterpret_cast<void*>(nTracerIdentity)},
     {"nPtraceSelfAttach", "()I",                              reinterpret_cast<void*>(nPtraceSelfAttach)},
     {"nSeccompMode",      "()I",                              reinterpret_cast<void*>(nSeccompMode)},
     {"nSeccompProcMode",  "()I",                              reinterpret_cast<void*>(nSeccompProcMode)},

@@ -30,11 +30,11 @@
 # VD Infos Benutzerhandbuch
 
 VD Infos ist ein **Geräte-Methoden-Debugger**. Es liest jeden Gerätewert über jede
-Methode, die ihn lesen kann, und stellt die Messwerte nebeneinander, damit Sie sie
-vergleichen können. Dieses Handbuch behandelt die Installation der App, das Ausführen
+Methode, die ihn lesen kann, und stellt die Messwerte nebeneinander, damit du sie
+vergleichen kannst. Dieses Handbuch behandelt die Installation der App, das Ausführen
 eines Scans, das Lesen des Ergebnisses und das Teilen eines Berichts. Es deutet keinen
-bestimmten Befund für Sie: der Vergleich ist Ihrer, den Sie auf Ihrem eigenen Gerät
-lesen.
+bestimmten Befund für dich: der Vergleich ist deiner, den du auf deinem eigenen Gerät
+liest.
 
 ## Inhaltsverzeichnis
 
@@ -45,7 +45,7 @@ lesen.
 5. [Installation und erster Start](#5-installation-und-erster-start)
 6. [Einen Scan ausführen](#6-einen-scan-ausführen)
 7. [Das Ergebnis lesen](#7-das-ergebnis-lesen)
-8. [Ihren Bericht exportieren](#8-ihren-bericht-exportieren)
+8. [Deinen Bericht exportieren](#8-deinen-bericht-exportieren)
 9. [Für KI-Agenten](#9-für-ki-agenten)
 10. [Sprache und Design](#10-sprache-und-design)
 11. [Datenschutz auf einen Blick](#11-datenschutz-auf-einen-blick)
@@ -53,21 +53,21 @@ lesen.
 
 ## 1. Was VD Infos ist
 
-Android übergibt jeder App, die Sie installieren, eine Menge an Informationen über Ihr
-Gerät. VD Infos zeigt Ihnen ein Beispiel dafür, was eine gewöhnliche App lesen kann, und
+Android übergibt jeder App, die du installierst, eine Menge an Informationen über dein
+Gerät. VD Infos zeigt dir ein Beispiel dafür, was eine gewöhnliche App lesen kann, und
 tut dies als *Methoden-Debugger*: für jede Information liest es den Wert über **jede
 Methode, die ihn lesen kann**, Plattform-APIs, Systemeigenschaften, native Aufrufe,
 System-Manager, Content-Provider, Dateien, Syscalls und
-hardwaregestützte Schlüsselattestierung (TEE), und stellt sie nebeneinander, damit Sie
-vergleichen können. Es ist eine Linse, keine Urteilsmaschine: es bringt die Messwerte
-zum Vorschein und überlässt das Lesen Ihnen.
+hardwaregestützte Schlüsselattestierung (TEE), und stellt sie nebeneinander, damit du
+vergleichen kannst. Es ist eine Linse, keine Urteilsmaschine: es bringt die Messwerte
+zum Vorschein und überlässt das Lesen dir.
 
 ## 2. Was es nicht ist
 
 - Es ist **kein** Cleaner, kein Booster und kein Verbergungswerkzeug. Es ändert nichts
-  an Ihrem System, es liest und vergleicht nur.
-- Es ist **keine** Bestanden/Nicht-bestanden-Bewertung. Es zeigt Ihnen die rohen
-  Messwerte, was sie für Ihre Konfiguration bedeuten, ist Ihre Beurteilung, auf Ihrem
+  an deinem System, es liest und vergleicht nur.
+- Es ist **keine** Bestanden/Nicht-bestanden-Bewertung. Es zeigt dir die rohen
+  Messwerte, was sie für deine Konfiguration bedeuten, ist deine Beurteilung, auf deinem
   Gerät.
 - Es **benötigt** kein Internet und funktioniert vollständig bei blockiertem Internet.
 
@@ -75,7 +75,7 @@ zum Vorschein und überlässt das Lesen Ihnen.
 
 - Android 8.0 (API 26) oder neuer.
 - Zum Start ist keine besondere Berechtigung erforderlich. Einige Messwerte werden erst
-  verfügbar, wenn Sie die passende Berechtigung erteilen (zum Beispiel Nutzungszugriff),
+  verfügbar, wenn du die passende Berechtigung erteilst (zum Beispiel Nutzungszugriff),
   und einige existieren nur auf einem gerooteten Gerät, wo ein Messwert nicht verfügbar
   ist, zeigt die App einfach an, dass er nicht verfügbar war.
 
@@ -87,33 +87,33 @@ Jede Veröffentlichung veröffentlicht **zwei APKs**:
 - **SDK_27**, zielt auf eine ältere API-Ebene. Es
   ist nur für den direkten Vergleich nützlich, die meisten Leute brauchen es nicht.
 
-Beide installieren sich auf Android 8.0 und neuer. Laden Sie sie von der
+Beide installieren sich auf Android 8.0 und neuer. Lade sie von der
 [Releases](https://github.com/VD171/VD-Infos/releases)-Seite herunter.
 
 ## 5. Installation und erster Start
 
-1. Laden Sie das **SDK_35**-APK von Releases herunter und installieren Sie es (Sie
-   müssen möglicherweise Installationen aus Ihrem Browser oder Dateimanager erlauben).
-2. Öffnen Sie die App. Sie öffnet sich direkt im Scan-Bildschirm, es gibt kein Konto,
+1. Lade das **SDK_35**-APK von Releases herunter und installiere es (du
+   musst möglicherweise Installationen aus deinem Browser oder Dateimanager erlauben).
+2. Öffne die App. Sie öffnet sich direkt im Scan-Bildschirm, es gibt kein Konto,
    keine Anmeldung und keine Einrichtung.
-3. Erteilen Sie optional eine Berechtigung, nach der die App fragt (etwa
+3. Erteile optional eine Berechtigung, nach der die App fragt (etwa
    Nutzungszugriff), um die davon abhängigen Messwerte freizuschalten. Dies ist völlig
    optional.
 
 ## 6. Einen Scan ausführen
 
-Tippen Sie auf die Scan-Aktion. Die App fächert ihre Sonden parallel auf und streamt die
+Tippe auf die Scan-Aktion. Die App fächert ihre Sonden parallel auf und streamt die
 Ergebnisse in die Liste, sobald sie eintreffen, mit einer Live-Fortschrittsanzeige. Ein
 Scan schließt sich von selbst ab, er liest nur, während die App geöffnet ist, lässt
 nichts im Hintergrund laufen und schließt sich selbst, wenn er im Leerlauf bleibt.
 
-Um ihn erneut auszuführen, scannen Sie erneut: jeder Scan ersetzt das vorherige
+Um ihn erneut auszuführen, scanne erneut: jeder Scan ersetzt das vorherige
 Ergebnis.
 
 ## 7. Das Ergebnis lesen
 
 Jeder Eintrag ist eine Karte, die die Messwerte jeder Linse (die Java-SDK-Methode, die
-native Methode, die Shell und so weiter) aufreiht. Die Farbe der Karte sagt Ihnen auf
+native Methode, die Shell und so weiter) aufreiht. Die Farbe der Karte sagt dir auf
 einen Blick, wie diese Messwerte zueinander stehen:
 
 - **Übereinstimmung**, jede Linse war sich einig. Die Methoden gaben denselben Wert
@@ -123,19 +123,19 @@ einen Blick, wie diese Messwerte zueinander stehen:
 - **Information**, ein Messwert, der zur Referenz angezeigt wird, nicht abgestimmt.
 - **Einzeln / nicht verfügbar**, nur eine Linse konnte ihn lesen, oder keine konnte es.
 
-Die Karte zeigt immer die vollständige Matrix der Messwerte, damit Sie genau sehen
-können, welche Linse was gesagt hat. Eine eingeklappte Karte zeigt ihren ersten
-Messwert, klappen Sie sie auf, um alle zu sehen.
+Die Karte zeigt immer die vollständige Matrix der Messwerte, damit du genau sehen
+kannst, welche Linse was gesagt hat. Eine eingeklappte Karte zeigt ihren ersten
+Messwert, klappe sie auf, um alle zu sehen.
 
-So weit spricht die App für Sie. **Was eine bestimmte Abweichung auf Ihrem Gerät
-bedeutet und was dagegen zu tun ist, ist Ihre Sache zu untersuchen**, das ist der ganze
-Sinn eines Debuggers: er legt die Beweise vor Sie und lässt Sie sie lesen. Verwenden Sie
+So weit spricht die App für dich. **Was eine bestimmte Abweichung auf deinem Gerät
+bedeutet und was dagegen zu tun ist, ist deine Sache zu untersuchen**, das ist der ganze
+Sinn eines Debuggers: er legt die Beweise vor dich und lässt dich sie lesen. Verwende
 das Suchfeld, um nach Eigenschaft oder Wert zu filtern, und die Filter-Chips, um die
 Liste einzugrenzen.
 
-## 8. Ihren Bericht exportieren
+## 8. Deinen Bericht exportieren
 
-Die Aktionen zum Teilen und Speichern übergeben Ihnen das **gesamte Ergebnis**, nicht
+Die Aktionen zum Teilen und Speichern übergeben dir das **gesamte Ergebnis**, nicht
 nur das, was auf dem Bildschirm ist:
 
 - **Teilen / Speichern als JSON**, der vollständige Bericht in maschinenlesbarer Form,
@@ -144,10 +144,10 @@ nur das, was auf dem Bildschirm ist:
 - **Als Text teilen**, eine kompakte, menschenlesbare Zusammenfassung der Abweichungen.
 
 Identitätstragende Werte (Seriennummern, IMEI, MAC-Adressen, Werbe-IDs und dergleichen)
-werden **im exportierten Bericht maskiert**, damit ein Bericht, den Sie in einen
-öffentlichen Thread einfügen, nicht Ihre eigenen Kennungen preisgibt, die Urteile und
-die Struktur bleiben erhalten. Die Kopie auf dem Gerät, die nur Sie (oder root) lesen
-können, behält die echten Werte.
+werden **im exportierten Bericht maskiert**, damit ein Bericht, den du in
+einen öffentlichen Thread einfügst, nicht deine eigenen Kennungen preisgibt, die Urteile und
+die Struktur bleiben erhalten. Die Kopie auf dem Gerät, die nur du (oder root) lesen
+kannst, behält die echten Werte.
 
 ## 9. Für KI-Agenten
 
@@ -160,14 +160,14 @@ Befehl lesen, statt Screenshots zu parsen. Siehe den eigenen
 
 ## 10. Sprache und Design
 
-Die App folgt Ihrer Systemsprache, wo eine Übersetzung existiert, und Sie können eine
-manuell auswählen. Sie verwendet Material 3 mit dynamischer Farbe und folgt Ihrer
+Die App folgt deiner Systemsprache, wo eine Übersetzung existiert, und du kannst eine
+manuell auswählen. Sie verwendet Material 3 mit dynamischer Farbe und folgt deiner
 Hell/Dunkel-Einstellung.
 
 ## 11. Datenschutz auf einen Blick
 
 Alles läuft auf dem Gerät. Kein Messwert wird irgendwohin gesendet, und ein Bericht
-verlässt das Gerät nur, wenn Sie ihn ausdrücklich teilen oder speichern. Jeder Scan
+verlässt das Gerät nur, wenn du ihn ausdrücklich teilst oder speicherst. Jeder Scan
 behält seinen vollständigen Bericht im privaten Speicher der App
 (`files/last_snapshot.json`), damit Werkzeuge ihn lesen können, nur die App selbst oder
 root können diese Datei lesen, der nächste Scan überschreibt sie, und sie verlässt
@@ -181,14 +181,14 @@ niemals das Gerät. Siehe [Datenschutz](PRIVACY.md) für die vollständige Erkl�
 nur auf einem gerooteten Gerät, und die private Berichtsdatei kann nur von root oder der
 App selbst zurückgelesen werden, alles andere funktioniert ohne root.
 
-**Benötigt es das Internet?** Nein. Es funktioniert vollständig offline, blockieren Sie
-seinen Netzwerkzugriff, wenn Sie möchten.
+**Benötigt es das Internet?** Nein. Es funktioniert vollständig offline, blockiere
+seinen Netzwerkzugriff, wenn du möchtest.
 
 **Welches APK sollte ich verwenden?** SDK_35. Der SDK_27-Build existiert nur zum
 Vergleich.
 
 **Warum sagen einige Einträge, dass sie nicht verfügbar sind?** Weil diese Methode
-diesen Wert auf Ihrem Gerät nicht lesen konnte, eine fehlende Berechtigung, eine
+diesen Wert auf deinem Gerät nicht lesen konnte, eine fehlende Berechtigung, eine
 Sandbox-Regel oder nicht vorhandene Hardware. Das ist selbst Teil des Vergleichs.
 
 **Wo melde ich ein Problem oder schlage ein Erkennungsziel vor?** Siehe

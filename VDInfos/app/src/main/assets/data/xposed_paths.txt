@@ -30,7 +30,7 @@
 /data/misc/riru
 /data/adb/zygisk
 
-# RASP banking-app blocklists
+# Also looked for by app protection kits
 /data/adb/riru/bin/rirud
 /data/adb/riru/lib/libriru.so
 /data/adb/riru/lib64/libriru.so

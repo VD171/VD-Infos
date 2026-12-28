@@ -26,6 +26,9 @@ package ru.vd171.vdinfos.data
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
+import android.os.LocaleList
+import androidx.annotation.ChecksSdkIntAtLeast
 import java.util.Locale
 
 object LocaleManager {
@@ -34,21 +37,50 @@ object LocaleManager {
     private const val KEY_CHOSEN = "locale_chosen"
     private const val KEY_TAG = "locale_tag"
 
+    @ChecksSdkIntAtLeast(api = 33)
+    private val platformManaged = Build.VERSION.SDK_INT >= 33
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun canonical(tag: String?): String =
+        if (tag.isNullOrBlank()) "" else Locale.forLanguageTag(tag).toLanguageTag().substringBefore('-')
+
+    private fun stored(ctx: Context): String = canonical(prefs(ctx).getString(KEY_TAG, ""))
+
+    private fun platformLocales(ctx: Context): LocaleList =
+        if (platformManaged) ctx.getSystemService(android.app.LocaleManager::class.java).applicationLocales
+        else LocaleList.getEmptyLocaleList()
+
+    private fun setPlatformLocale(ctx: Context, tag: String) {
+        if (platformManaged) ctx.getSystemService(android.app.LocaleManager::class.java).applicationLocales =
+            LocaleList.forLanguageTags(tag)
+    }
+
     fun tag(ctx: Context): String =
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_TAG, "") ?: ""
+        if (platformManaged) platformLocales(ctx).takeIf { !it.isEmpty }?.let { canonical(it[0].toLanguageTag()) }.orEmpty()
+        else stored(ctx)
+
+    fun handOverToPlatform(ctx: Context) {
+        if (!platformManaged) return
+        val tag = stored(ctx)
+        if (tag.isBlank()) return
+        if (platformLocales(ctx).isEmpty) setPlatformLocale(ctx, tag)
+        prefs(ctx).edit().remove(KEY_TAG).apply()
+    }
 
     fun chosen(ctx: Context): Boolean =
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_CHOSEN, false)
+        prefs(ctx).getBoolean(KEY_CHOSEN, false)
 
     fun save(ctx: Context, tag: String) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString(KEY_TAG, tag)
-            .putBoolean(KEY_CHOSEN, true)
-            .apply()
+        val edit = prefs(ctx).edit().putBoolean(KEY_CHOSEN, true)
+        if (!platformManaged) edit.putString(KEY_TAG, tag)
+        edit.apply()
+        setPlatformLocale(ctx, tag)
     }
 
     fun wrap(base: Context): Context {
-        val tag = tag(base)
+        if (platformManaged) return base
+        val tag = stored(base)
         if (tag.isBlank()) return base
         val locale = Locale.forLanguageTag(tag)
         Locale.setDefault(locale)

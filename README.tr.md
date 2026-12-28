@@ -129,7 +129,7 @@ Katkıların çoğu Kotlin gerektirmez: listeler `VDInfos/app/src/main/assets/da
 * `props.txt`: sistem özellikleri kataloğu, `KATEGORİ<tab>anahtar`
 * `spoof_keys.txt`: settings spoof matrisi, `anahtar:TİP`
 * `known_certs.txt`: imza sertifikası kataloğu, `SHA-256<tab>sahip` (tam hash, gerçek bir APK'dan `apksigner verify --print-certs` ile alınır)
-* diğer `.txt` dosyaları: yine satır başına bir girdi (çekirdek modülü ad parçaları, `/data/local/tmp` adları)
+* diğer `.txt` dosyaları: yine satır başına bir girdi (çekirdek modülü ad parçaları, `/data/local/tmp` dosya adları)
 
 Bir `#` yorum başlatır, boş satırlar yok sayılır. Bazı dosyalar satır başına boşluk veya sekme ile ayrılmış birkaç alan ya da isteğe bağlı işaretler (`props.txt` içinde `S` ve `@field`) içerir, dosyada zaten bulunan satırların biçimini koru. Kod katkıları da memnuniyetle karşılanır. Katkıda bulunarak çalışmanızın bu projenin AGPL-3.0-or-later lisansıyla dağıtılmasını kabul edersiniz.
 
@@ -159,10 +159,10 @@ Bağlantıları, kanalları ve nasıl destek olabileceğiniz: [HMA-OSS.md](HMA-O
 
 ## Ayrıca bakınız
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi ve Play Integrity sahteleme.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi sahteleme.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: Google hizmetlerin (RCS, Wallet, Play Integrity doğrulamaları), cihazında root ile okunur.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: Google hizmetleriniz (RCS, Wallet, Play Integrity doğrulamaları), cihazınızda root ile okunur.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: tekli, toplu ve bölünmüş APK'lar için sorunsuz bir root yandan yükleme kurucusu, Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme ile.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch ve Magisk modüllerine gömülü, flash'sız, artımlı bir kendi kendini güncelleme motoru.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: VD171'in Android ekosisteminin evi ve kataloğu.
@@ -190,7 +190,7 @@ Bağlantıları, kanalları ve nasıl destek olabileceğiniz: [HMA-OSS.md](HMA-O
 
 VD Infos bağımsız, resmi olmayan bir araştırma ve teşhis aracıdır. Yazılımını, hizmetlerini veya markalarını okuduğu, tespit ettiği ya da adını andığı satıcıların hiçbiriyle (Google LLC ve Android Open Source Project dahil) bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir. "Android", "Google", "Google Play", "Play Integrity", "Widevine" ve diğer tüm ürün adları, logolar ve ticari markalar ilgili sahiplerinin mülküdür. VD Infos yalnızca cihazınızda zaten bulunanı okur ve hiçbir yere hiçbir şey göndermez.
 
-## Tags
+## Etiketler
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

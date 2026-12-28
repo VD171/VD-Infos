@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Debugger metode</string>
+    <string name="app_tagline">Debugger metode perangkat</string>
 
     <!-- Tindakan -->
     <string name="action_reveal">Tampilkan identitas</string>
@@ -111,15 +111,15 @@
     <!-- Solusi -->
     <string name="sol_title">Cara mengatasi</string>
     <string name="card_details">Detail</string>
-    <string name="sol_root_detector">Aplikasi terpasang ini mencari root. Tambahkan paket yang ditemukan di sini sebagai target di framework penyembunyianmu (HMA-OSS).</string>
-    <string name="sol_attest_patch">Atestasi melaporkan security patch yang berbeda dari property. Setel di alat keybox-mu (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); hanya mengubah atestasi.</string>
-    <string name="sol_patch_prop">Framework dan property menampilkan tanggal patch berbeda. Selaraskan dengan resetprop; alat keybox hanya mengubah atestasi, bukan properties.</string>
+    <string name="sol_root_detector">Aplikasi terpasang ini mencari root. Tambahkan paket yang ditemukan di sini sebagai target di framework penyembunyian Anda (HMA-OSS).</string>
+    <string name="sol_attest_patch">Atestasi melaporkan security patch yang berbeda dari properti. Setel di alat keybox Anda (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); hanya mengubah atestasi.</string>
+    <string name="sol_patch_prop">Framework dan properti menampilkan tanggal patch berbeda. Selaraskan dengan resetprop; alat keybox hanya mengubah atestasi, bukan properti.</string>
 
     <string name="t_attestation_app_id">Id aplikasi atestasi (paket + tanda tangan)</string>
     <string name="t_km_os_coherence">Era HAL atestasi vs versi OS yang diatestasi</string>
     <string name="t_patch_vs_build">Level patch atestasi vs patch build yang diklaim</string>
     <string name="t_vendor_patch_vs_build">Level patch vendor atestasi vs prop vendor</string>
-    <string name="t_challenge_echo">Echo challenge attestation (kesegaran)</string>
+    <string name="t_challenge_echo">Echo challenge atestasi (kesegaran)</string>
     <string name="t_signer_validity">Jendela validitas sertifikat signer atestasi</string>
     <string name="t_dev_ptmx_present">/dev/ptmx ada</string>
     <string name="t_documents_providers">DocumentsProviders terdaftar</string>
@@ -143,7 +143,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Aksesibilitas aktif</string>
     <string name="t_accounts">Akun</string>
-    <string name="t_active_subscriptions">Langganan aktif</string>
+    <string name="t_active_subscriptions">SIM aktif</string>
     <string name="t_advertising_id">ID iklan</string>
     <string name="t_advertising_id_keys_settings_stores">Kunci ID iklan (settings)</string>
     <string name="t_spoof_consistency">Konsistensi spoof: %1$s</string>
@@ -152,16 +152,17 @@
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">cmdline proses lain (init)</string>
     <string name="t_another_process_maps_init">maps proses lain (init)</string>
-    <string name="t_attestation_keymaster_version">Versi attestation / keymaster</string>
-    <string name="t_attestation_available">Attestation tersedia</string>
-    <string name="t_attestation_provisioning_signer">Provisioning attestation (signer)</string>
+    <string name="t_attestation_keymaster_version">Versi atestasi / keymaster</string>
+    <string name="t_attestation_available">Atestasi tersedia</string>
+    <string name="t_attestation_provisioning_signer">Provisioning atestasi (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Level keamanan attestation</string>
-    <string name="t_sec_level_coherence">Level keamanan attestation vs kunci</string>
+    <string name="t_attestation_security_level">Level keamanan atestasi</string>
+    <string name="t_sec_level_coherence">Level keamanan atestasi vs kunci</string>
     <string name="t_key_security_env">Lingkungan keamanan kunci (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">Level daun RKP vs. level kunci</string>
+    <string name="t_rkp_level_source">Level keamanan atestasi vs signer</string>
     <string name="t_rkp_bootstate_coherence">Koherensi status boot RKP</string>
     <string name="t_netlink_route_boundary">Batas route-socket Netlink</string>
+    <string name="t_frontier_setresuid_kill">Batas penurunan uid via setresuid</string>
     <string name="t_appcompat_override">Penggantian identitas per aplikasi (appcompat)</string>
     <string name="t_block_untrusted_touches">Blokir sentuhan tak tepercaya</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
@@ -224,7 +225,7 @@
     <string name="t_kernel_version_string">Kernel (string versi)</string>
     <string name="t_kptr_restrict">Paparan pointer kernel</string>
     <string name="t_kernel_version_claim">Klaim versi kernel (ro.kernel.version vs uname)</string>
-    <string name="t_kernel_script_scan">Skrip versi kernel</string>
+    <string name="t_kernel_script_scan">Aksara versi kernel</string>
     <string name="t_kernel_build_date">Tanggal build kernel vs ROM</string>
     <string name="t_kernel_config">Konfig kernel (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Modul dan simbol kernel</string>
@@ -295,7 +296,7 @@
     <string name="t_dex_path_injection">Injeksi classpath</string>
     <string name="t_uid_identity">Penyimpangan identitas UID</string>
     <string name="t_adb_runtime">Kontradiksi runtime ADB</string>
-    <string name="t_uptime_s">Uptime (d)</string>
+    <string name="t_uptime_s">Uptime (dtk)</string>
     <string name="t_user_serial_number">Nomor seri pengguna</string>
     <string name="t_oaid">OAID (id anonim MSA)</string>
     <string name="t_vaid">VAID (id anonim vendor MSA)</string>
@@ -308,7 +309,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Kunci verified boot</string>
     <string name="t_vbkey_coherence">Koherensi kunci verified boot (locked + semua nol = keybox palsu)</string>
-    <string name="t_vbmeta_key_digest">Digest kunci publik VBMETA (stok = kosong)</string>
+    <string name="t_vbmeta_key_digest">Digest kunci publik VBMETA</string>
+    <string name="t_boot_key_owner">Kunci Verified Boot vs perangkat yang dideklarasikan</string>
+    <string name="t_era_framework">API framework vs versi Android</string>
+    <string name="t_era_props">Properti sistem vs versi Android</string>
+    <string name="t_era_modules">Modul sistem vs versi Android</string>
+    <string name="t_era_features">Fitur sistem vs versi Android</string>
+    <string name="t_hidden_api_gate">Pembatasan API tersembunyi</string>
+    <string name="sol_version_era">Sistem berisi konten dari versi Android yang berbeda dari yang dilaporkan. Samakan versi yang dilaporkan dengan sistem yang berjalan.</string>
     <string name="t_verified_boot_state">Status verified boot</string>
     <string name="t_prop_area_tamper">Area properti sistem</string>
     <string name="t_supplementary_groups">Grup tambahan</string>
@@ -392,7 +400,7 @@
     <string name="t_self_packageGids">GID paket</string>
     <string name="t_self_packageUid">UID paket (PM)</string>
     <string name="t_self_installer">Paket pemasang</string>
-    <string name="t_self_installSource">Sumber pemasangan</string>
+    <string name="t_self_installSource">Sumber instalasi</string>
     <string name="t_self_times">Pemasangan pertama / pembaruan terakhir</string>
     <string name="t_self_versionCode">versionCode aplikasi ini</string>
     <string name="t_self_targetSdk">targetSdk aplikasi ini</string>
@@ -469,15 +477,16 @@
     <string name="t_isrc_gap_update_owner_drift">Celah: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Celah: aplikasi adalah installer-nya sendiri</string>
     <string name="t_isrc_landscape">Lanskap sumber instalasi (semua aplikasi berdasarkan installer)</string>
-    <string name="t_installed_packages_diff">Paket terpasang: berbeda (JVM x pm)</string>
+    <string name="t_installed_packages_diff">Paket terpasang: berbeda (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Paket berubah tapi tak ada</string>
-    <string name="t_installed_applications_diff">Aplikasi terpasang: berbeda (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Aplikasi terpasang: berbeda (JVM vs pm)</string>
     <string name="t_selinux_status">Halaman status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonda kebijakan SELinux (tipe + AVC)</string>
     <string name="t_manager_doors">Visibilitas aplikasi pengelola</string>
     <string name="t_net_sock_diag">Kebijakan Netlink sock_diag</string>
     <string name="t_mount_peer_gap">Integritas peer-group mount</string>
     <string name="t_mount_fdinfo_mnt">Mount id vs deskriptor terbuka</string>
+    <string name="t_mount_overlay_upperdir">upperdir overlay (modul terpasang)</string>
     <string name="t_proc_readproc_gid">GID tambahan zygote</string>
     <string name="t_proc_fd_graph">Sensus deskriptor</string>
     <string name="t_mem_anon_exec">Pemetaan eksekutabel anonim</string>
@@ -522,7 +531,7 @@
     <string name="t_symlink_consistency">Konsistensi readlink symlink</string>
     <string name="t_custom_rom_paths">Penanda ROM kustom</string>
     <string name="t_vdso_anomaly">Anomali pemetaan vDSO</string>
-    <string name="t_sb_tee_signer">Profil attestation StrongBox</string>
+    <string name="t_sb_tee_signer">Profil atestasi StrongBox</string>
     <string name="t_manufacturer_xref">Pemeriksaan silang pabrikan</string>
     <string name="t_sb_intermediate_subject">Penanda CA StrongBox</string>
     <string name="t_sb_capability">Profil capability StrongBox</string>
@@ -540,11 +549,11 @@
     <string name="t_adb_usb_exposure">Eksposur debugging ADB/USB</string>
     <string name="t_anon_elf_struct">Struktur ELF di memori anonim</string>
     <string name="t_atexit_drift">Drift runtime Atexit</string>
-    <string name="t_attestation_challenge_echo">Echo challenge attestation</string>
-    <string name="t_attest_synth_paradox">Attestation vs status runtime</string>
+    <string name="t_attestation_challenge_echo">Echo challenge atestasi</string>
+    <string name="t_attest_synth_paradox">Atestasi vs status runtime</string>
     <string name="t_baseband_coherence">Koherensi versi baseband</string>
     <string name="t_datadir_errno_oracle">Sonda direktori data paket</string>
-    <string name="t_device_id">Identitas perangkat attestation vs Build</string>
+    <string name="t_device_id">Identitas perangkat atestasi vs Build</string>
     <string name="t_feature_spoof">Konsistensi fitur sistem</string>
     <string name="t_fingerprint_rebuild">Rekonstruksi fingerprint</string>
     <string name="t_gap_mapped">Cakupan peta memori</string>
@@ -576,6 +585,7 @@
     <string name="t_signing_keys">Kunci penandatanganan (diharapkan release-keys)</string>
     <string name="t_statfs_consistency">Konsistensi ukuran penyimpanan</string>
     <string name="t_verifier_adb_installs">Verifikasi aplikasi via USB (package verifier)</string>
+    <string name="t_play_protect">Status Play Protect</string>
     <string name="t_zygisk_loader_footprint">Residu loader di memori</string>
     <string name="t_zygote_gid">Konsistensi GID zygote</string>
     <string name="about_trademarks">VD Infos adalah alat riset dan diagnostik yang independen dan tidak resmi. Alat ini tidak berafiliasi dengan, tidak didukung oleh, dan tidak disponsori oleh vendor mana pun yang perangkat lunak, layanan, atau mereknya dibaca, dideteksi, atau disebutkannya (termasuk Google LLC dan Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" serta semua nama produk, logo, dan merek dagang lainnya adalah milik pemiliknya masing-masing. VD Infos hanya membaca apa yang sudah ada di perangkat Anda dan tidak mengirimkan apa pun ke mana pun.</string>
@@ -591,9 +601,10 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures, dan node perangkat keras tidak sepakat tentang suatu fitur perangkat, sehingga sebuah fitur disembunyikan atau dipalsukan melalui satu jalur tetapi tidak jalur lain. Buat setiap jalur kueri fitur dan perangkat keras melaporkan keberadaan yang sama.</string>
     <string name="sol_fingerprint_rebuild">Build fingerprint disusun saat build sebagai BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS. Ketika Build.FINGERPRINT tidak sama dengan rekonstruksi dari field komponennya sendiri, sebuah spoof mengubah fingerprint tanpa menyelaraskan setiap komponen (atau sebaliknya). Buat fingerprint dan komponennya konsisten.</string>
     <string name="sol_hidden_app_usage_leak">Sebuah paket dapat muncul melalui API usage-stats bahkan ketika disingkirkan dari daftar paket terpasang. Tambahkan paket seperti itu ke framework penyembunyian Anda (HMA-OSS) agar juga tersembunyi dari API usage-stats, bukan hanya dari daftar paket.</string>
+    <string name="sol_play_protect">Play Protect belum aktif sepenuhnya. Buka Play Store, masuk ke setelan Play Protect, lalu aktifkan semua opsi.</string>
     <string name="sol_launch_sender_pkg_leak">Pada ROM yang terukur, IntentSender yang dikembalikan hanya di-key oleh (caller, name): field creator-nya milik caller dan equals hanya berbeda pada name, sehingga tidak membawa sinyal terpasang/tersembunyi (membandingkan dengan name acak yang tidak ada adalah false positive). Ia hanya bocor jika sebuah paket terpasang yang terlihat dan sebuah name yang tidak ada berbeda pada field yang independen dari caller; jika demikian, buat framework penyembunyian (HMA-OSS) mengembalikan ekuivalen-tidak-ada untuk paket tersembunyi.</string>
     <string name="sol_libc_identity">Pemetaan libc yang dimuat (device dan inode) tidak cocok dengan file libc.so di disk, sehingga pustaka itu diganti atau di-bind-mount (libc yang di-hook). Sajikan libc asli, atau sembunyikan mount pengganti dari aplikasi.</string>
-    <string name="sol_lock_coherence">Pada perangkat stock yang terkunci, setiap properti bootloader-lock dan verified-boot sepakat: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, warranty untripped. Ketika satu mengklaim terkunci sementara yang lain masih terbaca tidak terkunci, sebuah spoof menambal sebagian tetapi tidak semuanya. Normalkan setiap properti lock ke status yang sama.</string>
+    <string name="sol_lock_coherence">Pada perangkat stock yang terkunci, setiap properti bootloader-lock dan verified-boot sepakat: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garansi utuh. Ketika satu mengklaim terkunci sementara yang lain masih terbaca tidak terkunci, sebuah spoof menambal sebagian tetapi tidak semuanya. Normalkan setiap properti lock ke status yang sama.</string>
     <string name="sol_otacerts_signing_key">Sertifikat penandatanganan OTA (otacerts.zip) adalah test key AOSP publik, sehingga build terbaca sebagai test-signed bahkan ketika ro.build.tags mengklaim release-keys. Sajikan otacerts.zip yang di-release-sign melalui modul pengalihan file Anda dan selaraskan ro.*.build.tags di setiap partisi agar file dan properti sepakat.</string>
     <string name="sol_perm_path_coherence">Izin yang sama di-resolve oleh beberapa jalur kode: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), flag granted dari getPackageInfo(GET_PERMISSIONS), dan binder tingkat rendah IPackageManager.checkUidPermission. Pada sistem yang tidak tersentuh semua jalur yang terjangkau sepakat, dan sebuah izin istimewa (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) ditolak pada setiap jalur. Sebuah hook yang memalsukan atau menyembunyikan izin pada satu jalur tetapi tidak pada jalur lain, atau yang memberikan izin istimewa yang tidak mungkin dipegang aplikasi biasa, menyimpang di sini. Resolve izin secara konsisten di setiap jalur; jangan spoof pemberian hanya pada jalur yang kebetulan dibaca detektor.</string>
     <string name="sol_phantom_monitor">Perangkat stock tidak mengekspos apakah monitor phantom-process diubah. Tambahkan setelan ini ke preset spoof framework penyembunyian Anda (HMA-OSS) agar terbaca seperti pada perangkat stock, dan hindari properti override feature-flag.</string>
@@ -630,8 +641,15 @@
     <string name="sol_loop_orphan">Pada perangkat stok setiap loop ext4 didukung oleh mount sistem dalam namespace ini. Loop tanpa titik mount sistem adalah modul atau overlay yang di-mount di luar tata letak stok. Mount loop semacam itu di bawah path sistem, atau simpan dalam mount namespace yang tidak dibagikan ke aplikasi ini.</string>
     <string name="sol_debug_ramdisk">Pada boot stok /debug_ramdisk kosong atau tidak ada. Berkas yang disiapkan di sana adalah payload root atau modul early-boot. Bersihkan konten yang disiapkan di /debug_ramdisk, atau simpan dalam namespace yang tidak dapat dibaca aplikasi ini.</string>
     <string name="sol_stock_path_hidden">Sebuah path sistem Android standar ada pada perangkat stok, jadi path stok yang terbaca tidak ada berarti lapisan penyembunyian menyembunyikannya secara berlebihan, dan itu sendiri adalah petunjuk. Sembunyikan hanya path root dan modul, jangan pernah path yang ada pada perangkat bersih.</string>
-    <string name="sol_rom_identity">Pada perangkat yang jujur, identitas SoC, baseband dan init cocok dengan merek dan model yang dinyatakan. Ketika sebuah property identitas ROM atau perangkat keras bertentangan dengan perangkat yang diklaim, spoof fingerprint menutupi property produk tetapi bukan yang perangkat keras. Jaga setiap permukaan identitas (SoC, baseband, init.svc, cpuinfo) konsisten dengan perangkat yang di-spoof.</string>
-    <string name="sol_version_cluster">Build stok konsisten dengan dirinya sendiri soal status rilis: codename, SDK release-or-preview dan token fingerprint semuanya terbaca release, atau semuanya terbaca preview, tidak pernah campuran. Ketika satu sinyal terbaca release sementara yang lain terbaca preview, sebuah spoof mengubah sebagian property versi tetapi tidak semuanya. Selaraskan setiap sinyal status-versi ke channel yang sama.</string>
+    <string name="sol_rom_identity">Pada perangkat yang jujur, identitas SoC, baseband dan init cocok dengan merek dan model yang dinyatakan. Ketika sebuah properti identitas ROM atau perangkat keras bertentangan dengan perangkat yang diklaim, spoof fingerprint menutupi properti produk tetapi bukan yang perangkat keras. Jaga setiap permukaan identitas (SoC, baseband, init.svc, cpuinfo) konsisten dengan perangkat yang di-spoof.</string>
+    <string name="sol_version_cluster">Build stok konsisten dengan dirinya sendiri soal status rilis: codename, SDK release-or-preview dan token fingerprint semuanya terbaca release, atau semuanya terbaca preview, tidak pernah campuran. Ketika satu sinyal terbaca release sementara yang lain terbaca preview, sebuah spoof mengubah sebagian properti versi tetapi tidak semuanya. Selaraskan setiap sinyal status-versi ke channel yang sama.</string>
     <string name="sol_multiuser_oracle">Pengguna sekunder atau ruang privat bocor ketika stat pada /data/user/&lt;id&gt; membacanya ada sementara UserManager tidak mencantumkannya. Buat keduanya konsisten: jaga agar direktori data pengguna tidak terjangkau oleh aplikasi tanpa hak istimewa, atau jangan sembunyikan pengguna yang masih terungkap oleh direktorinya sendiri.</string>
-    <string name="sol_prov_manufacturer">Produsen RKP (dari sertifikat RKP) tidak cocok dengan perangkat ini, jadi keybox diprovisikan untuk perangkat lain. Gunakan keybox yang diprovisikan pada perangkat ini.</string>
+    <string name="sol_prov_manufacturer">Produsen RKP (dari sertifikat RKP) tidak cocok dengan perangkat ini, jadi keybox di-provision untuk perangkat lain. Gunakan keybox yang di-provision pada perangkat ini.</string>
+    <string name="t_vulkan_device">Tipe perangkat fisik Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">Level API awal vs SDK yang berjalan</string>
+    <string name="t_sensor_feature_default_desync">Fitur sensor vs sensor default</string>
+    <string name="t_tel_feature_phonetype_desync">Fitur telefoni vs tipe telepon</string>
+    <string name="t_tee_health">Kondisi TEE (kunci perangkat keras vs atestasi)</string>
+    <string name="t_syscall_interposed">Entri syscall(): libc vs kernel</string>
+    <string name="t_pixel_build_id">Build ID Pixel vs build yang dirilis</string>
 </resources>

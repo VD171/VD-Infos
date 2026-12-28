@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Débogueur de méthodes</string>
+    <string name="app_tagline">Débogueur de méthodes de l\'appareil</string>
 
     <!-- Actions -->
     <string name="action_reveal">Révéler l\'identité</string>
@@ -136,7 +136,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Accessibilité activée</string>
     <string name="t_accounts">Comptes</string>
-    <string name="t_active_subscriptions">Abonnements actifs</string>
+    <string name="t_active_subscriptions">Lignes SIM actives</string>
     <string name="t_advertising_id">ID publicitaire</string>
     <string name="t_advertising_id_keys_settings_stores">Clés d\'ID publicitaire (settings)</string>
     <string name="t_spoof_consistency">Cohérence du spoof : %1$s</string>
@@ -152,9 +152,10 @@
     <string name="t_attestation_security_level">Niveau de sécurité de l\'attestation</string>
     <string name="t_sec_level_coherence">Niveau de sécurité attestation vs clé</string>
     <string name="t_key_security_env">Environnement de sécurité de la clé (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">Niveau de la feuille RKP vs niveau de la clé</string>
+    <string name="t_rkp_level_source">Niveau de sécurité attestation vs signer</string>
     <string name="t_rkp_bootstate_coherence">Cohérence de l\'état de démarrage RKP</string>
     <string name="t_netlink_route_boundary">Limite du socket de route Netlink</string>
+    <string name="t_frontier_setresuid_kill">Limite de baisse d\'uid via setresuid</string>
     <string name="t_appcompat_override">Remplacement de l\'identité par application (appcompat)</string>
     <string name="t_block_untrusted_touches">Bloquer les touchers non fiables</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
@@ -217,7 +218,7 @@
     <string name="t_kernel_version_string">Noyau (chaîne de version)</string>
     <string name="t_kptr_restrict">Exposition des pointeurs du noyau</string>
     <string name="t_kernel_version_claim">Version revendiquée du noyau (ro.kernel.version vs uname)</string>
-    <string name="t_kernel_script_scan">Écriture de version du noyau</string>
+    <string name="t_kernel_script_scan">Système d\'écriture de la version du noyau</string>
     <string name="t_kernel_build_date">Date de build du noyau vs ROM</string>
     <string name="t_kernel_config">Config du noyau (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Modules et symboles du noyau</string>
@@ -300,8 +301,15 @@
     <string name="t_vendor_patch_level">Niveau de correctif du vendor</string>
     <string name="t_verified_boot_hash_vbmeta_digest">Hash du verified boot / digest vbmeta</string>
     <string name="t_verified_boot_key">Clé du verified boot</string>
-    <string name="t_vbkey_coherence">Cohérence de la clé de verified boot (locked + tout à zéro = keybox falsifiée)</string>
-    <string name="t_vbmeta_key_digest">Empreinte de la clé publique VBMETA (stock = vide)</string>
+    <string name="t_vbkey_coherence">Cohérence de la clé de verified boot (locked + tout à zéro = keybox falsifié)</string>
+    <string name="t_vbmeta_key_digest">Empreinte de la clé publique VBMETA</string>
+    <string name="t_boot_key_owner">Clé Verified Boot vs appareil déclaré</string>
+    <string name="t_era_framework">API du framework vs version d\'Android</string>
+    <string name="t_era_props">Propriétés système vs version d\'Android</string>
+    <string name="t_era_modules">Modules système vs version d\'Android</string>
+    <string name="t_era_features">Fonctionnalités système vs version d\'Android</string>
+    <string name="t_hidden_api_gate">Restriction des API masquées</string>
+    <string name="sol_version_era">Le système contient des éléments d\'une autre version d\'Android que celle qu\'il indique. Faites correspondre la version indiquée au système en cours d\'exécution.</string>
     <string name="t_verified_boot_state">État du verified boot</string>
     <string name="t_prop_area_tamper">Zone des propriétés système</string>
     <string name="t_supplementary_groups">Groupes supplémentaires</string>
@@ -445,8 +453,8 @@
     <string name="sol_title">Comment corriger</string>
     <string name="card_details">Détails</string>
     <string name="sol_root_detector">Ces apps installées cherchent le root. Ajoutez les paquets trouvés ici comme cibles dans votre framework de masquage (HMA-OSS).</string>
-    <string name="sol_attest_patch">L\'attestation rapporte un security patch différent de la property. Définissez-le dans votre outil keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]) ; ne change que l\'attestation.</string>
-    <string name="sol_patch_prop">Le framework et la property montrent des dates de patch différentes. Alignez-les avec resetprop ; les outils keybox ne changent que l\'attestation, pas les properties.</string>
+    <string name="sol_attest_patch">L\'attestation rapporte un security patch différent de la propriété. Définissez-le dans votre outil keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]) ; ne change que l\'attestation.</string>
+    <string name="sol_patch_prop">Le framework et la propriété montrent des dates de patch différentes. Alignez-les avec resetprop ; les outils keybox ne changent que l\'attestation, pas les propriétés.</string>
     <string name="t_zero_width_names">Noms à caractères de largeur nulle / invisibles</string>
     <string name="err_probe_timeout">délai dépassé pour la sonde</string>
     <string name="t_isrc_self_installer">Source d\'installation (self) : installer</string>
@@ -469,15 +477,16 @@
     <string name="t_isrc_gap_update_owner_drift">Écart : updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Écart : l\'app est son propre installer</string>
     <string name="t_isrc_landscape">Panorama source d\'installation (toutes les apps par installateur)</string>
-    <string name="t_installed_packages_diff">Paquets installés : divergents (JVM x pm)</string>
+    <string name="t_installed_packages_diff">Paquets installés : divergents (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Paquets modifiés mais absents</string>
-    <string name="t_installed_applications_diff">Applications installées : divergents (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Applications installées : divergents (JVM vs pm)</string>
     <string name="t_selinux_status">Page status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonde de politique SELinux (types + AVC)</string>
     <string name="t_manager_doors">Visibilité de l\'app de gestion</string>
     <string name="t_net_sock_diag">Politique Netlink sock_diag</string>
     <string name="t_mount_peer_gap">Intégrité du peer-group de montages</string>
     <string name="t_mount_fdinfo_mnt">Mount id vs descripteurs ouverts</string>
+    <string name="t_mount_overlay_upperdir">upperdir d\'overlay (module monté)</string>
     <string name="t_proc_readproc_gid">GID supplémentaires du zygote</string>
     <string name="t_proc_fd_graph">Recensement des descripteurs</string>
     <string name="t_mem_anon_exec">Mappages exécutables anonymes</string>
@@ -576,6 +585,7 @@
     <string name="t_signing_keys">Clés de signature (release-keys attendu)</string>
     <string name="t_statfs_consistency">Cohérence de la taille de stockage</string>
     <string name="t_verifier_adb_installs">Vérifier les apps via USB (package verifier)</string>
+    <string name="t_play_protect">État de Play Protect</string>
     <string name="t_zygisk_loader_footprint">Résidu du loader en mémoire</string>
     <string name="t_zygote_gid">Cohérence des GID du zygote</string>
     <string name="about_trademarks">VD Infos est un outil indépendant et non officiel de recherche et de diagnostic. Il n\'est ni affilié, ni approuvé, ni parrainé par aucun des fournisseurs dont il lit, détecte ou nomme les logiciels, services ou marques (y compris Google LLC et l\'Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" ainsi que tous les autres noms de produits, logos et marques déposées sont la propriété de leurs détenteurs respectifs. VD Infos lit uniquement ce qui se trouve déjà sur votre appareil et n\'envoie rien nulle part.</string>
@@ -591,12 +601,13 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures et les nœuds matériels divergent au sujet d\'une fonctionnalité de l\'appareil, donc une fonctionnalité est masquée ou simulée par une voie mais pas par les autres. Faites en sorte que chaque voie d\'interrogation de fonctionnalité et le rapport matériel indiquent la même présence.</string>
     <string name="sol_fingerprint_rebuild">Le fingerprint de build est composé au moment du build sous la forme BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS. Quand Build.FINGERPRINT n\'est pas égal à cette reconstruction à partir de ses propres champs de composants, un spoof a changé le fingerprint sans aligner chaque composant (ou l\'inverse). Rendez le fingerprint et ses composants cohérents.</string>
     <string name="sol_hidden_app_usage_leak">Un paquet peut apparaître via les API usage-stats même lorsqu\'il est tenu à l\'écart de la liste des paquets installés. Ajoutez de tels paquets à votre framework de masquage (HMA-OSS) pour qu\'ils soient aussi masqués des API usage-stats, et pas seulement de la liste des paquets.</string>
+    <string name="sol_play_protect">Play Protect n\'est pas entièrement activé. Ouvrez le Play Store, allez dans les paramètres de Play Protect et activez toutes les options.</string>
     <string name="sol_launch_sender_pkg_leak">Sur les ROMs mesurées, l\'IntentSender renvoyé n\'est identifié que par (caller, name) : ses champs de créateur sont ceux du caller et equals ne diffère que par le name, donc il ne porte aucun signal installé/masqué (le comparer à un name absent aléatoire est un faux positif). Il ne fuit que si un paquet installé visible et un name absent diffèrent par un champ indépendant du caller ; dans ce cas, faites en sorte que le framework de masquage (HMA-OSS) renvoie l\'équivalent absent pour les paquets masqués.</string>
     <string name="sol_libc_identity">Le mappage libc chargé (device et inode) ne correspond pas au fichier libc.so sur le disque, donc la bibliothèque a été remplacée ou montée en bind (une libc hookée). Servez la libc authentique, ou masquez le montage de remplacement à l\'app.</string>
-    <string name="sol_lock_coherence">Sur un appareil stock verrouillé, chaque propriété de verrouillage du bootloader et de verified boot concorde : flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garantie non déclenchée. Quand l\'une annonce verrouillé alors qu\'une autre lit encore déverrouillé, un spoof en a patché certaines mais pas toutes. Normalisez toutes les propriétés de verrouillage au même état.</string>
+    <string name="sol_lock_coherence">Sur un appareil d\'origine verrouillé, chaque propriété de verrouillage du bootloader et de verified boot concorde : flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garantie intacte. Quand l\'une annonce verrouillé alors qu\'une autre lit encore déverrouillé, un spoof en a patché certaines mais pas toutes. Normalisez toutes les propriétés de verrouillage au même état.</string>
     <string name="sol_otacerts_signing_key">Le certificat de signature OTA (otacerts.zip) est la clé de test publique d\'AOSP, donc le build est lu comme test-signed même quand ro.build.tags annonce release-keys. Servez un otacerts.zip signé release via votre module de redirection de fichiers et alignez ro.*.build.tags sur toutes les partitions pour que le fichier et les propriétés concordent.</string>
     <string name="sol_perm_path_coherence">La même permission est résolue par plusieurs voies de code : PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), les flags accordés de getPackageInfo(GET_PERMISSIONS) et le binder de bas niveau IPackageManager.checkUidPermission. Sur un système intact, toutes les voies atteignables concordent, et une permission privilégiée (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) est refusée sur chacune. Un hook qui falsifie ou masque une permission sur une voie mais pas sur une autre, ou qui accorde une permission privilégiée qu\'une app normale ne peut jamais détenir, diverge ici. Résolvez les permissions de manière cohérente sur toutes les voies ; ne falsifiez pas un octroi uniquement sur la voie qu\'un détecteur lit par hasard.</string>
-    <string name="sol_phantom_monitor">Un appareil stock n\'expose pas si le moniteur de processus phantom a été modifié. Ajoutez ce réglage aux presets de spoof de votre framework de masquage (HMA-OSS) pour qu\'il soit lu comme sur un appareil stock, et évitez la propriété d\'override du feature-flag.</string>
+    <string name="sol_phantom_monitor">Un appareil d\'origine n\'expose pas si le moniteur de processus phantom a été modifié. Ajoutez ce réglage aux presets de spoof de votre framework de masquage (HMA-OSS) pour qu\'il soit lu comme sur un appareil d\'origine, et évitez la propriété d\'override du feature-flag.</string>
     <string name="sol_platform_signer">La signature du paquet platform (android) révèle un signataire non OEM (une ROM personnalisée ou la clé de test AOSP) ou un OEM qui ne correspond pas au fabricant annoncé. Falsifiez la signature de plateforme (comme le fait spoofSignature de PlayIntegrityFork) pour que le paquet android rapporte le certificat de plateforme de l\'OEM annoncé.</string>
     <string name="sol_prov_fingerprint">Le fingerprint RKP (du certificat RKP) ne correspond pas au fingerprint de build de cet appareil, donc le keybox appartient à un autre appareil. Utilisez un keybox provisionné sur cet appareil.</string>
     <string name="sol_prov_vbmeta_reuse">Le vbmeta_digest RKP (du certificat RKP) ne correspond pas au hash de verified boot au runtime de l\'appareil, donc le keybox a été provisionné sur un autre appareil (un keybox réutilisé ou partagé) ou l\'appareil a été mis à jour après le provisionnement. Utilisez un keybox provisionné sur cet appareil.</string>
@@ -627,11 +638,18 @@
     <string name="usage_access_body">Détecter un paquet masqué de la liste des paquets installés via les API usage-stats nécessite l\'accès à l\'utilisation. Accordez-le à cette app dans les réglages système, puis revenez.</string>
     <string name="usage_access_open">Ouvrir les réglages</string>
     <string name="usage_access_title">Accès à l\'utilisation requis</string>
-    <string name="sol_debug_ramdisk">Sur un démarrage d\'origine, /debug_ramdisk est vide ou absent. Les fichiers déposés là sont une root de démarrage précoce ou une charge de module. Nettoie /debug_ramdisk du contenu déposé, ou garde-le dans un namespace que cette app ne peut pas lire.</string>
-    <string name="sol_loop_orphan">Sur un appareil d\'origine, chaque loop ext4 est adossé à un montage système dans ce namespace. Un loop sans point de montage système est un module ou un overlay monté en dehors de la disposition d\'origine. Monte ces loops sous un chemin système, ou garde-les dans un namespace de montage que cette app ne partage pas.</string>
-    <string name="sol_multiuser_oracle">Un utilisateur secondaire ou un espace privé fuit quand un stat sur /data/user/&lt;id&gt; le lit comme présent alors que UserManager ne le liste pas. Mets les deux en accord : soit garde le répertoire de données de l\'utilisateur inaccessible à une app sans privilège, soit ne masque pas un utilisateur que son propre répertoire révèle encore.</string>
-    <string name="sol_prov_manufacturer">Le fabricant RKP (issu du certificat RKP) ne correspond pas à cet appareil, la keybox a donc été provisionnée pour un autre appareil. Utilise une keybox provisionnée sur cet appareil.</string>
-    <string name="sol_rom_identity">Sur un appareil honnête, le SoC, le baseband et l\'identité init correspondent à la marque et au modèle déclarés. Quand une propriété d\'identité de ROM ou de matériel contredit l\'appareil revendiqué, un spoof de fingerprint a couvert les props produit mais pas celles du matériel. Garde chaque surface d\'identité (SoC, baseband, init.svc, cpuinfo) cohérente avec l\'appareil usurpé.</string>
-    <string name="sol_stock_path_hidden">Un chemin système Android standard est présent sur un appareil d\'origine ; un chemin d\'origine lu comme absent signifie donc qu\'une couche de masquage le masque de trop, ce qui est en soi un tell. Masque uniquement les chemins de root et de modules, jamais un chemin qui existe sur un appareil propre.</string>
-    <string name="sol_version_cluster">Une build d\'origine est d\'accord avec elle-même sur son état de release : codename, SDK release-ou-preview et token de fingerprint se lisent tous comme release, ou tous comme preview, jamais un mélange. Quand un signal se lit comme release alors qu\'un autre se lit comme preview, un spoof a changé certaines props de version mais pas toutes. Aligne chaque signal d\'état de version sur le même canal.</string>
+    <string name="sol_debug_ramdisk">Sur un démarrage d\'origine, /debug_ramdisk est vide ou absent. Les fichiers déposés là sont une charge de root ou de module de démarrage précoce. Nettoyez /debug_ramdisk du contenu déposé, ou gardez-le dans un namespace que cette app ne peut pas lire.</string>
+    <string name="sol_loop_orphan">Sur un appareil d\'origine, chaque loop ext4 est adossé à un montage système dans ce namespace. Un loop sans point de montage système est un module ou un overlay monté en dehors de la disposition d\'origine. Montez ces loops sous un chemin système, ou gardez-les dans un namespace de montage que cette app ne partage pas.</string>
+    <string name="sol_multiuser_oracle">Un utilisateur secondaire ou un espace privé fuit quand un stat sur /data/user/&lt;id&gt; le lit comme présent alors que UserManager ne le liste pas. Mettez les deux en accord : soit gardez le répertoire de données de l\'utilisateur inaccessible à une app sans privilège, soit ne masquez pas un utilisateur que son propre répertoire révèle encore.</string>
+    <string name="sol_prov_manufacturer">Le fabricant RKP (issu du certificat RKP) ne correspond pas à cet appareil, le keybox a donc été provisionné pour un autre appareil. Utilisez un keybox provisionné sur cet appareil.</string>
+    <string name="sol_rom_identity">Sur un appareil honnête, le SoC, le baseband et l\'identité init correspondent à la marque et au modèle déclarés. Quand une propriété d\'identité de ROM ou de matériel contredit l\'appareil revendiqué, un spoof de fingerprint a couvert les props produit mais pas celles du matériel. Gardez chaque surface d\'identité (SoC, baseband, init.svc, cpuinfo) cohérente avec l\'appareil usurpé.</string>
+    <string name="sol_stock_path_hidden">Un chemin système Android standard est présent sur un appareil d\'origine ; un chemin d\'origine lu comme absent signifie donc qu\'une couche de masquage le masque de trop, ce qui est en soi un tell. Masquez uniquement les chemins de root et de modules, jamais un chemin qui existe sur un appareil propre.</string>
+    <string name="sol_version_cluster">Un build d\'origine est d\'accord avec lui-même sur son état de release : codename, SDK release-ou-preview et token de fingerprint se lisent tous comme release, ou tous comme preview, jamais un mélange. Quand un signal se lit comme release alors qu\'un autre se lit comme preview, un spoof a changé certaines props de version mais pas toutes. Alignez chaque signal d\'état de version sur le même canal.</string>
+    <string name="t_vulkan_device">Type de périphérique physique Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">Niveau d\'API initial vs SDK en cours</string>
+    <string name="t_sensor_feature_default_desync">Fonctionnalité de capteur vs capteur par défaut</string>
+    <string name="t_tel_feature_phonetype_desync">Fonctionnalité de téléphonie vs type de téléphonie</string>
+    <string name="t_tee_health">État du TEE (clé matérielle vs attestation)</string>
+    <string name="t_syscall_interposed">Entrée syscall() : libc vs noyau</string>
+    <string name="t_pixel_build_id">Build ID Pixel vs build publié</string>
 </resources>

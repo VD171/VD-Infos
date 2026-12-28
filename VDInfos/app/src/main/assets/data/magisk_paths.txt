@@ -28,7 +28,7 @@
 /data/adb/magisk.img
 /init.magisk.rc
 
-# RASP banking-app blocklists
+# Also looked for by app protection kits
 /cache/magisk
 /data/magisk
 /dev/magisk

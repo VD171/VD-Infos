@@ -28,7 +28,10 @@ import android.accounts.AccountManager
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
 import android.content.res.Resources
+import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.media.MediaDrm
 import android.os.Build
@@ -76,8 +79,13 @@ object SystemExtraProbes {
             smr(contaPacotes, fontePacotes),
         )))
         add(probe("pkg:apps_count", ctx.getString(R.string.t_installed_applications), Category.PACKAGES, listOf(
-            jm("PackageManager.getInstalledApplications().size") { c ->
-                c.packageManager.getInstalledApplications(0).size.toString()
+            jm("PackageManager.getInstalledApplications().size, plus system packages without code") { c ->
+                val listed = c.packageManager.getInstalledApplications(0).map { it.packageName }.toHashSet()
+                val codeless = c.packageManager.getInstalledPackages(0).count { p ->
+                    val flags = p.applicationInfo?.flags ?: ApplicationInfo.FLAG_SYSTEM
+                    p.packageName !in listed && flags and ApplicationInfo.FLAG_SYSTEM != 0 && flags and ApplicationInfo.FLAG_HAS_CODE == 0
+                }
+                (listed.size + codeless).toString()
             },
             smr(contaPacotes, fontePacotes),
         )))
@@ -240,6 +248,54 @@ object SystemExtraProbes {
         add(probe("emu:monkey", ctx.getString(R.string.t_user_a_monkey), Category.INTEGRITY, listOf(
             jm("ActivityManager.isUserAMonkey()") { android.app.ActivityManager.isUserAMonkey().toString() },
         )))
+        add(probe("emu:vulkan_device", ctx.getString(R.string.t_vulkan_device), Category.HARDWARE, listOf(
+            jm("expected: a real device exposes at least one hardware (non-CPU) Vulkan physical device") { "clean" },
+            nm("dlopen libvulkan, vkEnumeratePhysicalDevices, classify VkPhysicalDeviceProperties.deviceType") {
+                val d = NativeBridge.vulkanDevice() ?: return@nm Sentinels.RESTRICTED
+                if (d.startsWith("no-vulkan") || d.startsWith("no-device")) return@nm Sentinels.RESTRICTED
+                val gpu = Regex("""gpu=(\d+)""").find(d)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                val cpu = Regex("""cpu=(\d+)""").find(d)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                val other = Regex("""other=(\d+)""").find(d)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                when {
+                    gpu > 0 -> "clean"
+                    cpu > 0 && other == 0 -> "LEAK Vulkan enumerates only CPU-type physical device(s) ($d): a software rasterizer (SwiftShader/lavapipe class) backs the GPU surface = emulator or cloud-phone"
+                    else -> Sentinels.RESTRICTED
+                }
+            },
+            nm("Vulkan physical device digest", compare = false) { NativeBridge.vulkanDevice() ?: Sentinels.RESTRICTED },
+        )))
+        add(probe("coherence:first_api_le_sdk", ctx.getString(R.string.t_coherence_first_api_le_sdk), Category.INTEGRITY, listOf(
+            jm("expected: the initial API level is not newer than the running SDK (a device cannot ship with an API newer than it now runs)") { "clean" },
+            jm("ro.product.first_api_level / ro.board.first_api_level vs Build.VERSION.SDK_INT") {
+                val sdk = Build.VERSION.SDK_INT
+                if (sdk < 23) return@jm Sentinels.RESTRICTED
+                val fa = (NativeBridge.sysprop("ro.product.first_api_level")
+                    ?: NativeBridge.sysprop("ro.board.first_api_level"))?.toIntOrNull() ?: 0
+                if (fa <= 0) return@jm Sentinels.RESTRICTED
+                val newest = if (Build.VERSION.PREVIEW_SDK_INT > 0) sdk + 1 else sdk
+                if (fa > newest) "LEAK first_api_level=$fa > SDK_INT=$sdk: the initial API level is newer than the running SDK (fabricated first_api_level)"
+                else "clean"
+            },
+        )))
+        add(probe("sensor:feature_default_desync", ctx.getString(R.string.t_sensor_feature_default_desync), Category.INTEGRITY, listOf(
+            jm("expected: every declared non-permission-gated sensor feature has a sensor behind it") { "coherent" },
+            jm("hasSystemFeature(sensor) vs an empty SensorManager.getSensorList(type)") { c ->
+                val sm = c.getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return@jm Sentinels.RESTRICTED
+                val pm = c.packageManager
+                val checks = listOf(
+                    Triple("barometer", PackageManager.FEATURE_SENSOR_BAROMETER, Sensor.TYPE_PRESSURE),
+                    Triple("gyroscope", PackageManager.FEATURE_SENSOR_GYROSCOPE, Sensor.TYPE_GYROSCOPE),
+                    Triple("compass", PackageManager.FEATURE_SENSOR_COMPASS, Sensor.TYPE_MAGNETIC_FIELD),
+                    Triple("light", PackageManager.FEATURE_SENSOR_LIGHT, Sensor.TYPE_LIGHT),
+                    Triple("proximity", PackageManager.FEATURE_SENSOR_PROXIMITY, Sensor.TYPE_PROXIMITY),
+                )
+                val desync = checks.mapNotNull { (name, feat, type) ->
+                    if (pm.hasSystemFeature(feat) && sm.getSensorList(type).isEmpty()) name else null
+                }
+                if (desync.isEmpty()) "coherent"
+                else "DESYNC declared sensor feature(s) with no sensor behind it: ${desync.joinToString(",")} = feature flag advertised without the HAL (emulator or cloud-phone)"
+            },
+        )))
         add(probe("hw:low_ram", ctx.getString(R.string.t_low_ram_device), Category.HARDWARE, listOf(
             jm("ActivityManager.isLowRamDevice()") { c ->
                 (c.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).isLowRamDevice.toString()
@@ -256,8 +312,10 @@ object SystemExtraProbes {
         }
 
         add(probe("sys:locale", ctx.getString(R.string.t_locale), Category.LOCALE, listOf(
-            jm("Resources.getSystem() configuration locale") {
-                Resources.getSystem().configuration.locales
+            jm("system locale (LocaleManager.systemLocales, Resources.getSystem() before API 33)") { c ->
+                if (Build.VERSION.SDK_INT >= 33) c.getSystemService(android.app.LocaleManager::class.java).systemLocales
+                    .takeIf { !it.isEmpty }?.get(0)?.toLanguageTag()
+                else Resources.getSystem().configuration.locales
                     .takeIf { !it.isEmpty }?.get(0)?.toLanguageTag()
             },
         ) + propTrio("persist.sys.locale")))

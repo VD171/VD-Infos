@@ -61,34 +61,48 @@ class ProbeEngine(private val appContext: Context) {
 
     fun scan(concurrency: Int = defaultConcurrency()): Flow<ProbeResult> = channelFlow {
         runCatching { ru.vd171.vdinfos.iso.IsoMapsClient.prewarm(appContext) }
-        val gate = Semaphore(concurrency)
-        coroutineScope {
-            for (task in tasks.shuffled()) {
-                launch {
-                    gate.withPermit {
-                        var values = withTimeoutOrNull(TASK_TIMEOUT_MS) { task.run(appContext) }
-                            ?: listOf(LensValue(Lens.SHELL, "timeout", null,
-                                appContext.getString(ru.vd171.vdinfos.R.string.err_probe_timeout)))
-                        var verdict = ProbeResult.verdictOf(values)
-                        var detail: String? = null
-                        if (verdict == Verdict.MISMATCH) {
-                            val confirm = withTimeoutOrNull(TASK_TIMEOUT_MS) { task.run(appContext) }
-                            if (confirm != null && ProbeResult.verdictOf(confirm) != Verdict.MISMATCH) {
-                                detail = "confirm-downgrade: first run was MISMATCH, immediate re-run was " +
-                                    "${ProbeResult.verdictOf(confirm)} (not reproduced, treated as flake)"
-                                values = confirm
-                                verdict = ProbeResult.verdictOf(confirm)
-                            }
-                        }
-                        if (verdict == Verdict.SINGLE && task.spec.category == Category.INTEGRITY) {
-                            verdict = Verdict.INFO
-                        }
-                        send(ProbeResult(task.spec, values, verdict, detail))
-                    }
-                }
-            }
+        val late = java.util.concurrent.ConcurrentLinkedQueue<ProbeTask>()
+        runAll(tasks.shuffled(), concurrency) { task ->
+            val result = measureTask(task, TASK_TIMEOUT_MS)
+            if (result == null || needsCalm(result)) late.add(task) else send(result)
+        }
+        runAll(late.toList(), LATE_CONCURRENCY) { task ->
+            send(measureTask(task, LATE_TIMEOUT_MS) ?: timedOut(task))
         }
     }.flowOn(Dispatchers.IO)
+
+    private fun needsCalm(result: ProbeResult): Boolean =
+        result.verdict == Verdict.ERROR || (result.verdict == Verdict.MISMATCH && result.spec.id.startsWith("pkg:"))
+
+    private suspend fun runAll(batch: List<ProbeTask>, concurrency: Int, block: suspend (ProbeTask) -> Unit) {
+        val gate = Semaphore(concurrency)
+        coroutineScope {
+            for (task in batch) launch { gate.withPermit { block(task) } }
+        }
+    }
+
+    private fun timedOut(task: ProbeTask): ProbeResult {
+        val values = listOf(LensValue(Lens.SHELL, "timeout", null,
+            appContext.getString(ru.vd171.vdinfos.R.string.err_probe_timeout)))
+        return ProbeResult(task.spec, values, ProbeResult.verdictOf(values), null)
+    }
+
+    private suspend fun measureTask(task: ProbeTask, limitMs: Long): ProbeResult? {
+        var values = withTimeoutOrNull(limitMs) { task.run(appContext) } ?: return null
+        var verdict = ProbeResult.verdictOf(values)
+        var detail: String? = null
+        if (verdict == Verdict.MISMATCH) {
+            val confirm = withTimeoutOrNull(limitMs) { task.run(appContext) }
+            if (confirm != null && ProbeResult.verdictOf(confirm) != Verdict.MISMATCH) {
+                detail = "confirm-downgrade: first run was MISMATCH, immediate re-run was " +
+                    "${ProbeResult.verdictOf(confirm)} (not reproduced, treated as flake)"
+                values = confirm
+                verdict = ProbeResult.verdictOf(confirm)
+            }
+        }
+        if (verdict == Verdict.SINGLE && task.spec.category == Category.INTEGRITY) verdict = Verdict.INFO
+        return ProbeResult(task.spec, values, verdict, detail)
+    }
 
     suspend fun scanAll(concurrency: Int = defaultConcurrency()): List<ProbeResult> =
         scan(concurrency).toList()
@@ -96,5 +110,7 @@ class ProbeEngine(private val appContext: Context) {
     companion object {
         const val CONCURRENCY_FLOOR = 4
         const val TASK_TIMEOUT_MS = 8000L
+        const val LATE_TIMEOUT_MS = 30_000L
+        const val LATE_CONCURRENCY = 2
     }
 }

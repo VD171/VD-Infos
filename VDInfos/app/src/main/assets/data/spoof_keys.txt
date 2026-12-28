@@ -47,5 +47,7 @@ hidden_api_policy_pre_p_apps:INT
 tether_dun_required:INT
 settings_enable_monitor_phantom_procs:STR
 package_verifier_user_consent:INT
+package_verifier_enable:INT
+upload_apk_enable:INT
 extm_uuid:STR
 op_security_uuid:STR

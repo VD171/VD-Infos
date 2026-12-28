@@ -60,7 +60,7 @@ Wanneer je een rapport deelt of opslaat, worden identiteitsdragende waarden,
 serienummers, IMEI, MAC-adressen, advertentie-ID's en dergelijke, **gemaskeerd** voordat
 het rapport wordt geschreven, zodat een rapport dat je in een openbare thread plakt niet
 je eigen identificatoren lekt. De oordelen en de structuur blijven behouden, alleen de
-gevoelige waarden worden geredigeerd. De prive-kopie op het apparaat behoudt de echte
+gevoelige waarden worden onleesbaar gemaakt. De prive-kopie op het apparaat behoudt de echte
 waarden voor je eigen gebruik.
 
 ## Toestemmingen

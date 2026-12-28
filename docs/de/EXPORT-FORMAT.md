@@ -32,7 +32,7 @@
 Der Bericht, den VD Infos exportiert, und die `last_snapshot.json`, die es nach jedem
 Scan schreibt, ist ein JSON-Objekt mit einer stabilen, dokumentierten Form. Diese Seite
 ist das Schema. Sie beschreibt die Struktur, damit ein Werkzeug sie parsen kann, sie
-listet nicht die einzelnen Sonden auf und deutet keinen Messwert für Sie.
+listet nicht die einzelnen Sonden auf und deutet keinen Messwert für dich.
 
 ## Oberste Ebene: der Snapshot
 
@@ -159,9 +159,9 @@ der App oder von root, behält die echten Werte.
 
 ## Es lesen
 
-Ein minimaler Parse: iterieren Sie über `results`, lesen Sie jedes `verdict`, und reihen
-Sie für ein vollständiges Bild die `values` nach ihrer `lens` auf. Die obige Form ist
-über Veröffentlichungen hinweg stabil, parsen Sie gegen diese Feldnamen statt gegen
+Ein minimaler Parse: iteriere über `results`, lies jedes `verdict`, und reihe für ein
+vollständiges Bild die `values` nach ihrer `lens` auf. Die obige Form ist über
+Veröffentlichungen hinweg stabil, parse gegen diese Feldnamen statt gegen
 Bildschirmpositionen.
 
 Siehe [KI-Agenten](AI-AGENTS.md) für den Erhalt der Datei auf dem Gerät.

@@ -29,14 +29,14 @@
 
 # Membangun VD Infos
 
-VD Infos adalah proyek Android Gradle standar: Kotlin dan Jetpack Compose, dengan lensa nativa
+VD Infos adalah proyek Android Gradle standar: Kotlin dan Jetpack Compose, dengan lensa native
 kecil dalam C++ yang dibangun melalui NDK. CI dapat membangunnya, dan Anda dapat mereproduksinya
 secara lokal.
 
 ## Persyaratan
 
 - Sebuah JDK (17 hingga 21) dan Android SDK.
-- Android NDK dan CMake, untuk lensa nativa (plugin Android Gradle mengambil
+- Android NDK dan CMake, untuk lensa native (plugin Android Gradle mengambil
   CMake yang cocok jika Anda memiliki komponen `cmake` dari SDK).
 - `minSdk` 26, sehingga build berjalan pada Android 8.0 dan lebih baru.
 
@@ -77,12 +77,12 @@ APK keluar tanpa tanda tangan. Sediakan keystore Anda sendiri untuk menandatanga
 
 Aplikasi mengapalkan dua flavor dengan sengaja. Mereka menargetkan level API yang berbeda dan dibangun
 dari sumber yang sama, hanya target dan beberapa jalur kode yang dijaga yang berbeda. Sebuah
-perubahan yang menyentuh kode nativa atau jalur spesifik flavor harus dibangun dan diperiksa di
+perubahan yang menyentuh kode native atau jalur spesifik flavor harus dibangun dan diperiksa di
 **kedua** flavor, bukan hanya yang sedang Anda iterasi.
 
-## Lensa nativa
+## Lensa native
 
-Lensa nativa adalah satu unit terjemahan C++ tunggal tanpa dependensi yang dibangun oleh NDK sebagai
+Lensa native adalah satu unit terjemahan C++ tunggal tanpa dependensi yang dibangun oleh NDK sebagai
 satu `.so` kecil, diikat berdasarkan nama melalui `RegisterNatives`. Ia dikompilasi sebagai bagian dari
 build Gradle normal, tidak ada langkah terpisah. Ia dijaga dengan sengaja mungil dan sederhana.
 

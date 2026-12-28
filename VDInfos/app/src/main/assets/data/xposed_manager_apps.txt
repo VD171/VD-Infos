@@ -28,7 +28,7 @@ com.solohsu.android.edxp.manager
 org.lsposed.lspd
 org.lsposed.lspatch
 
-# RASP banking-app blocklists
+# Also looked for by app protection kits
 de.robv.android.xposed
 me.weishu.exposed
 me.weishu.xposed.installer

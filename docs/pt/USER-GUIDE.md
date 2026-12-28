@@ -111,7 +111,7 @@ Cada item é um cartão que alinha as leituras de cada lente (o método Java SDK
 o método nativo, o shell e assim por diante). A cor do cartão diz a você, num relance,
 como essas leituras se relacionam entre si:
 
-- **Coincidência**, cada lente concordou. Os métodos retornaram o mesmo valor.
+- **Confere**, cada lente concordou. Os métodos retornaram o mesmo valor.
 - **Divergência**, as lentes não concordaram. Um método retornou algo diferente
   dos outros.
 - **Informação**, uma leitura mostrada para referência, não votada.

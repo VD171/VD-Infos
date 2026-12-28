@@ -57,7 +57,7 @@ existe en dos lugares, ambos en el dispositivo:
 Cuando compartes o guardas un informe, los valores que portan identidad, números de serie, IMEI, direcciones
 MAC, identificadores de publicidad y similares, están **enmascarados** antes de que el informe se escriba,
 para que un informe que pegues en un hilo público no filtre tus propios identificadores. Los
-veredictos y la estructura se conservan, solo los valores sensibles se redactan. La
+veredictos y la estructura se conservan, solo los valores sensibles se ocultan. La
 copia privada en el dispositivo conserva los valores reales para tu propio uso.
 
 ## Permisos

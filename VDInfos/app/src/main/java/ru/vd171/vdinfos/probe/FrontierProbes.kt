@@ -90,6 +90,26 @@ object FrontierProbes {
         File("/proc/self/attr/current").readText().trim().trimEnd('\u0000').split(":").getOrNull(2)
     }.getOrNull()
 
+    private const val ROUTE_BOUNDARY_HOLDS = "boundary-holds"
+
+    private fun routeBoundaryApplies(): Boolean = Build.VERSION.SDK_INT >= 30 && selfDomain() == "untrusted_app"
+
+    private val UPPERDIR_RE = Regex("""(?:^|,)upperdir=([^,]+)""")
+
+    private fun overlayUpperdir(text: String?): String? {
+        if (text == null) return null
+        val hits = sortedSetOf<String>()
+        for (line in text.lineSequence()) {
+            val sep = line.indexOf(" - ")
+            if (sep < 0) continue
+            val right = line.substring(sep + 3).split(' ')
+            if (right.getOrNull(0) != "overlay") continue
+            val upper = UPPERDIR_RE.find(right.getOrNull(2).orEmpty())?.groupValues?.get(1) ?: continue
+            if (upper.startsWith("/data/adb") || upper.contains("/adb/modules")) hits += upper
+        }
+        return if (hits.isEmpty()) "clean" else hits.joinToString(", ")
+    }
+
     fun tasks(ctx: Context): List<ProbeTask> = buildList {
 
         add(probe("net:sock_diag", ctx.getString(R.string.t_net_sock_diag), Category.NETWORK, listOf(
@@ -98,18 +118,42 @@ object FrontierProbes {
 
         add(probe("net:netlink_route", ctx.getString(R.string.t_netlink_route_boundary), Category.INTEGRITY, listOf(
             jm("expected: an untrusted_app is denied a NETLINK_ROUTE RTM_GETLINK dump (the route-socket boundary holds)") {
-                if (selfDomain() != "untrusted_app") return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
-                "denied"
+                if (!routeBoundaryApplies()) return@jm Sentinels.RESTRICTED
+                ROUTE_BOUNDARY_HOLDS
             },
             nm("NETLINK_ROUTE RTM_GETLINK dump as untrusted_app") {
-                if (selfDomain() != "untrusted_app") return@nm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
-                when (val r = NativeBridge.netlinkRoute()) {
-                    null -> ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
-                    "denied" -> "denied"
+                if (!routeBoundaryApplies()) return@nm Sentinels.RESTRICTED
+                val r = NativeBridge.netlinkRoute()
+                when {
+                    r == "denied" -> ROUTE_BOUNDARY_HOLDS
+                    r == null || !r.startsWith("leak") -> Sentinels.RESTRICTED
                     else -> "LEAK the route socket accepted the dump ($r): the untrusted_app NETLINK_ROUTE boundary is dropped (a sepolicy reload cleared the ANDROID_NETLINK_* bits)"
                 }
             },
             nm("SELinux domain (/proc/self/attr/current)", compare = false) { selfDomain() ?: "unreadable" },
+        )))
+
+        add(probe("frontier:setresuid_kill", ctx.getString(R.string.t_frontier_setresuid_kill), Category.INTEGRITY, listOf(
+            jm("expected: setresuid to a smaller uid returns EPERM on stock, the kernel does not kill the caller") { "clean" },
+            nm("fork a child, raw setresuid(smaller uid) under a SIGSYS guard, classify kill vs EPERM") {
+                when (NativeBridge.setresuidKill()) {
+                    "clean" -> "clean"
+                    "sigkill" -> "LEAK setresuid to a smaller uid was SIGKILLed: a KernelSU+SUSFS kernel kills the caller where stock returns EPERM"
+                    "success" -> "LEAK setresuid to a smaller uid unexpectedly succeeded"
+                    else -> Sentinels.RESTRICTED
+                }
+            },
+        )))
+
+        add(probe("integrity:syscall_interposed", ctx.getString(R.string.t_syscall_interposed), Category.INTEGRITY, listOf(
+            jm("expected: the libc syscall() entry answers exactly like the kernel, also for an invalid pointer") { "clean" },
+            nm("syscall() vs a direct kernel call with an invalid path pointer, in a child process") {
+                when (val r = NativeBridge.syscallInterposed()) {
+                    null, "restricted" -> Sentinels.RESTRICTED
+                    "clean" -> "clean"
+                    else -> "INTERPOSED syscall() does not behave like the kernel ($r)"
+                }
+            },
         )))
 
         add(probe("mount:peer_gap", ctx.getString(R.string.t_mount_peer_gap), Category.INTEGRITY, listOf(
@@ -126,6 +170,13 @@ object FrontierProbes {
 
         add(probe("mount:fdinfo_mnt", ctx.getString(R.string.t_mount_fdinfo_mnt), Category.INTEGRITY, listOf(
             jm("fdinfo mnt_id vs mountinfo") { fdinfoOrphan() },
+        )))
+
+        add(probe("mount:overlay_upperdir", ctx.getString(R.string.t_mount_overlay_upperdir), Category.INTEGRITY, listOf(
+            jm("expected: no overlay mount whose upperdir sits under a module path (/data/adb, /adb/modules)") { "clean" },
+            nm("parse /proc/self/mountinfo overlay upperdir (native read)") {
+                overlayUpperdir(NativeBridge.readFile("/proc/self/mountinfo", 1 shl 20))
+            },
         )))
 
         add(probe("proc:readproc_gid", ctx.getString(R.string.t_proc_readproc_gid), Category.PROCESS, listOf(

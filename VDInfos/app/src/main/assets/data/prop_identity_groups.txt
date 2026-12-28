@@ -20,18 +20,15 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 #
-# Equivalence groups for the partition-variants identity check. Tokens on one
-# line are treated as the same vendor/device, so a legitimate rebrand or a
-# per-partition codename does NOT read as a cross-partition divergence. Values
-# outside any group still split as before. Lowercase; one group per line.
+# Tokens on one line name the same vendor or device. Lowercase, one group per line.
 #
 # Xiaomi sub-brands (POCO/Redmi ship Xiaomi's system image)
 xiaomi,redmi,poco
 # BBK family (OnePlus/OPPO/realme share the same base)
 oneplus,oplus,oppo,realme
-# Samsung per-partition device codenames (add pairs as observed)
+# Samsung per-partition device codenames
 a25x,essi
-# Xiaomi/POCO device codename <-> market model number <-> regional SKU (observed)
+# Xiaomi/POCO device codename <-> market model number <-> regional SKU
 lapis,25080rabdt
 onyx,onyx_in,onyx_global,25053pc47i,25053pc47g
 topaz,topaz_global,23021raa2y,redmi note 12

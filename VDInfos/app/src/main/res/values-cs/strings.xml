@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Debugger metod</string>
+    <string name="app_tagline">Debugger metod zařízení</string>
 
     <!-- Akce -->
     <string name="action_reveal">Zobrazit identity</string>
@@ -114,9 +114,9 @@
     <!-- Řešení -->
     <string name="sol_title">Jak opravit</string>
     <string name="card_details">Podrobnosti</string>
-    <string name="sol_root_detector">Tyto nainstalované aplikace hledají root. Přidej zde nalezené balíčky jako cíle do svého frameworku skrývání (HMA-OSS).</string>
-    <string name="sol_attest_patch">Atestace hlásí jiný security patch než property. Nastav ho v nástroji keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); mění jen atestaci.</string>
-    <string name="sol_patch_prop">Framework a property ukazují různá data patche. Srovnej je přes resetprop; nástroje keybox mění jen atestaci, ne properties.</string>
+    <string name="sol_root_detector">Tyto nainstalované aplikace hledají root. Přidejte zde nalezené balíčky jako cíle do svého skrývacího frameworku (HMA-OSS).</string>
+    <string name="sol_attest_patch">Atestace hlásí jiný security patch než vlastnost. Nastavte ho v nástroji keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); mění jen atestaci.</string>
+    <string name="sol_patch_prop">Framework a vlastnost ukazují různá data patche. Srovnejte je přes resetprop; nástroje keybox mění jen atestaci, ne vlastnosti.</string>
 
     <string name="t_attestation_app_id">ID aplikace v atestaci (balíček + podpis)</string>
     <string name="t_km_os_coherence">Éra HAL atestace vs atestovaná verze OS</string>
@@ -146,25 +146,26 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Přístupnost povolena</string>
     <string name="t_accounts">Účty</string>
-    <string name="t_active_subscriptions">Aktivní předplatná</string>
+    <string name="t_active_subscriptions">Aktivní SIM karty</string>
     <string name="t_advertising_id">Reklamní ID</string>
     <string name="t_advertising_id_keys_settings_stores">Klíče reklamního ID (settings)</string>
-    <string name="t_spoof_consistency">Konzistence spoof: %1$s</string>
-    <string name="t_spoof_sweep">Kontrola konzistence spoof (všechna nastavení)</string>
+    <string name="t_spoof_consistency">Konzistence podvržení: %1$s</string>
+    <string name="t_spoof_sweep">Kontrola konzistence podvržení (všechna nastavení)</string>
     <string name="t_analysis_emulator_apps">Analytické / emulátorové aplikace</string>
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">cmdline jiného procesu (init)</string>
     <string name="t_another_process_maps_init">maps jiného procesu (init)</string>
-    <string name="t_attestation_keymaster_version">Verze attestation / keymaster</string>
-    <string name="t_attestation_available">Attestation dostupné</string>
-    <string name="t_attestation_provisioning_signer">Provisioning attestation (podepisující)</string>
+    <string name="t_attestation_keymaster_version">Verze atestace / keymaster</string>
+    <string name="t_attestation_available">Atestace dostupná</string>
+    <string name="t_attestation_provisioning_signer">Provisioning atestace (podepisující)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Úroveň zabezpečení attestation</string>
-    <string name="t_sec_level_coherence">Úroveň zabezpečení attestation vs klíče</string>
+    <string name="t_attestation_security_level">Úroveň zabezpečení atestace</string>
+    <string name="t_sec_level_coherence">Úroveň zabezpečení atestace vs klíče</string>
     <string name="t_key_security_env">Prostředí zabezpečení klíče (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">Úroveň listu RKP vs. úroveň klíče</string>
+    <string name="t_rkp_level_source">Úroveň zabezpečení atestace vs podepisujícího</string>
     <string name="t_rkp_bootstate_coherence">Koherence stavu spuštění RKP</string>
     <string name="t_netlink_route_boundary">Hranice route-socketu Netlink</string>
+    <string name="t_frontier_setresuid_kill">Hranice snížení uid přes setresuid</string>
     <string name="t_appcompat_override">Přepsání identity zařízení pro jednotlivé aplikace (appcompat)</string>
     <string name="t_block_untrusted_touches">Blokovat nedůvěryhodné dotyky</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -246,7 +247,7 @@
     <string name="t_network_interfaces">Síťová rozhraní</string>
     <string name="t_os_release">Verze OS</string>
     <string name="t_os_security_patch_level">Úroveň bezpečnostního patche OS</string>
-    <string name="t_os_version_attested">Verze OS (ověřená)</string>
+    <string name="t_os_version_attested">Verze OS (atestovaná)</string>
     <string name="t_pid">PID</string>
     <string name="t_primary_abi">Primární ABI</string>
     <string name="t_primary_imei">Primární IMEI</string>
@@ -311,7 +312,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Hash verified boot / otisk vbmeta</string>
     <string name="t_verified_boot_key">Klíč verified boot</string>
     <string name="t_vbkey_coherence">Koherence klíče verified boot (locked + samé nuly = padělaný keybox)</string>
-    <string name="t_vbmeta_key_digest">Digest veřejného klíče VBMETA (stock = prázdné)</string>
+    <string name="t_vbmeta_key_digest">Digest veřejného klíče VBMETA</string>
+    <string name="t_boot_key_owner">Klíč Verified Boot vs. deklarované zařízení</string>
+    <string name="t_era_framework">API frameworku vs. verze Androidu</string>
+    <string name="t_era_props">Systémové vlastnosti vs. verze Androidu</string>
+    <string name="t_era_modules">Systémové moduly vs. verze Androidu</string>
+    <string name="t_era_features">Systémové funkce vs. verze Androidu</string>
+    <string name="t_hidden_api_gate">Omezení skrytých API</string>
+    <string name="sol_version_era">Systém obsahuje obsah z jiné verze Androidu, než jakou hlásí. Zajistěte, aby hlášená verze odpovídala běžícímu systému.</string>
     <string name="t_verified_boot_state">Stav verified boot</string>
     <string name="t_prop_area_tamper">Oblast systémových vlastností</string>
     <string name="t_supplementary_groups">Doplňkové skupiny</string>
@@ -472,15 +480,16 @@
     <string name="t_isrc_gap_update_owner_drift">Nesoulad: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Nesoulad: aplikace je vlastní installer</string>
     <string name="t_isrc_landscape">Přehled zdrojů instalace (všechny aplikace dle instalátoru)</string>
-    <string name="t_installed_packages_diff">Nainstalované balíčky: odlišné (JVM x pm)</string>
+    <string name="t_installed_packages_diff">Nainstalované balíčky: odlišné (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Změněné, ale chybějící balíčky</string>
-    <string name="t_installed_applications_diff">Nainstalované aplikace: odlišné (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Nainstalované aplikace: odlišné (JVM vs pm)</string>
     <string name="t_selinux_status">Stránka status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Sonda politiky SELinux (typy + AVC)</string>
     <string name="t_manager_doors">Viditelnost aplikace správce</string>
     <string name="t_net_sock_diag">Zásada Netlink sock_diag</string>
     <string name="t_mount_peer_gap">Integrita peer-group připojení</string>
     <string name="t_mount_fdinfo_mnt">Mount id vs otevřené deskriptory</string>
+    <string name="t_mount_overlay_upperdir">Overlay upperdir (připojený modul)</string>
     <string name="t_proc_readproc_gid">Doplňkové GID zygote</string>
     <string name="t_proc_fd_graph">Sčítání deskriptorů</string>
     <string name="t_mem_anon_exec">Anonymní spustitelná mapování</string>
@@ -547,7 +556,7 @@
     <string name="t_attest_synth_paradox">Atestace vs stav za běhu</string>
     <string name="t_baseband_coherence">Koherence verze baseband</string>
     <string name="t_datadir_errno_oracle">Sonda datového adresáře balíčku</string>
-    <string name="t_device_id">Identita zařízení z attestace vs Build</string>
+    <string name="t_device_id">Identita zařízení z atestace vs Build</string>
     <string name="t_feature_spoof">Konzistence systémových funkcí</string>
     <string name="t_fingerprint_rebuild">Rekonstrukce fingerprintu</string>
     <string name="t_gap_mapped">Pokrytí paměťové mapy</string>
@@ -579,6 +588,7 @@
     <string name="t_signing_keys">Podpisové klíče (očekává se release-keys)</string>
     <string name="t_statfs_consistency">Konzistence velikosti úložiště</string>
     <string name="t_verifier_adb_installs">Ověřovat aplikace přes USB (package verifier)</string>
+    <string name="t_play_protect">Stav Play Protect</string>
     <string name="t_zygisk_loader_footprint">Zbytek loaderu v paměti</string>
     <string name="t_zygote_gid">Konzistence GID zygote</string>
     <string name="about_trademarks">VD Infos je nezávislý, neoficiální výzkumný a diagnostický nástroj. Není spojen s žádným z dodavatelů, jejichž software, služby nebo značky čte, detekuje či pojmenovává, ani jimi není podporován nebo sponzorován (včetně Google LLC a Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" a všechny ostatní názvy produktů, loga a ochranné známky jsou majetkem svých příslušných vlastníků. VD Infos čte pouze to, co se již nachází ve vašem zařízení, a nikam nic neodesílá.</string>
@@ -594,12 +604,13 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures a hardwarové uzly se neshodují v otázce funkce zařízení, takže je funkce skryta nebo předstírána jednou cestou, ale ne ostatními. Zajistěte, aby každá cesta dotazu na funkci i hardware hlásily stejnou přítomnost.</string>
     <string name="sol_fingerprint_rebuild">Otisk buildu se sestavuje v době buildu jako BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS. Když se Build.FINGERPRINT nerovná této rekonstrukci z vlastních složkových polí, podvržení změnilo otisk, aniž by sjednotilo každou složku (nebo naopak). Zajistěte konzistenci otisku a jeho složek.</string>
     <string name="sol_hidden_app_usage_leak">Balíček se může vynořit přes API usage-stats i tehdy, když je držen mimo seznam nainstalovaných balíčků. Přidejte takové balíčky do svého skrývacího frameworku (HMA-OSS), aby byly skryty i před API usage-stats, nejen před seznamem balíčků.</string>
+    <string name="sol_play_protect">Play Protect není plně zapnutý. Otevřete Obchod Play, přejděte do nastavení Play Protect a zapněte všechny možnosti.</string>
     <string name="sol_launch_sender_pkg_leak">Na proměřených ROM je vrácený IntentSender klíčován pouze dvojicí (caller, name): jeho pole tvůrce jsou pole volajícího a equals se liší jen názvem, takže nenese žádný signál nainstalováno/skryto (porovnání s náhodným neexistujícím názvem je falešně pozitivní). Prozradí se jen tehdy, pokud se viditelný nainstalovaný balíček a neexistující název liší v poli nezávislém na volajícím; pokud ano, přimějte skrývací framework (HMA-OSS), aby pro skryté balíčky vracel ekvivalent neexistujícího.</string>
     <string name="sol_libc_identity">Namapování načtené libc (device a inode) neodpovídá souboru libc.so na disku, takže knihovna byla nahrazena nebo připojena bind-mountem (hooknutá libc). Poskytněte pravou libc, nebo skryjte náhradní připojení před aplikací.</string>
-    <string name="sol_lock_coherence">Na stock uzamčeném zařízení souhlasí každá vlastnost zámku bootloaderu a verified-boot: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, záruka neporušena. Když jedna tvrdí uzamčeno, zatímco jiná stále čte odemčeno, podvržení opravilo některé, ale ne všechny. Normalizujte každou vlastnost zámku na stejný stav.</string>
+    <string name="sol_lock_coherence">Na uzamčeném továrním zařízení souhlasí každá vlastnost zámku bootloaderu a verified-boot: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, záruka neporušena. Když jedna tvrdí uzamčeno, zatímco jiná stále čte odemčeno, podvržení opravilo některé, ale ne všechny. Normalizujte každou vlastnost zámku na stejný stav.</string>
     <string name="sol_otacerts_signing_key">Podpisový certifikát OTA (otacerts.zip) je veřejný testovací klíč AOSP, takže build se čte jako podepsaný testovacím klíčem, i když ro.build.tags tvrdí release-keys. Poskytněte otacerts.zip podepsaný release klíčem přes svůj modul pro přesměrování souborů a sjednoťte ro.*.build.tags napříč každým oddílem, aby se soubor a vlastnosti shodovaly.</string>
     <string name="sol_perm_path_coherence">Stejné oprávnění rozřešuje několik kódových cest: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), udělené příznaky z getPackageInfo(GET_PERMISSIONS) a nízkoúrovňový binder IPackageManager.checkUidPermission. Na nedotčeném systému se všechny dosažitelné cesty shodují a privilegované oprávnění (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) je na každé z nich odepřeno. Hook, který podvrhne nebo skryje oprávnění na jedné cestě, ale ne na jiné, nebo který udělí privilegované oprávnění, jež běžná aplikace nikdy mít nemůže, se zde rozchází. Rozřešujte oprávnění konzistentně napříč každou cestou; nepodvrhujte udělení jen na té cestě, kterou detektor náhodou čte.</string>
-    <string name="sol_phantom_monitor">Stock zařízení neprozrazuje, zda byl monitor fantomových procesů změněn. Přidejte toto nastavení do předvoleb podvržení svého skrývacího frameworku (HMA-OSS), aby se četlo jako na stock zařízení, a vyhněte se vlastnosti pro přepsání feature-flag.</string>
+    <string name="sol_phantom_monitor">Tovární zařízení neprozrazuje, zda byl monitor fantomových procesů změněn. Přidejte toto nastavení do předvoleb podvržení svého skrývacího frameworku (HMA-OSS), aby se četlo jako na továrním zařízení, a vyhněte se vlastnosti pro přepsání feature-flag.</string>
     <string name="sol_platform_signer">Podpis balíčku platformy (android) odhaluje podepisovatele mimo OEM (custom ROM nebo testovací klíč AOSP) nebo OEM, který neodpovídá uváděnému výrobci. Podvrhněte podpis platformy (jak to dělá spoofSignature v PlayIntegrityForku), aby balíček android hlásil certifikát platformy uváděného OEM.</string>
     <string name="sol_prov_fingerprint">Otisk RKP (z certifikátu RKP) neodpovídá otisku buildu tohoto zařízení, takže keybox patří jinému zařízení. Použijte keybox vytvořený pro toto zařízení.</string>
     <string name="sol_prov_vbmeta_reuse">Hodnota vbmeta_digest z RKP (z certifikátu RKP) neodpovídá runtime hashi verified boot zařízení, takže keybox byl vytvořen na jiném zařízení (znovu použitý nebo sdílený keybox) nebo bylo zařízení po vytvoření aktualizováno. Použijte keybox vytvořený pro toto zařízení.</string>
@@ -630,11 +641,18 @@
     <string name="usage_access_body">Detekce balíčku skrytého ze seznamu nainstalovaných balíčků přes API usage-stats vyžaduje přístup k údajům o využití. Udělte jej této aplikaci v nastavení systému a pak se vraťte.</string>
     <string name="usage_access_open">Otevřít nastavení</string>
     <string name="usage_access_title">Je potřeba přístup k využití</string>
-    <string name="sol_debug_ramdisk">Při továrním bootu je /debug_ramdisk prázdný nebo chybí. Soubory tam připravené jsou root pro raný boot nebo payload modulu. Vyčisti /debug_ramdisk od připraveného obsahu, nebo ho drž v namespace, který tato aplikace nemůže číst.</string>
-    <string name="sol_loop_orphan">Na továrním zařízení je každý ext4 loop podepřen systémovým připojením v tomto namespace. Loop bez systémového bodu připojení je modul nebo overlay připojený mimo tovární rozvržení. Připoj takové loopy pod systémovou cestu, nebo je drž v mount namespace, který tato aplikace nesdílí.</string>
-    <string name="sol_multiuser_oracle">Sekundární uživatel nebo soukromý prostor prosákne, když ho stat na /data/user/&lt;id&gt; čte jako přítomný, zatímco UserManager ho neuvádí. Uveď obojí do souladu: buď drž datový adresář uživatele nedosažitelný pro neprivilegovanou aplikaci, nebo neskrývej uživatele, kterého jeho vlastní adresář stále prozrazuje.</string>
-    <string name="sol_prov_manufacturer">Výrobce RKP (z certifikátu RKP) neodpovídá tomuto zařízení, takže keybox byl zřízen pro jiné zařízení. Použij keybox zřízený na tomto zařízení.</string>
-    <string name="sol_rom_identity">Na poctivém zařízení SoC, baseband a identita init odpovídají deklarované značce a modelu. Když vlastnost identity ROM nebo hardwaru odporuje tvrzenému zařízení, spoof fingerprintu pokryl vlastnosti produktu, ale ne hardwarové. Drž každou plochu identity (SoC, baseband, init.svc, cpuinfo) v souladu se spoofnutým zařízením.</string>
-    <string name="sol_stock_path_hidden">Standardní systémová cesta Androidu je na továrním zařízení přítomná, takže tovární cesta, která se čte jako chybějící, znamená, že ji skrývací vrstva skrývá příliš, což je samo o sobě tell. Skrývej jen cesty root a modulů, nikdy cestu, která existuje na čistém zařízení.</string>
-    <string name="sol_version_cluster">Tovární build se sám se sebou shoduje na svém stavu vydání: codename, release-nebo-preview SDK a token fingerprintu se čtou všechny jako release, nebo všechny jako preview, nikdy smíšeně. Když se jeden signál čte jako release, zatímco jiný jako preview, spoof změnil některé vlastnosti verze, ale ne všechny. Zarovnej každý signál stavu verze na stejný kanál.</string>
+    <string name="sol_debug_ramdisk">Při továrním bootu je /debug_ramdisk prázdný nebo chybí. Soubory tam připravené jsou payload rootu nebo modulu pro raný boot. Vyčistěte /debug_ramdisk od připraveného obsahu, nebo ho držte v namespace, který tato aplikace nemůže číst.</string>
+    <string name="sol_loop_orphan">Na továrním zařízení je každý ext4 loop podepřen systémovým připojením v tomto namespace. Loop bez systémového bodu připojení je modul nebo overlay připojený mimo tovární rozvržení. Připojte takové loopy pod systémovou cestu, nebo je držte v mount namespace, který tato aplikace nesdílí.</string>
+    <string name="sol_multiuser_oracle">Sekundární uživatel nebo soukromý prostor prosákne, když ho stat na /data/user/&lt;id&gt; čte jako přítomný, zatímco UserManager ho neuvádí. Uveďte obojí do souladu: buď držte datový adresář uživatele nedosažitelný pro neprivilegovanou aplikaci, nebo neskrývejte uživatele, kterého jeho vlastní adresář stále prozrazuje.</string>
+    <string name="sol_prov_manufacturer">Výrobce RKP (z certifikátu RKP) neodpovídá tomuto zařízení, takže keybox byl vytvořen pro jiné zařízení. Použijte keybox vytvořený na tomto zařízení.</string>
+    <string name="sol_rom_identity">Na poctivém zařízení SoC, baseband a identita init odpovídají deklarované značce a modelu. Když vlastnost identity ROM nebo hardwaru odporuje tvrzenému zařízení, podvržení fingerprintu pokrylo vlastnosti produktu, ale ne hardwarové. Držte každou plochu identity (SoC, baseband, init.svc, cpuinfo) v souladu se spoofnutým zařízením.</string>
+    <string name="sol_stock_path_hidden">Standardní systémová cesta Androidu je na továrním zařízení přítomná, takže tovární cesta, která se čte jako chybějící, znamená, že ji skrývací vrstva skrývá příliš, což je samo o sobě tell. Skrývejte jen cesty root a modulů, nikdy cestu, která existuje na čistém zařízení.</string>
+    <string name="sol_version_cluster">Tovární build se sám se sebou shoduje na svém stavu vydání: codename, release-nebo-preview SDK a token fingerprintu se čtou všechny jako release, nebo všechny jako preview, nikdy smíšeně. Když se jeden signál čte jako release, zatímco jiný jako preview, podvržení změnilo některé vlastnosti verze, ale ne všechny. Zarovnejte každý signál stavu verze na stejný kanál.</string>
+    <string name="t_vulkan_device">Typ fyzického zařízení Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">Počáteční úroveň API vs běžící SDK</string>
+    <string name="t_sensor_feature_default_desync">Funkce senzoru vs výchozí senzor</string>
+    <string name="t_tel_feature_phonetype_desync">Funkce telefonie vs typ telefonu</string>
+    <string name="t_tee_health">Stav TEE (hardwarový klíč vs atestace)</string>
+    <string name="t_syscall_interposed">Vstup syscall(): libc vs jádro</string>
+    <string name="t_pixel_build_id">Build ID Pixelu vs vydané sestavení</string>
 </resources>

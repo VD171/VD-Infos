@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Yöntem hata ayıklayıcı</string>
+    <string name="app_tagline">Cihaz yöntem hata ayıklayıcısı</string>
 
     <!-- Eylemler -->
     <string name="action_reveal">Kimlikleri göster</string>
@@ -112,9 +112,9 @@
     <!-- Çözüm -->
     <string name="sol_title">Nasıl düzeltilir</string>
     <string name="card_details">Ayrıntılar</string>
-    <string name="sol_root_detector">Bu kurulu uygulamalar root arar. Burada bulunan paketleri gizleme çerçevene (HMA-OSS) hedef olarak ekle.</string>
-    <string name="sol_attest_patch">Doğrulama, property\'den farklı bir security patch bildiriyor. Onu keybox aracında ayarla (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); yalnızca doğrulamayı değiştirir.</string>
-    <string name="sol_patch_prop">Framework ve property farklı patch tarihleri gösterir. Onları resetprop ile hizala; keybox araçları yalnızca doğrulamayı değiştirir, properties\'i değil.</string>
+    <string name="sol_root_detector">Bu kurulu uygulamalar root arar. Burada bulunan paketleri gizleme çerçevenize (HMA-OSS) hedef olarak ekleyin.</string>
+    <string name="sol_attest_patch">Doğrulama, sistem özelliğinden farklı bir security patch bildiriyor. Onu keybox aracınızda ayarlayın (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); yalnızca doğrulamayı değiştirir.</string>
+    <string name="sol_patch_prop">Framework ve sistem özelliği farklı patch tarihleri gösterir. Onları resetprop ile hizalayın; keybox araçları yalnızca doğrulamayı değiştirir, sistem özelliklerini değil.</string>
 
     <string name="t_attestation_app_id">Doğrulama uygulama kimliği (paket + imza)</string>
     <string name="t_km_os_coherence">Doğrulama HAL dönemi vs doğrulanan OS sürümü</string>
@@ -144,7 +144,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Erişilebilirlik etkin</string>
     <string name="t_accounts">Hesaplar</string>
-    <string name="t_active_subscriptions">Etkin abonelikler</string>
+    <string name="t_active_subscriptions">Etkin SIM kartlar</string>
     <string name="t_advertising_id">Reklam kimliği</string>
     <string name="t_advertising_id_keys_settings_stores">Reklam kimliği anahtarları (settings)</string>
     <string name="t_spoof_consistency">Spoof tutarlılığı: %1$s</string>
@@ -160,9 +160,10 @@
     <string name="t_attestation_security_level">Attestation güvenlik düzeyi</string>
     <string name="t_sec_level_coherence">Attestation ile anahtar güvenlik düzeyi</string>
     <string name="t_key_security_env">Anahtar güvenlik ortamı (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP yaprak düzeyi vs. anahtar düzeyi</string>
+    <string name="t_rkp_level_source">Attestation ile imzalayan güvenlik düzeyi</string>
     <string name="t_rkp_bootstate_coherence">RKP önyükleme durumu tutarlılığı</string>
     <string name="t_netlink_route_boundary">Netlink rota soketi sınırı</string>
+    <string name="t_frontier_setresuid_kill">setresuid uid düşürme sınırı</string>
     <string name="t_appcompat_override">Uygulama başına kimlik geçersiz kılma (appcompat)</string>
     <string name="t_block_untrusted_touches">Güvenilmeyen dokunuşları engelle</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -225,7 +226,7 @@
     <string name="t_kernel_version_string">Çekirdek (sürüm dizesi)</string>
     <string name="t_kptr_restrict">Çekirdek işaretçisi ifşası</string>
     <string name="t_kernel_version_claim">Çekirdek sürüm iddiası (ro.kernel.version vs uname)</string>
-    <string name="t_kernel_script_scan">Çekirdek sürümü yazısı</string>
+    <string name="t_kernel_script_scan">Çekirdek sürümünün yazı sistemi</string>
     <string name="t_kernel_build_date">Çekirdek derleme tarihi vs ROM</string>
     <string name="t_kernel_config">Çekirdek yapılandırması (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Çekirdek modülleri ve sembolleri</string>
@@ -309,7 +310,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Verified boot hash / vbmeta özeti</string>
     <string name="t_verified_boot_key">Verified boot anahtarı</string>
     <string name="t_vbkey_coherence">Verified boot anahtarı tutarlılığı (locked + tümü sıfır = sahte keybox)</string>
-    <string name="t_vbmeta_key_digest">VBMETA genel anahtar özeti (stok = boş)</string>
+    <string name="t_vbmeta_key_digest">VBMETA genel anahtar özeti</string>
+    <string name="t_boot_key_owner">Verified Boot anahtarı ile bildirilen aygıt karşılaştırması</string>
+    <string name="t_era_framework">Framework API\'leri ile Android sürümü karşılaştırması</string>
+    <string name="t_era_props">Sistem özellikleri ile Android sürümü karşılaştırması</string>
+    <string name="t_era_modules">Sistem modülleri ile Android sürümü karşılaştırması</string>
+    <string name="t_era_features">Sistem işlevleri ile Android sürümü karşılaştırması</string>
+    <string name="t_hidden_api_gate">Gizli API kısıtlaması</string>
+    <string name="sol_version_era">Sistem, bildirdiğinden farklı bir Android sürümüne ait içerik barındırıyor. Bildirilen sürümü çalışan sistemle eşleştirin.</string>
     <string name="t_verified_boot_state">Verified boot durumu</string>
     <string name="t_prop_area_tamper">Sistem özelliği alanı</string>
     <string name="t_supplementary_groups">Ek gruplar</string>
@@ -393,7 +401,7 @@
     <string name="t_self_packageGids">Paket GID\'leri</string>
     <string name="t_self_packageUid">Paket UID (PM)</string>
     <string name="t_self_installer">Yükleyici paketi</string>
-    <string name="t_self_installSource">Yükleme kaynağı</string>
+    <string name="t_self_installSource">Kurulum kaynağı</string>
     <string name="t_self_times">İlk yükleme / son güncelleme</string>
     <string name="t_self_versionCode">Bu uygulamanın versionCode\'u</string>
     <string name="t_self_targetSdk">Bu uygulamanın targetSdk\'si</string>
@@ -469,16 +477,17 @@
     <string name="t_isrc_gap_system_shell_installed">Tutarsızlık: sistem uygulaması shell ile kuruldu</string>
     <string name="t_isrc_gap_update_owner_drift">Tutarsızlık: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Tutarsızlık: uygulama kendi installer’ı</string>
-    <string name="t_isrc_landscape">Kurulum kaynağı manzarası (tüm uygulamalar kurucuya göre)</string>
-    <string name="t_installed_packages_diff">Yüklü paketler: farklı (JVM x pm)</string>
+    <string name="t_isrc_landscape">Kurulum kaynağı manzarası (tüm uygulamalar yükleyiciye göre)</string>
+    <string name="t_installed_packages_diff">Yüklü paketler: farklı (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Değişen ama olmayan paketler</string>
-    <string name="t_installed_applications_diff">Yüklü uygulamalar: farklı (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Yüklü uygulamalar: farklı (JVM vs pm)</string>
     <string name="t_selinux_status">SELinux status sayfası (policyload/seq)</string>
     <string name="t_selinux_policy_probe">SELinux politika sondası (tipler + AVC)</string>
     <string name="t_manager_doors">Yönetici uygulama görünürlüğü</string>
     <string name="t_net_sock_diag">Netlink sock_diag politikası</string>
     <string name="t_mount_peer_gap">Mount peer-group bütünlüğü</string>
     <string name="t_mount_fdinfo_mnt">Mount id vs açık tanımlayıcılar</string>
+    <string name="t_mount_overlay_upperdir">Overlay upperdir (bağlı modül)</string>
     <string name="t_proc_readproc_gid">Zygote ek GID\'leri</string>
     <string name="t_proc_fd_graph">Tanımlayıcı sayımı</string>
     <string name="t_mem_anon_exec">Anonim yürütülebilir eşlemeler</string>
@@ -577,13 +586,14 @@
     <string name="t_signing_keys">İmzalama anahtarları (release-keys bekleniyor)</string>
     <string name="t_statfs_consistency">Depolama boyutu tutarlılığı</string>
     <string name="t_verifier_adb_installs">Uygulamaları USB üzerinden doğrula (package verifier)</string>
+    <string name="t_play_protect">Play Protect durumu</string>
     <string name="t_zygisk_loader_footprint">Bellekte yükleyici kalıntısı</string>
     <string name="t_zygote_gid">Zygote GID tutarlılığı</string>
     <string name="about_trademarks">VD Infos bağımsız, resmi olmayan bir araştırma ve tanılama aracıdır. Okuduğu, tespit ettiği veya adını andığı yazılım, hizmet ya da markaların sahibi olan sağlayıcıların hiçbiriyle bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir (Google LLC ve Android Open Source Project dâhil). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" ve diğer tüm ürün adları, logolar ve ticari markalar ilgili sahiplerinin mülkiyetindedir. VD Infos yalnızca cihazınızda hâlihazırda bulunanları okur ve hiçbir yere hiçbir şey göndermez.</string>
     <string name="note_art_dexopt_self">Sağlık sinyali, root göstergesi değil. Diskte AOT bir base.odex var ama uygulama yorumlanarak çalışıyor (çalıştırılabilir eşleme yok), yani odex reddedilmiş (boot-image güncel değil, ART boot image bir apex güncellemesinden sonra değişti). O zaman hizmet uygulamaları ve Play Protect uygulama doğrulaması zamanında başlayamayabilir. Kullanıcı tarafı vekil; yetkili denetim root tarafındadır.</string>
     <string name="sol_art_dexopt_self">root olarak yeniden derleyin (pm compile -a -m speed) veya boot image\'i yeniden oluşturmak ve uygulamalara yeniden dexopt yapmak için yeniden başlatın.</string>
     <string name="sol_atexit_drift">libc çıkış işleyicileri __cxa_atexit ve __cxa_finalize libc içinde çözümlenmelidir. Başka bir kütüphaneye veya anonim bir bölgeye çözümlendiklerinde, Zygisk tarzı bir enjektör araya girmiştir. Enjeksiyonu bu süreçten kaldırın.</string>
-    <string name="sol_baseband_coherence">Modem sürümü hem getRadioVersion hem de gsm.version.baseband ailesi tarafından bildirilir; hepsi aynı ürün yazılımını okur. Bir kaynak uyuşmadığında, bir property sahteciliği bazı takma adları yamalamış ama hepsini değil. Her baseband sürümü kaynağını aynı tutun.</string>
+    <string name="sol_baseband_coherence">Modem sürümü hem getRadioVersion hem de gsm.version.baseband ailesi tarafından bildirilir; hepsi aynı ürün yazılımını okur. Bir kaynak uyuşmadığında, bir sistem özelliği sahteciliği bazı takma adları yamalamış ama hepsini değil. Her baseband sürümü kaynağını aynı tutun.</string>
     <string name="sol_boot">Donanım doğrulaması (TEE) boot durumunu bildirir. Kilitli, doğrulanmış bir aygıt bildirmesi için bu uygulama paketini keybox aracınızın hedef listesine ekleyin.</string>
     <string name="sol_attest_consistency">Bu sondalar, aynı aygıtı tanımlaması gereken iki doğrulama yolunu çapraz denetler: EC zinciri karşısında RSA zinciri, yerel keystore2 zinciri karşısında yönetilen zincir veya yaprak imzası karşısında beklenen keybox türü. Bir uyuşmazlık, yollardan birinin yeniden yazıldığını ve diğerinin yazılmadığını ya da paylaşılan bir keybox kullanıldığını gösterir. keybox aracınızı her doğrulama yoluna yöneltin ki hepsi tutarlı kalsın.</string>
     <string name="sol_secure_hw">Anahtar güvenli donanımda bulunmalıdır: TEE ya da desteklemediği anahtar parametrelerini reddeden bir StrongBox güvenli öğesi. Bir yazılım güvenlik düzeyi veya desteklenmeyen parametreleri kabul eden bir StrongBox, güvenli donanımın öykünüldüğü anlamına gelir. Gerçek güvenli donanıma sahip bir aygıt ya da onu sadakatle modelleyen bir araç kullanın.</string>
@@ -592,9 +602,10 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures ve donanım düğümleri bir aygıt özelliği konusunda uyuşmuyor, yani bir özellik bir yoldan gizleniyor veya sahteleniyor ama diğerlerinden değil. Her özellik sorgu yolunun ve donanımın aynı varlığı bildirmesini sağlayın.</string>
     <string name="sol_fingerprint_rebuild">Build parmak izi, derleme sırasında BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS olarak oluşturulur. Build.FINGERPRINT kendi bileşen alanlarından yapılan bu yeniden oluşturmaya eşit olmadığında, bir sahtecilik parmak izini her bileşeni hizalamadan değiştirmiştir (veya tersi). Parmak izini ve bileşenlerini tutarlı hale getirin.</string>
     <string name="sol_hidden_app_usage_leak">Bir paket, kurulu paket listesinden dışarıda tutulsa bile usage-stats API\'leri üzerinden ortaya çıkabilir. Bu tür paketleri gizleme çerçevenize (HMA-OSS) ekleyin; böylece yalnızca paket listesinden değil, usage-stats API\'lerinden de gizlenirler.</string>
+    <string name="sol_play_protect">Play Protect tam olarak açık değil. Play Store\'u açın, Play Protect ayarlarına gidin ve tüm seçenekleri açın.</string>
     <string name="sol_launch_sender_pkg_leak">Ölçülmüş ROM\'larda döndürülen IntentSender yalnızca (caller, name) ile anahtarlanır: creator alanları çağıranınkidir ve equals yalnızca adla farklılaşır, bu yüzden kurulu/gizli sinyali taşımaz (rastgele var olmayan bir adla karşılaştırmak yanlış pozitiftir). Yalnızca görünür kurulu bir paket ile var olmayan bir ad, çağırandan bağımsız bir alanda farklılaşırsa sızar; öyleyse gizleme çerçevesinin (HMA-OSS) gizli paketler için var olmayana eşdeğeri döndürmesini sağlayın.</string>
     <string name="sol_libc_identity">Yüklenmiş libc eşlemesi (device ve inode) diskteki libc.so dosyasıyla eşleşmiyor, yani kütüphane değiştirilmiş veya bind-mount edilmiştir (hooklanmış bir libc). Gerçek libc\'yi sunun veya değiştirilen bağlamayı uygulamadan gizleyin.</string>
-    <string name="sol_lock_coherence">Stok, kilitli bir aygıtta her bootloader kilidi ve verified boot özelliği uyumludur: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garanti tetiklenmemiş. Biri kilitli derken bir diğeri hâlâ kilidi açık okunduğunda, bir sahtecilik bazılarını yamalamış ama hepsini değil. Her kilit özelliğini aynı duruma normalize edin.</string>
+    <string name="sol_lock_coherence">Stok, kilitli bir aygıtta her bootloader kilidi ve verified boot özelliği uyumludur: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, garanti bozulmamış. Biri kilitli derken bir diğeri hâlâ kilidi açık okunduğunda, bir sahtecilik bazılarını yamalamış ama hepsini değil. Her kilit özelliğini aynı duruma normalize edin.</string>
     <string name="sol_otacerts_signing_key">OTA imzalama sertifikası (otacerts.zip) genel AOSP test anahtarıdır, bu yüzden ro.build.tags release-keys iddia etse bile build test imzalı okunur. Dosya yönlendirme modülünüz aracılığıyla release imzalı bir otacerts.zip sunun ve dosya ile özelliklerin uyuşması için ro.*.build.tags değerlerini her bölümde hizalayın.</string>
     <string name="sol_perm_path_coherence">Aynı izin birkaç kod yoluyla çözümlenir: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), getPackageInfo(GET_PERMISSIONS) tarafından verilen bayraklar ve düşük düzeyli IPackageManager.checkUidPermission binder\'ı. Dokunulmamış bir sistemde erişilebilir tüm yollar uyumludur ve ayrıcalıklı bir izin (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) her birinde reddedilir. Bir izni bir yolda sahteleyen veya gizleyen ama diğerinde değil, ya da normal bir uygulamanın asla tutamayacağı ayrıcalıklı bir izni veren bir hook burada ayrışır. İzinleri her yolda tutarlı çözümleyin; yalnızca bir dedektörün okuduğu yolda bir izni sahtelemeyin.</string>
     <string name="sol_phantom_monitor">Stok bir aygıt, phantom-process izleyicisinin değiştirilip değiştirilmediğini açığa çıkarmaz. Ayarı gizleme çerçevenizin (HMA-OSS) sahteleme ön ayarlarına ekleyin ki stok bir aygıttaki gibi okunsun ve feature-flag geçersiz kılma özelliğinden kaçının.</string>
@@ -635,4 +646,11 @@
     <string name="sol_rom_identity">Dürüst bir cihazda SoC, baseband ve init kimliği, bildirilen marka ve modelle eşleşir. Bir ROM veya donanım kimlik özelliği, iddia edilen cihazla çeliştiğinde, bir fingerprint sahteciliği ürün özelliklerini kapsamış ama donanım özelliklerini kapsamamıştır. Her kimlik yüzeyini (SoC, baseband, init.svc, cpuinfo) sahte cihazla tutarlı tutun.</string>
     <string name="sol_stock_path_hidden">Standart bir Android sistem yolu stock bir cihazda bulunur, bu yüzden yok olarak okunan bir stock yol, bir gizleme katmanının onu aşırı gizlediği anlamına gelir ki bu başlı başına bir ipucudur. Yalnızca root ve modül yollarını gizleyin, temiz bir cihazda var olan bir yolu asla gizlemeyin.</string>
     <string name="sol_version_cluster">Stock bir yapı, yayın durumu konusunda kendisiyle uyumludur: kod adı, release-ya-da-preview SDK ve fingerprint belirteci hepsi release olarak okunur ya da hepsi preview olarak okunur, asla karışık değil. Bir sinyal release olarak okunurken bir diğeri preview olarak okunduğunda, bir sahtecilik bazı sürüm özelliklerini değiştirmiş ama hepsini değil. Her sürüm durumu sinyalini aynı kanala hizalayın.</string>
+    <string name="t_vulkan_device">Vulkan fiziksel aygıt türü</string>
+    <string name="t_coherence_first_api_le_sdk">Başlangıç API düzeyi vs çalışan SDK</string>
+    <string name="t_sensor_feature_default_desync">Sensör özelliği vs varsayılan sensör</string>
+    <string name="t_tel_feature_phonetype_desync">Telefon hizmeti özelliği vs telefon türü</string>
+    <string name="t_tee_health">TEE durumu (donanım anahtarı ile attestation)</string>
+    <string name="t_syscall_interposed">syscall() girişi: libc ile çekirdek</string>
+    <string name="t_pixel_build_id">Pixel Build ID ile yayımlanan derleme</string>
 </resources>

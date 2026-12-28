@@ -17,18 +17,9 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 #
-# Region / market suffixes appended to a device identity on some partitions but
-# not others. A stock device legitimately carries the same codename with a region
-# suffix on one partition (e.g. ro.product.product.name = <codename>_global) and
-# bare on another (ro.product.odm.name = <codename>), or dash-joined (some OEMs use
-# ro.product.name = <model>-RU vs <model>-OP). Both are the SAME device, so the
-# per-partition "Variants by partition" probe must treat them as one identity, not
-# a divergence.
+# Market suffixes that a device identity carries on some partitions and not on others. Both name the same device.
 #
-# A trailing "[-_]<suffix>" is stripped from an identity value before the
-# cross-partition comparison, but ONLY when the suffix is one of these market
-# codes AND the part before it is at least 2 chars - so a real codename is never
-# collapsed into a different device (two distinct codenames stay a divergence).
+# A trailing "[-_]<suffix>" is removed before the comparison when what is left has at least 2 characters.
 # One code per line, lowercase.
 #
 global

@@ -56,7 +56,9 @@ object SettingsSpoofProbes {
         Triple("global", "install_non_market_apps", null),
         Triple("global", "unknown_sources_default_reversed", null),
         Triple("global", "verifier_verify_adb_installs", null),
-        Triple("global", "package_verifier_user_consent", null),
+        Triple("global", "package_verifier_user_consent", "null|1"),
+        Triple("global", "package_verifier_enable", "null|1"),
+        Triple("global", "upload_apk_enable", "null|1"),
         Triple("global", "adb_enabled", "0"),
         Triple("global", "adb_wifi_enabled", "0"),
         Triple("global", "development_settings_enabled", "0"),
@@ -65,7 +67,7 @@ object SettingsSpoofProbes {
     private fun checkBaseline(c: Context, read: (Context, String, String) -> String?): String {
         val bad = STOCK_BASELINE.mapNotNull { (ns, k, want) ->
             val got = read(c, ns, k)?.takeIf { it.isNotEmpty() }
-            if (got == want) null else "$ns.$k=${got ?: "null"}(want=${want ?: "null"})"
+            if ((got ?: "null") in (want ?: "null").split('|')) null else "$ns.$k=${got ?: "null"}(want=${want ?: "null"})"
         }
         return if (bad.isEmpty()) "baseline-ok" else "DIVERGE: " + bad.joinToString(" | ")
     }

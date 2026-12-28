@@ -30,7 +30,7 @@
 /vendor/bin/su
 /magisk/.core/bin/su
 
-# RASP banking-app blocklists
+# Also looked for by app protection kits
 /data/local/bin/su
 /data/local/su
 /data/local/xbin/su

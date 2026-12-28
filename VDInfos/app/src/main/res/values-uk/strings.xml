@@ -141,6 +141,7 @@
     <string name="sol_signature_source">Сертифікат підпису, прочитаний із запису PackageManager, і той, що розібраний із файлу APK на диску, мають збігатися, а PackageManager має розпізнавати сертифікат файлу APK (hasSigningCertificate, checkSignatures). Коли вони розходяться, хук рівня PackageManager переписав повідомлений підпис, не торкаючись самого APK. Пряме читання APK все ще бачить справжній сертифікат.</string>
     <string name="sol_signature_sweep">Для кожного встановленого застосунку сертифікат підпису із запису PackageManager і той, що розібраний із його файлу APK, мають спільного підписанта. Застосунок, чиї два набори не перетинаються, має підроблений у PackageManager підпис, тоді як APK на диску зберіг справжній. Ротація ключів зберігає спільного підписанта, тож вона не позначається.</string>
     <string name="sol_hidden_app_usage_leak">Пакет може проявитися через API usage-stats навіть коли його тримають поза списком встановлених пакетів. Додайте такі пакети до вашого фреймворку приховування (HMA-OSS), щоб їх було приховано і від API usage-stats, а не лише зі списку пакетів.</string>
+    <string name="sol_play_protect">Play Protect увімкнено не повністю. Відкрийте Play Маркет, перейдіть до налаштувань Play Protect і ввімкніть усі параметри.</string>
     <string name="sol_launch_sender_pkg_leak">На вимірюваних ROM повернений IntentSender ключований лише за (caller, name): його поля-творці належать викликачу, а equals відрізняється лише за назвою, тож він не несе сигналу встановлено/приховано (порівняння з випадковою відсутньою назвою є хибним спрацюванням). Він витікає лише якщо видимий встановлений пакет і відсутня назва відрізняються полем, незалежним від викликача; якщо так, зробіть, щоб фреймворк приховування (HMA-OSS) повертав еквівалент відсутнього для прихованих пакетів.</string>
     <string name="sol_phantom_monitor">Стоковий пристрій не розкриває, чи було змінено монітор phantom-процесів. Додайте це налаштування до пресетів spoof вашого фреймворку приховування (HMA-OSS), щоб воно читалося як на стоковому пристрої, та уникайте властивості перевизначення feature-flag.</string>
     <string name="sol_otacerts_signing_key">Сертифікат підпису OTA (otacerts.zip) є публічним тестовим ключем AOSP, тож збірка читається як підписана тестовим ключем навіть коли ro.build.tags заявляє release-keys. Віддавайте підписаний release-ключем otacerts.zip через ваш модуль перенаправлення файлів і узгодьте ro.*.build.tags у всіх розділах, щоб файл і властивості збігалися.</string>
@@ -155,7 +156,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Спеціальні можливості увімкнено</string>
     <string name="t_accounts">Облікові записи</string>
-    <string name="t_active_subscriptions">Активні підписки</string>
+    <string name="t_active_subscriptions">Активні SIM-картки</string>
     <string name="t_advertising_id">Рекламний ID</string>
     <string name="t_advertising_id_keys_settings_stores">Ключі рекламного ID (сховища settings)</string>
     <string name="t_spoof_consistency">Узгодженість spoof: %1$s</string>
@@ -165,16 +166,17 @@
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">cmdline іншого процесу (init)</string>
     <string name="t_another_process_maps_init">maps іншого процесу (init)</string>
-    <string name="t_attestation_keymaster_version">Версія attestation / keymaster</string>
-    <string name="t_attestation_available">Attestation доступна</string>
-    <string name="t_attestation_provisioning_signer">Провізування attestation (signer)</string>
+    <string name="t_attestation_keymaster_version">Версія атестації / keymaster</string>
+    <string name="t_attestation_available">Атестація доступна</string>
+    <string name="t_attestation_provisioning_signer">Провізування атестації (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Рівень безпеки attestation</string>
-    <string name="t_sec_level_coherence">Рівень безпеки attestation проти ключа</string>
+    <string name="t_attestation_security_level">Рівень безпеки атестації</string>
+    <string name="t_sec_level_coherence">Рівень безпеки атестації проти ключа</string>
     <string name="t_key_security_env">Середовище безпеки ключа (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">Рівень листа RKP проти рівня ключа</string>
+    <string name="t_rkp_level_source">Рівень безпеки атестації проти signer</string>
     <string name="t_rkp_bootstate_coherence">Узгодженість стану завантаження RKP</string>
     <string name="t_netlink_route_boundary">Межа маршрутного сокета Netlink</string>
+    <string name="t_frontier_setresuid_kill">Межа зниження uid через setresuid</string>
     <string name="t_appcompat_override">Перевизначення ідентичності пристрою для застосунків (appcompat)</string>
     <string name="t_block_untrusted_touches">Блокувати недовірені дотики</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
@@ -336,7 +338,14 @@
     <string name="t_attestation_challenge_echo">Відлуння challenge атестації</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
     <string name="t_vbkey_coherence">Узгодженість ключа verified boot (locked + усі нулі = підроблений keybox)</string>
-    <string name="t_vbmeta_key_digest">Дайджест відкритого ключа VBMETA (сток = порожньо)</string>
+    <string name="t_vbmeta_key_digest">Дайджест відкритого ключа VBMETA</string>
+    <string name="t_boot_key_owner">Ключ Verified Boot проти заявленого пристрою</string>
+    <string name="t_era_framework">API фреймворку проти версії Android</string>
+    <string name="t_era_props">Системні властивості проти версії Android</string>
+    <string name="t_era_modules">Системні модулі проти версії Android</string>
+    <string name="t_era_features">Системні функції проти версії Android</string>
+    <string name="t_hidden_api_gate">Обмеження прихованих API</string>
+    <string name="sol_version_era">Система містить вміст іншої версії Android, ніж та, про яку вона повідомляє. Приведіть повідомлювану версію у відповідність до запущеної системи.</string>
     <string name="t_attest_synth_paradox">Атестація проти стану рантайму</string>
     <string name="t_verified_boot_state">Стан verified boot</string>
     <string name="t_prop_area_tamper">Область системних властивостей</string>
@@ -381,6 +390,7 @@
     <string name="t_root_dirs_present">Видимість системних каталогів</string>
     <string name="t_adb_usb_exposure">Відкритість налагодження ADB/USB</string>
     <string name="t_verifier_adb_installs">Перевірка застосунків через USB (package verifier)</string>
+    <string name="t_play_protect">Стан Play Protect</string>
     <string name="t_hidden_app_usage_leak">Видимість пакета через usage stats</string>
     <string name="t_launch_sender_pkg_leak">Видимість пакета IntentSender</string>
     <string name="t_otacerts_signing_key">Ключ підпису OTA (otacerts)</string>
@@ -551,6 +561,7 @@
     <string name="t_net_sock_diag">Політика Netlink sock_diag</string>
     <string name="t_mount_peer_gap">Цілісність peer-group монтувань</string>
     <string name="t_mount_fdinfo_mnt">Mount id проти відкритих дескрипторів</string>
+    <string name="t_mount_overlay_upperdir">upperdir оверлея (змонтований модуль)</string>
     <string name="t_proc_readproc_gid">Додаткові GID zygote</string>
     <string name="t_proc_fd_graph">Перепис дескрипторів</string>
     <string name="t_mem_anon_exec">Анонімні виконувані відображення</string>
@@ -640,4 +651,11 @@
     <string name="sol_rom_identity">На чесному пристрої SoC, baseband та ідентичність init відповідають заявленим бренду й моделі. Коли властивість ідентичності ROM або обладнання суперечить заявленому пристрою, підміна fingerprint охопила властивості продукту, але не апаратні. Тримайте кожну поверхню ідентичності (SoC, baseband, init.svc, cpuinfo) узгодженою з підмінюваним пристроєм.</string>
     <string name="sol_stock_path_hidden">Стандартний системний шлях Android присутній на стоковому пристрої, тож стоковий шлях, що читається як відсутній, означає, що шар приховування приховує його надмірно, і це саме по собі викриває. Приховуйте лише шляхи root і модулів, але ніколи шлях, що існує на чистому пристрої.</string>
     <string name="sol_version_cluster">Стокова збірка узгоджена сама з собою щодо свого стану випуску: кодова назва, SDK (release чи preview) і токен fingerprint - усі читаються як release або всі як preview, ніколи не впереміш. Коли один сигнал читається як release, а інший як preview, підміна змінила частину властивостей версії, але не всі. Приведіть кожен сигнал стану версії до одного каналу.</string>
+    <string name="t_vulkan_device">Тип фізичного пристрою Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">Початковий рівень API і поточний SDK</string>
+    <string name="t_sensor_feature_default_desync">Функція датчика і датчик за замовчуванням</string>
+    <string name="t_tel_feature_phonetype_desync">Функція телефонії і тип телефону</string>
+    <string name="t_tee_health">Стан TEE (апаратний ключ проти атестації)</string>
+    <string name="t_syscall_interposed">Вхід syscall(): libc проти ядра</string>
+    <string name="t_pixel_build_id">Build ID Pixel проти опублікованої збірки</string>
 </resources>

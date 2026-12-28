@@ -143,6 +143,7 @@
     <string name="sol_signature_source">The signing certificate read from the PackageManager record and the one parsed from the APK file on disk must match, and the PackageManager must recognise the APK-file certificate (hasSigningCertificate, checkSignatures). When they diverge, a PackageManager-level hook rewrote the reported signature without touching the actual APK. A direct APK read still sees the real certificate.</string>
     <string name="sol_signature_sweep">For every installed app, the signing certificate from the PackageManager record and the one parsed from its APK file share a signer. An app whose two sets are disjoint has had its PackageManager signature spoofed while the APK on disk kept the real one. Key-rotation keeps a common signer, so it is not flagged.</string>
     <string name="sol_hidden_app_usage_leak">A package can surface through the usage-stats APIs even when it is kept out of the installed-package list. Add such packages to your hiding framework (HMA-OSS) so they are hidden from the usage-stats APIs too, not only from the package list.</string>
+    <string name="sol_play_protect">Play Protect is not fully on. Open the Play Store, go to the Play Protect settings and turn on every option.</string>
     <string name="sol_launch_sender_pkg_leak">On measured ROMs the returned IntentSender is keyed only by (caller, name): its creator fields are the caller\'s and equals differs by the name alone, so it carries no installed/hidden signal (comparing against a random absent name is a false positive). It only leaks if a visible installed package and an absent name differ by a caller-independent field; if so, make the hiding framework (HMA-OSS) return the absent-equivalent for hidden packages.</string>
     <string name="sol_phantom_monitor">A stock device does not expose whether the phantom-process monitor was changed. Add the setting to your hiding framework (HMA-OSS) spoof presets so it reads as on a stock device, and avoid the feature-flag override property.</string>
     <string name="sol_otacerts_signing_key">The OTA signing certificate (otacerts.zip) is the public AOSP test key, so the build reads as test-signed even when ro.build.tags claims release-keys. Serve a release-signed otacerts.zip through your file-redirection module and align ro.*.build.tags across every partition so the file and the properties agree.</string>
@@ -157,7 +158,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Accessibility enabled</string>
     <string name="t_accounts">Accounts</string>
-    <string name="t_active_subscriptions">Active subscriptions</string>
+    <string name="t_active_subscriptions">Active SIM subscriptions</string>
     <string name="t_advertising_id">Advertising ID</string>
     <string name="t_advertising_id_keys_settings_stores">Advertising ID keys (settings stores)</string>
     <string name="t_spoof_consistency">Spoof consistency: %1$s</string>
@@ -174,9 +175,10 @@
     <string name="t_attestation_security_level">Attestation security level</string>
     <string name="t_sec_level_coherence">Attestation vs key security level</string>
     <string name="t_key_security_env">Key security environment (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">RKP leaf level vs key level</string>
+    <string name="t_rkp_level_source">Attestation vs signer security level</string>
     <string name="t_rkp_bootstate_coherence">RKP boot-state coherence</string>
     <string name="t_netlink_route_boundary">Netlink route-socket boundary</string>
+    <string name="t_frontier_setresuid_kill">setresuid uid-drop boundary</string>
     <string name="t_appcompat_override">Per-app identity override (appcompat)</string>
     <string name="t_block_untrusted_touches">Block untrusted touches</string>
     <string name="t_bluetooth_mac">Bluetooth MAC</string>
@@ -243,7 +245,7 @@
     <string name="t_kernel_version_string">Kernel (version string)</string>
     <string name="t_kptr_restrict">Kernel pointer exposure</string>
     <string name="t_kernel_version_claim">Kernel version claim (ro.kernel.version vs uname)</string>
-    <string name="t_kernel_script_scan">Kernel version script</string>
+    <string name="t_kernel_script_scan">Kernel version writing system</string>
     <string name="t_kernel_build_date">Kernel build date vs ROM</string>
     <string name="t_kernel_config">Kernel config (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">Kernel modules and symbols</string>
@@ -338,7 +340,14 @@
     <string name="t_attestation_challenge_echo">Attestation challenge echo</string>
     <string name="t_verified_boot_key">Verified boot key</string>
     <string name="t_vbkey_coherence">Verified boot key coherence (locked + all-zero = forged keybox)</string>
-    <string name="t_vbmeta_key_digest">VBMETA public key digest (stock = empty)</string>
+    <string name="t_vbmeta_key_digest">VBMETA public key digest</string>
+    <string name="t_boot_key_owner">Verified Boot key vs claimed device</string>
+    <string name="t_era_framework">Framework APIs vs Android version</string>
+    <string name="t_era_props">System properties vs Android version</string>
+    <string name="t_era_modules">System modules vs Android version</string>
+    <string name="t_era_features">System features vs Android version</string>
+    <string name="t_hidden_api_gate">Hidden API restriction</string>
+    <string name="sol_version_era">The system holds content from another Android version than the one it reports. Make the reported version match the system that is running.</string>
     <string name="t_attest_synth_paradox">Attestation vs runtime state</string>
     <string name="t_verified_boot_state">Verified boot state</string>
     <string name="t_prop_area_tamper">System property area</string>
@@ -383,6 +392,7 @@
     <string name="t_root_dirs_present">System directory visibility</string>
     <string name="t_adb_usb_exposure">ADB/USB debugging exposure</string>
     <string name="t_verifier_adb_installs">Verify apps over USB (package verifier)</string>
+    <string name="t_play_protect">Play Protect state</string>
     <string name="t_hidden_app_usage_leak">Package visibility via usage stats</string>
     <string name="t_launch_sender_pkg_leak">IntentSender package visibility</string>
     <string name="t_otacerts_signing_key">OTA signing key (otacerts)</string>
@@ -553,6 +563,7 @@
     <string name="t_net_sock_diag">Netlink sock_diag policy</string>
     <string name="t_mount_peer_gap">Mount peer-group integrity</string>
     <string name="t_mount_fdinfo_mnt">Mount id vs open descriptors</string>
+    <string name="t_mount_overlay_upperdir">Overlay upperdir (mounted module)</string>
     <string name="t_proc_readproc_gid">Zygote supplementary GIDs</string>
     <string name="t_proc_fd_graph">Descriptor census</string>
     <string name="t_mem_anon_exec">Anonymous executable mappings</string>
@@ -639,4 +650,11 @@
     <string name="sol_version_cluster">A stock build agrees with itself about its release state: codename, release-or-preview SDK and fingerprint token all read release, or all read preview, never a mix. When one signal reads release while another reads preview, a spoof changed some version props but not all. Align every version-state signal to the same channel.</string>
     <string name="sol_multiuser_oracle">A secondary user or private space leaks when a stat on /data/user/&lt;id&gt; reads it as present while UserManager does not list it. Make the two agree: either keep the user data directory unreachable to an unprivileged app, or do not hide a user that its own directory still reveals.</string>
     <string name="sol_prov_manufacturer">The RKP manufacturer (from the RKP certificate) does not match this device, so the keybox was provisioned for a different device. Use a keybox provisioned on this device.</string>
+    <string name="t_vulkan_device">Vulkan physical device type</string>
+    <string name="t_coherence_first_api_le_sdk">Initial API level vs running SDK</string>
+    <string name="t_sensor_feature_default_desync">Sensor feature vs default sensor</string>
+    <string name="t_tel_feature_phonetype_desync">Telephony feature vs phone type</string>
+    <string name="t_tee_health">TEE health (hardware key vs attestation)</string>
+    <string name="t_syscall_interposed">syscall() entry: libc vs kernel</string>
+    <string name="t_pixel_build_id">Pixel Build ID vs published build</string>
 </resources>

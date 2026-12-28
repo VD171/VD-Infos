@@ -159,8 +159,8 @@ cpp/            native_probes.cpp: нативна лінза, без залеж�
 
 ## Дивіться також
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: глобальна підміна відбитка пристрою та Play Integrity, для всього пристрою з охопленням за додатками і з WebUI.
-- **[VDBackup](https://github.com/VD171/VD-Backup)**: повне резервне копіювання та відновлення додатків і даних з root-правами, повністю кероване з WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: глобальна підміна відбитка пристрою, для всього пристрою з охопленням за застосунками і з WebUI.
+- **[VDBackup](https://github.com/VD171/VD-Backup)**: повне резервне копіювання та відновлення застосунків і даних з root-правами, повністю кероване з WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: автономний демон SSH з root-правами (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: ваші сервіси Google (RCS, Wallet, атестації Play Integrity), зчитуються на пристрої через root.
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: безпроблемний інсталятор з root-правами для окремих, пакетних і розділених APK в обхід магазину, з перемикачем перевірки Play Protect і підміною джерела встановлення.
@@ -190,7 +190,7 @@ cpp/            native_probes.cpp: нативна лінза, без залеж�
 
 VD Infos є незалежним, неофіційним інструментом для досліджень і діагностики. Він не пов'язаний, не схвалений і не спонсорований жодним із постачальників, чиє програмне забезпечення, сервіси або марки він читає, виявляє чи називає (включно з Google LLC та Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" та всі інші назви продуктів, логотипи й торгові марки є власністю їхніх відповідних власників. VD Infos лише читає те, що вже є на вашому пристрої, і нікуди нічого не надсилає.
 
-## Tags
+## Теги
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

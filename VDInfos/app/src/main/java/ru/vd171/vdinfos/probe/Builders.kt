@@ -181,6 +181,45 @@ fun settingViaCall(c: Context, key: String): String? {
     return vals.firstOrNull { it != "0" } ?: vals.firstOrNull()
 }
 
+@Suppress("DEPRECATION")
+fun settingLensMatrix(c: Context, key: String): String {
+    val cr = c.contentResolver
+    val columns = arrayOf("name", "value")
+    fun root(store: String) = android.net.Uri.parse("content://settings/$store")
+    fun first(uri: android.net.Uri, where: String?, args: Array<String>?): String? =
+        cr.query(uri, columns, where, args, null)?.use { cur ->
+            val n = cur.getColumnIndexOrThrow("name")
+            val v = cur.getColumnIndexOrThrow("value")
+            while (cur.moveToNext()) if (cur.getString(n) == key) return@use cur.getString(v)
+            null
+        }
+    val lenses = listOf<Pair<String, (String) -> String?>>(
+        "getString" to { s ->
+            when (s) {
+                "global" -> Settings.Global.getString(cr, key)
+                "secure" -> Settings.Secure.getString(cr, key)
+                else -> Settings.System.getString(cr, key)
+            }
+        },
+        "getInt(default -99)" to { s ->
+            when (s) {
+                "global" -> Settings.Global.getInt(cr, key, -99)
+                "secure" -> Settings.Secure.getInt(cr, key, -99)
+                else -> Settings.System.getInt(cr, key, -99)
+            }.toString()
+        },
+        "query path" to { s -> first(android.net.Uri.withAppendedPath(root(s), key), null, null) },
+        "query name=?" to { s -> first(root(s), "name=?", arrayOf(key)) },
+        "query all" to { s -> first(root(s), null, null) },
+        "call GET" to { s -> cr.call(root(s), "GET_$s", key, null)?.getString("value") },
+    )
+    return key + "\n" + lenses.joinToString("\n") { (name, read) ->
+        "  $name: " + listOf("global", "secure", "system").joinToString(" ") { s ->
+            "$s=" + try { read(s) ?: "null" } catch (_: SecurityException) { "refused" } catch (e: Exception) { e.javaClass.simpleName }
+        }
+    }
+}
+
 fun settingBlock(key: String, compare: Boolean = true) = listOf(
     jm("Settings.Secure $key", compare) { c -> Settings.Secure.getString(c.contentResolver, key) },
     @Suppress("DEPRECATION")

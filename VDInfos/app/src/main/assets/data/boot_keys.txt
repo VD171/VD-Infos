@@ -1,0 +1,46 @@
+# ======================================================================
+#  VD INFOS  ::  method debugger
+#  Read every device info by every method, then compare.
+#
+#  Copyright (C) 2026  VD171
+#  SPDX-License-Identifier: AGPL-3.0-or-later
+#
+#  Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+#  modified version, even as a service, and you MUST offer its source.
+#
+#  Site           : https://vd171.ru
+#  Site           : https://vd.priv8.ru
+#  Source         : https://github.com/VD171/VD-Infos
+#  GitHub         : @VD171 https://github.com/VD171
+#  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+#  XDA thread     : https://xdaforums.com/t/VD-Infos.4097379/
+#  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+#  Channel        : @Priv8_VD https://t.me/Priv8_VD
+#  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+#  E-mail         : vd.priv8@pm.me
+# ======================================================================
+google:akita:9de25fb02bb5530d44149d148437c82e267e557322530aa6f03b0ac2e92931da
+google:blazer:244baaf78d0fee555a562fdd3f70ef61036492fba7ad192b83bb8d427e380b17
+google:bluejay:9ac4174153d45e4545b0f49e22fe63273999b6ac1cb6949c3a9f03ec8807eee9
+google:caiman:06035f636bdb7f299a94b51c7d5645a913551327ffc5452b00c5830476d3208e
+google:cheetah:26ac4c60beb1e378357cad0c3061347af8df6fbabbb0d8cea2445855ee01e368
+google:comet:800e9093d29614f5bc3fc76a0e819ba0a5c0c94a7d6a17c53e7d017d346b7172
+google:cubs:6bdf2d55d85648098947994ec7fe6521381368ec6181cbbf6be5515cf4ad8817
+google:felix:3bbd4712d8714812e762d3fb6d2d5724800c3342b1835cdbc1d3634ae59d646e
+google:frankel:757c626a2a91fe852536546048d7ca3f50df6c745c026db9ff89cc4703c59481
+google:grizzly:e14876fd7340ff70f4bbf29c4578e8714dedaaf07e7bd64a1193ddc6d9bb043d
+google:husky:e5362ddf4676e8aa134db520749bcb1f44fe6556f5e7bfab130cb6343476fc15
+google:kodiak:47dd7fe7fa25141e6d211d9741d424ae16331a77df981e56daf21f59e29ab625
+google:komodo:d05975cfd778082e3d1623c91419f6d8634e579a786592118ccea057537579b7
+google:lynx:003f1ade9d476e612b00f2983e6ad7dcd15e6a80cc2dbb008da7d6839ed73a8f
+google:mustang:ca5c81da02b8debb054fc625135a7833698a9b32148e8a2ef619ebc62ab2e3d8
+google:oriole:0f6e75c80183b5dec074b0054d4271e99389ebe4b136b0819de1f150ba0ff9d7
+google:panther:8b2c4cd539f5075e8e7cf212adb3db0413fbd77d321199c73d5a473c51f2e10d
+google:rango:072d8e3269350849f3de787ac7a319f264c34fa326a7e70917fd96aaefd2fb0e
+google:raven:42ed1bca352fabd428f34e8fcee62776f4cb2c66e06f82e5a59ff4495267bfc2
+google:shiba:64def0828ff5d3eac65c3f5cef46c1d855fe0a5d8525e90fb94fc3dba9988c87
+google:stallion:e354cd6bbb15d64b2e95b2f79e9df6ce22b8a5d0d66cfb70330d6a1bcd7212a0
+google:tangorpro:c72e569827ec2e19a1073d927e3b6a1c6c8322da795d5ce44bf3b95031b37c0a
+google:tegu:3327af62d84ab897af2523a16dcb5801e60c5d5b97f41ca1bd099c4784f7b743
+google:tokay:acb5a4dd184e2c44cfa6a53d2d5c5e8674c9498a59f8ae8019942ac1fceb1e6c
+google:yogi:106857a6fb8eed09a0799c83e4aacf69544e2137d98dff7043e87ba3dcbcfa2c

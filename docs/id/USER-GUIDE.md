@@ -55,7 +55,7 @@ milik Anda untuk dibaca, di perangkat Anda sendiri.
 Android menyerahkan banyak informasi perangkat Anda ke setiap aplikasi yang Anda pasang. VD Infos
 menunjukkan kepada Anda sebuah contoh dari apa yang dapat dibaca oleh aplikasi biasa, dan ia melakukannya sebagai *debugger
 metode*: untuk setiap potong informasi ia membaca nilai melalui **setiap metode
-yang dapat membacanya**, API platform, properti sistem, panggilan nativa, system manager,
+yang dapat membacanya**, API platform, properti sistem, panggilan native, system manager,
 content provider, berkas, syscall, dan atestasi kunci perangkat keras (TEE), dan menyejajarkannya sehingga Anda dapat membandingkan. Ia adalah lensa,
 bukan mesin vonis: ia memunculkan pembacaan dan menyerahkan pembacaannya kepada Anda.
 
@@ -107,7 +107,7 @@ Untuk menjalankannya lagi, pindai lagi: setiap pemindaian menggantikan hasil seb
 ## 7. Membaca hasil
 
 Setiap item adalah kartu yang menyejajarkan pembacaan dari setiap lensa (metode Java SDK,
-metode nativa, shell, dan seterusnya). Warna kartu memberi tahu Anda, sekilas,
+metode native, shell, dan seterusnya). Warna kartu memberi tahu Anda, sekilas,
 bagaimana pembacaan itu berhubungan satu sama lain:
 
 - **Cocok**, setiap lensa setuju. Metode-metode mengembalikan nilai yang sama.

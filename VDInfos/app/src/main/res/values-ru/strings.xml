@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">Отладчик методов</string>
+    <string name="app_tagline">Отладчик методов устройства</string>
 
     <!-- Действия -->
     <string name="action_reveal">Показать идентификаторы</string>
@@ -138,25 +138,26 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">Спец. возможности включены</string>
     <string name="t_accounts">Аккаунты</string>
-    <string name="t_active_subscriptions">Активные подписки</string>
+    <string name="t_active_subscriptions">Активные SIM-карты</string>
     <string name="t_advertising_id">Рекламный ID</string>
     <string name="t_advertising_id_keys_settings_stores">Ключи рекламного ID (settings)</string>
-    <string name="t_spoof_consistency">Согласованность spoof: %1$s</string>
-    <string name="t_spoof_sweep">Проверка согласованности spoof (все settings)</string>
+    <string name="t_spoof_consistency">Согласованность спуфа: %1$s</string>
+    <string name="t_spoof_sweep">Проверка согласованности спуфа (все settings)</string>
     <string name="t_analysis_emulator_apps">Приложения анализа / эмуляторы</string>
     <string name="t_android_id">Android ID</string>
     <string name="t_another_process_cmdline_init">cmdline другого процесса (init)</string>
     <string name="t_another_process_maps_init">maps другого процесса (init)</string>
-    <string name="t_attestation_keymaster_version">Версия attestation / keymaster</string>
-    <string name="t_attestation_available">Attestation доступна</string>
-    <string name="t_attestation_provisioning_signer">Провизионирование attestation (signer)</string>
+    <string name="t_attestation_keymaster_version">Версия аттестации / keymaster</string>
+    <string name="t_attestation_available">Аттестация доступна</string>
+    <string name="t_attestation_provisioning_signer">Провижининг аттестации (signer)</string>
     <string name="t_attestation_provisioning_info">Attestation ProvisioningInfo (RKP)</string>
-    <string name="t_attestation_security_level">Уровень безопасности attestation</string>
-    <string name="t_sec_level_coherence">Уровень безопасности attestation против ключа</string>
+    <string name="t_attestation_security_level">Уровень безопасности аттестации</string>
+    <string name="t_sec_level_coherence">Уровень безопасности аттестации против ключа</string>
     <string name="t_key_security_env">Среда безопасности ключа (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">Уровень листа RKP против уровня ключа</string>
+    <string name="t_rkp_level_source">Уровень безопасности аттестации против signer</string>
     <string name="t_rkp_bootstate_coherence">Согласованность состояния загрузки RKP</string>
     <string name="t_netlink_route_boundary">Граница маршрутного сокета Netlink</string>
+    <string name="t_frontier_setresuid_kill">Граница понижения uid через setresuid</string>
     <string name="t_appcompat_override">Переопределение идентичности устройства для приложений (appcompat)</string>
     <string name="t_block_untrusted_touches">Блокировать недоверенные касания</string>
     <string name="t_bluetooth_mac">MAC Bluetooth</string>
@@ -303,7 +304,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">Хеш verified boot / дайджест vbmeta</string>
     <string name="t_verified_boot_key">Ключ verified boot</string>
     <string name="t_vbkey_coherence">Согласованность ключа verified boot (locked + все нули = поддельный keybox)</string>
-    <string name="t_vbmeta_key_digest">Дайджест открытого ключа VBMETA (сток = пусто)</string>
+    <string name="t_vbmeta_key_digest">Дайджест открытого ключа VBMETA</string>
+    <string name="t_boot_key_owner">Ключ Verified Boot против заявленного устройства</string>
+    <string name="t_era_framework">API фреймворка против версии Android</string>
+    <string name="t_era_props">Системные свойства против версии Android</string>
+    <string name="t_era_modules">Системные модули против версии Android</string>
+    <string name="t_era_features">Системные функции против версии Android</string>
+    <string name="t_hidden_api_gate">Ограничение скрытых API</string>
+    <string name="sol_version_era">В системе есть содержимое другой версии Android, чем та, о которой она сообщает. Приведите сообщаемую версию в соответствие с работающей системой.</string>
     <string name="t_verified_boot_state">Состояние verified boot</string>
     <string name="t_prop_area_tamper">Область системных свойств</string>
     <string name="t_supplementary_groups">Дополнительные группы</string>
@@ -447,7 +455,7 @@
     <string name="sol_title">Как исправить</string>
     <string name="card_details">Подробности</string>
     <string name="sol_root_detector">Эти установленные приложения ищут root. Добавьте найденные здесь пакеты как цели в ваш фреймворк сокрытия (HMA-OSS).</string>
-    <string name="sol_attest_patch">Аттестация сообщает security patch, отличный от property. Задайте его в вашем keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); меняет только аттестацию.</string>
+    <string name="sol_attest_patch">Аттестация сообщает security patch, отличный от property. Задайте его в вашем инструменте keybox (TrickyStore security_patch.txt, OhMyKeymint config.toml [trust]); меняет только аттестацию.</string>
     <string name="sol_patch_prop">Framework и property показывают разные даты патча. Выровняйте их через resetprop; keybox-инструменты меняют только аттестацию, не properties.</string>
     <string name="t_zero_width_names">Имена с символами нулевой ширины / невидимые</string>
     <string name="err_probe_timeout">время ожидания пробы истекло</string>
@@ -471,15 +479,16 @@
     <string name="t_isrc_gap_update_owner_drift">Расхождение: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">Расхождение: приложение само себе installer</string>
     <string name="t_isrc_landscape">Ландшафт источников установки (все приложения по установщику)</string>
-    <string name="t_installed_packages_diff">Установленные пакеты: расхождения (JVM x pm)</string>
+    <string name="t_installed_packages_diff">Установленные пакеты: расхождения (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">Изменённые, но отсутствующие пакеты</string>
-    <string name="t_installed_applications_diff">Установленные приложения: расхождения (JVM x pm)</string>
+    <string name="t_installed_applications_diff">Установленные приложения: расхождения (JVM vs pm)</string>
     <string name="t_selinux_status">Страница status SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">Зонд политики SELinux (типы + AVC)</string>
     <string name="t_manager_doors">Видимость приложения-менеджера</string>
     <string name="t_net_sock_diag">Политика Netlink sock_diag</string>
     <string name="t_mount_peer_gap">Целостность peer-group монтирований</string>
     <string name="t_mount_fdinfo_mnt">Mount id против открытых дескрипторов</string>
+    <string name="t_mount_overlay_upperdir">upperdir оверлея (смонтированный модуль)</string>
     <string name="t_proc_readproc_gid">Дополнительные GID зиготы</string>
     <string name="t_proc_fd_graph">Перепись дескрипторов</string>
     <string name="t_mem_anon_exec">Анонимные исполняемые отображения</string>
@@ -531,7 +540,7 @@
     <string name="t_sb_enforced">Уровень обеспечения ключа StrongBox</string>
     <string name="t_sb_version">Версия аттестации StrongBox</string>
     <string name="t_sb_chain">Цепочка аттестации StrongBox</string>
-    <string name="t_sb_rkp">Провизионирование ключа StrongBox</string>
+    <string name="t_sb_rkp">Провижининг ключа StrongBox</string>
     <string name="t_sb_latency">Тайминг генерации ключа StrongBox</string>
     <string name="t_local_tmp_list">Список /data/local/tmp</string>
     <string name="t_nettype_consistency">Тип сети против реального интерфейса</string>
@@ -578,6 +587,7 @@
     <string name="t_signing_keys">Ключи подписи (ожидается release-keys)</string>
     <string name="t_statfs_consistency">Согласованность размера хранилища</string>
     <string name="t_verifier_adb_installs">Проверка приложений через USB (package verifier)</string>
+    <string name="t_play_protect">Состояние Play Protect</string>
     <string name="t_zygisk_loader_footprint">Остаток загрузчика в памяти</string>
     <string name="t_zygote_gid">Согласованность GID zygote</string>
     <string name="about_trademarks">VD Infos является независимым, неофициальным инструментом для исследования и диагностики. Он не связан, не одобрен и не спонсируется ни одним из поставщиков, чьё программное обеспечение, сервисы или знаки он считывает, обнаруживает или называет (включая Google LLC и Android Open Source Project). \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" и все прочие названия продуктов, логотипы и товарные знаки являются собственностью их соответствующих владельцев. VD Infos считывает лишь то, что уже находится на вашем устройстве, и ничего никуда не отправляет.</string>
@@ -593,8 +603,9 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures и аппаратные узлы расходятся насчёт функции устройства, поэтому функция скрыта или подделана по одному пути, но не по другим. Сделайте так, чтобы каждый путь запроса функции и оборудование сообщали одно и то же наличие.</string>
     <string name="sol_fingerprint_rebuild">Fingerprint сборки составляется во время сборки как BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS. Когда Build.FINGERPRINT не равен этой реконструкции из его же полей-компонентов, спуф сменил fingerprint, не выровняв каждый компонент (или наоборот). Сделайте fingerprint и его компоненты согласованными.</string>
     <string name="sol_hidden_app_usage_leak">Пакет может проявиться через API usage-stats, даже когда он убран из списка установленных пакетов. Добавьте такие пакеты в ваш фреймворк сокрытия (HMA-OSS), чтобы они были скрыты и от API usage-stats, а не только из списка пакетов.</string>
+    <string name="sol_play_protect">Play Protect включён не полностью. Откройте Play Маркет, перейдите в настройки Play Protect и включите все параметры.</string>
     <string name="sol_launch_sender_pkg_leak">На измеренных ROM возвращаемый IntentSender ключуется только по (вызывающий, имя): его поля создателя принадлежат вызывающему, а equals различается лишь по имени, поэтому он не несёт сигнала установлен/скрыт (сравнение со случайным отсутствующим именем - ложное срабатывание). Он протекает только если видимый установленный пакет и отсутствующее имя различаются по полю, не зависящему от вызывающего; если так, сделайте, чтобы фреймворк сокрытия (HMA-OSS) возвращал для скрытых пакетов эквивалент отсутствующего.</string>
-    <string name="sol_libc_identity">Загруженное отображение libc (device и inode) не совпадает с файлом libc.so на диске, значит библиотека была подменена или bind-mount (подхваченный libc). Предоставьте подлинный libc или скройте от приложения монтирование подмены.</string>
+    <string name="sol_libc_identity">Загруженное отображение libc (device и inode) не совпадает с файлом libc.so на диске, значит библиотека была подменена или bind-mount (libc с хуками). Предоставьте подлинный libc или скройте от приложения монтирование подмены.</string>
     <string name="sol_lock_coherence">На стоковом заблокированном устройстве каждая property блокировки bootloader и verified boot согласована: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, гарантия не нарушена. Когда одна заявляет locked, а другая всё ещё читает unlocked, спуф пропатчил часть из них, но не все. Нормализуйте каждую property блокировки к одному состоянию.</string>
     <string name="sol_otacerts_signing_key">Сертификат подписи OTA (otacerts.zip) - это публичный тестовый ключ AOSP, поэтому сборка читается как подписанная тестово, даже когда ro.build.tags заявляет release-keys. Предоставьте подписанный release otacerts.zip через ваш модуль перенаправления файлов и выровняйте ro.*.build.tags по всем разделам, чтобы файл и properties совпадали.</string>
     <string name="sol_perm_path_coherence">Одно и то же разрешение разрешается несколькими путями кода: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), флаги предоставления из getPackageInfo(GET_PERMISSIONS) и низкоуровневый binder IPackageManager.checkUidPermission. На нетронутой системе все достижимые пути согласованы, а привилегированное разрешение (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) отклонено на каждом. Хук, который подделывает или скрывает разрешение на одном пути, но не на другом, или который предоставляет привилегированное разрешение, которого обычное приложение никогда иметь не может, расходится здесь. Разрешайте разрешения согласованно на каждом пути; не подделывайте предоставление только на том пути, который случайно читает детектор.</string>
@@ -636,4 +647,11 @@
     <string name="sol_rom_identity">На честном устройстве SoC, baseband и идентичность init соответствуют заявленным бренду и модели. Когда свойство идентичности ROM или оборудования противоречит заявленному устройству, подмена fingerprint охватила свойства продукта, но не аппаратные. Держите каждую поверхность идентичности (SoC, baseband, init.svc, cpuinfo) согласованной с подменяемым устройством.</string>
     <string name="sol_stock_path_hidden">Стандартный системный путь Android присутствует на стоковом устройстве, поэтому стоковый путь, читаемый как отсутствующий, означает, что слой сокрытия скрывает его чрезмерно, и это само по себе выдаёт. Скрывайте только пути root и модулей, но никогда путь, существующий на чистом устройстве.</string>
     <string name="sol_version_cluster">Стоковая сборка согласована сама с собой относительно своего состояния выпуска: кодовое имя, SDK (release или preview) и токен fingerprint - все читаются как release либо все как preview, но не вперемешку. Когда один сигнал читается как release, а другой как preview, подмена изменила часть свойств версии, но не все. Приведите каждый сигнал состояния версии к одному каналу.</string>
+    <string name="t_vulkan_device">Тип физического устройства Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">Начальный уровень API и текущий SDK</string>
+    <string name="t_sensor_feature_default_desync">Функция датчика и датчик по умолчанию</string>
+    <string name="t_tel_feature_phonetype_desync">Функция телефонии и тип телефона</string>
+    <string name="t_tee_health">Состояние TEE (аппаратный ключ против аттестации)</string>
+    <string name="t_syscall_interposed">Вход syscall(): libc против ядра</string>
+    <string name="t_pixel_build_id">Build ID Pixel против опубликованной сборки</string>
 </resources>

@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Depurador de métodos.</b><br>
+  <b>Depurador de métodos del dispositivo.</b><br>
   Lee cada valor del dispositivo por todos los métodos capaces de leerlo y los alinea para que compares.
 </p>
 
@@ -129,7 +129,7 @@ La mayoría de las contribuciones no requieren Kotlin: las listas son texto plan
 * `props.txt`: el catálogo de propiedades del sistema, `CATEGORÍA<tab>clave`
 * `spoof_keys.txt`: la matriz de spoof de settings, `clave:TIPO`
 * `known_certs.txt`: el catálogo de certificados de firma, `SHA-256<tab>dueño` (hash completo, sacado de un APK real con `apksigner verify --print-certs`)
-* otros archivos `.txt`: también una entrada por línea (fragmentos de nombre de módulos del kernel, nombres en `/data/local/tmp`)
+* otros archivos `.txt`: también una entrada por línea (fragmentos de nombre de módulos del kernel, nombres de archivo en `/data/local/tmp`)
 
 Un `#` inicia un comentario, las líneas vacías se ignoran. Algunos archivos llevan varios campos separados por espacio o tab por línea, o marcadores opcionales (`S` y `@field` en `props.txt`), conserva la forma de las líneas que ya están en el archivo. Las contribuciones de código también son bienvenidas. Al contribuir aceptas que tu trabajo se distribuya bajo la AGPL-3.0-or-later de este proyecto.
 
@@ -159,7 +159,7 @@ Sus enlaces, canales y cómo apoyarlo: [HMA-OSS.md](HMA-OSS.md).
 
 ## Ver también
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo y de Play Integrity, en todo el dispositivo con alcance por app y una WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo, en todo el dispositivo con alcance por app y una WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un demonio SSH con root independiente (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: tus servicios de Google (RCS, Wallet, atestaciones de Play Integrity), leídos en tu dispositivo mediante root.

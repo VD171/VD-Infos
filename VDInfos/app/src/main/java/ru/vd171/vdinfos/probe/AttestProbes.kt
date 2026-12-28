@@ -27,6 +27,7 @@ package ru.vd171.vdinfos.probe
 import android.content.Context
 import ru.vd171.vdinfos.R
 import ru.vd171.vdinfos.core.model.Category
+import ru.vd171.vdinfos.core.model.Sentinels
 import ru.vd171.vdinfos.engine.ProbeTask
 
 object AttestProbes {
@@ -41,22 +42,23 @@ object AttestProbes {
         return if (b == 0 && c == 0) "$a" else if (c == 0) "$a.$b" else "$a.$b.$c"
     }
 
-    private fun pixelCanonicalFor(ctx: Context, fingerprint: String?, field: String): String? {
+    internal class ClaimedBuild(val device: String, val buildId: String, val incremental: String)
+
+    internal fun claimedBuild(fingerprint: String?): ClaimedBuild? {
         val parts = (fingerprint ?: return null).split("/")
         if (parts.size < 5) return null
-        val device = parts[2].substringBefore(":")
-        val incremental = parts[4].substringBefore(":")
-        if (device.isEmpty() || incremental.isEmpty()) return null
-        val json = runCatching { ctx.assets.open("data/pixel_index.json").bufferedReader().use { it.readText() } }.getOrNull() ?: return null
-        val dev = runCatching { org.json.JSONObject(json).optJSONObject("devices")?.optJSONObject(device) }.getOrNull() ?: return null
-        val channels = dev.optJSONObject("channels") ?: return null
-        val keys = channels.keys()
-        while (keys.hasNext()) {
-            val c = channels.optJSONObject(keys.next()) ?: continue
-            if (c.optString("incremental") == incremental) return c.optString(field).takeIf { s -> s.isNotEmpty() }
-        }
-        return null
+        val claimed = ClaimedBuild(parts[2].substringBefore(":"), parts[3], parts[4].substringBefore(":"))
+        return claimed.takeIf { it.device.isNotEmpty() && it.buildId.isNotEmpty() && it.incremental.isNotEmpty() }
     }
+
+    @Volatile private var pixelIndex: PixelIndex? = null
+
+    private fun pixelIndex(ctx: Context): PixelIndex? = pixelIndex ?: runCatching {
+        PixelIndex.parse(ctx.assets.open("data/pixel_index.json").bufferedReader().use { it.readText() })
+    }.getOrNull()?.also { pixelIndex = it }
+
+    private fun pixelCanonicalFor(ctx: Context, fingerprint: String?, field: String): String? =
+        claimedBuild(fingerprint)?.let { pixelIndex(ctx)?.published(it.device, it.incremental, field) }
 
     private fun pixelCanonical(ctx: Context, field: String): String? =
         pixelCanonicalFor(ctx, android.os.Build.FINGERPRINT, field)
@@ -66,8 +68,30 @@ object AttestProbes {
 
     private fun canonicalVbmeta(ctx: Context): String? = hexDigest(pixelCanonical(ctx, "vbmeta_digest"))
 
+    private fun visibleRootContent(): List<String> =
+        listOf("/data/adb/modules", "/data/adb/magisk", "/data/adb/ksu", "/data/adb/ap")
+            .filter { NativeBridge.statPresence(it, 1) == "present" }
+
+    private fun signerLevels(r: Attestation.Record?): String? =
+        r?.let { "signer=${it.signerLevel ?: "-"} attested=${it.securityLevel}" }
+
+    private fun signerVsAttested(r: Attestation.Record?): String {
+        val signer = r?.signerLevel ?: return Sentinels.RESTRICTED
+        val attested = r.securityLevel.lowercase()
+        if (attested.isBlank() || attested.startsWith("?")) return Sentinels.RESTRICTED
+        return if (signer == attested) "coherent"
+        else "DIVERGENT signer level=$signer but attestationSecurityLevel=$attested (the certificate that signs the attestation belongs to another security level)"
+    }
+
     fun tasks(ctx: Context): List<ProbeTask> = buildList {
 
+        add(probe("integrity:pixel_build_id", ctx.getString(R.string.t_pixel_build_id), Category.FINGERPRINT, listOf(
+            jm("build id Google published for the claimed incremental (Pixel DB)") { pixelCanonical(it, "build") },
+            jm("build id in the claimed fingerprint") { c ->
+                claimedBuild(android.os.Build.FINGERPRINT)?.takeIf { pixelCanonical(c, "build") != null }?.buildId
+            },
+            jm("Build.ID") { c -> android.os.Build.ID?.takeIf { pixelCanonical(c, "build") != null } },
+        )))
         add(probe("attest:os_patch", ctx.getString(R.string.t_os_security_patch_level), Category.BUILD, listOf(
             am("attestation osPatchLevel", tag = "TEE DP") { ym(Attestation.record?.osPatchLevel) },
             am("attestation osPatchLevel", tag = "TEE Plain") { ym(Attestation.recordPlain?.osPatchLevel) },
@@ -104,6 +128,10 @@ object AttestProbes {
             am("attestation deviceLocked", tag = "TEE Alt") { Attestation.recordAltChallenge?.deviceLocked },
             am("attestation deviceLocked", tag = "TEE RSA") { Attestation.recordRsa?.deviceLocked },
             am("attestation deviceLocked", compare = false, tag = "TEE StrongBox") { Attestation.recordStrongBox?.deviceLocked },
+            @Suppress("DEPRECATION")
+            jm("Settings.Global oem_unlock_allowed", compare = false) { c ->
+                android.provider.Settings.Global.getString(c.contentResolver, "oem_unlock_allowed")
+            },
         ) + propTrio("ro.boot.flash.locked", map = ::lockNorm), solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:vbmeta", ctx.getString(R.string.t_verified_boot_hash_vbmeta_digest), Category.INTEGRITY, listOf(
             am("attestation verifiedBootHash", tag = "TEE DP") { Attestation.record?.verifiedBootHashHex },
@@ -236,25 +264,20 @@ object AttestProbes {
             },
             am("key material security environment (keymasterSecurityLevel)") {
                 val k = Attestation.record?.keymasterSecurityLevel ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
+                if (k.isBlank() || k.startsWith("?")) return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
                 if (k.equals("software", true)) "SOFTWARE (no hardware keystore: an emulator, or a software-only or hooked KeyMint, attesting in software)"
                 else "hardware"
             },
             am("environment (TEE / StrongBox / software)", compare = false) { Attestation.record?.keymasterSecurityLevel },
         ), solution = ctx.getString(R.string.sol_secure_hw)))
         add(probe("attest:rkp_level_source", ctx.getString(R.string.t_rkp_level_source), Category.INTEGRITY, listOf(
-            jm("expected: an RKP leaf subject O= level agrees with the attested key level, when both are present") {
-                if (Attestation.record?.leafSubjectOrg.isNullOrBlank()) null else "coherent"
+            jm("expected: the level named in the attestation signer certificate is the attested level") {
+                if (Attestation.record?.signerLevel == null && Attestation.recordStrongBox?.signerLevel == null) null else "coherent"
             },
-            am("leaf subject O= level vs keymasterSecurityLevel") {
-                val r = Attestation.record ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
-                val org = r.leafSubjectOrg?.lowercase()?.takeIf { it == "tee" || it == "strongbox" } ?: return@am ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
-                val k = r.keymasterSecurityLevel.lowercase()
-                if (k != "tee" && k != "strongbox") "coherent"
-                else if (org == k) "coherent"
-                else "DIVERGENT leaf subject O=${r.leafSubjectOrg} but keymasterSecurityLevel=${r.keymasterSecurityLevel} (an RKP leaf whose subject level disagrees with the key level)"
-            },
-            am("leaf subject O= (the RKP level source, when there is no .17)", compare = false) { Attestation.record?.leafSubjectOrg },
-            am("keymasterSecurityLevel [3]", compare = false) { Attestation.record?.keymasterSecurityLevel },
+            am("signer subject level (O= on RKP, title= on a factory keybox) vs attestationSecurityLevel", tag = "TEE") { signerVsAttested(Attestation.record) },
+            am("signer subject level vs attestationSecurityLevel", tag = "StrongBox") { signerVsAttested(Attestation.recordStrongBox) },
+            am("signer level / attested level", compare = false, tag = "TEE") { signerLevels(Attestation.record) },
+            am("signer level / attested level", compare = false, tag = "StrongBox") { signerLevels(Attestation.recordStrongBox) },
         ), solution = ctx.getString(R.string.sol_attest_consistency)))
         add(probe("attest:rkp_bootstate_coherence", ctx.getString(R.string.t_rkp_bootstate_coherence), Category.INTEGRITY, listOf(
             jm("expected: the leaf verified-boot state agrees with the Google-signed RKP ProvisioningInfo vb_state") {
@@ -313,6 +336,10 @@ object AttestProbes {
                 if (tee.isNullOrEmpty() || tee.all { it == '0' }) return@jm ru.vd171.vdinfos.core.model.Sentinels.RESTRICTED
                 if (prop == tee) "coherent" else "SPOOFED: vbmeta key-digest prop does not match the attestation verifiedBootKey"
             },
+            jm("ro.boot.vbmeta.public_key_digest vs Android version (starts with Android 16)") {
+                val state = BootKeyReading.propertyVerdict(SystemProps.get("ro.boot.vbmeta.public_key_digest")?.trim() ?: "", android.os.Build.VERSION.SDK_INT, android.os.Build.BRAND.equals("google", true))
+                if (state == "expected") "coherent" else state
+            },
             am("INFO: ro.boot.vbmeta.public_key_digest", compare = false) {
                 SystemProps.get("ro.boot.vbmeta.public_key_digest")?.trim()?.ifEmpty { "empty" } ?: "empty"
             },
@@ -322,19 +349,18 @@ object AttestProbes {
         ), sensitive = true, solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:synth_paradox", ctx.getString(R.string.t_attest_synth_paradox), Category.INTEGRITY, listOf(
             jm("expected: hardware attestation integrity agrees with on-device root state") { "coherent" },
-            jm("attestation locked+verified yet a root dir is visible user-side") {
+            jm("attestation locked+verified yet root content is visible inside /data/adb") {
                 val r = Attestation.record ?: return@jm null
                 val locked = r.deviceLocked?.lowercase() in listOf("yes", "true", "locked")
                 val verified = r.verifiedBootState?.lowercase() in listOf("verified", "green")
-                val adb = NativeBridge.statPresence("/data/adb", 0)
-                val rootVisible = adb == "present" || adb == "present(denied)"
-                if (locked && verified && rootVisible)
-                    "PARADOX: attestation says locked+verified but /data/adb is visible (fake-relock / keybox spoof)"
+                val visible = visibleRootContent()
+                if (locked && verified && visible.isNotEmpty())
+                    "PARADOX: attestation says locked+verified but ${visible.joinToString(",")} is visible (fake-relock / keybox spoof)"
                 else "coherent"
             },
             jm("detail", compare = false) {
                 val r = Attestation.record ?: return@jm null
-                "locked=${r.deviceLocked} bootstate=${r.verifiedBootState} /data/adb=${NativeBridge.statPresence("/data/adb", 0)}"
+                "locked=${r.deviceLocked} bootstate=${r.verifiedBootState} /data/adb=${NativeBridge.statPresence("/data/adb", 1)} content=${visibleRootContent().joinToString(",").ifEmpty { "none" }}"
             },
         ), solution = ctx.getString(R.string.sol_boot)))
         add(probe("attest:provisioning", ctx.getString(R.string.t_attestation_provisioning_signer), Category.INTEGRITY, listOf(

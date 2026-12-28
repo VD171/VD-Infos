@@ -30,14 +30,14 @@
 # VD Infos bauen
 
 VD Infos ist ein Standard-Android-Gradle-Projekt: Kotlin und Jetpack Compose, mit einer
-kleinen nativen Linse in C++, die über das NDK gebaut wird. CI kann es bauen, und Sie
-können es lokal reproduzieren.
+kleinen nativen Linse in C++, die über das NDK gebaut wird. CI kann es bauen, und du
+kannst es lokal reproduzieren.
 
 ## Voraussetzungen
 
 - Ein JDK (17 bis 21) und das Android SDK.
 - Das Android NDK und CMake für die native Linse (das Gradle-Android-Plugin holt ein
-  passendes CMake, wenn Sie die `cmake`-Komponente des SDK haben).
+  passendes CMake, wenn du die `cmake`-Komponente des SDK hast).
 - `minSdk` 26, sodass Builds auf Android 8.0 und neuer laufen.
 
 ## Schnellstart
@@ -70,8 +70,8 @@ Um beim Iterieren nur einen Flavor zu bauen:
 
 Release-Builds werden mit einem Schlüssel signiert, der **lokal und nicht eingecheckt**
 ist (der Keystore und seine Eigenschaften werden von git ignoriert). Ohne ihn baut die
-Release-Aufgabe trotzdem, aber das APK kommt unsigniert heraus. Stellen Sie Ihren eigenen
-Keystore bereit, um Ihre eigenen Builds zu signieren.
+Release-Aufgabe trotzdem, aber das APK kommt unsigniert heraus. Stelle deinen eigenen
+Keystore bereit, um deine eigenen Builds zu signieren.
 
 ## Die zwei Flavors
 
@@ -79,7 +79,7 @@ Die App liefert absichtlich zwei Flavors aus. Sie zielen auf unterschiedliche AP
 und bauen aus derselben Quelle, nur das Ziel und einige wenige
 abgesicherte Codepfade unterscheiden sich. Eine Änderung, die nativen Code oder einen
 flavor-spezifischen Pfad berührt, sollte in **beiden** Flavors gebaut und geprüft werden,
-nicht nur in dem, in dem Sie iterieren.
+nicht nur in dem, in dem du iterierst.
 
 ## Die native Linse
 

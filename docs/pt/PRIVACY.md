@@ -57,7 +57,7 @@ existe em dois lugares, ambos no dispositivo:
 Quando você compartilha ou salva um relatório, os valores que carregam identidade, números de série, IMEI, endereços
 MAC, IDs de publicidade e afins, são **mascarados** antes de o relatório ser escrito,
 para que um relatório que você cole em uma thread pública não vaze seus próprios identificadores. Os
-vereditos e a estrutura são preservados, apenas os valores sensíveis são redigidos. A
+vereditos e a estrutura são preservados, apenas os valores sensíveis são ocultados. A
 cópia privada no dispositivo mantém os valores reais para seu próprio uso.
 
 ## Permissões

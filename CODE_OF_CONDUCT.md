@@ -56,8 +56,8 @@ Examples of unacceptable behaviour:
 
 ## Enforcement
 
-Instances of abusive, harassing or otherwise unacceptable behaviour may be reported to
-the maintainer at **vd.priv8@pm.me**. All complaints will be reviewed and investigated
+Instances of abusive, harassing or otherwise unacceptable behaviour may be reported privately to
+the maintainer (see [SECURITY.md](SECURITY.md) for contact). All complaints will be reviewed and investigated
 promptly and fairly. The maintainer is obligated to respect the privacy and security of
 the reporter of any incident.
 

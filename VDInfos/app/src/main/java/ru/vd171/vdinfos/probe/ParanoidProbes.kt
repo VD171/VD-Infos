@@ -89,16 +89,9 @@ object ParanoidProbes {
         )))
 
         add(probe("proc:ptrace_self_attach", ctx.getString(R.string.t_ptrace_self_attach), Category.SECURITY, listOf(
-            jm("expected: self-attach succeeds, no tracer owns this process") {
-                val r = PtraceCache.get(); if (r == 0 || r == 1) "no-tracer" else Sentinels.RESTRICTED
-            },
-            jm("active ptrace self-attach") {
-                when (PtraceCache.get()) {
-                    0 -> "no-tracer"
-                    1 -> "TRACER-PRESENT"
-                    else -> Sentinels.RESTRICTED
-                }
-            },
+            jm("expected: no tracer stays attached to this process") { TracerReading.expected(PtraceCache.get()) },
+            jm("active ptrace self-attach, a tracer counts when it stays attached") { TracerReading.actual(PtraceCache.get(), PtraceCache.tracer) },
+            jm("tracer seen (informational)", compare = false) { TracerReading.detail(PtraceCache.get(), PtraceCache.tracer) },
         )))
         add(statusItem("proc:nonewprivs", ctx.getString(R.string.t_no_new_privs), "NoNewPrivs", Category.SECURITY))
         add(statusItem("proc:capeff", ctx.getString(R.string.t_cap_effective), "CapEff", Category.SECURITY))
@@ -134,14 +127,55 @@ object ParanoidProbes {
     }
 }
 
+internal object TracerReading {
+    private const val ATTACHED = 0
+    private const val TRACED = 1
+    private const val TRACED_BRIEFLY = 4
+    private const val NO_TRACER = "no-tracer"
+    private const val CHECKS = 5
+    private const val CHECK_MS = 500L
+
+    @Volatile
+    var left: String? = null
+        private set
+
+    fun settled(wait: (Long) -> Unit = { Thread.sleep(it) }, read: () -> String?): String? {
+        val seen = read()
+        if (seen == null || seen == "0") return seen
+        repeat(CHECKS) {
+            wait(CHECK_MS)
+            if (read() != seen) { left = seen; return Sentinels.RESTRICTED }
+        }
+        return seen
+    }
+
+    fun expected(code: Int?): String = if (code == ATTACHED || code == TRACED) NO_TRACER else Sentinels.RESTRICTED
+
+    fun actual(code: Int?, tracer: String?): String = when (code) {
+        ATTACHED -> NO_TRACER
+        TRACED -> "TRACER-PRESENT (${tracer ?: "unidentified"})"
+        else -> Sentinels.RESTRICTED
+    }
+
+    fun detail(code: Int?, tracer: String?): String = when (code) {
+        TRACED -> "${tracer ?: "unidentified"}, stays attached"
+        TRACED_BRIEFLY -> "${tracer ?: "unidentified"}, detached on its own"
+        else -> "none"
+    }
+}
+
 private object PtraceCache {
     private var at = 0L
     private var value: Int? = null
     private var computed = false
+    @Volatile
+    var tracer: String? = null
+        private set
+    @Synchronized
     fun get(): Int? {
         val now = System.currentTimeMillis()
         if (computed && now - at < 20_000) return value
-        value = NativeBridge.ptraceSelfAttach(); at = now; computed = true
+        value = NativeBridge.ptraceSelfAttach(); tracer = NativeBridge.tracerIdentity(); at = now; computed = true
         return value
     }
 }

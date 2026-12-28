@@ -57,8 +57,7 @@ Voorbeelden van onaanvaardbaar gedrag:
 
 ## Handhaving
 
-Gevallen van beledigend, intimiderend of anderszins onaanvaardbaar gedrag kunnen worden
-gemeld bij de beheerder op **vd.priv8@pm.me**. Alle klachten worden snel en eerlijk
+Gevallen van beledigend, intimiderend of anderszins onaanvaardbaar gedrag kunnen privé worden gemeld bij de beheerder (zie [SECURITY.md](SECURITY.md) voor contact). Alle klachten worden snel en eerlijk
 beoordeeld en onderzocht. De beheerder is verplicht de privacy en veiligheid van de
 melder van elk incident te respecteren.
 

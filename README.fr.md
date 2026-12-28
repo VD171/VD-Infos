@@ -37,8 +37,8 @@
 </p>
 
 <p align="center">
-  <b>Débogueur de méthodes.</b><br>
-  Lis chaque valeur de l'appareil par toutes les méthodes capables de la lire, et aligne-les pour que tu compares.
+  <b>Débogueur de méthodes de l'appareil.</b><br>
+  Lisez chaque valeur de l'appareil par toutes les méthodes capables de la lire, et alignez-les pour que vous compariez.
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@
 
 ---
 
-Android est un système d'exploitation extrêmement puissant et polyvalent, ce que personne ne te dit, c'est que tous tes détails personnels et tes informations confidentielles sont accessibles à chaque application que tu installes, et te protéger contre ces atteintes à la vie privée est une obligation. VD Infos te montre un exemple de ce qui peut être capturé sur ton appareil, et le fait comme un *débogueur de méthodes* : pour chaque information il lit la valeur par **toutes les méthodes capables de la lire**: les API du framework, les interfaces natives, les commandes shell, les managers système, les content providers, les fichiers, les syscalls et l'attestation de clé matérielle (TEE), et les aligne pour que tu compares. Quand une lecture diverge des autres, quelque chose au milieu réécrit cette surface : un framework de hooking, un spoofer, un shim de résolution. **AUCUNE INFORMATION N'EST STOCKÉE, ENVOYÉE NI TRANSMISE À UN QUELCONQUE FICHIER¹ OU SERVEUR**: tout s'exécute sur l'appareil, les valeurs porteuses d'identité sont masquées jusqu'à ce que tu les révèles, et un rapport ne quitte l'appareil que lorsque tu le partages ou l'enregistres explicitement, si tu veux, bloque l'accès à internet avec un pare-feu ou coupe-le tout simplement.
+Android est un système d'exploitation extrêmement puissant et polyvalent, ce que personne ne vous dit, c'est que tous vos détails personnels et vos informations confidentielles sont accessibles à chaque application que vous installez, et vous protéger contre ces atteintes à la vie privée est une obligation. VD Infos vous montre un exemple de ce qui peut être capturé sur votre appareil, et le fait comme un *débogueur de méthodes* : pour chaque information il lit la valeur par **toutes les méthodes capables de la lire**: les API du framework, les interfaces natives, les commandes shell, les managers système, les content providers, les fichiers, les syscalls et l'attestation de clé matérielle (TEE), et les aligne pour que vous compariez. Quand une lecture diverge des autres, quelque chose au milieu réécrit cette surface : un framework de hooking, un spoofer, un shim de résolution. **AUCUNE INFORMATION N'EST STOCKÉE, ENVOYÉE NI TRANSMISE À UN QUELCONQUE FICHIER¹ OU SERVEUR**: tout s'exécute sur l'appareil, les valeurs porteuses d'identité sont masquées jusqu'à ce que vous les révéliez, et un rapport ne quitte l'appareil que lorsque vous le partagez ou l'enregistrez explicitement, si vous voulez, bloquez l'accès à internet avec un pare-feu ou coupez-le tout simplement.
 
 > **¹ Exception:** chaque analyse conserve son rapport complet dans le stockage privé de l'app (`files/last_snapshot.json`). Seuls l'app elle-même ou root peuvent le lire, l'analyse suivante l'écrase et il ne quitte jamais l'appareil. Il existe pour que les agents IA puissent lire le résultat complet, voir **Pour les agents IA : le rapport complet en JSON**.
 
@@ -159,7 +159,7 @@ Ses liens, ses canaux et comment le soutenir : [HMA-OSS.md](HMA-OSS.md).
 
 ## Voir aussi
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil et de Play Integrity, pour tout l'appareil avec une portée par application et une WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil, pour tout l'appareil avec une portée par application et une WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sauvegarde et restauration complètes des applications et des données en root, entièrement pilotées depuis une WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un démon SSH autonome en root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: vos services Google (RCS, Wallet, attestations Play Integrity), lus sur votre appareil via root.
@@ -188,7 +188,7 @@ Ses liens, ses canaux et comment le soutenir : [HMA-OSS.md](HMA-OSS.md).
 
 ## Marques
 
-VD Infos est un outil indépendant et non officiel de recherche et de diagnostic. Il n'est ni affilié, ni approuvé, ni sponsorisé par aucun des fournisseurs dont il lit, détecte ou nomme les logiciels, services ou marques (y compris Google LLC et l'Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" et tous les autres noms de produits, logos et marques commerciales sont la propriété de leurs détenteurs respectifs. VD Infos ne lit que ce qui se trouve déjà sur ton appareil et n'envoie rien nulle part.
+VD Infos est un outil indépendant et non officiel de recherche et de diagnostic. Il n'est ni affilié, ni approuvé, ni sponsorisé par aucun des fournisseurs dont il lit, détecte ou nomme les logiciels, services ou marques (y compris Google LLC et l'Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" et tous les autres noms de produits, logos et marques commerciales sont la propriété de leurs détenteurs respectifs. VD Infos ne lit que ce qui se trouve déjà sur votre appareil et n'envoie rien nulle part.
 
 ## Étiquettes
 

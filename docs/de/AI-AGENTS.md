@@ -36,9 +36,9 @@ Agenten als Daten weit nützlicher denn als Screenshot. Deshalb ist das gesamte 
 als ein einziges maschinenlesbares Dokument verfügbar, und die App ist von Grund auf
 darum herum entworfen.
 
-Wenn Sie ein KI-Programmierassistent, ein LLM-Werkzeug, ein Analyseskript oder
-irgendeine Automatisierung sind, die das Gerät über eine Shell erreicht, ist diese Seite
-für Sie.
+Wenn du ein KI-Programmierassistent, ein LLM-Werkzeug, ein Analyseskript oder
+irgendeine Automatisierung bist, die das Gerät über eine Shell erreicht, ist diese Seite
+für dich.
 
 ## Warum es agentenfreundlich ist
 
@@ -52,7 +52,7 @@ für Sie.
   [EXPORT-FORMAT](EXPORT-FORMAT.md)), sodass ein einmal geschriebener Parser weiter
   funktioniert.
 - **Kein Netzwerk, kein Konto, kein Zustand zu verwalten.** Die App liest auf dem Gerät
-  und schreibt eine Datei. Ihr Agent liest die Datei. Das ist der ganze Vertrag.
+  und schreibt eine Datei. Dein Agent liest die Datei. Das ist der ganze Vertrag.
 - **Offline von Grund auf.** Es benötigt kein Internet, sodass es genauso in einer
   abgeschotteten oder luftisolierten Umgebung läuft, in der ein Agent möglicherweise
   arbeitet.
@@ -69,23 +69,23 @@ su -c cat /data/data/ru.vd171.vdinfos/files/last_snapshot.json
 
 - **Was sie enthält:** jede Sonde mit ihrem Urteil und dem Wert jeder Linse, im selben
   JSON wie die Export-Schaltfläche.
-- **Wann sie sich aktualisiert:** am Ende jedes Scans. Führen Sie zuerst einen Scan aus;
+- **Wann sie sich aktualisiert:** am Ende jedes Scans. Führe zuerst einen Scan aus;
   die Datei enthält immer den neuesten.
 - **Voraussetzung:** root, weil die Datei im privaten Speicher der App liegt. Ohne root
-  verwenden Sie stattdessen die In-App-Aktion **Teilen / Speichern als JSON** und lesen
+  verwende stattdessen die In-App-Aktion **Teilen / Speichern als JSON** und lies
   die Datei, die dem Agenten übergeben wird.
 
 ## Ein typischer Agenten-Ablauf
 
-1. Stellen Sie sicher, dass die App installiert ist (das **SDK_35**-APK von
+1. Stelle sicher, dass die App installiert ist (das **SDK_35**-APK von
    [Releases](https://github.com/VD171/VD-Infos/releases)).
-2. Lösen Sie einen Scan aus, eine Person tippt auf Scan, oder eine Automatisierung
-   startet den Scan-Bildschirm der App, und warten Sie, bis er fertig ist.
-3. Lesen Sie `files/last_snapshot.json` mit dem obigen Befehl.
-4. Parsen Sie es mit dem [Exportformat](EXPORT-FORMAT.md) als Ihr Schema: iterieren Sie
-   über die Sonden, lesen Sie das `verdict` jeder einzelnen und reihen Sie die
+2. Löse einen Scan aus, eine Person tippt auf Scan, oder eine Automatisierung
+   startet den Scan-Bildschirm der App, und warte, bis er fertig ist.
+3. Lies `files/last_snapshot.json` mit dem obigen Befehl.
+4. Parse es mit dem [Exportformat](EXPORT-FORMAT.md) als dein Schema: iteriere
+   über die Sonden, lies das `verdict` jeder einzelnen und reihe die
    `values` pro Linse auf.
-5. Handeln Sie nach dem strukturierten Ergebnis in Ihrem eigenen Arbeitsablauf.
+5. Handle nach dem strukturierten Ergebnis in deinem eigenen Arbeitsablauf.
 
 Der Agent entscheidet, was die Messwerte für die jeweilige Aufgabe bedeuten, VD Infos
 liefert die Beweise, sauber und vollständig.
@@ -105,8 +105,8 @@ liefert die Beweise, sauber und vollständig.
 
 Dieses Wiki ist ebenso sehr für das maschinelle Lesen strukturiert wie für Menschen:
 kurze Abschnitte, stabile Überschriften, explizite Feldnamen und eine eigene
-[Exportformat](EXPORT-FORMAT.md)-Seite, die ein Agent als Schema behandeln kann. Wenn Sie
-ein Werkzeug auf VD Infos aufbauen, beginnen Sie dort.
+[Exportformat](EXPORT-FORMAT.md)-Seite, die ein Agent als Schema behandeln kann. Wenn du
+ein Werkzeug auf VD Infos aufbaust, beginne dort.
 
 ## Verwandte Seiten
 

@@ -77,6 +77,7 @@ Back to the README: [English](README.md) | [Português](README.pt.md).
 | **ReZygisk** | A fork of Zygisk Next, which is a standalone implementation of Zygisk, providing Zygisk API support for KernelSU, Magisk (besides built-in) and APatch (work in progress). | https://github.com/PerformanC/ReZygisk<br>https://github.com/nampud/ReZygisk<br>https://t.me/rezygisk<br>https://t.me/rezygiskchat<br>https://t.me/rezygisk_ci<br>https://t.me/performancorg<br>https://t.me/performancorg_channel |
 | **Tricky Store** | A trick of keystore. | https://github.com/5ec1cff/TrickyStore<br>https://xdaforums.com/t/tricky-store-the-next-generation-pif.4683446/<br>https://t.me/real5ec1cff<br>https://t.me/nullptr_dev |
 | **PlayIntegrityFork** | A fork of PlayIntegrityFix, to be more futureproof and develop more methodically. | https://github.com/osm0sis/PlayIntegrityFork |
+| **microG Play Store workarounds** | Play Integrity, real Play Store, privacy, and install-provenance tools for rooted microG ROMs: an OhMyKeymint keybox updater with revocation and patch-level checks, a Play Store system base, a Play Store privacy filter, and an install-provenance repair with WebUI. | https://github.com/D3SOX/microg-play-store-workarounds |
 | **AutoPIF Next - PlayIntegrity Fix Next Fork** | Automatically download working pif.json online from the repository and bypass Google Play Integrity Check. | https://xdaforums.com/t/module-autopif-next-play-integrity-fix-fork-safetynet-fix.4652252/<br>https://github.com/x1337cn/AutoPIF-Next |
 | **playcurlNEXT** | Fingerprint downloader for play integrity fix. | https://github.com/daboynb/playcurlNEXT |
 | **BetterKnownInstalled** | This Magisk/KernelSU/APatch module patches the packages.xml and cleans the packages-warnings.xml files to address DroidGuard's UNKNOWN_INSTALLED status. This helps resolve issues related to app installation and verification on devices with Play Services. | https://github.com/Pixel-Props/BetterKnownInstalled |
@@ -345,6 +346,7 @@ Use native detectors, such as:
 | **KeyDetector** | https://github.com/XiaoTong6666/KeyDetector |
 | **BShield Experimentation** | https://github.com/deepinrain/BShieldExperimentation |
 | **Android JNI Helper (reveny)** | https://github.com/reveny/Android-JNI-Helper |
+| **Android-Device-Trust (reveny)** | https://github.com/reveny/Android-Device-Trust<br>https://t.me/rootdetector<br>https://t.me/reveny1 |
 
 ## Obsolete
 
@@ -372,7 +374,8 @@ No longer maintained, kept for reference. The **(Deprecated)** tag stays on each
 | **(Deprecated) HMAL** | A fork of Hide My AppList. | https://github.com/pumPCin/HMAL |
 | **(Deprecated) BootloaderSpoofer** | Spoof locked bootloader on local attestations. | https://github.com/chiteroman/BootloaderSpoofer<br>https://xdaforums.com/t/spoof-locked-bootloader-bypass-tee-check.4586251/ |
 | **(Deprecated) Flag Secure Patcher** | Magisk module to patch services jars on device using dexlib2 to stop apps from preventing taking screenshots and block screenshot listeners that was introduced in A14. | https://github.com/j-hc/FlagSecurePatcher |
-| **(Deprecated) XPrivacyLua** | Successor of XPrivacy. Revoking Android permissions from apps often let apps crash or malfunction. XPrivacyLua solves this by feeding apps fake data instead of real data. | https://xdaforums.com/t/discussion-lsposed-unofficial-xprivacylua-android-privacy-manager.4533999/<br>https://xdaforums.com/t/closed-app-xposed-6-0-xprivacylua-android-privacy-manager-unsupported.3730663/<br>https://github.com/Xposed-Modules-Repo/eu.faircode.xlua |
+| **(Deprecated) TrickyStore (qwq233)** | Archived fork of Tricky Store. | https://github.com/qwq233/TrickyStore |
+| **(Deprecated) XPrivacyLua** | Successor of XPrivacy. Revoking Android permissions from apps often let apps crash or malfunction. XPrivacyLua solves this by feeding apps fake data instead of real data. | https://xdaforums.com/t/discussion-lsposed-unofficial-xprivacylua-android-privacy-manager.4533999/<br>https://xdaforums.com/t/closed-app-xposed-6-0-xprivacylua-android-privacy-manager-unsupported.3730663/<br>https://github.com/M66B/XPrivacyLua<br>https://github.com/Xposed-Modules-Repo/eu.faircode.xlua |
 | **(Deprecated) XPrivacyLuaPro** | Pro companion app for XPrivacyLua. | https://xdaforums.com/t/closed-app-xposed-6-0-xprivacylua-pro-companion-app.3743040/<br>https://bitbucket.org/M66B/xlua-companion/downloads/ |
 | **(Deprecated) Magisk Hide** | Natively blocks root usage and detection. | https://xdaforums.com/apps/magisk/official-magisk-v7-universal-systemless-t3473445<br>https://github.com/topjohnwu/Magisk |
 | **(Deprecated) Riru - Enhanced mode for Magisk Hide** | Enable Enhanced mode for Magisk Hide. Allow Magisk Hide to handle isolated processes. | https://github.com/vvb2060/riru-unshare |

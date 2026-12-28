@@ -57,7 +57,7 @@ Przykłady niedopuszczalnych zachowań:
 ## Egzekwowanie
 
 Przypadki agresywnego, nękającego lub w inny sposób niedopuszczalnego zachowania mogą być zgłaszane
-opiekunowi pod adresem **vd.priv8@pm.me**. Wszystkie skargi zostaną rozpatrzone i zbadane
+prywatnie opiekunowi (zobacz [SECURITY.md](SECURITY.md), aby uzyskać kontakt). Wszystkie skargi zostaną rozpatrzone i zbadane
 niezwłocznie i sprawiedliwie. Opiekun jest zobowiązany szanować prywatność i bezpieczeństwo
 zgłaszającego każdy incydent.
 

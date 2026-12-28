@@ -23,7 +23,7 @@
     ======================================================================
 -->
 <resources>
-    <string name="app_tagline">ตัวดีบักเมธอด</string>
+    <string name="app_tagline">ตัวดีบักเมธอดของอุปกรณ์</string>
 
     <!-- การกระทำ -->
     <string name="action_reveal">แสดงข้อมูลระบุตัวตน</string>
@@ -143,7 +143,7 @@
     <string name="t_apatch">APatch</string>
     <string name="t_accessibility_enabled">เปิดการช่วยเหลือพิเศษแล้ว</string>
     <string name="t_accounts">บัญชี</string>
-    <string name="t_active_subscriptions">การสมัครสมาชิกที่ใช้งานอยู่</string>
+    <string name="t_active_subscriptions">ซิมที่ใช้งานอยู่</string>
     <string name="t_advertising_id">ID โฆษณา</string>
     <string name="t_advertising_id_keys_settings_stores">คีย์ ID โฆษณา (settings)</string>
     <string name="t_spoof_consistency">ความสอดคล้อง spoof: %1$s</string>
@@ -159,9 +159,10 @@
     <string name="t_attestation_security_level">ระดับความปลอดภัย attestation</string>
     <string name="t_sec_level_coherence">ระดับความปลอดภัย attestation เทียบกับคีย์</string>
     <string name="t_key_security_env">สภาพแวดล้อมความปลอดภัยของคีย์ (TEE / StrongBox)</string>
-    <string name="t_rkp_level_source">ระดับใบ RKP เทียบกับระดับคีย์</string>
+    <string name="t_rkp_level_source">ระดับความปลอดภัย attestation เทียบกับผู้ลงนาม</string>
     <string name="t_rkp_bootstate_coherence">ความสอดคล้องของสถานะการบูต RKP</string>
     <string name="t_netlink_route_boundary">ขอบเขตของ route-socket ของ Netlink</string>
+    <string name="t_frontier_setresuid_kill">ขอบเขตการลด uid ผ่าน setresuid</string>
     <string name="t_appcompat_override">การลบล้างข้อมูลระบุตัวตนของอุปกรณ์แต่ละแอป (appcompat)</string>
     <string name="t_block_untrusted_touches">บล็อกการสัมผัสที่ไม่น่าเชื่อถือ</string>
     <string name="t_bluetooth_mac">MAC บลูทูธ</string>
@@ -224,7 +225,7 @@
     <string name="t_kernel_version_string">เคอร์เนล (สตริงเวอร์ชัน)</string>
     <string name="t_kptr_restrict">การเปิดเผยพอยน์เตอร์เคอร์เนล</string>
     <string name="t_kernel_version_claim">การอ้างเวอร์ชันเคอร์เนล (ro.kernel.version เทียบกับ uname)</string>
-    <string name="t_kernel_script_scan">สคริปต์เวอร์ชันเคอร์เนล</string>
+    <string name="t_kernel_script_scan">ระบบการเขียนของเวอร์ชันเคอร์เนล</string>
     <string name="t_kernel_build_date">วันที่บิลด์เคอร์เนล เทียบกับ ROM</string>
     <string name="t_kernel_config">คอนฟิกเคอร์เนล (/proc/config.gz)</string>
     <string name="t_kernel_module_scan">โมดูลและสัญลักษณ์เคอร์เนล</string>
@@ -308,7 +309,14 @@
     <string name="t_verified_boot_hash_vbmeta_digest">แฮช verified boot / ไดเจสต์ vbmeta</string>
     <string name="t_verified_boot_key">คีย์ verified boot</string>
     <string name="t_vbkey_coherence">ความสอดคล้องของคีย์ verified boot (locked + ศูนย์ทั้งหมด = keybox ที่ปลอมแปลง)</string>
-    <string name="t_vbmeta_key_digest">ไดเจสต์คีย์สาธารณะ VBMETA (สต็อก = ว่าง)</string>
+    <string name="t_vbmeta_key_digest">ไดเจสต์คีย์สาธารณะ VBMETA</string>
+    <string name="t_boot_key_owner">คีย์ Verified Boot เทียบกับอุปกรณ์ที่ประกาศไว้</string>
+    <string name="t_era_framework">API ของเฟรมเวิร์กเทียบกับเวอร์ชัน Android</string>
+    <string name="t_era_props">พร็อพเพอร์ตีของระบบเทียบกับเวอร์ชัน Android</string>
+    <string name="t_era_modules">โมดูลระบบเทียบกับเวอร์ชัน Android</string>
+    <string name="t_era_features">ฟีเจอร์ของระบบเทียบกับเวอร์ชัน Android</string>
+    <string name="t_hidden_api_gate">การจำกัด API ที่ซ่อนอยู่</string>
+    <string name="sol_version_era">ระบบมีเนื้อหาจาก Android เวอร์ชันอื่นที่ไม่ตรงกับเวอร์ชันที่รายงาน ทำให้เวอร์ชันที่รายงานตรงกับระบบที่กำลังทำงานอยู่</string>
     <string name="t_verified_boot_state">สถานะ verified boot</string>
     <string name="t_prop_area_tamper">พื้นที่คุณสมบัติระบบ</string>
     <string name="t_supplementary_groups">กลุ่มเสริม</string>
@@ -469,15 +477,16 @@
     <string name="t_isrc_gap_update_owner_drift">ความไม่สอดคล้อง: updateOwner ≠ installer</string>
     <string name="t_isrc_gap_self_declared_installer">ความไม่สอดคล้อง: แอปเป็น installer ของตัวเอง</string>
     <string name="t_isrc_landscape">ภาพรวมแหล่งติดตั้ง (แอปทั้งหมดตามตัวติดตั้ง)</string>
-    <string name="t_installed_packages_diff">แพ็กเกจที่ติดตั้ง: ต่างกัน (JVM x pm)</string>
+    <string name="t_installed_packages_diff">แพ็กเกจที่ติดตั้ง: ต่างกัน (JVM vs pm)</string>
     <string name="t_pkg_changed_ghost">แพ็กเกจที่เปลี่ยนแต่ไม่พบ</string>
-    <string name="t_installed_applications_diff">แอปพลิเคชันที่ติดตั้ง: ต่างกัน (JVM x pm)</string>
+    <string name="t_installed_applications_diff">แอปพลิเคชันที่ติดตั้ง: ต่างกัน (JVM vs pm)</string>
     <string name="t_selinux_status">หน้า status ของ SELinux (policyload/seq)</string>
     <string name="t_selinux_policy_probe">โพรบนโยบาย SELinux (ชนิด + AVC)</string>
     <string name="t_manager_doors">การมองเห็นแอปตัวจัดการ</string>
     <string name="t_net_sock_diag">นโยบาย Netlink sock_diag</string>
     <string name="t_mount_peer_gap">ความสมบูรณ์ของ peer-group ของ mount</string>
     <string name="t_mount_fdinfo_mnt">mount id เทียบกับ descriptor ที่เปิดอยู่</string>
+    <string name="t_mount_overlay_upperdir">upperdir ของ overlay (โมดูลที่เมานต์)</string>
     <string name="t_proc_readproc_gid">GID เสริมของ zygote</string>
     <string name="t_proc_fd_graph">การนับ descriptor</string>
     <string name="t_mem_anon_exec">การแมปที่รันได้แบบไม่ระบุชื่อ</string>
@@ -576,6 +585,7 @@
     <string name="t_signing_keys">คีย์เซ็น (คาดว่า release-keys)</string>
     <string name="t_statfs_consistency">ความสอดคล้องของขนาดพื้นที่เก็บข้อมูล</string>
     <string name="t_verifier_adb_installs">ตรวจสอบแอปผ่าน USB (package verifier)</string>
+    <string name="t_play_protect">สถานะ Play Protect</string>
     <string name="t_zygisk_loader_footprint">สิ่งตกค้างของโหลดเดอร์ในหน่วยความจำ</string>
     <string name="t_zygote_gid">ความสอดคล้อง GID ของ zygote</string>
     <string name="about_trademarks">VD Infos เป็นเครื่องมือวิจัยและวินิจฉัยที่เป็นอิสระและไม่เป็นทางการ ไม่มีความเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจากผู้จำหน่ายรายใดที่ซอฟต์แวร์ บริการ หรือเครื่องหมายของผู้จำหน่ายนั้นถูกอ่าน ตรวจพบ หรือระบุชื่อ (รวมถึง Google LLC และ Android Open Source Project) \"Android\", \"Google\", \"Google Play\", \"Play Integrity\", \"Widevine\" และชื่อผลิตภัณฑ์ โลโก้ และเครื่องหมายการค้าอื่นทั้งหมดเป็นทรัพย์สินของเจ้าของที่เกี่ยวข้อง VD Infos อ่านเฉพาะสิ่งที่มีอยู่แล้วบนอุปกรณ์ของคุณเท่านั้น และไม่ส่งสิ่งใดไปที่ใด</string>
@@ -591,9 +601,10 @@
     <string name="sol_feature_spoof">hasSystemFeature, getSystemAvailableFeatures และโหนดฮาร์ดแวร์ไม่ตรงกันเกี่ยวกับฟีเจอร์ของอุปกรณ์ ดังนั้นฟีเจอร์หนึ่งถูกซ่อนหรือปลอมผ่านเส้นทางหนึ่งแต่ไม่ใช่เส้นทางอื่น ทำให้ทุกเส้นทางที่สอบถามฟีเจอร์และฮาร์ดแวร์รายงานการมีอยู่เหมือนกัน</string>
     <string name="sol_fingerprint_rebuild">fingerprint ของ build ถูกประกอบขึ้นตอน build เป็น BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/TAGS เมื่อ Build.FINGERPRINT ไม่เท่ากับการประกอบใหม่จากฟิลด์ส่วนประกอบของมันเอง แสดงว่าการปลอมได้เปลี่ยน fingerprint โดยไม่ปรับทุกส่วนประกอบ (หรือในทางกลับกัน) ทำให้ fingerprint และส่วนประกอบของมันสอดคล้องกัน</string>
     <string name="sol_hidden_app_usage_leak">แพ็กเกจสามารถโผล่ขึ้นมาผ่าน usage-stats API ได้ แม้จะถูกกันออกจากรายการแพ็กเกจที่ติดตั้ง เพิ่มแพ็กเกจเช่นนี้เข้าไปในเฟรมเวิร์กสำหรับซ่อน (HMA-OSS) ของคุณ เพื่อให้มันถูกซ่อนจาก usage-stats API ด้วย ไม่ใช่เพียงจากรายการแพ็กเกจ</string>
+    <string name="sol_play_protect">Play Protect ยังไม่ได้เปิดใช้งานทั้งหมด เปิด Play Store ไปที่การตั้งค่า Play Protect แล้วเปิดทุกตัวเลือก</string>
     <string name="sol_launch_sender_pkg_leak">บน ROM ที่วัดผลแล้ว IntentSender ที่คืนค่ามาจะถูกคีย์ด้วย (caller, name) เท่านั้น: ฟิลด์ creator ของมันเป็นของผู้เรียก และ equals ต่างกันที่ชื่อเท่านั้น จึงไม่พกพาสัญญาณว่าติดตั้ง/ซ่อน (การเทียบกับชื่อที่ไม่มีอยู่แบบสุ่มเป็นผลบวกลวง) มันจะรั่วก็ต่อเมื่อแพ็กเกจที่ติดตั้งและมองเห็นได้กับชื่อที่ไม่มีอยู่ต่างกันที่ฟิลด์ซึ่งไม่ขึ้นกับผู้เรียก หากเป็นเช่นนั้น ให้เฟรมเวิร์กสำหรับซ่อน (HMA-OSS) คืนค่าที่เทียบเท่ากับการไม่มีอยู่สำหรับแพ็กเกจที่ซ่อน</string>
     <string name="sol_libc_identity">การแมป libc ที่โหลดไว้ (device และ inode) ไม่ตรงกับไฟล์ libc.so บนดิสก์ แสดงว่าไลบรารีถูกแทนที่หรือ bind-mount (libc ที่ถูก hook) ให้บริการ libc ของแท้ หรือซ่อนการเมานต์ที่ใช้แทนจากแอป</string>
-    <string name="sol_lock_coherence">บนอุปกรณ์ stock ที่ล็อก ทุก property ของ bootloader-lock และ verified boot จะตรงกัน: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, การรับประกันไม่ถูกตัด เมื่ออันหนึ่งอ้างว่าล็อกขณะที่อีกอันยังอ่านว่าปลดล็อก แสดงว่าการปลอมได้แก้บางส่วนแต่ไม่ครบ ปรับทุก property ของการล็อกให้เป็นสถานะเดียวกัน</string>
+    <string name="sol_lock_coherence">บนอุปกรณ์ stock ที่ล็อก ทุก property ของ bootloader-lock และ verified boot จะตรงกัน: flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, การรับประกันยังสมบูรณ์ เมื่ออันหนึ่งอ้างว่าล็อกขณะที่อีกอันยังอ่านว่าปลดล็อก แสดงว่าการปลอมได้แก้บางส่วนแต่ไม่ครบ ปรับทุก property ของการล็อกให้เป็นสถานะเดียวกัน</string>
     <string name="sol_otacerts_signing_key">ใบรับรองการเซ็น OTA (otacerts.zip) เป็นคีย์ทดสอบสาธารณะของ AOSP ดังนั้น build จึงถูกอ่านว่าเซ็นด้วยคีย์ทดสอบ แม้ ro.build.tags จะอ้างว่า release-keys ให้บริการ otacerts.zip ที่เซ็นด้วย release ผ่านโมดูลเปลี่ยนเส้นทางไฟล์ของคุณ และปรับ ro.*.build.tags ในทุกพาร์ติชันให้ไฟล์และ property ตรงกัน</string>
     <string name="sol_perm_path_coherence">สิทธิ์เดียวกันถูก resolve ด้วยเส้นทางโค้ดหลายเส้น: PackageManager.checkPermission, Context.checkPermission(perm,pid,uid), แฟล็กที่ได้รับอนุญาตจาก getPackageInfo(GET_PERMISSIONS) และ binder ระดับต่ำ IPackageManager.checkUidPermission บนระบบที่ไม่ถูกแตะต้อง ทุกเส้นทางที่เข้าถึงได้จะตรงกัน และสิทธิ์ที่มีอภิสิทธิ์ (START_ANY_ACTIVITY, INSTALL_PACKAGES, MANAGE_USERS) จะถูกปฏิเสธในทุกเส้นทาง hook ที่ปลอมหรือซ่อนสิทธิ์บนเส้นทางหนึ่งแต่ไม่ใช่อีกเส้นทาง หรือที่มอบสิทธิ์อภิสิทธิ์ซึ่งแอปปกติไม่มีวันถือได้ จะแตกต่างตรงนี้ resolve สิทธิ์อย่างสอดคล้องกันในทุกเส้นทาง อย่าปลอมการมอบสิทธิ์เฉพาะเส้นทางที่ตัวตรวจจับบังเอิญอ่าน</string>
     <string name="sol_phantom_monitor">อุปกรณ์ stock ไม่เปิดเผยว่าตัวตรวจสอบ phantom-process ถูกเปลี่ยนหรือไม่ เพิ่มการตั้งค่านี้เข้าไปในพรีเซ็ตการปลอมของเฟรมเวิร์กสำหรับซ่อน (HMA-OSS) ของคุณ เพื่อให้มันถูกอ่านเหมือนบนอุปกรณ์ stock และหลีกเลี่ยง property ที่ override feature-flag</string>
@@ -631,7 +642,14 @@
     <string name="sol_loop_orphan">บนอุปกรณ์ stock ทุก ext4 loop จะมีการ mount ของระบบรองรับอยู่ใน namespace นี้ loop ที่ไม่มีจุด mount ของระบบคือโมดูลหรือ overlay ที่ถูก mount อยู่นอกโครงสร้างแบบ stock ให้ mount loop เช่นนั้นไว้ใต้พาธของระบบ หรือเก็บไว้ใน mount namespace ที่แอปนี้ไม่ได้ใช้ร่วม</string>
     <string name="sol_multiuser_oracle">ผู้ใช้รองหรือพื้นที่ส่วนตัวจะรั่วไหลเมื่อการ stat บน /data/user/&lt;id&gt; อ่านว่ามีอยู่ ขณะที่ UserManager ไม่แสดงรายการนั้น ทำให้ทั้งสองสอดคล้องกัน: เก็บไดเรกทอรีข้อมูลผู้ใช้ให้แอปที่ไม่มีสิทธิ์พิเศษเข้าถึงไม่ได้ หรืออย่าซ่อนผู้ใช้ที่ไดเรกทอรีของตัวเองยังเปิดเผยอยู่</string>
     <string name="sol_prov_manufacturer">ผู้ผลิต RKP (จากใบรับรอง RKP) ไม่ตรงกับอุปกรณ์นี้ ดังนั้น keybox จึงถูก provision ไว้สำหรับอุปกรณ์อื่น ให้ใช้ keybox ที่ถูก provision บนอุปกรณ์นี้</string>
-    <string name="sol_rom_identity">บนอุปกรณ์ที่ซื่อตรง SoC, baseband และข้อมูลระบุตัวตนของ init จะตรงกับแบรนด์และรุ่นที่ประกาศไว้ เมื่อคุณสมบัติระบุตัวตนของ ROM หรือฮาร์ดแวร์ขัดแย้งกับอุปกรณ์ที่อ้าง แสดงว่าการปลอม fingerprint ครอบคลุมคุณสมบัติของผลิตภัณฑ์แต่ไม่ครอบคลุมของฮาร์ดแวร์ ให้ทุกพื้นผิวของการระบุตัวตน (SoC, baseband, init.svc, cpuinfo) สอดคล้องกับอุปกรณ์ที่ปลอม</string>
+    <string name="sol_rom_identity">บนอุปกรณ์ที่ซื่อตรง SoC, baseband และข้อมูลระบุตัวตนของ init จะตรงกับแบรนด์และรุ่นที่ประกาศไว้ เมื่อ property ระบุตัวตนของ ROM หรือฮาร์ดแวร์ขัดแย้งกับอุปกรณ์ที่อ้าง แสดงว่าการปลอม fingerprint ครอบคลุม property ของผลิตภัณฑ์แต่ไม่ครอบคลุมของฮาร์ดแวร์ ให้ทุกพื้นผิวของการระบุตัวตน (SoC, baseband, init.svc, cpuinfo) สอดคล้องกับอุปกรณ์ที่ปลอม</string>
     <string name="sol_stock_path_hidden">พาธระบบมาตรฐานของ Android มีอยู่บนอุปกรณ์ stock ดังนั้นพาธ stock ที่อ่านว่าไม่มีอยู่ ย่อมหมายความว่าชั้นการซ่อนกำลังซ่อนมันมากเกินไป ซึ่งนั่นเองก็เป็นสัญญาณบ่งชี้ ให้ซ่อนเฉพาะพาธของ root และโมดูลเท่านั้น อย่าซ่อนพาธที่มีอยู่บนอุปกรณ์ที่สะอาด</string>
-    <string name="sol_version_cluster">บิลด์ stock จะสอดคล้องกับตัวเองเกี่ยวกับสถานะการเผยแพร่: ชื่อรหัส, SDK แบบ release หรือ preview และโทเคน fingerprint ล้วนอ่านว่า release ทั้งหมด หรืออ่านว่า preview ทั้งหมด ไม่ปนกัน เมื่อสัญญาณหนึ่งอ่านว่า release ขณะที่อีกสัญญาณอ่านว่า preview แสดงว่าการปลอมได้เปลี่ยนคุณสมบัติของเวอร์ชันบางส่วนแต่ไม่ทั้งหมด ให้ปรับทุกสัญญาณสถานะเวอร์ชันให้อยู่ในช่องทางเดียวกัน</string>
+    <string name="sol_version_cluster">บิลด์ stock จะสอดคล้องกับตัวเองเกี่ยวกับสถานะการเผยแพร่: ชื่อรหัส, SDK แบบ release หรือ preview และโทเคน fingerprint ล้วนอ่านว่า release ทั้งหมด หรืออ่านว่า preview ทั้งหมด ไม่ปนกัน เมื่อสัญญาณหนึ่งอ่านว่า release ขณะที่อีกสัญญาณอ่านว่า preview แสดงว่าการปลอมได้เปลี่ยน property ของเวอร์ชันบางส่วนแต่ไม่ทั้งหมด ให้ปรับทุกสัญญาณสถานะเวอร์ชันให้อยู่ในช่องทางเดียวกัน</string>
+    <string name="t_vulkan_device">ประเภทอุปกรณ์ทางกายภาพของ Vulkan</string>
+    <string name="t_coherence_first_api_le_sdk">ระดับ API เริ่มต้นเทียบกับ SDK ที่ทำงานอยู่</string>
+    <string name="t_sensor_feature_default_desync">คุณสมบัติเซ็นเซอร์เทียบกับเซ็นเซอร์เริ่มต้น</string>
+    <string name="t_tel_feature_phonetype_desync">คุณสมบัติโทรศัพท์เทียบกับชนิดโทรศัพท์</string>
+    <string name="t_tee_health">สถานะ TEE (คีย์ฮาร์ดแวร์เทียบกับ attestation)</string>
+    <string name="t_syscall_interposed">จุดเข้า syscall(): libc เทียบกับเคอร์เนล</string>
+    <string name="t_pixel_build_id">Build ID ของ Pixel เทียบกับบิลด์ที่เผยแพร่</string>
 </resources>

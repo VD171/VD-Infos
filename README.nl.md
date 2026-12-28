@@ -159,7 +159,7 @@ Zijn links, kanalen en hoe je het steunt: [HMA-OSS.md](HMA-OSS.md).
 
 ## Zie ook
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van apparaatvingerafdruk en Play Integrity, voor het hele apparaat met bereik per app en een WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van de apparaatvingerafdruk, voor het hele apparaat met bereik per app en een WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: volledige back-up en herstel van apps en gegevens als root, volledig aangestuurd vanuit een WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: een zelfstandige SSH-daemon met root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: je Google-diensten (RCS, Wallet, Play Integrity-attestaties), op je apparaat gelezen via root.
@@ -190,7 +190,7 @@ Zijn links, kanalen en hoe je het steunt: [HMA-OSS.md](HMA-OSS.md).
 
 VD Infos is een onafhankelijk, onofficieel onderzoeks- en diagnosehulpmiddel. Het is niet verbonden met, onderschreven door of gesponsord door een van de leveranciers wier software, diensten of merken het leest, detecteert of noemt (waaronder Google LLC en het Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" en alle andere productnamen, logo's en handelsmerken zijn eigendom van hun respectieve eigenaren. VD Infos leest alleen wat al op je toestel staat en stuurt nergens iets naartoe.
 
-## Tags
+## Labels
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

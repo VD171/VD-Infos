@@ -21,12 +21,7 @@
 # ======================================================================
 #
 # Columns: <base> <field> <scope: global|lineage> [info]
-# NOTE (07/11/2026): the RED verdict of prop:variants is now ANCHORED on the device
-# codename (ro.product.device) in PropVariantProbes (only that family votes). A
-# coherent codename means one device, so every other field is shown as INFO, never
-# red, without a per-firmware alias database. The `info` flag below is therefore no
-# longer what drives the color (it is retained as a per-field hint / for display and
-# in case the policy ever changes). See Docs/Android/PROP_VARIANTS_COERENCIA.md.
+# Only the device codename family gives the verdict. The other fields are informational.
 #
 product  brand                                 global
 product  manufacturer                          global

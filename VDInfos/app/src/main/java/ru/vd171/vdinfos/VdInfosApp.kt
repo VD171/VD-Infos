@@ -45,5 +45,6 @@ class VdInfosApp : Application() {
         super.onCreate()
         if (isolatedProc()) return
         CrashReporter.install(this)
+        runCatching { LocaleManager.handOverToPlatform(this) }
     }
 }

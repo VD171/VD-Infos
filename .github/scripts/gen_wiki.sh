@@ -25,19 +25,20 @@ set -euo pipefail
 
 # --- per-module config (see CONFIG.md) -----------------------------------
 WIKI_TITLE=""                       # Home H1
-WIKI_REPO=""                        # repo slug under github.com/VD171
+WIKI_REPO=""                        # repo slug under github.com/<owner>
+WIKI_OWNER=""                       # github account owner; read from the README Copyright line if unset
 WIKI_BRANCH="main"                  # default branch for repo-escape links
 WIKI_DOC_ORDER=""                   # ordered doc bases for Home + _Sidebar
-WIKI_HOME_APPEND_EXTRAS="no"        # also list DOCS not in WIKI_DOC_ORDER (VDGoogle order_docs)
+WIKI_HOME_APPEND_EXTRAS="no"        # also list DOCS not in WIKI_DOC_ORDER (an app's order_docs)
 WIKI_TAGLINE_STYLE="firstline"      # firstline | bold
 WIKI_EN_SRC_DIRS=""                 # extra ROOT-relative dirs for English doc sources
 WIKI_EXTRA_DOCS=""                  # root-only docs to publish (e.g. CHANGELOG)
-WIKI_PRUNE_STALE="no"               # delete stale top-level *.md before rebuild (COPG)
+WIKI_PRUNE_STALE="no"               # delete stale top-level *.md before rebuild
 WIKI_FOOTER_MODE="home-note"        # home-note | append-all
 WIKI_FOOTER_NOTE_SKIP_LANGS=""      # langs whose Home note is blanked (reproduces a missing-translation gap; see CLASSIFICATION.md)
-WIKI_SWITCHER_STRIP="line1"         # line1 | anywhere
+WIKI_SWITCHER_STRIP="anywhere"      # anywhere (default) | line1 ; source switchers now sit below the HTML-comment banner, so strip wherever found (line1 missed them -> duplicate switcher + stale links)
 WIKI_LANGUAGES_INDEX_STYLE="plain"  # plain | endonym | rich
-WIKI_LINK_DOTPATHS="no"             # rewrite bare dot-paths ](.gitignore) to repo (COPG)
+WIKI_LINK_DOTPATHS="no"             # rewrite bare dot-paths ](.gitignore) to repo
 WIKI_DONE_SUFFIX=""                 # trailing text on the final stdout line (log only)
 _HERE="$(cd "$(dirname "$0")" && pwd)"
 [ -f "$_HERE/wiki.conf" ] && . "$_HERE/wiki.conf"
@@ -46,7 +47,14 @@ SRC="${1:?usage: gen_wiki.sh <docs_dir> <wiki_dir>}"
 WIKI="${2:?usage: gen_wiki.sh <docs_dir> <wiki_dir>}"
 [ -d "$SRC" ] || { echo "no docs dir: $SRC" >&2; exit 1; }
 mkdir -p "$WIKI"
-REPO_URL="https://github.com/VD171/${WIKI_REPO}"
+ROOT_DIR="$(cd "$SRC/.." && pwd)"
+# Owner from the repo's own README banner "GitHub : @<owner>" line (the repo's github account, not the
+# Copyright line which on a fork also credits upstream) when wiki.conf does not set it, so the script
+# names no account and a vendored copy credits that repository's owner.
+if [ -z "$WIKI_OWNER" ] && [ -f "$ROOT_DIR/README.md" ]; then
+	WIKI_OWNER="$(sed -n 's/.*GitHub *: *@\([^ ]*\).*/\1/p' "$ROOT_DIR/README.md" | head -1)"
+fi
+REPO_URL="https://github.com/${WIKI_OWNER}/${WIKI_REPO}"
 : "${WIKI_TITLE:=$WIKI_REPO}"
 
 # Drop stale pages before rebuild (the wiki is a generated mirror; kills renamed/removed orphans).
@@ -63,7 +71,6 @@ done
 # Some English docs live OUTSIDE docs/ (repo root, and the dirs in WIKI_EN_SRC_DIRS) while their
 # translations are all under docs/<lang>/. Mirror every English source as a top-level page so each
 # translated page has its English counterpart (and the Home links resolve).
-ROOT_DIR="$(cd "$SRC/.." && pwd)"
 en_src() {   # print the English source path for a doc base (empty if none)
   for _p in "$SRC/$1.md" "$ROOT_DIR/$1.md"; do
     [ -f "$_p" ] && { printf '%s' "$_p"; return 0; }
@@ -73,10 +80,15 @@ en_src() {   # print the English source path for a doc base (empty if none)
   done
   return 0
 }
+# a docs/ subdir that is NOT a language: media galleries and tooling-source dirs. The "_" prefix is
+# reserved for non-language doc subdirs (e.g. _tree-comments) so they never become a bogus wiki language.
+_nonlang() { case "$1" in _*|screenshots|assets|images) return 0 ;; *) return 1 ;; esac; }
+
 # full doc-name set = what a reference language dir carries (plus any docs/*.md EN-only)
 DOCS=""
 for _d in "$SRC"/*/; do
   [ -d "$_d" ] || continue
+  _nonlang "$(basename "$_d")" && continue   # else the reference would be a dir with no docs and the EN pages vanish
   for _f in "$_d"*.md; do
     [ -f "$_f" ] || continue
     _b="$(basename "$_f" .md)"; case " $DOCS " in *" $_b "*) ;; *) DOCS="$DOCS $_b" ;; esac
@@ -101,6 +113,7 @@ done
 for d in "$SRC"/*/; do
   [ -d "$d" ] || continue
   lang="$(basename "$d")"
+  _nonlang "$lang" && continue
   for f in "$d"*.md; do
     [ -f "$f" ] || continue
     cp "$f" "$WIKI/${lang}-$(basename "$f")"
@@ -197,28 +210,28 @@ endonym() { case "$1" in
   zh) printf '%s' "中文" ;; esac; }
 # Canonical attribution footer text (no surrounding underscores; append_foot adds them).
 foot_attrib() { case "$1" in
-  en) printf '%s' "This documentation was generated with Claude (Anthropic) and is maintained by VD171. Corrections and improvements are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  ar) printf '%s' "تم إنشاء هذا التوثيق باستخدام Claude (Anthropic) ويتولى صيانته VD171. التصحيحات والتحسينات مرحّب بها؛ راجع [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  cs) printf '%s' "Tato dokumentace byla vytvořena pomocí Claude (Anthropic) a spravuje ji VD171. Opravy a vylepšení jsou vítány; viz [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  de) printf '%s' "Diese Dokumentation wurde mit Claude (Anthropic) erstellt und wird von VD171 gepflegt. Korrekturen und Verbesserungen sind willkommen; siehe [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  es) printf '%s' "Esta documentación se generó con Claude (Anthropic) y la mantiene VD171. Las correcciones y mejoras son bienvenidas; consulta [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  fa) printf '%s' "این مستندات با Claude (Anthropic) تولید شده و توسط VD171 نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است؛ به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید." ;;
-  fr) printf '%s' "Cette documentation a été générée avec Claude (Anthropic) et est maintenue par VD171. Les corrections et améliorations sont les bienvenues ; voir [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  hi) printf '%s' "यह दस्तावेज़ Claude (Anthropic) से तैयार किया गया है और इसे VD171 द्वारा अनुरक्षित किया जाता है। सुधार और संशोधन का स्वागत है; देखें [CONTRIBUTING.md](CONTRIBUTING.md)।" ;;
-  id) printf '%s' "Dokumentasi ini dibuat dengan Claude (Anthropic) dan dikelola oleh VD171. Koreksi dan perbaikan dipersilakan; lihat [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  it) printf '%s' "Questa documentazione è stata generata con Claude (Anthropic) ed è gestita da VD171. Correzioni e miglioramenti sono benvenuti; vedi [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  ja) printf '%s' "このドキュメントは Claude (Anthropic) で生成され、VD171 によって保守されています。修正や改善を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。" ;;
-  ko) printf '%s' "이 문서는 Claude (Anthropic)로 생성되었으며 VD171이 유지 관리합니다. 수정 및 개선을 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 참조하세요." ;;
-  nl) printf '%s' "Deze documentatie is gegenereerd met Claude (Anthropic) en wordt onderhouden door VD171. Correcties en verbeteringen zijn welkom; zie [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  pl) printf '%s' "Ta dokumentacja została wygenerowana za pomocą Claude (Anthropic) i jest utrzymywana przez VD171. Poprawki i ulepszenia są mile widziane; zobacz [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  pt) printf '%s' "Esta documentação foi gerada com o Claude (Anthropic) e é mantida por VD171. Correções e melhorias são bem-vindas; veja [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  ru) printf '%s' "Эта документация создана с помощью Claude (Anthropic) и поддерживается VD171. Исправления и улучшения приветствуются; см. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  sv) printf '%s' "Denna dokumentation genererades med Claude (Anthropic) och underhålls av VD171. Rättelser och förbättringar välkomnas; se [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  th) printf '%s' "เอกสารนี้สร้างขึ้นด้วย Claude (Anthropic) และดูแลโดย VD171 ยินดีรับการแก้ไขและการปรับปรุง ดู [CONTRIBUTING.md](CONTRIBUTING.md)" ;;
-  tr) printf '%s' "Bu belgeler Claude (Anthropic) ile oluşturulmuş olup VD171 tarafından yürütülmektedir. Düzeltmeler ve iyileştirmeler memnuniyetle karşılanır; bkz. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  uk) printf '%s' "Ця документація створена за допомогою Claude (Anthropic) і підтримується VD171. Виправлення та покращення вітаються; див. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  vi) printf '%s' "Tài liệu này được tạo bằng Claude (Anthropic) và được duy trì bởi VD171. Chúng tôi hoan nghênh các chỉnh sửa và cải tiến; xem [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
-  zh) printf '%s' "本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。" ;;
+  en) printf '%s' "This documentation was generated with Claude (Anthropic) and is maintained by {MAINTAINER}. Corrections and improvements are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  ar) printf '%s' "تم إنشاء هذا التوثيق باستخدام Claude (Anthropic) ويتولى صيانته {MAINTAINER}. التصحيحات والتحسينات مرحّب بها، راجع [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  cs) printf '%s' "Tato dokumentace byla vytvořena pomocí Claude (Anthropic) a spravuje ji {MAINTAINER}. Opravy a vylepšení jsou vítány, viz [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  de) printf '%s' "Diese Dokumentation wurde mit Claude (Anthropic) erstellt und wird von {MAINTAINER} gepflegt. Korrekturen und Verbesserungen sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  es) printf '%s' "Esta documentación se generó con Claude (Anthropic) y la mantiene {MAINTAINER}. Las correcciones y mejoras son bienvenidas, consulta [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  fa) printf '%s' "این مستندات با Claude (Anthropic) تولید شده و توسط {MAINTAINER} نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است، به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید." ;;
+  fr) printf '%s' "Cette documentation a été générée avec Claude (Anthropic) et est maintenue par {MAINTAINER}. Les corrections et améliorations sont les bienvenues, voir [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  hi) printf '%s' "यह दस्तावेज़ Claude (Anthropic) से तैयार किया गया है और इसे {MAINTAINER} द्वारा अनुरक्षित किया जाता है। सुधार और संशोधन का स्वागत है, देखें [CONTRIBUTING.md](CONTRIBUTING.md)।" ;;
+  id) printf '%s' "Dokumentasi ini dibuat dengan Claude (Anthropic) dan dikelola oleh {MAINTAINER}. Koreksi dan perbaikan dipersilakan, lihat [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  it) printf '%s' "Questa documentazione è stata generata con Claude (Anthropic) ed è gestita da {MAINTAINER}. Correzioni e miglioramenti sono benvenuti, vedi [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  ja) printf '%s' "このドキュメントは Claude (Anthropic) で生成され、{MAINTAINER} によって保守されています。修正や改善を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。" ;;
+  ko) printf '%s' "이 문서는 Claude (Anthropic)로 생성되었으며 {MAINTAINER}이 유지 관리합니다. 수정 및 개선을 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 참조하세요." ;;
+  nl) printf '%s' "Deze documentatie is gegenereerd met Claude (Anthropic) en wordt onderhouden door {MAINTAINER}. Correcties en verbeteringen zijn welkom, zie [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  pl) printf '%s' "Ta dokumentacja została wygenerowana za pomocą Claude (Anthropic) i jest utrzymywana przez {MAINTAINER}. Poprawki i ulepszenia są mile widziane, zobacz [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  pt) printf '%s' "Esta documentação foi gerada com o Claude (Anthropic) e é mantida por {MAINTAINER}. Correções e melhorias são bem-vindas, veja [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  ru) printf '%s' "Эта документация создана с помощью Claude (Anthropic) и поддерживается {MAINTAINER}. Исправления и улучшения приветствуются, см. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  sv) printf '%s' "Denna dokumentation genererades med Claude (Anthropic) och underhålls av {MAINTAINER}. Rättelser och förbättringar välkomnas, se [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  th) printf '%s' "เอกสารนี้สร้างขึ้นด้วย Claude (Anthropic) และดูแลโดย {MAINTAINER} ยินดีรับการแก้ไขและการปรับปรุง ดู [CONTRIBUTING.md](CONTRIBUTING.md)" ;;
+  tr) printf '%s' "Bu belgeler Claude (Anthropic) ile oluşturulmuş olup {MAINTAINER} tarafından yürütülmektedir. Düzeltmeler ve iyileştirmeler memnuniyetle karşılanır, bkz. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  uk) printf '%s' "Ця документація створена за допомогою Claude (Anthropic) і підтримується {MAINTAINER}. Виправлення та покращення вітаються, див. [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  vi) printf '%s' "Tài liệu này được tạo bằng Claude (Anthropic) và được duy trì bởi {MAINTAINER}. Chúng tôi hoan nghênh các chỉnh sửa và cải tiến, xem [CONTRIBUTING.md](CONTRIBUTING.md)." ;;
+  zh) printf '%s' "本文档由 Claude (Anthropic) 生成，并由 {MAINTAINER} 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。" ;;
 esac; }
 FOOT_MARK="<!-- doc-footer -->"
 # Append the attribution footer once (idempotent). <lead-blanks> is 1 (home-note) or 2 (append-all).
@@ -227,7 +240,7 @@ append_foot() {   # <file> <code> <lead-blanks>
   grep -qF "$FOOT_MARK" "$_ff" 2>/dev/null && return 0
   {
     if [ "$_lb" = 2 ]; then echo; echo; else printf '\n'; fi
-    echo "$FOOT_MARK"; echo; echo "---"; echo; printf '> _%s_\n' "$(foot_attrib "$_fc")"
+    echo "$FOOT_MARK"; echo; echo "---"; echo; printf '> _%s_\n' "$(foot_attrib "$_fc" | sed "s/{MAINTAINER}/${WIKI_OWNER}/g")"
   } >> "$_ff"
 }
 # Home-level language switcher: links each language's Home (current shown plain)
@@ -316,6 +329,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         echo "### ${lang}"
         echo
         for f in "$d"*.md; do
@@ -332,6 +346,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         if [ "$WIKI_LANGUAGES_INDEX_STYLE" = endonym ]; then
           echo "## $(endonym "$lang") (${lang})"
         else
@@ -358,8 +373,9 @@ doc_body() {   # <file>
   if [ "$WIKI_SWITCHER_STRIP" = anywhere ]; then
     awk '
       !seen && $0 ~ /^> \*\*Languages:\*\*/ { seen=1; drop=1; next }
-      drop && $0 ~ /^---[[:space:]]*$/ { drop=0; next }
-      drop { next }
+      drop==1 && $0 ~ /^[[:space:]]*$/ { next }              # skip blank lines right after the switcher
+      drop==1 && $0 ~ /^---[[:space:]]*$/ { drop=0; next }    # eat a single --- rule and stop
+      drop==1 { drop=0; print; next }                        # first real content: STOP (never eat the body if --- is missing)
       { print }
     ' "$1"
   else
@@ -394,6 +410,18 @@ for _b in $DOCS; do
       if [ "$WIKI_FOOTER_MODE" = append-all ]; then append_foot "$WIKI/${_c}-${_b}.md" "$_c" 2; fi
     fi
   done
+done
+
+# Guard (recurrence): every generated page must carry EXACTLY ONE language switcher. A source
+# switcher the strip missed would double up with the fresh one.
+for _pg in "$WIKI"/*.md; do
+  [ -f "$_pg" ] || continue
+  case "$(basename "$_pg" .md)" in Home|_Sidebar|Languages) continue ;; esac
+  _nsw=$(grep -cE '^(> )?\*\*Languages:\*\*' "$_pg" 2>/dev/null || true)   # line-start switcher only (a body mention of the label is not a switcher)
+  if [ "${_nsw:-0}" -gt 1 ]; then
+    echo "gen_wiki ERROR: $(basename "$_pg") has ${_nsw} language switchers (a source switcher was not stripped; set WIKI_SWITCHER_STRIP=anywhere)" >&2
+    exit 1
+  fi
 done
 
 # Rewrite body cross-doc links (`](path/DOC.md#a)`) to flat wiki page links in the page's own
@@ -440,6 +468,12 @@ for fn in os.listdir(wiki):
     if DOTPATHS:
         nt = re.sub(r"\]\((\.[^):#]+)\)", _repo, nt)
     nt = re.sub(r"\]\(LICENSE\)", "](" + REPO + "/blob/" + BRANCH + "/LICENSE)", nt)
+    # A bare ](CHANGELOG.md) when CHANGELOG is NOT published as a wiki page (WIKI_EXTRA_DOCS unset): send it
+    # to the GitHub blob, mirroring LICENSE. Else it dies in the flat wiki namespace on the EN page, while
+    # the translations (which climb out via ](../../CHANGELOG.md)) were already redirected to GitHub -> the
+    # EN page diverged with a dead link. If CHANGELOG IS published, it is in `docs` and rx made it a wiki link.
+    if "CHANGELOG" not in docs:
+        nt = re.sub(r"\]\(CHANGELOG\.md\)", "](" + REPO + "/blob/" + BRANCH + "/CHANGELOG.md)", nt)
     if nt != t:
         open(p, "w", encoding="utf-8").write(nt)
 PY

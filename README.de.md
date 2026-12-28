@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Methoden-Debugger.</b><br>
+  <b>Geräte-Methoden-Debugger.</b><br>
   Lies jeden Gerätewert über jede Methode, die ihn lesen kann, und stelle sie zum Vergleich nebeneinander.
 </p>
 
@@ -159,7 +159,7 @@ Seine Links, Kanäle und wie man es unterstützt: [HMA-OSS.md](HMA-OSS.md).
 
 ## Siehe auch
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globales Spoofing von Geräte-Fingerprint und Play Integrity, geräteweit mit App-spezifischem Bereich und einer WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globales Spoofing des Geräte-Fingerprints, geräteweit mit App-spezifischem Bereich und einer WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: vollständige Sicherung und Wiederherstellung von Apps und Daten als root, komplett über eine WebUI gesteuert.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: ein eigenständiger SSH-Daemon mit Root-Rechten (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: deine Google-Dienste (RCS, Wallet, Play-Integrity-Attestierungen), auf deinem Gerät gelesen, per Root.
@@ -190,7 +190,7 @@ Seine Links, Kanäle und wie man es unterstützt: [HMA-OSS.md](HMA-OSS.md).
 
 VD Infos ist ein unabhängiges, inoffizielles Forschungs- und Diagnosewerkzeug. Es steht in keiner Verbindung zu den Anbietern, deren Software, Dienste oder Marken es liest, erkennt oder nennt, und wird von ihnen weder unterstützt noch gesponsert (einschließlich Google LLC und des Android Open Source Project). "Android", "Google", "Google Play", "Play Integrity", "Widevine" und alle anderen Produktnamen, Logos und Marken sind Eigentum ihrer jeweiligen Inhaber. VD Infos liest nur, was bereits auf deinem Gerät vorhanden ist, und sendet nichts irgendwohin.
 
-## Tags
+## Schlagwörter
 
 `android` `privacy` `security` `root-detection` `hook-detection` `spoof-detection` `anti-detection` `tamper-detection` `device-fingerprint` `magisk` `kernelsu` `lsposed` `play-integrity` `attestation` `tee` `keystore` `scanner` `diagnostics` `reverse-engineering` `kotlin`
 

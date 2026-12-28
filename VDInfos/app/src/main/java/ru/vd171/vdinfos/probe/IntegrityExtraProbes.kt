@@ -241,7 +241,7 @@ object IntegrityExtraProbes {
 
 
     private fun readGateApplies(ctx: Context): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        Build.VERSION.SDK_INT >= 33 &&
             ctx.applicationInfo.targetSdkVersion >= Build.VERSION_CODES.S
 
 
@@ -250,18 +250,22 @@ object IntegrityExtraProbes {
     private fun hiddenRunningByLens(c: Context, sel: Int): String? {
         val base = userBase()
         val live = NativeBridge.uidLiveScanSel(base + 10000, base + 19999, sel) ?: return null
-        return if (cgroupUnresolved(c, live.toList()).isEmpty()) "clean" else Sentinels.RESTRICTED
+        return UidReading.runningVerdict(live.size, unresolvedUids(c, live.toList()), seesAllPackages(c))
     }
 
     private fun hiddenRunningData(c: Context, sel: Int): String? {
         val base = userBase()
         val live = NativeBridge.uidLiveScanSel(base + 10000, base + 19999, sel) ?: return null
-        val unresolved = cgroupUnresolved(c, live.toList())
-        return "live=${live.size} unresolved-user-side=${unresolved.size}" +
+        val unresolved = unresolvedUids(c, live.toList())
+        return "live=${live.size} unresolved=${unresolved.size}" +
             (if (unresolved.isNotEmpty()) ": " + unresolved.joinToString(" ") { "uid=$it" } else "")
     }
 
-    private fun cgroupUnresolved(c: Context, present: List<Int>): List<Int> {
+    private fun seesAllPackages(c: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.R ||
+            c.checkSelfPermission("android.permission.QUERY_ALL_PACKAGES") == PackageManager.PERMISSION_GRANTED
+
+    private fun unresolvedUids(c: Context, present: List<Int>): List<Int> {
         val pm = c.packageManager
         return present.filter { uid ->
             val pkgs = runCatching { pm.getPackagesForUid(uid) }.getOrNull()
@@ -272,20 +276,17 @@ object IntegrityExtraProbes {
 
     private fun cgroupUidVerdict(c: Context, base: String): String? {
         val raw = NativeBridge.cgroupUidScan(base, userBase() + 10000, userBase() + 19999) ?: return null
-        if (raw == "na") return Sentinels.RESTRICTED
-        val present = raw.split(' ').filter { it.isNotEmpty() }.mapNotNull { it.toIntOrNull() }
-        if (present.isEmpty()) return "clean"
-        return if (cgroupUnresolved(c, present).isEmpty()) "clean" else Sentinels.RESTRICTED
+        val present = UidReading.parseCgroup(raw) ?: return Sentinels.RESTRICTED
+        return UidReading.cgroupVerdict(present, unresolvedUids(c, present.keys.toList()), seesAllPackages(c))
     }
 
     private fun cgroupUidData(c: Context, base: String): String? {
         val raw = NativeBridge.cgroupUidScan(base, userBase() + 10000, userBase() + 19999) ?: return null
-        if (raw == "na") return Sentinels.RESTRICTED
-        val present = raw.split(' ').filter { it.isNotEmpty() }.mapNotNull { it.toIntOrNull() }
+        val present = UidReading.parseCgroup(raw) ?: return Sentinels.RESTRICTED
         if (present.isEmpty()) return "none present"
-        val unresolved = cgroupUnresolved(c, present)
-        return "present=${present.size} unresolved-user-side=${unresolved.size}" +
-            (if (unresolved.isNotEmpty()) ": " + unresolved.joinToString(" ") { "uid=$it" } else "")
+        val unresolved = unresolvedUids(c, present.keys.toList())
+        return "present=${present.size} unresolved=${unresolved.size}" +
+            (if (unresolved.isNotEmpty()) ": " + unresolved.joinToString(" ") { "uid=$it" + if (present[it] == true) "(running)" else "(idle)" } else "")
     }
 
     private fun pkgDumpLine(self: String, field: String): String? {
@@ -316,8 +317,8 @@ object IntegrityExtraProbes {
         val uids = runCatching {
             ctx.packageManager.getInstalledApplications(0).map { it.uid }.toSortedSet().toIntArray()
         }.getOrDefault(IntArray(0))
-        if (uids.isEmpty()) return "clean"
-        return NativeBridge.uidPriorityScanSel(uids, sel) ?: "clean"
+        if (uids.isEmpty()) return Sentinels.RESTRICTED
+        return NativeBridge.uidPriorityScanSel(uids, sel)?.takeIf { it != "restricted" } ?: Sentinels.RESTRICTED
     }
 
     private fun flagMods(text: String?, needles: List<String>): String? {
@@ -386,6 +387,7 @@ object IntegrityExtraProbes {
     private fun signingKeysScan(): String {
         val bad = linkedSetOf<String>()
         for (k in SIGNING_KEY_PROPS) {
+            if (k == "ro.build.keys" && Build.MANUFACTURER.equals("samsung", true)) continue
             val reads = listOf(
                 "prop" to SystemProps.get(k),
                 "native" to NativeBridge.sysprop(k),
@@ -965,23 +967,23 @@ object IntegrityExtraProbes {
         )))
 
         add(probe("integrity:uid_hidden_running", ctx.getString(R.string.t_uid_hidden_running), Category.INTEGRITY, listOf(
-            jm("expected: every live UID resolves to a package, or stays non-authoritative user-side (an unresolved live UID is NOT proof of hiding; getPackagesForUid is visibility-limited even with QUERY_ALL_PACKAGES, so the authoritative call is root-side)") { "clean" },
+            jm("expected: every live UID resolves to a package (with QUERY_ALL_PACKAGES granted, a live UID without a package is an app hidden from the package manager)") { "clean" },
             jm("getpriority(PRIO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 0) },
             jm("setpriority(PRIO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 1) },
             jm("ioprio_get(IOPRIO_WHO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 2) },
             jm("ioprio_set(IOPRIO_WHO_USER) live UID resolution [own user]") { c -> hiddenRunningByLens(c, 3) },
-            jm("INFO: getpriority live UIDs vs user-side-unresolved [own user]", compare = false) { c -> hiddenRunningData(c, 0) },
+            jm("INFO: getpriority live UIDs vs unresolved [own user]", compare = false) { c -> hiddenRunningData(c, 0) },
             jm("INFO: getpriority liveness over SDK-sandbox range (own user)", compare = false) { liveCountRange(20000, 29999) },
             jm("INFO: getpriority liveness over isolated range (own user)", compare = false) { liveCountRange(90000, 99999) },
             jm("INFO: getpriority liveness across other visible user profiles", compare = false) { c -> liveCountOtherProfiles(c) },
         )))
 
         add(probe("integrity:cgroup_uid_leak", ctx.getString(R.string.t_cgroup_uid_leak), Category.INTEGRITY, listOf(
-            jm("expected: every cgroup app UID resolves to a package, or stays non-authoritative user-side (an unresolved UID is NOT proof of hiding; getPackagesForUid is visibility-limited even with QUERY_ALL_PACKAGES, so the authoritative call is root-side)") { "clean" },
+            jm("expected: every cgroup app UID with a running process resolves to a package (an idle one without a package is inconclusive: hidden, or uninstalled since boot)") { "clean" },
             jm("/sys/fs/cgroup/apps/uid_N resolution [own user]") { c -> cgroupUidVerdict(c, "/sys/fs/cgroup/apps") },
             jm("/sys/fs/cgroup/uid_N resolution [own user]") { c -> cgroupUidVerdict(c, "/sys/fs/cgroup") },
-            jm("INFO: /sys/fs/cgroup/apps UIDs present vs user-side-unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup/apps") },
-            jm("INFO: /sys/fs/cgroup UIDs present vs user-side-unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup") },
+            jm("INFO: /sys/fs/cgroup/apps UIDs present vs unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup/apps") },
+            jm("INFO: /sys/fs/cgroup UIDs present vs unresolved", compare = false) { c -> cgroupUidData(c, "/sys/fs/cgroup") },
         )))
 
         add(probe("integrity:private_flags", ctx.getString(R.string.t_private_flags), Category.INTEGRITY, listOf(
@@ -1016,7 +1018,7 @@ object IntegrityExtraProbes {
                 } catch (e: SecurityException) {
                     "gated"
                 } catch (e: Throwable) {
-                    "gated"
+                    Sentinels.RESTRICTED
                 }
             },
         )))
